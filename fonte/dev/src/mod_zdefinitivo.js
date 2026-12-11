@@ -422,6 +422,39 @@
     fichas:["item dos flashcards", "itens dos flashcards"], sessao:["registro da Sessão", "registros da Sessão"], concursos:["prova cadastrada", "provas cadastradas"],
     redacoes:["redação", "redações"], simulados:["simulado", "simulados"], meu_banco:["material trazido", "materiais trazidos"], atualidades:["notícia de Atualidades", "notícias de Atualidades"],
     teoria:["parte da Teoria", "partes da Teoria"], manutencao:["resumo da noite", "resumos da noite"], local:["ajuste deste aparelho", "ajustes deste aparelho"]};
+  // 11/12/2026 (v266): na troca, um dia do plano ou uma questão espelho que já existe dos dois lados não era tocado, e o que
+  // você marcou de um lado (passo feito, resultado do espelho) não chegava ao outro. Agora a troca junta: soma as marcações
+  // que faltam, sem apagar nenhuma. Devolvem null quando não há nada novo para gravar.
+  function bkJuntaResultados(aqui, la){
+    const A = Array.isArray(aqui) ? aqui : [], B = Array.isArray(la) ? la : [];
+    const vistos = new Set(A.map(r => JSON.stringify(r)));
+    const novos = B.filter(r => r && typeof r === "object" && !vistos.has(JSON.stringify(r)));
+    if (!novos.length) return null;
+    return A.concat(novos).map((r, i) => [r, i]).sort((x, y) => String(x[0].data || "").localeCompare(String(y[0].data || "")) || x[1] - y[1]).map(x => x[0]);
+  }
+  function bkJuntaDia(d, aqui, la){
+    const cur = JSON.parse(JSON.stringify(aqui)), inc = typeof remapIds === "function" ? remapIds(d, JSON.parse(JSON.stringify(la))) : JSON.parse(JSON.stringify(la));
+    let n = 0;
+    for (const c of ["feitos", "em", "res", "ct", "pulados"]){
+      const src = inc[c]; if (!src || typeof src !== "object") continue;
+      for (const ii in src){
+        if (src[ii] == null || (cur[c] && cur[c][ii] != null)) continue;
+        if (c === "pulados" && cur.feitos && cur.feitos[ii]) continue;   // feito de um lado vale mais que dispensado do outro
+        (cur[c] = cur[c] || {})[ii] = src[ii]; n++;
+      }
+    }
+    if (cur.pulados && cur.feitos) for (const ii in cur.feitos) if (cur.feitos[ii] && cur.pulados[ii]){ delete cur.pulados[ii]; n++; }
+    if (inc.checkin && !cur.checkin){ cur.checkin = inc.checkin; n++; }
+    if (Array.isArray(inc.livres) && inc.livres.length){
+      const tem = new Set((cur.livres || []).map(x => JSON.stringify(x)));
+      for (const x of inc.livres) if (!tem.has(JSON.stringify(x))){ (cur.livres = cur.livres || []).push(x); n++; }
+    }
+    for (const k in inc) if (cur[k] === undefined && !["ids", "atualizado"].includes(k)){ cur[k] = inc[k]; n++; }
+    if (!n) return null;
+    if (typeof marcarIds === "function") marcarIds(d, cur);
+    cur.atualizado = new Date().toISOString();
+    return cur;
+  }
   async function restaurarBackup(j, op){
     const troca = !!(op && op.troca);   // v255 (11/12/2026): na troca com o app, o erro mais avançado (mais revisões feitas) também vale
     if (!db || readOnly){ toast("Sem permissão para gravar no banco."); return "Sem permissão para gravar no banco."; }
@@ -439,10 +472,25 @@
     for (const x of arr(j.treinos)) if (x && x.id && !temT.has(x.id)) poe("treinos", x.id, semId(x));
     const temM = new Set((typeof entLotes !== "undefined" ? entLotes : []).map(L => L.id));   // 10/12/2026 (v229): o material trazido pela Entrada
     for (const L of arr(j.meu_banco)) if (L && L.id && !temM.has(L.id)) poe("meu_banco", L.id, semId(L));
-    const temEsp = new Set([].concat(...Object.values(espDb || {})).map(m => m.dbId));
-    for (const m of arr(j.espelhos)) if (m && m.id && !temEsp.has(m.id)) poe("espelhos", m.id, semId(m));
-    const pl = obj(j.plano); for (const k in pl) if (pl[k] && typeof pl[k] === "object" && !plano[k]) poe("plano", k, cp(pl[k]));
-    const pv = obj(j.concursos); for (const k in pv) if (pv[k] && typeof pv[k] === "object" && !(provasDb || {})[k]) poe("concursos", k, cp(pv[k]));
+    const porEsp = new Map([].concat(...Object.values(espDb || {})).map(m => [m.dbId, m]));
+    for (const m of arr(j.espelhos)){
+      if (!m || !m.id) continue;
+      const a = porEsp.get(m.id);
+      if (!a) poe("espelhos", m.id, semId(m));
+      else if (troca){ const u = bkJuntaResultados(a.resultados, m.resultados); if (u) poe("espelhos", m.id, Object.assign(semId(a), {resultados:u})); }
+    }
+    const pl = obj(j.plano);
+    for (const k in pl){
+      if (!pl[k] || typeof pl[k] !== "object") continue;
+      if (!plano[k]) poe("plano", k, cp(pl[k]));
+      else if (troca){ const u = bkJuntaDia(k, plano[k], pl[k]); if (u) poe("plano", k, u); }
+    }
+    const pv = obj(j.concursos);
+    for (const k in pv){
+      if (!pv[k] || typeof pv[k] !== "object") continue;
+      const a = (provasDb || {})[k];
+      if (!a || (troca && (pv[k].atualizado || "") > (a.atualizado || ""))) poe("concursos", k, cp(pv[k]));   // na troca, a prova editada por último vale
+    }
     const temR = new Set((typeof redDocs !== "undefined" ? redDocs : []).map(r => r.id));
     for (const r of arr(j.redacoes)) if (r && r.id && !temR.has(r.id)) poe("redacoes", r.id, semId(r));
     if (obj(j.simulados).s2 && typeof j.simulados.s2 === "object" && !sim2) poe("simulados", "s2", cp(j.simulados.s2));
@@ -467,7 +515,7 @@
     if (nl) cont.local = nl;
     const partes = Object.keys(BK_ROT).filter(k => cont[k]).map(k => `${cont[k].toLocaleString("pt-BR")} ${BK_ROT[k][cont[k] === 1 ? 0 : 1]}`);
     const lista = partes.length > 1 ? partes.slice(0, -1).join(", ") + " e " + partes[partes.length - 1] : partes[0];
-    const msg = troca ? (partes.length ? `Chegaram ${lista} (novos ou mais avançados).` : "Nada novo: já estava tudo aqui.")
+    const msg = troca ? (partes.length ? `Chegaram ${lista} (novos ou atualizados).` : "Nada novo: já estava tudo aqui.")
       : partes.length ? `Restaurado: ${lista} que faltavam.` : "Nada a restaurar: tudo o que está no arquivo já está no banco.";
     toast(msg); return msg;
   }
