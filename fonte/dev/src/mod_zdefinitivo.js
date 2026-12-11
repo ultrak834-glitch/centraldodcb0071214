@@ -457,6 +457,49 @@
     cur.atualizado = new Date().toISOString();
     return cur;
   }
+  // v268 (11/12/2026): o mesmo vale para a Sessão e os flashcards. Um dia da Sessão ou um assunto estudado nos dois lados
+  // ficava só com o que estava aqui; um flashcard revisado lá não mudava de caixa aqui. Agora a troca junta por dentro.
+  function bkJuntaSessao(dst, src){
+    let n = 0;
+    const sesL = src.ses && typeof src.ses === "object" ? src.ses : {}, sesA = dst.ses || (dst.ses = {});
+    for (const d in sesL){
+      const a = sesA[d], b = sesL[d]; if (!a || !b || typeof b !== "object" || a === b) continue;
+      if (b.done && typeof b.done === "object") for (const k in b.done) if (b.done[k] != null && !(a.done && a.done[k] != null)){ (a.done = a.done || {})[k] = b.done[k]; n++; }
+      if (Array.isArray(b.av) && b.av.length){
+        const tem = new Set((a.av || []).map(bkChave));
+        for (const x of b.av) if (Array.isArray(x) && !tem.has(bkChave(x))){
+          (a.av = a.av || []).push(x); n++;
+          if (Array.isArray(dst.avTot)) dst.avTot = [dst.avTot[0] + (+x[1] || 0), dst.avTot[1] + (+x[2] || 0)];
+        }
+      }
+      if (Array.isArray(b.skip)) for (const k of b.skip) if (!(a.skip || []).includes(k) && !(a.done && a.done[k])){ (a.skip = a.skip || []).push(k); n++; }
+      if ((+b.foco || 0) > (+a.foco || 0)){ a.foco = b.foco; n++; }
+    }
+    const tpL = src.tp && typeof src.tp === "object" ? src.tp : {}, tpA = dst.tp || (dst.tp = {});
+    for (const k in tpL){
+      const a = tpA[k], b = tpL[k]; if (!a || !b || typeof b !== "object" || a === b) continue;
+      const hA = Array.isArray(a.h) ? a.h : [], hB = Array.isArray(b.h) ? b.h : [];
+      const junto = bkJuntaResultados(hA.map(x => ({data:x[0], x})), hB.map(x => ({data:x[0], x})));
+      if (!junto) continue;
+      const ult = h => String((h[h.length - 1] || [])[0] || "");
+      const base = ult(hB) > ult(hA) ? b : a;   // o intervalo e a próxima data vêm de quem estudou o assunto por último
+      tpA[k] = Object.assign({}, base, {h:junto.map(o => o.x).slice(-6), ini:[a.ini, b.ini].filter(Boolean).sort()[0] || base.ini});
+      if (!tpA[k].ini) delete tpA[k].ini;
+      n++;
+    }
+    return n;
+  }
+  function bkJuntaFichas(dst, src){
+    let n = 0;
+    // caixa [n, próxima]: o dia da última revisão é a próxima menos o intervalo da caixa; vale a revisão mais recente
+    const dias = typeof CX_DIAS !== "undefined" ? CX_DIAS : [1, 2, 4, 7, 15];
+    const revisto = v => Array.isArray(v) && v[1] ? addDays(v[1], -(v[0] > 0 ? dias[v[0] - 1] || 1 : 1)) : "";
+    const cx = src.cx && typeof src.cx === "object" ? src.cx : {};
+    for (const id in cx){ const a = (dst.cx || {})[id], b = cx[id]; if (a && Array.isArray(b) && revisto(b) > revisto(a)){ dst.cx[id] = b.slice(); n++; } }
+    const qa = src.qa && typeof src.qa === "object" ? src.qa : {};
+    for (const id in qa){ const a = (dst.qa || {})[id], b = qa[id]; if (a && Array.isArray(b) && String(b[1] || "") > String(a[1] || "")){ dst.qa[id] = b.slice(); n++; } }
+    return n;
+  }
   async function restaurarBackup(j, op){
     const troca = !!(op && op.troca);   // v255 (11/12/2026): na troca com o app, o erro mais avançado (mais revisões feitas) também vale
     if (!db || readOnly){ toast("Sem permissão para gravar no banco."); return "Sem permissão para gravar no banco."; }
@@ -521,8 +564,8 @@
     }
     // 08/12/2026: histórico da Sessão (assuntos e dias) que falta; v254: + o resto do núcleo (horas, questões do QC) e o estado dos flashcards
     const bn = obj(obj(j.estado).nucleo), bf = obj(obj(j.estado).fichas);
-    if (Object.keys(bn).length && typeof nuc !== "undefined" && nucLoaded){ const n = bkMesclar(nuc, bn, ["tp", "ses", "teo"]); if (n){ cont.sessao = n; nucGravar(); } }
-    if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas"]); if (n){ cont.fichas = n; estSalvar(); } }
+    if (Object.keys(bn).length && typeof nuc !== "undefined" && nucLoaded){ const n = bkMesclar(nuc, bn, ["tp", "ses", "teo"]) + (troca ? bkJuntaSessao(nuc, bn) : 0); if (n){ cont.sessao = n; nucGravar(); } }
+    if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas"]) + (troca ? bkJuntaFichas(est, bf) : 0); if (n){ cont.fichas = n; estSalvar(); } }
     const lo = obj(j.local); let nl = 0;
     for (const k in lo){ if (BK_LOCAL_FORA.test(k) || typeof lo[k] !== "string") continue; try { if (localStorage.getItem(k) == null){ localStorage.setItem(k, lo[k]); nl++; } } catch(_){} }
     if (nl) cont.local = nl;
