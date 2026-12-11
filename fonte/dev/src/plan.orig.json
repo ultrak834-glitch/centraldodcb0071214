@@ -1,0 +1,1349 @@
+[
+ {
+  "d": "2026-09-27",
+  "tag": "Base",
+  "cls": "",
+  "items": [
+   {
+    "w": "Português",
+    "n": "Interpretação, sintaxe e pontuação",
+    "t": 40,
+    "m": "min",
+    "d": "LP",
+    "tf": 40,
+    "qm": "20 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "Tecnologia / Cibernética",
+    "n": "Questões FGV",
+    "t": 40,
+    "m": "min",
+    "d": "TI",
+    "tf": 40,
+    "qm": "20 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "Ciências Forenses",
+    "n": "Questões FGV",
+    "t": 25,
+    "m": "full",
+    "d": "FOR",
+    "tf": 25,
+    "qm": "10 q",
+    "qf": "10 q"
+   },
+   {
+    "w": "Caderno de Erros",
+    "n": "Revisar e registrar os erros do dia",
+    "t": 15,
+    "m": "min",
+    "d": "CAD",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Raio-X: ler o Diagnóstico e copiar a ficha ESTR",
+    "n": "Os padrões que custaram pontos no Simulado 1.",
+    "t": 20,
+    "m": "full",
+    "d": "CAD",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-ESTR",
+    "hl": "ficha ESTR",
+    "qm": "",
+    "qf": ""
+   }
+  ]
+ },
+ {
+  "d": "2026-09-28",
+  "tag": "Grupo A entra no Caderno",
+  "cls": "",
+  "items": [
+   {
+    "w": "Caderno de Erros: fila do dia",
+    "n": "Grupo A: 13 erros de Português e Paraná, mais os atrasados.",
+    "t": 20,
+    "m": "min",
+    "d": "CAD",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Ficha LP-1 + LP-3: interpretação, “o” e “que”",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 15,
+    "m": "full",
+    "d": "LP",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-LP-1",
+    "hl": "ficha LP-1",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Português",
+    "n": "Interpretação + pronomes (“o” demonstrativo, “que” relativo e integrante).",
+    "t": 40,
+    "m": "min",
+    "d": "LP",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "Ficha TI-1 + TI-7: firmware e Windows 11",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 15,
+    "m": "full",
+    "d": "TI",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-TI-1",
+    "hl": "ficha TI-1",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Tecnologia / Cibernética",
+    "n": "Windows 11: atalhos, barra de tarefas, Explorador, Configurações.",
+    "t": 40,
+    "m": "min",
+    "d": "TI",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "3º bloco: Contabilidade · 1ª passada",
+    "n": "Fichas CON-1 e CON-2. Contas no papel, sem calculadora.",
+    "t": 50,
+    "m": "full",
+    "d": "CON",
+    "tf": 50,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-CON-1",
+    "hl": "ficha CON-1",
+    "qm": "12 q",
+    "qf": "12 q"
+   },
+   {
+    "w": "Fechamento: registrar os erros do dia no Caderno",
+    "n": "Com a causa: lacuna, confusão ou leitura.",
+    "t": 10,
+    "m": "min",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Flashcards",
+    "n": "Contabilidade e Português.",
+    "t": 10,
+    "m": "full",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#flashcards",
+    "hl": "abrir",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Se sobrar tempo: Realidade do Paraná",
+    "n": "Fichas PR-1 e PR-2 + 8 questões.",
+    "t": 45,
+    "m": "extra",
+    "d": "PR",
+    "tf": 45,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-PR-1",
+    "hl": "ficha PR-1",
+    "qm": "8 q",
+    "qf": "8 q"
+   }
+  ]
+ },
+ {
+  "d": "2026-09-29",
+  "tag": "Grupo B entra no Caderno",
+  "cls": "",
+  "items": [
+   {
+    "w": "Caderno de Erros: fila do dia",
+    "n": "Grupo B: 12 erros de Tecnologia e Legislação.",
+    "t": 20,
+    "m": "min",
+    "d": "CAD",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Ficha LP-2 + LP-9: funções da linguagem, tipologia e modos de organização",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 20,
+    "m": "full",
+    "d": "LP",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-LP-2",
+    "hl": "ficha LP-2",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Português",
+    "n": "Interpretação + funções da linguagem, tipologia e modos de organização.",
+    "t": 40,
+    "m": "min",
+    "d": "LP",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "Ficha TI-3 + TI-9: protocolos, equipamentos, firewall e nuvem",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 20,
+    "m": "full",
+    "d": "TI",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-TI-3",
+    "hl": "ficha TI-3",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Tecnologia / Cibernética",
+    "n": "Redes: DNS, ARP, DHCP, IP, portas, VPN, firewall, proxy e nuvem.",
+    "t": 40,
+    "m": "min",
+    "d": "TI",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "3º bloco: Estatística · 1ª passada",
+    "n": "Fichas EST-1, EST-2 e EST-3.",
+    "t": 50,
+    "m": "full",
+    "d": "EST",
+    "tf": 50,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-EST-1",
+    "hl": "ficha EST-1",
+    "qm": "12 q",
+    "qf": "12 q"
+   },
+   {
+    "w": "Fechamento: registrar os erros do dia no Caderno",
+    "n": "Com a causa: lacuna, confusão ou leitura.",
+    "t": 10,
+    "m": "min",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Flashcards",
+    "n": "Estatística e pares de Tecnologia.",
+    "t": 10,
+    "m": "full",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#flashcards",
+    "hl": "abrir",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Se sobrar tempo: Raciocínio Lógico",
+    "n": "Fichas RLM-1 e RLM-2 + 8 questões.",
+    "t": 45,
+    "m": "extra",
+    "d": "RLM",
+    "tf": 45,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-RLM-1",
+    "hl": "ficha RLM-1",
+    "qm": "8 q",
+    "qf": "8 q"
+   }
+  ]
+ },
+ {
+  "d": "2026-09-30",
+  "tag": "Grupo C entra no Caderno",
+  "cls": "",
+  "items": [
+   {
+    "w": "Caderno de Erros: fila do dia",
+    "n": "Grupo C: 13 erros de Contabilidade, Estatística, RLM e Forenses.",
+    "t": 25,
+    "m": "min",
+    "d": "CAD",
+    "tf": 25,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Ficha LP-5 + LP-10: conectivos, concordância e colocação pronominal",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 20,
+    "m": "full",
+    "d": "LP",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-LP-5",
+    "hl": "ficha LP-5",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Português",
+    "n": "Interpretação + conectivos, concordância verbal e nominal, colocação pronominal.",
+    "t": 40,
+    "m": "min",
+    "d": "LP",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "Ficha TI-6: Excel",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 15,
+    "m": "full",
+    "d": "TI",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-TI-6",
+    "hl": "ficha TI-6",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Tecnologia / Cibernética",
+    "n": "Excel: referências, SE, PROCV, CONT.SE, mensagens de erro.",
+    "t": 40,
+    "m": "min",
+    "d": "TI",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "3º bloco: Legislação Estadual · 1ª passada",
+    "n": "Fichas LEG-1, LEG-2, LEG-3 (Código Disciplinar) e LEG-8 (Lei Orgânica da PC-PR, Lei 23.213/2026). Depois, a lei seca LEI-23213.",
+    "t": 60,
+    "m": "full",
+    "d": "LEG",
+    "tf": 60,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-LEG-3",
+    "hl": "ficha LEG-3",
+    "qm": "10 q",
+    "qf": "10 q"
+   },
+   {
+    "w": "Fechamento: registrar os erros do dia no Caderno",
+    "n": "Com a causa: lacuna, confusão ou leitura.",
+    "t": 10,
+    "m": "min",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Flashcards",
+    "n": "Legislação.",
+    "t": 10,
+    "m": "full",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#flashcards",
+    "hl": "abrir",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Se sobrar tempo: Contabilidade",
+    "n": "Refaça as questões erradas de 28/09 e copie a CON-3.",
+    "t": 45,
+    "m": "extra",
+    "d": "CON",
+    "tf": 45,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-CON-3",
+    "hl": "ficha CON-3",
+    "qm": "8 q",
+    "qf": "8 q"
+   }
+  ]
+ },
+ {
+  "d": "2026-10-01",
+  "tag": "Grupo D entra no Caderno",
+  "cls": "",
+  "items": [
+   {
+    "w": "Caderno de Erros: fila do dia",
+    "n": "Grupo D: 8 erros de Direito, mais a 2ª rodada do Grupo A.",
+    "t": 25,
+    "m": "min",
+    "d": "CAD",
+    "tf": 25,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Ficha LP-6 + LP-8: regência, crase, vozes, pontuação e verbos",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 20,
+    "m": "full",
+    "d": "LP",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-LP-6",
+    "hl": "ficha LP-6",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Português",
+    "n": "Interpretação + regência, crase, pontuação e tempos verbais.",
+    "t": 40,
+    "m": "min",
+    "d": "LP",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "Ficha TI-4 + TI-8: segurança, golpes, criptografia e backup",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 15,
+    "m": "full",
+    "d": "TI",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-TI-4",
+    "hl": "ficha TI-4",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Tecnologia / Cibernética",
+    "n": "Segurança: princípios, malware, golpes, criptografia, backup.",
+    "t": 40,
+    "m": "min",
+    "d": "TI",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "3º bloco: Ciências Forenses · 1ª passada",
+    "n": "Fichas FOR-1, FOR-4 e FOR-7 (tanatologia e traumatologia).",
+    "t": 50,
+    "m": "full",
+    "d": "FOR",
+    "tf": 50,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-FOR-4",
+    "hl": "ficha FOR-4",
+    "qm": "12 q",
+    "qf": "12 q"
+   },
+   {
+    "w": "Fechamento: registrar os erros do dia no Caderno",
+    "n": "Com a causa: lacuna, confusão ou leitura.",
+    "t": 10,
+    "m": "min",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Flashcards",
+    "n": "Forenses.",
+    "t": 10,
+    "m": "full",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#flashcards",
+    "hl": "abrir",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Se sobrar tempo: Legislação institucional",
+    "n": "Fichas LEG-4 e LEG-5 + prompt 6 no NotebookLM (lei seca).",
+    "t": 45,
+    "m": "extra",
+    "d": "LEG",
+    "tf": 45,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-LEG-4",
+    "hl": "ficha LEG-4",
+    "qm": "8 q",
+    "qf": "8 q"
+   }
+  ]
+ },
+ {
+  "d": "2026-10-02",
+  "tag": "Base",
+  "cls": "",
+  "items": [
+   {
+    "w": "Caderno de Erros: fila do dia",
+    "n": "2ª rodada do Grupo B.",
+    "t": 20,
+    "m": "min",
+    "d": "CAD",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Ficha LP-7: coesão, reescritura e discurso relatado",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 15,
+    "m": "full",
+    "d": "LP",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-LP-7",
+    "hl": "ficha LP-7",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Português",
+    "n": "Interpretação + coesão, reescritura e discurso relatado.",
+    "t": 40,
+    "m": "min",
+    "d": "LP",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "Ficha TI-7: navegadores e e-mail",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 15,
+    "m": "full",
+    "d": "TI",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-TI-7",
+    "hl": "ficha TI-7",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Tecnologia / Cibernética",
+    "n": "Navegadores, cookies, cache e correio eletrônico.",
+    "t": 40,
+    "m": "min",
+    "d": "TI",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "3º bloco: Penal e Processo Penal",
+    "n": "Fichas DIR-1, PP-2, PEN-1, PEN-2 e PEN-3.",
+    "t": 50,
+    "m": "full",
+    "d": "DIR",
+    "tf": 50,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-PP-2",
+    "hl": "ficha PP-2",
+    "qm": "12 q",
+    "qf": "12 q"
+   },
+   {
+    "w": "Legislação: LGPD e Lei 6.174",
+    "n": "Fichas LEG-6 (LGPD) e LEG-7 (Lei 6.174: deveres, proibições, penas), com o pré-teste. A lei seca delas entra na 2ª passada, em 07/10.",
+    "t": 20,
+    "m": "full",
+    "d": "LEG",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-LEG-6",
+    "hl": "ficha LEG-6",
+    "qm": "6 q",
+    "qf": "6 q"
+   },
+   {
+    "w": "Fechamento: registrar os erros do dia no Caderno",
+    "n": "Com a causa: lacuna, confusão ou leitura.",
+    "t": 10,
+    "m": "min",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Flashcards",
+    "n": "Direito e “Lacunas novas”.",
+    "t": 10,
+    "m": "full",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#flashcards",
+    "hl": "abrir",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Separar o simulado de amanhã",
+    "n": "2ª rodada da Estratégia (ou prova FGV de nível superior). Cartão impresso.",
+    "t": 5,
+    "m": "full",
+    "d": "SIM",
+    "tf": 5,
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Se sobrar tempo: Estatística",
+    "n": "Refaça as erradas de 29/09 + 8 questões de mediana e dispersão.",
+    "t": 45,
+    "m": "extra",
+    "d": "EST",
+    "tf": 45,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-EST-3",
+    "hl": "ficha EST-3",
+    "qm": "8 q",
+    "qf": "8 q"
+   }
+  ]
+ },
+ {
+  "d": "2026-10-03",
+  "tag": "Simulado 2",
+  "cls": "sim",
+  "items": [
+   {
+    "w": "Antes: reler só a ficha ESTR",
+    "n": "Nada de conteúdo novo. A fila do Caderno de hoje fica para amanhã.",
+    "t": 5,
+    "m": "min",
+    "d": "CAD",
+    "tf": 5,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-ESTR",
+    "hl": "ficha ESTR",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Simulado completo, das 13h às 18h",
+    "n": "Na ordem e nos tempos da aba Prova. Cartão à caneta, transcrevendo por bloco. Anote o horário ao terminar cada bloco.",
+    "t": 300,
+    "m": "min",
+    "d": "SIM",
+    "tf": 300,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#prova",
+    "hl": "ver a ordem",
+    "qm": "100 q",
+    "qf": "100 q"
+   }
+  ]
+ },
+ {
+  "d": "2026-10-04",
+  "tag": "Correção e ajuste",
+  "cls": "",
+  "items": [
+   {
+    "w": "Corrigir o simulado",
+    "n": "Cada erro no Caderno com a causa. Compare com as metas da aba Método.",
+    "t": 90,
+    "m": "min",
+    "d": "SIM",
+    "tf": 90,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Caderno de Erros: fila do dia",
+    "n": "2ª rodada dos Grupos C e D.",
+    "t": 20,
+    "m": "min",
+    "d": "CAD",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Aplicar as regras de ajuste",
+    "n": "Na aba Método do Raio-X: elas dizem o que muda de 05 a 08/10.",
+    "t": 10,
+    "m": "min",
+    "d": "SIM",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#plano",
+    "hl": "ver as regras",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "3º bloco: Ciências Forenses · 2ª passada",
+    "n": "Fichas FOR-2, FOR-3, FOR-5, FOR-6 e FOR-8 (perícia, documentos e lesão corporal).",
+    "t": 50,
+    "m": "full",
+    "d": "FOR",
+    "tf": 50,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-FOR-8",
+    "hl": "ficha FOR-8",
+    "qm": "8 q",
+    "qf": "8 q"
+   },
+   {
+    "w": "3º bloco: Realidade do Paraná",
+    "n": "Fichas PR-1 a PR-4 (a PR-4 traz os dados atuais do IBGE).",
+    "t": 40,
+    "m": "full",
+    "d": "PR",
+    "tf": 40,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-PR-4",
+    "hl": "ficha PR-4",
+    "qm": "8 q",
+    "qf": "8 q"
+   },
+   {
+    "w": "Flashcards",
+    "n": "Assuntos que você errou no simulado.",
+    "t": 10,
+    "m": "full",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#flashcards",
+    "hl": "abrir",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Se sobrar tempo: Constitucional, Administrativo e DH",
+    "n": "Fichas CF-2, ADM-2 e DH-2 + 8 questões.",
+    "t": 45,
+    "m": "extra",
+    "d": "DIR",
+    "tf": 45,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-CF-2",
+    "hl": "ficha CF-2",
+    "qm": "8 q",
+    "qf": "8 q"
+   },
+   {
+    "w": "Se sobrar tempo: Extras · Processo Penal",
+    "n": "Ficha PP-3 (fiança, custódia, ANPP, juiz das garantias) + filtro “Extras” nas questões.",
+    "t": 30,
+    "m": "extra",
+    "d": "DIR",
+    "tf": 30,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-PP-3",
+    "hl": "ficha PP-3",
+    "qm": "",
+    "qf": ""
+   }
+  ]
+ },
+ {
+  "d": "2026-10-05",
+  "tag": "Base",
+  "cls": "",
+  "items": [
+   {
+    "w": "Caderno de Erros: fila do dia",
+    "n": "Fila do dia.",
+    "t": 20,
+    "m": "min",
+    "d": "CAD",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Ficha LP-4: semântica e derivação",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 15,
+    "m": "full",
+    "d": "LP",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-LP-4",
+    "hl": "ficha LP-4",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Português",
+    "n": "Interpretação + semântica, sinônimos e derivação.",
+    "t": 40,
+    "m": "min",
+    "d": "LP",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "Ficha TI-2: Word e suítes em nuvem",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 15,
+    "m": "full",
+    "d": "TI",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-TI-2",
+    "hl": "ficha TI-2",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Tecnologia / Cibernética",
+    "n": "Word, Microsoft 365 e Google Workspace.",
+    "t": 40,
+    "m": "min",
+    "d": "TI",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "Ficha RLM-4: porcentagem, juros e frações",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 15,
+    "m": "full",
+    "d": "RLM",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-RLM-4",
+    "hl": "ficha RLM-4",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "3º bloco: Contabilidade · 2ª passada + cálculo misto",
+    "n": "Fichas CON-3 e CON-4. Depois 4 questões de Contabilidade, 4 de Estatística e 4 de RLM embaralhadas.",
+    "t": 50,
+    "m": "full",
+    "d": "CON",
+    "tf": 50,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-CON-4",
+    "hl": "ficha CON-4",
+    "qm": "12 q",
+    "qf": "12 q"
+   },
+   {
+    "w": "Fechamento: registrar os erros do dia no Caderno",
+    "n": "Com a causa: lacuna, confusão ou leitura.",
+    "t": 10,
+    "m": "min",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Flashcards",
+    "n": "Filtro “Só pares confundíveis”, embaralhado.",
+    "t": 10,
+    "m": "full",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#flashcards",
+    "hl": "abrir",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Se sobrar tempo: Raciocínio Lógico",
+    "n": "Fichas RLM-1 a RLM-3 + 8 questões.",
+    "t": 45,
+    "m": "extra",
+    "d": "RLM",
+    "tf": 45,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-RLM-3",
+    "hl": "ficha RLM-3",
+    "qm": "8 q",
+    "qf": "8 q"
+   },
+   {
+    "w": "Se sobrar tempo: Extras · Administrativo",
+    "n": "Ficha ADM-3 (atos, improbidade, licitações).",
+    "t": 30,
+    "m": "extra",
+    "d": "DIR",
+    "tf": 30,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-ADM-3",
+    "hl": "ficha ADM-3",
+    "qm": "",
+    "qf": ""
+   }
+  ]
+ },
+ {
+  "d": "2026-10-06",
+  "tag": "Base",
+  "cls": "",
+  "items": [
+   {
+    "w": "Caderno de Erros: fila do dia",
+    "n": "Fila do dia.",
+    "t": 20,
+    "m": "min",
+    "d": "CAD",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Ficha LP-3 + LP-5: revisão rápida de pronomes e conectivos",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 15,
+    "m": "full",
+    "d": "LP",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-LP-3",
+    "hl": "ficha LP-3",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Português",
+    "n": "Interpretação + gramática misturada (pronomes, conectivos, concordância, crase).",
+    "t": 40,
+    "m": "min",
+    "d": "LP",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "Ficha TI-5 + TI-8: LGPD, Marco Civil e crimes digitais",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 15,
+    "m": "full",
+    "d": "TI",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-TI-5",
+    "hl": "ficha TI-5",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Tecnologia / Cibernética",
+    "n": "Crimes digitais, LGPD e Marco Civil.",
+    "t": 40,
+    "m": "min",
+    "d": "TI",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "3º bloco: Estatística · 2ª passada + cálculo misto",
+    "n": "Ficha EST-4 (frequências e taxa por 100 mil). Refaça as erradas de 29/09 e copie a RLM-3. Depois 12 questões embaralhadas de Estatística, Contabilidade e RLM.",
+    "t": 60,
+    "m": "full",
+    "d": "EST",
+    "tf": 60,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-EST-4",
+    "hl": "ficha EST-4",
+    "qm": "12 q",
+    "qf": "12 q"
+   },
+   {
+    "w": "Fechamento: registrar os erros do dia no Caderno",
+    "n": "Com a causa: lacuna, confusão ou leitura.",
+    "t": 10,
+    "m": "min",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Flashcards",
+    "n": "Filtro “Só pares confundíveis”, embaralhado.",
+    "t": 10,
+    "m": "full",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#flashcards",
+    "hl": "abrir",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Se sobrar tempo: Realidade do Paraná · 2ª passada",
+    "n": "Fichas PR-1 a PR-4 + 8 questões.",
+    "t": 45,
+    "m": "extra",
+    "d": "PR",
+    "tf": 45,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-PR-3",
+    "hl": "ficha PR-3",
+    "qm": "8 q",
+    "qf": "8 q"
+   },
+   {
+    "w": "Se sobrar tempo: Extras · Penal e Contabilidade",
+    "n": "Fichas PEN-4 (teoria do crime) e CON-5 (índices e custos).",
+    "t": 30,
+    "m": "extra",
+    "d": "DIR",
+    "tf": 30,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-PEN-4",
+    "hl": "ficha PEN-4",
+    "qm": "",
+    "qf": ""
+   }
+  ]
+ },
+ {
+  "d": "2026-10-07",
+  "tag": "Mini-simulado",
+  "cls": "sim",
+  "items": [
+   {
+    "w": "Tecnologia cronometrada",
+    "n": "25 questões em 50 minutos, como na prova.",
+    "t": 50,
+    "m": "min",
+    "d": "TI",
+    "tf": 50,
+    "qm": "25 q",
+    "qf": "25 q"
+   },
+   {
+    "w": "Português cronometrado",
+    "n": "25 questões em 75 minutos.",
+    "t": 75,
+    "m": "min",
+    "d": "LP",
+    "tf": 75,
+    "qm": "25 q",
+    "qf": "25 q"
+   },
+   {
+    "w": "Correção direto no Caderno",
+    "n": "Mesma classificação dos erros.",
+    "t": 30,
+    "m": "min",
+    "d": "CAD",
+    "tf": 30,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "3º bloco: Legislação · 2ª passada",
+    "n": "Fichas LEG-3 a LEG-8 e os trechos da lei seca que você marcou.",
+    "t": 50,
+    "m": "full",
+    "d": "LEG",
+    "tf": 50,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-LEG-4",
+    "hl": "ficha LEG-4",
+    "qm": "10 q",
+    "qf": "10 q"
+   },
+   {
+    "w": "Ficha CF-3 + PEN-5: art. 5º e Lei 15.358/2026 (crime organizado)",
+    "n": "Pré-teste: resolva 5 questões ANTES de ler. Depois leia, cubra e escreva.",
+    "t": 20,
+    "m": "full",
+    "d": "DIR",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-CF-3",
+    "hl": "ficha CF-3",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Se sobrar tempo: Constitucional e Administrativo",
+    "n": "Fichas DIR-2 e DIR-3 + 8 questões.",
+    "t": 45,
+    "m": "extra",
+    "d": "DIR",
+    "tf": 45,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-DIR-2",
+    "hl": "ficha DIR-2",
+    "qm": "8 q",
+    "qf": "8 q"
+   },
+   {
+    "w": "Se sobrar tempo: Extras · Direitos Humanos e Constituição do PR",
+    "n": "Fichas DH-3 (uso da força, tortura, ODS) e LEI-CEPR.",
+    "t": 30,
+    "m": "extra",
+    "d": "DIR",
+    "tf": 30,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-DH-3",
+    "hl": "ficha DH-3",
+    "qm": "",
+    "qf": ""
+   }
+  ]
+ },
+ {
+  "d": "2026-10-08",
+  "tag": "Último dia de assunto",
+  "cls": "",
+  "items": [
+   {
+    "w": "Caderno de Erros: fila do dia",
+    "n": "3ª rodada do Grupo A.",
+    "t": 20,
+    "m": "min",
+    "d": "CAD",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Português",
+    "n": "Só os assuntos em que você mais errou nos dois simulados.",
+    "t": 40,
+    "m": "min",
+    "d": "LP",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "Tecnologia / Cibernética",
+    "n": "Só os assuntos em que você mais errou nos dois simulados.",
+    "t": 40,
+    "m": "min",
+    "d": "TI",
+    "tf": 50,
+    "qm": "15 q",
+    "qf": "20 q"
+   },
+   {
+    "w": "3º bloco: Constitucional, Administrativo e Direitos Humanos",
+    "n": "Fichas CF-2, CF-3, ADM-2, DH-2, DIR-2, DIR-3 e PEN-5.",
+    "t": 50,
+    "m": "full",
+    "d": "DIR",
+    "tf": 50,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-CF-2",
+    "hl": "ficha CF-2",
+    "qm": "10 q",
+    "qf": "10 q"
+   },
+   {
+    "w": "Fechamento: registrar os erros do dia no Caderno",
+    "n": "Com a causa: lacuna, confusão ou leitura.",
+    "t": 10,
+    "m": "min",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Flashcards",
+    "n": "Pilha “Para revisar”.",
+    "t": 10,
+    "m": "full",
+    "d": "CAD",
+    "tf": 10,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#flashcards",
+    "hl": "abrir",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Se sobrar tempo: Cálculo misto",
+    "n": "12 questões embaralhadas de Contabilidade, Estatística e RLM.",
+    "t": 45,
+    "m": "extra",
+    "d": "CON",
+    "tf": 45,
+    "qm": "12 q",
+    "qf": "12 q"
+   }
+  ]
+ },
+ {
+  "d": "2026-10-09",
+  "tag": "Revisão (sem assunto novo)",
+  "cls": "",
+  "items": [
+   {
+    "w": "Caderno de Erros: tudo o que não está dominado",
+    "n": "Fila do dia (3ª rodada do Grupo B) e, pela lista “Em revisão”, a 3ª rodada antecipada dos Grupos C e D.",
+    "t": 60,
+    "m": "min",
+    "d": "CAD",
+    "tf": 60,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Folha em branco: Contabilidade, Estatística e Legislação",
+    "n": "Reescreva de memória os tópicos das fichas e corrija com elas (prompt 5).",
+    "t": 30,
+    "m": "min",
+    "d": "CON",
+    "tf": 30,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-CON-1",
+    "hl": "ficha CON-1",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Folha em branco: Português e Tecnologia",
+    "n": "Tópicos das fichas LP e TI.",
+    "t": 30,
+    "m": "full",
+    "d": "LP",
+    "tf": 30,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-LP-1",
+    "hl": "ficha LP-1",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Flashcards: pilha “Para revisar”",
+    "n": "",
+    "t": 20,
+    "m": "full",
+    "d": "CAD",
+    "tf": 20,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#flashcards",
+    "hl": "abrir",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Português",
+    "n": "Questões leves para manter o ritmo.",
+    "t": 30,
+    "m": "full",
+    "d": "LP",
+    "tf": 30,
+    "qm": "15 q",
+    "qf": "15 q"
+   },
+   {
+    "w": "Se sobrar tempo: Mapas da Lulu",
+    "n": "Disciplinas de 3 e 5 questões.",
+    "t": 60,
+    "m": "extra",
+    "d": "DIR",
+    "tf": 60,
+    "qm": "",
+    "qf": ""
+   }
+  ]
+ },
+ {
+  "d": "2026-10-10",
+  "tag": "Véspera",
+  "cls": "",
+  "items": [
+   {
+    "w": "Revisão leve",
+    "n": "Ficha ESTR e flashcards “Para revisar”. No máximo 1 hora.",
+    "t": 60,
+    "m": "min",
+    "d": "CAD",
+    "tf": 60,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#ficha-ESTR",
+    "hl": "ficha ESTR",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Caderno de Erros: fila do dia",
+    "n": "Fila curta do dia. Nada novo.",
+    "t": 15,
+    "m": "min",
+    "d": "CAD",
+    "tf": 15,
+    "href": "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG",
+    "hl": "abrir o Caderno",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Português",
+    "n": "10 questões leves para manter o ritmo.",
+    "t": 20,
+    "m": "full",
+    "d": "LP",
+    "tf": 20,
+    "qm": "10 q",
+    "qf": "10 q"
+   }
+  ]
+ },
+ {
+  "d": "2026-10-11",
+  "tag": "Prova · 13h às 18h",
+  "cls": "exam",
+  "items": [
+   {
+    "w": "Ordem da aba Prova",
+    "n": "Tecnologia → Forenses → Direitos + Legislação → Português → Paraná → cálculos → 2ª passada → conferir o cartão.",
+    "t": 0,
+    "m": "min",
+    "d": "SIM",
+    "tf": 0,
+    "href": "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD#prova",
+    "hl": "ver",
+    "qm": "",
+    "qf": ""
+   },
+   {
+    "w": "Nenhuma em branco, cartão por bloco, uma marca por questão",
+    "n": "Absolutos, V/F nos itens que diferem, “Não é verdade que”, n − 1.",
+    "t": 0,
+    "m": "min",
+    "d": "SIM",
+    "tf": 0,
+    "qm": "",
+    "qf": ""
+   }
+  ]
+ }
+]

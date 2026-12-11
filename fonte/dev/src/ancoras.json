@@ -1,0 +1,1210 @@
+{
+ "_": "21/10/2026. Assunto do edital → artigos da lei (texto literal da Central). Faixa: [lei, de, até] ou [lei, de, até, \"incisos I-XX\"]; [lei] = a lei inteira; \"doutrina\" = assunto sem artigo de lei (a questão sai marcada como doutrina). Os assuntos que já trazem a lei e os artigos no nome (\"CPM, arts. 1º a 28\", \"Lei 9.099/1995, arts. 60 a 83\") não precisam estar aqui: a página lê o nome.",
+ "PM SC Soldado": {
+  "Direito Constitucional": {
+   "Constituição: conceito, estrutura, elementos e classificação": "doutrina",
+   "Poder Constituinte": [
+    [
+     "LEI-CF",
+     "60",
+     "60"
+    ]
+   ],
+   "CF, arts. 1º a 4º — princípios fundamentais": [
+    [
+     "LEI-CF",
+     "1",
+     "4"
+    ]
+   ],
+   "CF, art. 5º — direitos e deveres individuais e coletivos": [
+    [
+     "LEI-CF",
+     "5",
+     "5"
+    ]
+   ],
+   "CF, arts. 6º a 17 — direitos sociais, nacionalidade, direitos políticos e partidos": [
+    [
+     "LEI-CF",
+     "6",
+     "17"
+    ]
+   ],
+   "CF, arts. 18 a 41 — organização do Estado e administração pública": [
+    [
+     "LEI-CF",
+     "18",
+     "41"
+    ]
+   ],
+   "CF, art. 42 — militares dos Estados": [
+    [
+     "LEI-CF",
+     "42",
+     "42"
+    ]
+   ],
+   "CF, arts. 44 a 75 — Poder Legislativo e processo legislativo": [
+    [
+     "LEI-CF",
+     "44",
+     "75"
+    ]
+   ],
+   "CF, arts. 76 a 100 — Poder Executivo e Poder Judiciário (até o art. 100)": [
+    [
+     "LEI-CF",
+     "76",
+     "100"
+    ]
+   ],
+   "CF, arts. 122 a 135 — Justiça Militar, Justiça dos Estados e funções essenciais à Justiça": [
+    [
+     "LEI-CF",
+     "122",
+     "135"
+    ]
+   ],
+   "CF, arts. 136 a 144 — estado de defesa e de sítio, Forças Armadas e segurança pública": [
+    [
+     "LEI-CF",
+     "136",
+     "144"
+    ]
+   ],
+   "Constituição de SC — arts. 1º a 40, 50 a 76, 90 e 105 a 109-C (Polícia Militar no art. 107)": [
+    [
+     "LEI-CESC"
+    ]
+   ]
+  },
+  "Direito Penal": {
+   "Princípios aplicáveis ao Direito Penal": [
+    [
+     "LEI-CP",
+     "1",
+     "4"
+    ],
+    [
+     "LEI-CF",
+     "5",
+     "5",
+     "XXXIX-XLVII"
+    ]
+   ],
+   "Lei penal: interpretação, analogia, lei penal em branco, no tempo e no espaço, conflito aparente de normas": [
+    [
+     "LEI-CP",
+     "1",
+     "12"
+    ]
+   ],
+   "Teoria do crime: fato típico, dolo, culpa e preterdolo": [
+    [
+     "LEI-CP",
+     "13",
+     "19"
+    ]
+   ],
+   "Erro de tipo, erro de proibição, descriminantes putativas e crimes aberrantes": [
+    [
+     "LEI-CP",
+     "20",
+     "21"
+    ],
+    [
+     "LEI-CP",
+     "73",
+     "74"
+    ]
+   ],
+   "Iter criminis: tentativa, desistência voluntária, arrependimento eficaz e posterior, crime impossível": [
+    [
+     "LEI-CP",
+     "14",
+     "17"
+    ]
+   ],
+   "Ilicitude: excludentes e excesso": [
+    [
+     "LEI-CP",
+     "23",
+     "25"
+    ]
+   ],
+   "Culpabilidade e imputabilidade": [
+    [
+     "LEI-CP",
+     "21",
+     "22"
+    ],
+    [
+     "LEI-CP",
+     "26",
+     "28"
+    ]
+   ],
+   "Concurso de pessoas; crime e contravenção penal": [
+    [
+     "LEI-CP",
+     "29",
+     "31"
+    ]
+   ],
+   "Penas, aplicação, concurso de crimes, sursis, livramento condicional, efeitos da condenação, reabilitação e medidas de segurança": [
+    [
+     "LEI-CP",
+     "32",
+     "99"
+    ]
+   ],
+   "Extinção da punibilidade": [
+    [
+     "LEI-CP",
+     "107",
+     "120"
+    ]
+   ],
+   "Crimes contra a pessoa": [
+    [
+     "LEI-CP",
+     "121",
+     "154-B"
+    ]
+   ],
+   "Crimes contra o patrimônio": [
+    [
+     "LEI-CP",
+     "155",
+     "183"
+    ]
+   ],
+   "Crimes contra a dignidade sexual": [
+    [
+     "LEI-CP",
+     "213",
+     "234-C"
+    ]
+   ],
+   "Crimes contra a fé pública": [
+    [
+     "LEI-CP",
+     "289",
+     "311-A"
+    ]
+   ],
+   "Crimes contra a administração pública": [
+    [
+     "LEI-CP",
+     "312",
+     "359-H"
+    ]
+   ],
+   "Lei 9.605/1998 — crimes ambientais": [
+    [
+     "LEI-9605"
+    ]
+   ]
+  },
+  "Direito Processual Penal": {
+   "Princípios, sistemas processuais e lei processual no tempo, no espaço e em relação às pessoas": [
+    [
+     "LEI-CPP",
+     "1",
+     "3-F"
+    ],
+    [
+     "LEI-CF",
+     "5",
+     "5",
+     "LIII-LXVIII"
+    ]
+   ],
+   "Inquérito policial e investigações preliminares": [
+    [
+     "LEI-CPP",
+     "4",
+     "23"
+    ]
+   ],
+   "Acordo de não persecução penal": [
+    [
+     "LEI-CPP",
+     "28-A",
+     "28-A"
+    ]
+   ],
+   "Controle externo da atividade policial": [
+    [
+     "LEI-CF",
+     "129",
+     "129"
+    ]
+   ],
+   "Ação penal e ação civil ex delicto": [
+    [
+     "LEI-CPP",
+     "24",
+     "68"
+    ]
+   ],
+   "Jurisdição e competência": [
+    [
+     "LEI-CPP",
+     "69",
+     "91"
+    ]
+   ],
+   "Provas: teoria geral, meios de prova e meios de obtenção de prova": [
+    [
+     "LEI-CPP",
+     "155",
+     "250"
+    ]
+   ],
+   "Prisões e medidas cautelares diversas da prisão": [
+    [
+     "LEI-CPP",
+     "282",
+     "320"
+    ]
+   ],
+   "Liberdade provisória": [
+    [
+     "LEI-CPP",
+     "321",
+     "350"
+    ]
+   ],
+   "Questões e processos incidentes; medidas assecuratórias": [
+    [
+     "LEI-CPP",
+     "92",
+     "154"
+    ]
+   ],
+   "Sujeitos do processo; citações e intimações": [
+    [
+     "LEI-CPP",
+     "251",
+     "281"
+    ],
+    [
+     "LEI-CPP",
+     "351",
+     "372"
+    ]
+   ],
+   "Procedimento comum: ordinário, sumário e sumaríssimo": [
+    [
+     "LEI-CPP",
+     "394",
+     "405"
+    ],
+    [
+     "LEI-CPP",
+     "531",
+     "538"
+    ],
+    [
+     "LEI-9099",
+     "77",
+     "83"
+    ]
+   ],
+   "Nulidades": [
+    [
+     "LEI-CPP",
+     "563",
+     "573"
+    ]
+   ],
+   "Sentença, recursos e ações autônomas de impugnação": [
+    [
+     "LEI-CPP",
+     "381",
+     "393"
+    ],
+    [
+     "LEI-CPP",
+     "574",
+     "667"
+    ]
+   ],
+   "Lei 9.099/1995 — Juizados Especiais Criminais": [
+    [
+     "LEI-9099",
+     "60",
+     "92"
+    ]
+   ]
+  },
+  "Informática": {
+   "LGPD (Lei 13.709/2018)": [
+    [
+     "LEI-LGPD"
+    ]
+   ],
+   "Hardware e software": [
+    {
+     "ref": "REF-INFO",
+     "secoes": [
+      "Hardware e software"
+     ]
+    }
+   ],
+   "Windows 11": [
+    {
+     "ref": "REF-MS-WIN"
+    }
+   ],
+   "LibreOffice 7 Writer": [
+    {
+     "ref": "REF-LO-WRITER"
+    },
+    {
+     "ref": "REF-LO-GERAL"
+    }
+   ],
+   "LibreOffice 7 Calc": [
+    {
+     "ref": "REF-LO-CALC"
+    },
+    {
+     "ref": "REF-LO-CALC-MAT"
+    },
+    {
+     "ref": "REF-LO-CALC-LOG"
+    },
+    {
+     "ref": "REF-LO-CALC-PLAN"
+    },
+    {
+     "ref": "REF-LO-CALC-TEXTO"
+    },
+    {
+     "ref": "REF-LO-CALC-DATA"
+    },
+    {
+     "ref": "REF-LO-CALC-EST1"
+    },
+    {
+     "ref": "REF-LO-CALC-EST2"
+    },
+    {
+     "ref": "REF-LO-CALC-EST3"
+    },
+    {
+     "ref": "REF-LO-CALC-EST4"
+    },
+    {
+     "ref": "REF-LO-CALC-EST5"
+    },
+    {
+     "ref": "REF-LO-CALC-OPER"
+    },
+    {
+     "ref": "REF-LO-CALC-REF"
+    }
+   ],
+   "LibreOffice 7 Impress": [
+    {
+     "ref": "REF-LO-IMPRESS"
+    },
+    {
+     "ref": "REF-LO-GERAL"
+    }
+   ],
+   "Nuvem e ferramentas de colaboração": [
+    {
+     "ref": "REF-MS-ONEDRIVE"
+    },
+    {
+     "ref": "REF-INFO",
+     "secoes": [
+      "Internet, nuvem e e-mail"
+     ]
+    }
+   ],
+   "Navegadores Edge, Chrome e Firefox; correio eletrônico": [
+    {
+     "ref": "REF-MS-EDGE"
+    },
+    {
+     "ref": "REF-GG-CHROME"
+    },
+    {
+     "ref": "REF-MS-CCO"
+    },
+    {
+     "ref": "REF-GG-GMAIL"
+    },
+    {
+     "ref": "REF-INFO",
+     "secoes": [
+      "Internet, nuvem e e-mail"
+     ]
+    }
+   ],
+   "Segurança: vírus, worms e antivírus": [
+    {
+     "ref": "REF-CERT",
+     "secoes": [
+      "4 Códigos",
+      "4.1",
+      "4.2",
+      "4.3",
+      "4.4",
+      "4.5",
+      "4.6",
+      "4.7",
+      "4.8",
+      "4.9",
+      "7.7",
+      "7.8"
+     ]
+    },
+    {
+     "ref": "REF-INFO",
+     "secoes": [
+      "Segurança da informação"
+     ]
+    }
+   ]
+  },
+  "Língua Portuguesa": {
+   "Compreensão e interpretação de textos": "texto",
+   "Tipologias e gêneros textuais; elementos da comunicação e funções da linguagem": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Funções da linguagem, tipos textuais e discurso"
+     ]
+    }
+   ],
+   "Semântica: denotação e conotação, sinonímia e antonímia, figuras de linguagem": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Semântica e figuras de linguagem"
+     ]
+    }
+   ],
+   "Estrutura e formação das palavras; ortografia e acentuação": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Formação e estrutura das palavras",
+      "Acentuação gráfica",
+      "Ortografia e palavras que confundem",
+      "Hífen"
+     ]
+    },
+    {
+     "ref": "REF-ACORDO",
+     "secoes": [
+      "Base VIII",
+      "Base IX",
+      "Base X",
+      "Base XI"
+     ]
+    }
+   ],
+   "Emprego das classes de palavras no texto": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Classes de palavras"
+     ]
+    }
+   ],
+   "Sintaxe da oração e do período": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Sintaxe da oração e do período",
+      "Vozes verbais"
+     ]
+    }
+   ],
+   "Concordância verbal e nominal": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Concordância verbal",
+      "Concordância nominal"
+     ]
+    }
+   ],
+   "Regência verbal e nominal": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Regência verbal",
+      "Regência nominal"
+     ]
+    }
+   ],
+   "Crase": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Crase"
+     ]
+    }
+   ],
+   "Pontuação": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Pontuação"
+     ]
+    }
+   ],
+   "Elementos de coesão": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Coesão e reescrita",
+      "Classes de palavras"
+     ]
+    }
+   ],
+   "Reescrita de orações, períodos e parágrafos": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Coesão e reescrita",
+      "Pontuação",
+      "Vozes verbais"
+     ]
+    }
+   ]
+  }
+ },
+ "TJ-SP Escrevente": {
+  "Direito Constitucional": {
+   "CF, art. 5º — direitos e deveres individuais e coletivos": [
+    [
+     "LEI-CF",
+     "5",
+     "5",
+     "I-XXXIII"
+    ]
+   ],
+   "CF, art. 5º — garantias processuais e remédios constitucionais": [
+    [
+     "LEI-CF",
+     "5",
+     "5",
+     "XXXIV-LXXVIII"
+    ]
+   ]
+  },
+  "Direito Administrativo": {
+   "Lei 8.429/1992 (Improbidade) — atos de improbidade": [
+    [
+     "LEI-8429",
+     "1",
+     "11"
+    ]
+   ],
+   "Lei 8.429/1992 (Improbidade) — sanções, processo e prescrição": [
+    [
+     "LEI-8429",
+     "12",
+     "23-C"
+    ]
+   ]
+  },
+  "Legislação Interna do TJSP": {
+   "Resolução TJSP 850/2021 — teletrabalho": [
+    [
+     "LEI-850"
+    ]
+   ],
+   "Resolução TJSP 963/2025 — sistema eproc": [
+    [
+     "LEI-963"
+    ]
+   ],
+   "LC 1.111/2010 — plano de cargos e carreiras do TJSP": [
+    [
+     "LEI-1111"
+    ]
+   ],
+   "Regimento Interno do TJSP": [
+    [
+     "LEI-RI"
+    ]
+   ],
+   "Normas da Corregedoria, Tomo I, Cap. II, Seção I (subseções I e II)": [
+    [
+     "LEI-NS2"
+    ]
+   ],
+   "Normas da Corregedoria, Tomo I, Cap. III, Seções I, II, V, VI e VII": [
+    [
+     "LEI-NS3A"
+    ]
+   ],
+   "Normas da Corregedoria, Tomo I, Cap. III, Seções VIII (subseções I a III) a XIX": [
+    [
+     "LEI-NS3B"
+    ]
+   ],
+   "Normas da Corregedoria, Tomo I, Cap. XI, Seções I a VII": [
+    [
+     "LEI-NS11"
+    ]
+   ]
+  },
+  "Atualidades": {
+   "Fatos políticos, econômicos, sociais e culturais a partir do 1º semestre de 2026": "fatos"
+  },
+  "Língua Portuguesa": {
+   "Interpretação: informações literais e inferências": "texto",
+   "Ponto de vista do autor": "texto",
+   "Relações entre ideias e recursos de coesão": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Coesão e reescrita",
+      "Classes de palavras"
+     ]
+    }
+   ],
+   "Significação contextual de palavras e expressões": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Semântica e figuras de linguagem"
+     ]
+    }
+   ],
+   "Sinônimos e antônimos": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Semântica e figuras de linguagem"
+     ]
+    }
+   ],
+   "Sentido próprio e figurado": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Semântica e figuras de linguagem"
+     ]
+    }
+   ],
+   "Classes de palavras: emprego e sentido (conjunções, preposições, pronomes, advérbios)": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Classes de palavras"
+     ]
+    }
+   ],
+   "Concordância verbal e nominal": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Concordância verbal",
+      "Concordância nominal"
+     ]
+    }
+   ],
+   "Regência verbal e nominal": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Regência verbal",
+      "Regência nominal"
+     ]
+    }
+   ],
+   "Colocação pronominal": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Colocação pronominal"
+     ]
+    }
+   ],
+   "Crase": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Crase"
+     ]
+    }
+   ],
+   "Pontuação": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Pontuação"
+     ]
+    }
+   ]
+  },
+  "Informática": {
+   "Windows 10 ou superior: pastas, arquivos, atalhos, área de transferência": [
+    {
+     "ref": "REF-MS-WIN"
+    }
+   ],
+   "Word: formatação, parágrafos, colunas, marcadores e numeração": [
+    {
+     "ref": "REF-MS-WORD"
+    }
+   ],
+   "Word: tabelas, quebras, numeração de páginas, legendas, índices, campos e caixas de texto": [
+    {
+     "ref": "REF-MS-WORD"
+    }
+   ],
+   "Excel: células, fórmulas e funções": [
+    {
+     "ref": "REF-MS-EXCEL-FUNC"
+    },
+    {
+     "ref": "REF-MS-EXCEL-FORM"
+    },
+    {
+     "ref": "REF-MS-EXCEL-PROCV"
+    },
+    {
+     "ref": "REF-MS-EXCEL-SE"
+    },
+    {
+     "ref": "REF-MS-EXCEL-SOMASE"
+    }
+   ],
+   "Excel: gráficos, classificação, impressão, dados externos e macros": [
+    {
+     "ref": "REF-MS-EXCEL"
+    }
+   ],
+   "Teams: chats, chamadas, grupos, reuniões e gravação": [
+    {
+     "ref": "REF-MS-TEAMS"
+    }
+   ],
+   "OneDrive: armazenamento e compartilhamento": [
+    {
+     "ref": "REF-MS-ONEDRIVE"
+    }
+   ],
+   "Correio eletrônico e internet (URL, links, busca e impressão)": [
+    {
+     "ref": "REF-MS-CCO"
+    },
+    {
+     "ref": "REF-GG-GMAIL"
+    },
+    {
+     "ref": "REF-GG-CHROME"
+    },
+    {
+     "ref": "REF-MS-EDGE"
+    },
+    {
+     "ref": "REF-INFO",
+     "secoes": [
+      "Internet, nuvem e e-mail"
+     ]
+    }
+   ]
+  }
+ },
+ "GCM Guarulhos": {
+  "Conhecimentos Específicos": {
+   "Uso da força — Lei 13.060/2014 e Decreto 12.341/2024": [
+    [
+     "LEI-13060"
+    ],
+    [
+     "LEI-D12341"
+    ]
+   ]
+  },
+  "Língua Portuguesa": {
+   "Leitura, compreensão e interpretação de textos": "texto",
+   "Coesão e coerência textual": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Coesão e reescrita",
+      "Classes de palavras"
+     ]
+    }
+   ],
+   "Significação: sinonímia, antonímia, polissemia, denotação e conotação": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Semântica e figuras de linguagem"
+     ]
+    }
+   ],
+   "Ortografia oficial e acentuação gráfica": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Acentuação gráfica",
+      "Ortografia e palavras que confundem",
+      "Hífen"
+     ]
+    },
+    {
+     "ref": "REF-ACORDO",
+     "secoes": [
+      "Base VIII",
+      "Base IX",
+      "Base X",
+      "Base XI",
+      "Base XV",
+      "Base XVI"
+     ]
+    }
+   ],
+   "Pontuação": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Pontuação"
+     ]
+    }
+   ],
+   "Classes de palavras e seus empregos": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Classes de palavras"
+     ]
+    }
+   ],
+   "Flexão nominal e verbal; tempos e modos verbais": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Verbos",
+      "Concordância nominal"
+     ]
+    }
+   ],
+   "Concordância nominal e verbal": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Concordância verbal",
+      "Concordância nominal"
+     ]
+    }
+   ],
+   "Regência nominal e verbal; crase": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Regência verbal",
+      "Regência nominal",
+      "Crase"
+     ]
+    }
+   ],
+   "Colocação pronominal": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Colocação pronominal"
+     ]
+    }
+   ],
+   "Estrutura da oração e do período; coordenação e subordinação": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Sintaxe da oração e do período",
+      "Classes de palavras"
+     ]
+    }
+   ],
+   "Relações lógico-discursivas (conjunções, preposições, pronomes, advérbios)": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Classes de palavras",
+      "Coesão e reescrita"
+     ]
+    }
+   ],
+   "Reescrita de frases preservando o sentido e a correção": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": [
+      "Coesão e reescrita",
+      "Pontuação",
+      "Vozes verbais"
+     ]
+    }
+   ],
+   "Adequação à norma-padrão": [
+    {
+     "ref": "REF-NORMA",
+     "secoes": []
+    }
+   ]
+  },
+  "Noções de Informática": {
+   "Hardware, software e periféricos": [
+    {
+     "ref": "REF-INFO",
+     "secoes": [
+      "Hardware e software"
+     ]
+    }
+   ],
+   "Windows 10 e 11: área de trabalho, configurações, arquivos e pastas": [
+    {
+     "ref": "REF-MS-WIN"
+    }
+   ],
+   "Editores de texto": [
+    {
+     "ref": "REF-LO-WRITER"
+    },
+    {
+     "ref": "REF-MS-WORD"
+    }
+   ],
+   "Planilhas eletrônicas: fórmulas e funções básicas, filtros e gráficos": [
+    {
+     "ref": "REF-MS-EXCEL-FUNC"
+    },
+    {
+     "ref": "REF-MS-EXCEL-FORM"
+    },
+    {
+     "ref": "REF-LO-CALC-MAT"
+    },
+    {
+     "ref": "REF-LO-CALC-OPER"
+    },
+    {
+     "ref": "REF-LO-CALC-REF"
+    }
+   ],
+   "Apresentações": [
+    {
+     "ref": "REF-LO-IMPRESS"
+    }
+   ],
+   "Correio eletrônico": [
+    {
+     "ref": "REF-MS-CCO"
+    },
+    {
+     "ref": "REF-GG-GMAIL"
+    },
+    {
+     "ref": "REF-INFO",
+     "secoes": [
+      "Internet, nuvem e e-mail"
+     ]
+    }
+   ],
+   "Internet: navegadores, buscas, downloads e uploads": [
+    {
+     "ref": "REF-GG-CHROME"
+    },
+    {
+     "ref": "REF-MS-EDGE"
+    },
+    {
+     "ref": "REF-INFO",
+     "secoes": [
+      "Internet, nuvem e e-mail"
+     ]
+    }
+   ],
+   "Nuvem: armazenamento e compartilhamento": [
+    {
+     "ref": "REF-MS-ONEDRIVE"
+    },
+    {
+     "ref": "REF-INFO",
+     "secoes": [
+      "Internet, nuvem e e-mail"
+     ]
+    }
+   ],
+   "Arquivos em PDF": [
+    {
+     "ref": "REF-INFO",
+     "secoes": [
+      "Hardware e software"
+     ]
+    }
+   ],
+   "Segurança da informação: senhas, autenticação, backup, malware, phishing, engenharia social e fraudes eletrônicas": [
+    {
+     "ref": "REF-CERT",
+     "secoes": [
+      "2 ",
+      "2.",
+      "4 ",
+      "4.",
+      "7.3",
+      "7.5",
+      "8",
+      "8."
+     ]
+    },
+    {
+     "ref": "REF-INFO",
+     "secoes": [
+      "Segurança da informação"
+     ]
+    }
+   ],
+   "Uso ético e seguro dos recursos de TI": [
+    {
+     "ref": "REF-CERT",
+     "secoes": [
+      "1 ",
+      "10",
+      "10.",
+      "11",
+      "11.",
+      "12",
+      "12."
+     ]
+    },
+    {
+     "ref": "REF-INFO",
+     "secoes": [
+      "Segurança da informação"
+     ]
+    }
+   ]
+  }
+ },
+ "_disc": {
+  "_": "Disciplina sem o assunto no mapa (assunto escrito à mão, sorteado ou vindo de erro): onde procurar. busca = busca por palavras nessas fontes; calculo = verificação matemática; texto = interpretação conferida no texto-base.",
+  "Língua Portuguesa": {
+   "busca": [
+    "REF-NORMA",
+    "REF-ACORDO"
+   ],
+   "texto": "interpreta|compreens|leitura|inferên|ponto de vista|ideia central|tese|sentido do texto"
+  },
+  "Informática": {
+   "busca": [
+    "REF-INFO",
+    "REF-MS-WIN",
+    "REF-LO-WRITER",
+    "REF-LO-GERAL",
+    "REF-LO-IMPRESS",
+    "REF-MS-ONEDRIVE",
+    "REF-MS-EDGE",
+    "REF-GG-CHROME",
+    "REF-MS-CCO",
+    "REF-GG-GMAIL",
+    "REF-CERT",
+    "REF-MS-WORD",
+    "REF-MS-EXCEL",
+    "REF-MS-EXCEL-FUNC",
+    "REF-MS-EXCEL-FORM",
+    "REF-MS-TEAMS",
+    "REF-LO-CALC",
+    "REF-LO-CALC-MAT",
+    "REF-LO-CALC-LOG",
+    "REF-LO-CALC-PLAN",
+    "REF-LO-CALC-TEXTO",
+    "REF-LO-CALC-DATA",
+    "REF-LO-CALC-EST1",
+    "REF-LO-CALC-EST2",
+    "REF-LO-CALC-EST3",
+    "REF-LO-CALC-EST4",
+    "REF-LO-CALC-EST5",
+    "REF-LO-CALC-OPER",
+    "REF-LO-CALC-REF",
+    "LEI-LGPD"
+   ]
+  },
+  "Noções de Informática": {
+   "busca": [
+    "REF-INFO",
+    "REF-MS-WIN",
+    "REF-LO-WRITER",
+    "REF-LO-GERAL",
+    "REF-LO-IMPRESS",
+    "REF-MS-ONEDRIVE",
+    "REF-MS-EDGE",
+    "REF-GG-CHROME",
+    "REF-MS-CCO",
+    "REF-GG-GMAIL",
+    "REF-CERT",
+    "REF-MS-WORD",
+    "REF-MS-EXCEL",
+    "REF-MS-EXCEL-FUNC",
+    "REF-MS-EXCEL-FORM",
+    "REF-MS-TEAMS",
+    "REF-LO-CALC",
+    "REF-LO-CALC-MAT",
+    "REF-LO-CALC-LOG",
+    "REF-LO-CALC-PLAN",
+    "REF-LO-CALC-TEXTO",
+    "REF-LO-CALC-DATA",
+    "REF-LO-CALC-EST1",
+    "REF-LO-CALC-EST2",
+    "REF-LO-CALC-EST3",
+    "REF-LO-CALC-EST4",
+    "REF-LO-CALC-EST5",
+    "REF-LO-CALC-OPER",
+    "REF-LO-CALC-REF"
+   ]
+  },
+  "Tecnologia e Crimes Digitais": {
+   "busca": [
+    "REF-INFO",
+    "REF-MS-WIN",
+    "REF-LO-WRITER",
+    "REF-LO-GERAL",
+    "REF-LO-IMPRESS",
+    "REF-MS-ONEDRIVE",
+    "REF-MS-EDGE",
+    "REF-GG-CHROME",
+    "REF-MS-CCO",
+    "REF-GG-GMAIL",
+    "REF-CERT",
+    "REF-MS-WORD",
+    "REF-MS-EXCEL",
+    "REF-MS-EXCEL-FUNC",
+    "REF-MS-EXCEL-FORM",
+    "REF-MS-TEAMS",
+    "REF-LO-CALC",
+    "REF-LO-CALC-MAT",
+    "REF-LO-CALC-LOG",
+    "REF-LO-CALC-PLAN",
+    "REF-LO-CALC-TEXTO",
+    "REF-LO-CALC-DATA",
+    "REF-LO-CALC-EST1",
+    "REF-LO-CALC-EST2",
+    "REF-LO-CALC-EST3",
+    "REF-LO-CALC-EST4",
+    "REF-LO-CALC-EST5",
+    "REF-LO-CALC-OPER",
+    "REF-LO-CALC-REF",
+    "LEI-LGPD"
+   ]
+  },
+  "Matemática": "calculo",
+  "Raciocínio Lógico": "calculo",
+  "Raciocínio Lógico-Matemático": "calculo",
+  "Matemática e Raciocínio Lógico": "calculo"
+ }
+}

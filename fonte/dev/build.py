@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+# Monta o index.html do Caderno de Erros (na raiz) a partir de dev/src/. Uso: python3 dev/build.py
+import json, re, subprocess, sys, os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # dev/
+rd = lambda p: open(p, encoding='utf8').read()
+plan = json.load(open('src/plan.json', encoding='utf8'))
+if os.path.exists('src/plan_gcm.json'): plan += json.load(open('src/plan_gcm.json', encoding='utf8'))
+if os.path.exists('src/plan_tjsp.json'): plan += json.load(open('src/plan_tjsp.json', encoding='utf8'))   # 19/10/2026: TJ-SP Escrevente (com Guarulhos até 29/11)
+mods = ['src/app.js'] + sorted(f'src/{f}' for f in os.listdir('src') if f.startswith('mod_') and f.endswith('.js')) + ['src/boot.js']
+js = '(function(){\n' + '\n'.join(rd(m) for m in mods) + '\n})();\n'
+inj = {
+  'FICHAS': rd('src/fichas_idx.json'),
+  'INCID': json.dumps(json.load(open('src/incid.json', encoding='utf8')), ensure_ascii=False, separators=(',', ':')),
+  'ANCORAS': json.dumps({k: v for k, v in json.load(open('src/ancoras.json', encoding='utf8')).items() if k != '_'}, ensure_ascii=False, separators=(',', ':')),   # 21/10/2026: assunto do edital → artigos da lei
+  'AULAS': rd('src/aulas.json'),   # 07/11/2026: aulas do Estratégia por assunto do TJ-SP e da PM SC (mod_aulas.js)
+  'PROVAS': json.dumps(json.load(open('src/provas.json', encoding='utf8')), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
+}
+for k, v in inj.items():
+    tag = '/*@%s@*/' % k
+    assert tag in js, k
+    js = re.sub(re.escape(tag) + r'(\[\]|\{\})', lambda m: v, js)
+open('/tmp/_caderno_check.js', 'w', encoding='utf8').write(js)
+r = subprocess.run(['node', '--check', '/tmp/_caderno_check.js'], capture_output=True, text=True)
+if r.returncode: print(r.stderr[:3000]); sys.exit(1)
+assert '</script' not in js.lower(), 'fecha-script dentro do JS'
+pj = json.dumps(plan, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+html = rd('src/head.html') + '<style>' + rd('src/style.css') + '</style>\n' + rd('src/markup.html') + \
+    '<script type="application/json" id="plan">' + pj + '</script>\n<script>\n' + js + '</script>\n' + rd('src/extra.html')   # extra.html: bloco de estilo e script acrescentado em 07/10 (abas fixas, tamanho do texto, teclado, tela ligada)
+# 31/10/2026: a página publicada por arquivo precisa do próprio esqueleto (doctype + charset utf-8); sem ele o navegador
+# lê como windows-1252, o JS quebra (regex com acento) e a Central não abre. Era o que o servidor punha nas publicações antigas.
+SKEL = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n'
+open('../index_corpo.html', 'w', encoding='utf8').write(html)   # 04/11/2026: corpo sem esqueleto, para a ferramenta Artifact (que embrulha sozinha)
+html = SKEL + html + '\n</body></html>'
+open('../index.html', 'w', encoding='utf8').write(html)
+print('index.html', len(html.encode()), 'bytes;', len(js.splitlines()), 'linhas de JS;', len(plan), 'dias no plano')

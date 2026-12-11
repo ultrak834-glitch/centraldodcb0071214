@@ -1,0 +1,401 @@
+
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow" id="countdown">PC-PR · FGV</div>
+      <div class="brand-row"><div class="app-logo" aria-hidden="true">🎯</div><div><h1>Central de Estudos <span class="v108-pill" title="Motor Científico v110 · Edição App Tátil Gamificada">v116 · App Tátil</span></h1></div></div>
+      <button type="button" class="lnk xl-tog" id="xl-tog" aria-expanded="false">Links e ajustes ▾</button> <button type="button" class="lnk bk-pill bk-top" data-nuc-bk title="Baixar ou restaurar o backup da Central">💾 Backup</button>
+      <nav class="xlinks" aria-label="Outros materiais">
+        <label class="check ia-tog"><input type="checkbox" id="ia-manual"><span>📴 Modo sem IA (para quando o limite do Claude acabar; liga sozinho se o limite estourar)</span></label>
+        <a id="lk-prompts" href="https://claude.ai/artifact/Vgg85ZJS9QnP4DgBSFnpUm" target="_blank" rel="noopener">Prompts NotebookLM da prova ↗</a> · <a href="https://docs.google.com/spreadsheets/d/1pCAK-Kpub7Hn9fj2PbKwyNQc2hIWxEjD63g6yJxgEbc/edit" target="_blank" rel="noopener">Planilha QConcursos 80/20 ↗</a> · <button type="button" class="lnk" id="btn-autopilot" title="Iniciar próximo passo com Pomodoro e Foco Total">🚀 Piloto Automático</button> · <button type="button" class="lnk" id="btn-stealth" title="Modo Foco Total sem distrações (Alt+F)">🎯 Foco Total</button> · <button type="button" class="lnk" id="btn-cmdk" title="Busca Global (Ctrl+K)">⌘ Buscar (Ctrl+K)</button> · <button type="button" class="lnk bk-pill" id="btn-backup" title="Baixar ou restaurar o backup da Central (tudo num arquivo .json)">💾 Backup</button>
+      </nav>
+    </div>
+    <div class="duo-hud" id="duo-hud" aria-label="Status de Gamificação">
+      <div class="hud-pill streak" id="hud-streak" title="Dias com estudo registrado nos últimos 14 dias">🔥 <b id="hud-streak-n">0</b><span>dias</span></div>
+      <div class="hud-pill lv" id="hud-lv" title="Nível e XP" role="button" tabindex="0" aria-label="Nível e insígnias">⭐ <b id="hud-lv-n">NV 1</b><span class="lv-bar" aria-hidden="true"><i id="hud-lv-bar"></i></span><span id="hud-lv-xp">0 XP</span></div>
+      <div class="hud-pill due" id="hud-due" title="Questões na fila de revisão de hoje">🎴 <b id="hud-due-n">0</b><span>na fila</span></div>
+      <button type="button" class="hud-pill theme-btn" id="btn-theme-toggle" title="Alternar entre Modo Escuro Tátil e Modo Claro Tátil">🌙 <span>Tema</span></button>
+    </div>
+    <div class="actions" id="cad-actions">
+      <button class="btn primary" id="btn-add" type="button">Registrar erro</button>
+      <button class="btn" type="button" data-ent-abrir="qc">📥 Trazer do QConcursos</button>
+      <button class="btn" id="btn-import" type="button">Importar .md / Lote</button>
+      <button class="btn" id="btn-export" type="button">Exportar para NotebookLM</button>
+    </div>
+  </header>
+
+  <div id="status-note" class="notice" hidden></div>
+  <div id="ia-bar" class="ia-bar" role="status" hidden></div>
+  <nav class="tabs" aria-label="Seções">
+    <button class="tab" id="tab-hoje" type="button" aria-selected="false"><span class="t-ico">🏠</span><span>Hoje</span></button>
+    <button class="tab" id="tab-caderno" type="button" aria-selected="true"><span class="t-ico">🎴</span><span>Caderno</span></button>
+    <button class="tab" id="tab-gerador" type="button" aria-selected="false"><span class="t-ico">⚔️</span><span>Treino</span></button>
+    <button class="tab" id="tab-fichas" type="button" aria-selected="false"><span class="t-ico">🗂️</span><span>Fichas</span></button>
+    <button class="tab" id="tab-provas" type="button" aria-selected="false"><span class="t-ico">🏆</span><span>Provas</span></button>
+  </nav>
+
+  <div class="view" id="view-hoje" hidden>
+    <div class="vesp" id="h-vesp" hidden></div>
+    <div class="inscs" id="h-insc" hidden aria-live="polite"></div>
+    <div class="insc" id="h-semprova" hidden><div><b>Atualize suas provas</b><span id="h-semprova-t"></span></div><div class="row"><button type="button" class="btn sm primary" data-pv-ir>Ir para Provas</button></div></div>
+    <section class="noite" id="h-noite" hidden aria-label="Briefing"></section>
+    <section class="agora" id="h-checkin" hidden aria-label="Check-in"></section>
+    <section class="nuc" id="h-nuc" hidden aria-label="Sessão de hoje"></section>
+    <section class="agora" id="h-agora" hidden aria-label="Próximo passo" aria-live="polite"></section>
+    <section class="panel term-box" id="reinc-radar" hidden aria-label="Radar de Gargalos 80/20"></section>
+    <div class="grid">
+      <div class="side">
+        <section class="panel" aria-label="Plano de hoje">
+          <div class="panel-head"><div><div class="eyebrow" id="h-date">Hoje</div><h2 id="h-tag">Plano de hoje</h2></div><span class="hint" id="h-time"></span></div>
+          <div class="seg" role="group" aria-label="Modo do plano">
+            <button type="button" id="h-full" aria-pressed="true"><b>Completo</b><span>o dia bom, até 3 h</span></button>
+            <button type="button" id="h-min" aria-pressed="false"><b>Mínimo</b><span>dia apertado: só o essencial</span></button>
+            <button type="button" id="h-plt" aria-pressed="false"><b>Plantão</b><span>dia de missão: ≈ 40 min</span></button>
+          </div>
+          <p class="hint" id="h-desl" hidden style="margin:8px 0 0"></p>
+          <div class="const" id="h-const" hidden aria-label="Constância"></div>
+          <div class="hprog"><span id="h-pct"></span><div class="track"><div class="fill" id="h-fill"></div></div></div>
+          <ul class="plist" id="h-list"></ul>
+          <p class="hint" id="h-sync" style="margin:0"></p>
+        </section>
+        <section class="panel" id="h-pend" hidden aria-label="Ficou para trás">
+          <div class="panel-head"><h2>Ficou para trás</h2><span class="hint" id="h-pend-n"></span></div>
+          <div id="h-pend-body" class="gfields"></div>
+        </section>
+      </div>
+      <div class="side">
+        <section class="panel" id="h-sim2-panel" aria-label="Simulado 2">
+          <div class="panel-head"><h2>Simulado 2</h2><span class="hint" id="h-sim2-when"></span></div>
+          <div id="h-sim2" class="gfields"></div>
+        </section>
+        <section class="panel" aria-label="Fila do Caderno">
+          <div class="panel-head"><h2>Fila do Caderno</h2><span class="hint" id="h-qcount"></span></div>
+          <div id="h-queue" class="gfields"></div>
+        </section>
+        <section class="panel" aria-label="Onde estão os pontos">
+          <div class="panel-head"><h2>Onde estão os pontos</h2><span class="hint">em risco na prova da vez</span></div>
+          <div class="metabox" id="h-meta" hidden></div>
+          <div class="prows" id="h-pontos"></div>
+          <form class="lv" id="lv-form">
+            <span class="hint">Fez questões fora do plano? Lance aqui.</span>
+            <div class="lv-row"><select id="lv-disc" aria-label="Disciplina"></select><input id="lv-ok" type="number" inputmode="numeric" min="0" max="999" required placeholder="acertos" aria-label="Acertos"><span>de</span><input id="lv-n" type="number" inputmode="numeric" min="1" max="999" required placeholder="feitas" aria-label="Questões feitas"><button class="btn sm" type="submit">Lançar</button></div>
+          </form>
+          <p class="hint" id="h-pontos-note" style="margin:0"></p>
+        </section>
+        <section class="panel" id="h-banca-panel" hidden aria-label="Raio-X da banca">
+          <div class="panel-head"><h2>Raio-X da banca</h2><span class="hint">questões esperadas por assunto</span></div>
+          <div class="prows" id="h-banca"></div>
+          <p class="hint" id="h-banca-note" style="margin:0">Questões esperadas = peso da disciplina no edital × incidência do assunto nas provas da FGV de 2020 a 2025 (Estratégia). A parte vermelha é a sua chance de erro na disciplina. Assunto novo do edital não tem histórico e não aparece aqui.</p>
+        </section>
+      </div>
+    </div>
+    <section class="panel" aria-label="Plano dia a dia">
+      <div class="panel-head"><h2>Plano dia a dia</h2><span class="hint" id="h-total"></span></div>
+      <div id="h-days"></div>
+    </section>
+  </div>
+  <div class="view" id="view-caderno">
+
+  <section class="panel" id="add-panel" hidden aria-label="Registrar erro">
+    <div class="panel-head"><h2>Registrar erro</h2><span class="hint">Ou mande o print da questão no chat: eu registro com a regra explicada.</span></div>
+    <div class="notice" id="add-meta" hidden></div>
+    <!-- 09/12/2026 (Registrar erro 2.0): print num toque, formulário rápido (letras e causa em toques, regra e gatilho) e o resto numa gaveta -->
+    <div class="add-ses" id="add-ses" hidden></div>
+    <div class="shot" id="shot" hidden>
+      <div class="row shot-r"><label class="btn primary" for="shot-file">📷 Print da questão</label><span class="hint">o Claude lê e preenche tudo (no PC, cole com Ctrl+V)</span><input type="file" id="shot-file" accept="image/*" class="vh"></div>
+      <div class="row"><label class="check shot-zf"><input type="checkbox" id="shot-autosave" checked><span>⚡ Zero-Form: salva sozinho se o print mostrar tudo</span></label><span class="hint" id="shot-status" aria-live="polite"></span></div>
+    </div>
+    <form class="form" id="add-form">
+      <label class="field w2 add-da">Disciplina
+        <input id="f-disciplina" list="dl-disc" required></label>
+      <label class="field w2 add-da">Assunto
+        <input id="f-assunto" required placeholder="Ex.: Inquérito policial — arquivamento"></label>
+      <div class="field w2 add-let">Você marcou
+        <div class="lets" data-for="f-marcada" role="group"><button type="button" data-v="A" aria-pressed="false">A</button><button type="button" data-v="B" aria-pressed="false">B</button><button type="button" data-v="C" aria-pressed="false">C</button><button type="button" data-v="D" aria-pressed="false">D</button><button type="button" data-v="E" aria-pressed="false">E</button></div>
+        <select id="f-marcada" class="vh" tabindex="-1" aria-hidden="true"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+      <div class="field w2 add-let">Gabarito
+        <div class="lets" data-for="f-gabarito" role="group"><button type="button" data-v="A" aria-pressed="false">A</button><button type="button" data-v="B" aria-pressed="false">B</button><button type="button" data-v="C" aria-pressed="false">C</button><button type="button" data-v="D" aria-pressed="false">D</button><button type="button" data-v="E" aria-pressed="false">E</button></div>
+        <select id="f-gabarito" class="vh" tabindex="-1" aria-hidden="true"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+      <div class="field w4">Por que errou
+        <div class="lets causas" data-for="f-causa" role="group"></div>
+        <select id="f-causa" class="vh" tabindex="-1" aria-hidden="true"></select></div>
+      <label class="check w4"><input type="checkbox" id="f-certeza"><span>Eu tinha certeza da resposta errada</span></label>
+      <label class="field w4">Regra em uma linha (seu alerta mental)
+        <textarea id="f-regra" required rows="2" placeholder="O que você precisa lembrar para não errar de novo"></textarea></label>
+      <label class="field w4">⚡ Gatilho (&lt;10s: palavra-chave ou contraste que mata a questão)
+        <input id="f-gatilho" placeholder="Ex.: Procura exaustiva → Problema COM solução (MANÉ: Mantém a 1ª E Nega a 2ª)"></label>
+      <details class="w4 add-mais eco-det" id="add-mais"><summary><span class="eco-st"><b>Mais detalhes (opcional)</b><small class="hint">concurso, enunciado, alternativas, pegadinha, base legal, nº da questão</small></span><span class="eco-ab" aria-hidden="true"></span></summary>
+        <div class="form">
+          <label class="field w2">Concurso
+            <select id="f-concurso"></select></label>
+          <label class="field w2">Nº da questão no Qconcursos
+            <input id="f-qid" placeholder="Q0000000"></label>
+          <label class="field w4">Enunciado
+            <textarea id="f-enunciado" placeholder="Cole o enunciado da questão"></textarea></label>
+          <div class="field w4">Alternativas
+            <div class="alt-inputs">
+              <label>A<input id="f-alt-A"></label><label>B<input id="f-alt-B"></label><label>C<input id="f-alt-C"></label><label>D<input id="f-alt-D"></label><label>E<input id="f-alt-E"></label>
+            </div></div>
+          <label class="field w4">Por que a pegadinha pegou
+            <textarea id="f-explicacao" placeholder="O que fez a alternativa errada parecer certa"></textarea></label>
+          <label class="field w4">Base legal
+            <input id="f-fonte" placeholder="Ex.: art. 302, III, CPP"></label>
+        </div>
+      </details>
+      <div class="field w4 add-acts"><div class="row"><button class="btn primary" type="submit" id="f-submit">Salvar erro</button><button class="btn" type="button" id="f-fim" hidden>✓ Terminei</button><button class="btn ghost" type="button" id="f-cancel" aria-label="Cancelar"><span>Cancelar</span></button></div></div>
+    </form>
+    <datalist id="dl-disc"></datalist>
+  </section>
+
+  <section class="panel imp-box" id="import-panel" hidden aria-label="Importar erros em lote">
+    <div class="panel-head"><h2>Importador Inteligente em Lote (.md / QConcursos / JSON)</h2><span class="hint">Cole o relatório de erros em Markdown (.md, no formato “# ERROS · Disciplina”) ou o JSON de uma lista de erros. O que já está no Caderno é pulado.</span></div>
+    <div class="row">
+      <label class="btn sm" for="imp-file">Escolher arquivo .md / .json</label><input type="file" id="imp-file" accept=".md,.txt,.json" class="vh">
+      <span class="hint" id="imp-status">Deduplicação automática por código QConcursos (QID) ou enunciado.</span>
+    </div>
+    <label class="field">Ou cole o texto Markdown (.md) da rotina diária / JSON de backup
+      <textarea id="imp-text" rows="5" placeholder="Cole aqui blocos no formato # ERROS · Disciplina ou JSON de backup..."></textarea>
+    </label>
+    <div class="row">
+      <button class="btn primary" id="imp-run" type="button">Importar para o Caderno</button>
+      <button class="btn ghost" id="imp-close" type="button">Fechar</button>
+    </div>
+  </section>
+
+  <section class="panel" id="export-panel" hidden aria-label="Exportar">
+    <div class="panel-head"><h2>Exportar para NotebookLM</h2><span class="hint">Escolha a disciplina: o texto sai com o título “ERROS · disciplina”, o nome que a Área de erros dos prompts do NotebookLM procura. Cole como Texto copiado no caderno dessa disciplina.</span></div>
+    <div class="row">
+      <label class="field">Quais erros
+        <select id="x-scope"><option value="delta" selected>⚡ Delta 48h (Novos + Reincidentes)</option><option value="open">Só os não dominados</option><option value="7">Últimos 7 dias</option><option value="all">Todos</option></select></label>
+      <label class="field">Disciplina
+        <select id="x-disc"><option value="">Todas (um caderno geral)</option></select></label>
+      <label class="field">Formato NotebookLM
+        <select id="x-kit"><option value="kit3" selected>Kit 3 Fontes Vivas (Revisão + Flashcards + Quiz 48h)</option><option value="padrao">Fonte Única Consolidada</option></select></label>
+    </div>
+    <div class="row"><a class="btn sm" href="https://gemini.google.com/notebook/276a0488-35b7-47bf-986c-da35e2607615" target="_blank" rel="noopener">Abrir 🚨 ERROS · Português ↗</a><a class="btn sm" href="https://gemini.google.com/notebook/ff93c725-1dfd-4f12-9a83-d603aedc2c96" target="_blank" rel="noopener">Abrir 🚨 ERROS · Raciocínio Lógico ↗</a></div>
+    <div class="row" style="margin-top:4px"><span class="hint"><b>Cópia Direta · 3 Fontes Vivas NotebookLM:</b></span><button class="btn sm" id="x-copy-f1" type="button">⚡ Fonte 1: Revisão (Regra + Gatilho)</button><button class="btn sm" id="x-copy-f2" type="button">🃏 Fonte 2: Flashcards (Frente/Verso)</button><button class="btn sm" id="x-copy-f3" type="button">🎯 Fonte 3: Quiz Revalidação 48h</button></div>
+    <div class="row"><button class="btn primary" id="x-download" type="button" hidden>Baixar .md Consolidado</button><button class="btn" id="x-copy" type="button">Copiar Kit Completo</button><button class="btn ghost" id="x-close" type="button">Fechar</button></div>
+  </section>
+
+  <section class="panel term-box" id="termometro-box" hidden aria-label="Termômetro de Reincidência e Trava de 48h"></section>
+
+  <div class="stats" id="stats">
+    <div class="stat"><span class="n" id="s-total">–</span><span class="l">erros registrados</span></div>
+    <div class="stat due"><span class="n" id="s-due">–</span><span class="l" id="s-due-l">para revisar hoje</span></div>
+    <div class="stat"><span class="n" id="s-rate">–</span><span class="l">acerto nas revisões</span></div>
+    <div class="stat"><span class="n" id="s-done">–</span><span class="l">dominados (1 a 3 acertos, pela causa)</span></div>
+  </div>
+
+  <div class="grid">
+    <section class="panel" aria-label="Revisão de hoje">
+      <div class="panel-head"><h2>Revisão de hoje</h2><span class="hint" id="q-count"></span></div>
+      <div class="lote" id="lote-box" hidden></div>
+      <div id="review"><div class="empty">Carregando…</div></div>
+      <details class="gat" id="gat-box" hidden><summary><span>Gatilhos do lote <span id="gat-n" class="hint"></span></span><span class="hint">abrir para copiar</span></summary><textarea id="gat-txt" readonly aria-label="Gatilhos das questões do lote de revisão"></textarea><div class="row"><button class="btn sm primary" type="button" id="gat-copy">Copiar gatilhos</button><span class="hint">Escreva à mão cada um: lê, cobre, escreve de memória, confere.</span></div></details>
+    </section>
+    <div class="side">
+      <section class="panel rx" id="rx" aria-label="Onde e por que você erra" data-v="disc">
+        <div class="panel-head"><h2>Raio-X dos erros</h2><span class="hint" id="rx-n"></span></div>
+        <div class="rx-seg" role="tablist" aria-label="Ver os erros por">
+          <button type="button" role="tab" data-rx="disc" aria-selected="true">📍 Onde você erra</button>
+          <button type="button" role="tab" data-rx="causa" aria-selected="false">🧠 Por que erra</button>
+          <button type="button" role="tab" data-rx="cert" aria-selected="false">🎯 Sua certeza</button>
+        </div>
+        <div class="rx-pane" data-p="disc" role="tabpanel" aria-label="Onde você erra">
+          <h3 class="rx-h">Onde você erra</h3><p class="hint rx-leg">erros · questões na prova</p>
+          <div class="bars" id="by-disc"></div>
+        </div>
+        <div class="rx-pane" data-p="causa" role="tabpanel" aria-label="Por que você erra">
+          <h3 class="rx-h">Por que você erra</h3>
+          <div class="bars" id="by-cause"></div>
+          <p class="hint rx-tip" id="cause-tip"></p>
+        </div>
+        <div class="rx-pane" data-p="cert" role="tabpanel" aria-label="Sua certeza">
+          <h3 class="rx-h">Sua certeza</h3>
+          <div id="rx-cert"></div>
+        </div>
+        <p class="hint rx-dica">Toque numa linha para ver só esses erros na lista.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel" aria-label="Todos os erros">
+    <div class="panel-head"><h2>Todos os erros</h2><span class="hint" id="list-n"></span><button class="btn ghost" id="btn-clear-ex" type="button" hidden>Remover exemplos</button></div>
+    <div class="cad-fbar" id="cad-fbar">
+      <div class="cad-frow">
+        <input type="search" id="flt-q" placeholder="Buscar assunto ou regra" aria-label="Buscar no Caderno" autocomplete="off" enterkeyhint="search">
+        <button class="btn ghost sm" type="button" id="flt-mais" aria-expanded="false" aria-controls="cad-filtros">Filtros</button>
+      </div>
+      <div class="cad-chips" id="cad-chips" role="group" aria-label="Situação"></div>
+      <div class="filters" id="cad-filtros">
+        <select id="flt-conc" aria-label="Concurso"><option value="">Todos os concursos</option></select>
+        <select id="flt-disc" aria-label="Disciplina"><option value="">Todas as disciplinas</option></select>
+        <select id="flt-cause" aria-label="Causa"><option value="">Todas as causas</option></select>
+        <select id="flt-status" aria-label="Situação"><option value="">Qualquer situação</option><option value="due">Para revisar hoje</option><option value="open">Em revisão</option><option value="done">Dominados</option><option value="reinc">🔥 Reincidentes</option><option value="fix">⏳ Em trava de 48h</option><option value="off">Fora da prova da vez</option></select>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+  </div>
+  <div class="view" id="view-gerador" hidden>
+    <div class="gen-grid">
+      <section class="panel" aria-label="Montar treino">
+        <div class="panel-head"><h2>Montar treino</h2></div>
+        <div class="g-atalhos" id="g-atalhos" aria-label="Começar rápido"></div>
+        <form class="gfields" id="g-form">
+          <div class="seg seg4" role="group" aria-label="Tipo de treino">
+            <button type="button" id="g-mode-assunto" aria-pressed="true" data-i="🎯" data-s="Assunto"><b>Por assunto</b><span>gabarito a cada questão</span></button>
+            <button type="button" id="g-mode-sim" aria-pressed="false" data-i="⏱️" data-s="Simulado"><b>Simulado</b><span>proporção da prova</span></button>
+            <button type="button" id="g-mode-ce" aria-pressed="false" data-i="✅" data-s="C ou E"><b>Bate-pronto</b><span>Certo ou Errado, rápido</span></button>
+            <button type="button" id="g-mode-soc" aria-pressed="false" data-i="🆘" data-s="Socorro"><b>Socorro</b><span>travei num assunto</span></button>
+            <button type="button" id="g-mode-red" aria-pressed="false" data-i="✍️" data-s="Redação"><b>Redação</b><span>foto da folha, nota pelos critérios do edital</span></button>
+          </div>
+          <div class="gfields" id="g-red-fields" hidden>
+            <ol class="red-trilha" id="r-trilha" aria-label="Passos da redação"></ol>
+            <label class="field">Prova<select id="r-conc" aria-label="Prova da redação"></select></label>
+            <p class="hint" id="r-intro" style="margin:0"></p>
+            <div class="red-ctx" id="r-ctx" hidden></div>
+            <div class="field"><span class="red-step">1 · Proposta</span>
+              <select id="r-prop" aria-label="Proposta"></select>
+            </div>
+            <label class="field" id="r-tema-wrap" hidden>Frase temática<input id="r-tema" type="text" placeholder="Ex.: Os desafios da inclusão digital no Brasil"></label>
+            <div class="row"><button class="btn" type="button" id="r-prop-go">Abrir a proposta</button></div>
+            <div class="field" id="r-passo2"><span class="red-step">2 · Sua redação</span>
+              <div id="r-foto-wrap" class="red-foto" hidden>
+                <label class="btn" for="r-foto">Fotografar ou escolher a folha</label>
+                <input type="file" id="r-foto" accept="image/*" multiple class="vh">
+                <div class="r-fotos" id="r-fotos"></div>
+                <span class="hint" id="r-foto-max"></span>
+              </div>
+              <label class="field">Ou digite o texto, exatamente como escreveu<textarea id="r-texto" class="red-ta sm" placeholder="Cole ou digite aqui, com os parágrafos separados por uma linha em branco."></textarea></label>
+              <label class="field rc-lin">Linhas usadas na folha (sem o título)<input id="r-linhas" type="number" inputmode="numeric" min="1" max="60" placeholder="opcional"></label>
+              <span class="hint" id="r-linhas-est" aria-live="polite"></span>
+            </div>
+            <button class="btn primary big" type="button" id="r-go" disabled>Corrigir</button>
+          </div>
+          <div class="vesp" id="g-vesp" hidden></div>
+          <label class="field g-inl">Concurso<select id="g-conc"></select></label>
+          <div class="hint" id="g-banca"></div>
+          <div class="gfields" id="g-topic-fields">
+          <label class="field g-inl">Disciplina<select id="g-disc"></select></label>
+          <div class="field" id="g-topics-wrap">
+            <div class="panel-head"><span>Assuntos</span><span class="row"><button class="btn ghost sm" type="button" id="g-open-err">Todos que estou revisando</button><button class="btn ghost sm" type="button" id="g-clear">Limpar</button></span></div>
+            <div id="g-topics" class="topics"></div>
+          </div>
+          <label class="field"><span id="g-custom-label">Assunto exato (opcional)</span><input id="g-custom" type="text" placeholder="Ex.: art. 302 do CPP — flagrante presumido"></label>
+          </div>
+          <div class="gfields" id="g-sim-fields" hidden>
+            <div class="triple two">
+              <label class="field">Questões<select id="g-sqtd"><option>10</option><option selected>20</option><option>30</option><option>35</option><option>40</option><option>50</option><option>60</option><option>70</option></select></label>
+              <label class="field">Tempo por questão<select id="g-stempo"><option value="2">2 min</option><option value="3" selected>3 min</option><option value="4">4 min</option><option value="5.25">5 min 15 s</option></select></label>
+            </div>
+            <div class="field"><span>Distribuição</span><div class="dist" id="g-dist"></div></div>
+            <label class="check"><input type="checkbox" id="g-cum"><span>Só o que eu já estudei <small>(blocos feitos e erros do Caderno)</small></span></label>
+            <label class="check"><input type="checkbox" id="g-banco" checked><span>Questões prontas da Central primeiro <small>(não gastam seu limite)</small></span></label>
+          </div>
+          <details class="g-ajustes" id="g-ajustes"><summary><b>⚙️ Ajustes</b><span class="hint" id="g-aj-txt"></span></summary>
+          <div class="triple" id="g-opts">
+            <label class="field" id="g-qtd-wrap">Questões<select id="g-qtd"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></label>
+            <label class="field" id="g-ceqtd-wrap" hidden>Afirmações<select id="g-ceqtd"><option>5</option><option selected>10</option><option>15</option></select></label>
+            <label class="field" id="g-nivel-wrap">Nível<select id="g-nivel"><option value="prova" selected>Prova</option><option value="dificil">Difícil</option><option value="facil">Fixação</option></select></label>
+            <label class="field" id="g-tier-wrap">Revisão<select id="g-tier"><option value="complex" selected>Rigorosa</option><option value="default">Rápida</option></select></label>
+          </div>
+          <label class="check" id="g-use-err-wrap"><input type="checkbox" id="g-use-err" checked><span id="g-use-err-label">Explorar as pegadinhas em que eu já caí nesses assuntos</span></label>
+          <label class="check" id="g-conf-wrap"><input type="checkbox" id="g-conf-on" checked><span>Dizer a certeza antes do gabarito (recomendado: separa erro com certeza e acerto no chute)</span></label>
+          </details>
+          <button class="btn primary big" type="submit" id="g-go">Gerar questões</button>
+          <p class="hint" id="g-summary" style="margin:0"></p>
+        </form>
+      </section>
+      <section class="panel" id="gen-play" aria-label="Questões geradas">
+        <div class="panel-head"><h2>Questões</h2><span class="row"><span class="hint" id="g-progress"></span><button class="btn ghost sm" type="button" id="g-stop" hidden>Parar</button></span></div>
+        <div class="qnav" id="g-nav" hidden></div>
+        <div id="g-play"></div>
+      </section>
+    </div>
+  </div>
+  <div class="view" id="view-fichas" hidden>
+    <section class="panel ent-cta" aria-label="Trazer material para a Central">
+      <div class="ent-cta-h"><b>📥 Trazer para a Central</b><span class="hint">cole ou abra o arquivo: vira ficha, flashcard, questão ou erro no Caderno</span></div>
+      <div class="ent-src"><button type="button" class="ent-s" data-ent-abrir="qc">🎯 QConcursos</button><button type="button" class="ent-s" data-ent-abrir="nlm">📓 NotebookLM</button><button type="button" class="ent-s" data-ent-abrir="estr">📘 Estratégia</button><button type="button" class="ent-s" data-ent-abrir="drive">📁 Drive / arquivo</button></div>
+    </section>
+    <section class="panel" aria-label="Sessões prontas">
+      <div class="panel-head"><h2>Sessões prontas</h2><span class="hint">montadas pelo que você errou e pelo que venceu</span></div>
+      <div class="sessoes" id="f-sessoes"></div>
+    </section>
+    <section class="panel" id="f-eco-panel" aria-label="Ponte Direta QConcursos e NotebookLM"></section>
+    <section class="panel" aria-label="Atualidades">
+      <div class="panel-head"><h2>Atualidades</h2><span class="hint">fatos do mês, com fonte</span></div>
+      <div class="atual" id="f-atual"></div>
+    </section>
+    <section class="panel" aria-label="Fichas">
+      <div class="panel-head"><h2>Fichas</h2><span class="hint" id="f-count"></span></div>
+      <div class="f-bar" id="f-bar"><input id="f-busca" type="search" placeholder="Buscar: crase, DNS, art. 5º…" aria-label="Buscar nas fichas" autocomplete="off">
+      <div class="chips" id="f-chips"></div></div>
+      <div class="fgrid" id="f-grid"></div>
+    </section>
+  </div>
+  <div class="view" id="view-provas" hidden>
+    <section class="panel" aria-label="Linha do tempo">
+      <div class="panel-head"><div><h2>Suas provas</h2><p class="hint" id="pv-sub" style="margin:4px 0 0"></p></div><button class="btn primary" type="button" id="pv-novo">Cadastrar prova</button></div>
+      <div id="pv-tl"></div>
+    </section>
+    <div class="pv-grid" id="pv-cards"></div>
+    <section class="panel" aria-label="Cadastrar prova">
+      <form class="pv-form" id="pv-form" hidden novalidate>
+        <div class="panel-head"><h2>Cadastrar prova</h2><span class="hint">Do edital: nome, banca, data e as disciplinas com o número de questões.</span></div>
+        <div class="form">
+          <label class="field w2">Nome da prova<input name="nome" required maxlength="60" placeholder="Ex.: GCM Suzano"></label>
+          <label class="field">Banca<input name="banca" required maxlength="30" placeholder="Ex.: VUNESP"></label>
+          <label class="field">Data da prova<input name="data" type="date" required></label>
+          <label class="field w2">Cargo<input name="cargo" maxlength="80" placeholder="Ex.: Guarda Civil Municipal"></label>
+          <label class="field">Duração (minutos)<input name="min" type="number" inputmode="numeric" min="30" max="600" placeholder="180"></label>
+          <label class="field">Alternativas<select name="alts"><option value="5">5 (A a E)</option><option value="4">4 (A a D)</option></select></label>
+          <label class="field w2">Horário (opcional)<input name="hora" maxlength="40" placeholder="Ex.: à tarde, 3 h de prova"></label>
+          <label class="field w4">Disciplinas: uma por linha, “disciplina; questões; pontos por questão”
+            <textarea name="disc" rows="5" required placeholder="Língua Portuguesa; 10; 1&#10;Matemática; 10; 1&#10;Conhecimentos Específicos; 40; 2"></textarea></label>
+          <label class="field w4">Assuntos (opcional): uma linha por disciplina, “disciplina: assunto; assunto”
+            <textarea name="assuntos" rows="4" placeholder="Língua Portuguesa: interpretação de texto; crase; pontuação&#10;Conhecimentos Específicos: CF/88, art. 5º; Lei 13.022/2014"></textarea></label>
+          <label class="field w4">Observação (opcional)<input name="nota" maxlength="200" placeholder="Ex.: inscrição até 20/11"></label>
+        </div>
+        <div id="pv-previa"></div>
+        <div class="row"><button class="btn primary" type="submit">Salvar prova</button><button class="btn" type="button" id="pv-ver">Conferir</button><button class="btn ghost" type="button" id="pv-cancel">Cancelar</button></div>
+        <p class="hint" style="margin:0">Os erros que você já registrou valem na prova nova pela disciplina equivalente (Português com Português, Raciocínio Lógico com Matemática, Tecnologia com Informática; Penal, Processo Penal e Constitucional entram nos Específicos). Se ela ficar sem plano pronto, a aba Hoje monta um ciclo de estudos automático até a data da prova.</p>
+      </form>
+      <div class="hint" id="pv-form-off">Prova nova chegou? Use <b>Cadastrar prova</b> no alto desta aba. Para trocar disciplinas ou assuntos de uma prova já cadastrada, peça no chat do projeto.</div>
+    </section>
+    <details class="panel pv-arqbox">
+      <summary><h2>Arquivo</h2><span class="hint" id="pv-arq-n"></span></summary>
+      <div class="pv-grid" id="pv-arq"></div>
+    </details>
+    <section class="panel" id="pv-v108-panel" aria-label="Diretriz-Mãe Científica v108"></section>
+    <section class="panel" aria-label="Comandos do projeto">
+      <details class="eco-det" id="pv-cmd-det" data-lk="fx-cmd"><summary><span class="eco-st"><span class="eyebrow">Chat do projeto</span><b>⌨️ Comandos do projeto: /checkin, /socorro, /cadernodeerros…</b></span><span class="eco-ab" aria-hidden="true"></span></summary>
+      <p class="hint" style="margin:0 0 10px">Digite no chat do projeto; os quatro primeiros também existem aqui.</p>
+      <div class="cmds" id="pv-cmds"></div></details>
+    </section>
+  </div>
+</div>
+<div class="sheet-bg" id="sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
+    <div class="sheet-head"><h2 id="sheet-t"></h2><button class="btn sm" id="sheet-x" type="button">Fechar</button></div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
+<div class="qc-dock" id="qc-return-dock" hidden role="region" aria-label="Retorno Rápido do QConcursos">
+  <div class="qc-dock-top">
+    <span id="qc-dock-title">🎯 Retorno QConcursos</span>
+    <button type="button" class="lnk" id="qc-dock-close" aria-label="Fechar dock">fechar</button>
+  </div>
+  <div class="hint" id="qc-dock-sub">Digite seu placar (ex.: 18/20) para registrar no bloco e agendar retorno:</div>
+  <form class="qc-dock-form" id="qc-dock-form" novalidate>
+    <input type="text" id="qc-dock-inp" placeholder="Ex.: 18/20" aria-label="Acertos barra feitas (ex: 18/20)" autocomplete="off">
+    <button type="submit" class="btn sm primary">Lançar</button>
+    <button type="button" class="btn sm" id="qc-dock-paste" title="Colar questão errada ou relatório .md do clipboard">+ Colar Erro</button>
+  </form>
+</div>
+<div class="v109-drop" id="v109-drop" hidden>
+  <div class="v109-drop-box">⚡ Solte aqui seu Print de Questão, Relatório <code>.md</code> das 00h ou Backup <code>.json</code> (Auto-Ingestão Zero-Clique)</div>
+</div>
+<div class="toast" id="toast" hidden></div>

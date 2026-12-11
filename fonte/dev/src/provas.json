@@ -1,0 +1,1617 @@
+[
+ {
+  "id": "PC-PR",
+  "orgao": "Polícia Civil do Paraná",
+  "cargo": "Agente de Polícia Judiciária",
+  "banca": "FGV",
+  "edital_ref": "Edital nº 01/2026 e retificação nº 02/2026",
+  "data": "2026-10-11",
+  "hora": "13h às 18h",
+  "status": "arquivada",
+  "alts": 5,
+  "minutos": 300,
+  "questoes": 100,
+  "nota": "Prova feita em 11/10/2026 (Tipo 4): 48/100 pelo gabarito preliminar da FGV, abaixo do mínimo de 50. Os 52 erros estão no Caderno, questão por questão, com explicação e alerta mental (ids pcpr26-q…).",
+  "motivo": "Arquivada em 22/10/2026 a pedido do Douglas: a prova passou. O que é só da PC-PR (Paraná, legislação do PR e da PC-PR, Forenses, Contabilidade e parte de Estatística) saiu do estudo e fica no chip Arquivo PC-PR da aba Fichas. Os erros que servem à prova da vez continuam na fila do Caderno.",
+  "kit": "https://claude.ai/artifact/1x9L5cHkdWJ44YB9N8dTt3",
+  "links": [
+   [
+    "Correção da prova (PC-PR Foco Total, aba Hoje)",
+    "https://claude.ai/artifact/3QX374F19uWhTty4Zwu1tk#hoje"
+   ],
+   [
+    "Plano TAF PC-PR",
+    "https://claude.ai/code/artifact/600a7ce1-4838-4d07-85a1-c5cc68fab4c1"
+   ],
+   [
+    "PC-PR Foco Total (arquivo do ambiente da prova)",
+    "https://claude.ai/artifact/3QX374F19uWhTty4Zwu1tk"
+   ],
+   [
+    "Raio-X do Simulado 1",
+    "https://claude.ai/artifact/B15E7pAKxzQtkMdiTnu8VD"
+   ],
+   [
+    "Prompts NotebookLM PC-PR",
+    "https://claude.ai/artifact/1x9L5cHkdWJ44YB9N8dTt3"
+   ],
+   [
+    "Reta Final PC-PR",
+    "https://claude.ai/artifact/Gu5CgPth3MuG6Fv8L4oYFz"
+   ],
+   [
+    "Último Gás PC-PR",
+    "https://claude.ai/code/artifact/6b7644db-4f5d-4d26-8fc9-013ed805813d"
+   ],
+   [
+    "Roteiro Prova PC-PR",
+    "https://claude.ai/artifact/XVRbkRuiSf7paoPF9E8Rk5"
+   ]
+  ],
+  "edital": {
+   "Língua Portuguesa": 25,
+   "Tecnologia e Crimes Digitais": 25,
+   "Ciências Forenses": 10,
+   "Contabilidade Geral": 5,
+   "Estatística": 5,
+   "Legislação Estadual e Institucional": 5,
+   "Raciocínio Lógico-Matemático": 5,
+   "Realidade do Paraná": 5,
+   "Direito Penal": 3,
+   "Direito Processual Penal": 3,
+   "Direito Constitucional": 3,
+   "Direito Administrativo": 3,
+   "Direitos Humanos": 3
+  },
+  "peso": {},
+  "abs": {},
+  "disc": {
+   "Língua Portuguesa": [
+    "Interpretação e compreensão de texto",
+    "Tipologia e gêneros textuais",
+    "Coesão e coerência",
+    "Pontuação",
+    "Crase",
+    "Concordância verbal e nominal",
+    "Regência verbal e nominal",
+    "Colocação pronominal",
+    "Classes de palavras",
+    "Semântica — sinonímia, antonímia, polissemia",
+    "Figuras de linguagem",
+    "Funções da linguagem",
+    "Reescrita com manutenção de sentido",
+    "Vozes verbais",
+    "Formação de palavras"
+   ],
+   "Tecnologia e Crimes Digitais": [
+    "Redes — modelo OSI e TCP/IP",
+    "Redes — protocolos (TCP, UDP, IP, DNS, DHCP, HTTP/S)",
+    "Segurança — princípios (CIDA e não repúdio)",
+    "Criptografia simétrica e assimétrica",
+    "Assinatura e certificado digital",
+    "Malware e tipos de ataque",
+    "Engenharia social e phishing",
+    "Firewall, IDS/IPS e VPN",
+    "Backup e recuperação",
+    "Sistemas operacionais — Windows e Linux",
+    "Pacote Office e Google Workspace",
+    "Computação em nuvem",
+    "Crimes cibernéticos — Lei 12.737/2012 e art. 154-A do CP",
+    "Marco Civil da Internet",
+    "LGPD",
+    "Forense computacional e cadeia de custódia digital",
+    "Deep web, dark web e criptoativos"
+   ],
+   "Ciências Forenses": [
+    "Traumatologia forense",
+    "Balística das lesões",
+    "Asfixiologia",
+    "Tanatologia",
+    "Sexologia forense",
+    "Identificação médico-legal e papiloscopia",
+    "Local de crime e isolamento",
+    "Cadeia de custódia (arts. 158-A a 158-F do CPP)",
+    "Documentoscopia",
+    "Toxicologia forense",
+    "Criminologia — escolas e teorias"
+   ],
+   "Raciocínio Lógico-Matemático": [
+    "Proposições e conectivos",
+    "Equivalências e negações lógicas",
+    "Quantificadores",
+    "Argumentação lógica",
+    "Porcentagem",
+    "Razão, proporção e regra de três",
+    "Análise combinatória",
+    "Sequências e padrões",
+    "Geometria plana"
+   ],
+   "Realidade do Paraná": [
+    "História do Paraná",
+    "Geografia do Paraná",
+    "Economia do Paraná",
+    "Símbolos e cultura paranaense",
+    "Povos indígenas e ocupação do território"
+   ],
+   "Contabilidade Geral": [
+    "Estrutura conceitual (CPC 00)",
+    "Patrimônio e equação patrimonial",
+    "Lançamentos e partidas dobradas",
+    "Regime de competência x caixa",
+    "Balanço patrimonial",
+    "DRE",
+    "Ativo imobilizado (CPC 27)",
+    "Estoques (CPC 16)",
+    "Depreciação"
+   ],
+   "Estatística": [
+    "Medidas de tendência central",
+    "Medidas de dispersão",
+    "Separatrizes — quartis e percentis",
+    "Probabilidade",
+    "Distribuições normal e binomial",
+    "Amostragem",
+    "Gráficos e tabelas"
+   ],
+   "Legislação Estadual e Institucional": [
+    "Lei 6.174/1970 — Estatuto dos Servidores do PR",
+    "Lei de Acesso à Informação (Lei 12.527/2011)",
+    "Abuso de autoridade (Lei 13.869/2019)",
+    "Lei 23.213/2026 — Lei Orgânica da PC-PR",
+    "Lei 21.894/2024 — Código Disciplinar da PC-PR",
+    "Lei 14.735/2023 — Lei Orgânica Nacional das Polícias Civis",
+    "LC 259/2023 — carreiras da PC-PR",
+    "LGPD (Lei 13.709/2018)"
+   ],
+   "Direito Penal": [
+    "Aplicação da lei penal",
+    "Teoria do crime — fato típico",
+    "Ilicitude e excludentes",
+    "Culpabilidade",
+    "Tentativa, desistência e arrependimento",
+    "Concurso de pessoas",
+    "Crimes contra a pessoa",
+    "Crimes contra o patrimônio",
+    "Crimes contra a administração pública",
+    "Lei de Drogas (Lei 11.343/2006)",
+    "Crimes hediondos (Lei 8.072/1990)"
+   ],
+   "Direito Processual Penal": [
+    "Inquérito policial",
+    "Ação penal",
+    "Provas",
+    "Prisão em flagrante",
+    "Prisão preventiva e temporária",
+    "Medidas cautelares diversas da prisão",
+    "Interceptação telefônica (Lei 9.296/1996)",
+    "Juiz das garantias",
+    "Acordo de não persecução penal"
+   ],
+   "Direito Constitucional": [
+    "Direitos e garantias fundamentais (art. 5º)",
+    "Remédios constitucionais",
+    "Nacionalidade",
+    "Direitos políticos",
+    "Organização do Estado",
+    "Poder Legislativo",
+    "Poder Executivo",
+    "Poder Judiciário",
+    "Segurança pública (art. 144)"
+   ],
+   "Direito Administrativo": [
+    "Princípios da Administração",
+    "Poderes administrativos",
+    "Atos administrativos",
+    "Agentes públicos",
+    "Improbidade administrativa (Lei 8.429/1992)",
+    "Responsabilidade civil do Estado",
+    "Licitações (Lei 14.133/2021)",
+    "Controle da Administração"
+   ],
+   "Direitos Humanos": [
+    "Teoria geral dos direitos humanos",
+    "Declaração Universal (1948)",
+    "Pacto de San José da Costa Rica",
+    "Sistema interamericano",
+    "PNDH-3",
+    "Igualdade e antidiscriminação"
+   ]
+  },
+  "fatos": [
+   [
+    "Prova",
+    "domingo, 11/10/2026, das 13h às 18h"
+   ],
+   [
+    "Questões",
+    "100, com 5 alternativas"
+   ],
+   [
+    "Tempo",
+    "5 horas (3 min por questão)"
+   ],
+   [
+    "Passa",
+    "mínimo de 50 pontos e ficar dentro do limite de classificação da região"
+   ],
+   [
+    "Depois",
+    "saúde, aptidão física, psicológica, investigação social e títulos"
+   ]
+  ]
+ },
+ {
+  "id": "GCM Guarulhos",
+  "orgao": "Prefeitura de Guarulhos",
+  "cargo": "Guarda Civil Municipal",
+  "banca": "IBAM",
+  "edital_ref": "Edital nº 09/2026-SGE01",
+  "data": "2026-11-29",
+  "hora": "3h30 de prova",
+  "status": "arquivada",
+  "alts": 4,
+  "minutos": 210,
+  "questoes": 40,
+  "inscricao": {
+   "ate": "2026-10-15",
+   "boleto": "2026-10-16",
+   "txt": "Inscrição até 15/10, 23h59 (cartão ou PIX); boleto vence em 16/10. Sem pagamento confirmado, a inscrição não vale."
+  },
+  "taf": "Teste físico (IBAM, 4 testes: flexão de braços, resistência abdominal, corrida de 50 m e corrida de 12 min). Apto com 200 pontos ou mais e nenhum teste abaixo de 50. A nota final soma a prova (até 100) e o teste físico (até 400).",
+  "kit": "",
+  "links": [
+   [
+    "Prompts NotebookLM GCM (arquivo, opcional para flashcards)",
+    "https://claude.ai/artifact/Vgg85ZJS9QnP4DgBSFnpUm"
+   ]
+  ],
+  "edital": {
+   "Língua Portuguesa": 10,
+   "Matemática": 5,
+   "Noções de Informática": 5,
+   "Conhecimentos Específicos": 20
+  },
+  "peso": {
+   "Língua Portuguesa": 2,
+   "Matemática": 2,
+   "Noções de Informática": 2,
+   "Conhecimentos Específicos": 3
+  },
+  "abs": {
+   "Conhecimentos Específicos": [
+    "CONST",
+    "PEN",
+    "PPEN"
+   ]
+  },
+  "disc": {
+   "Língua Portuguesa": [
+    "Leitura, compreensão e interpretação de textos",
+    "Coesão e coerência textual",
+    "Significação: sinonímia, antonímia, polissemia, denotação e conotação",
+    "Ortografia oficial e acentuação gráfica",
+    "Pontuação",
+    "Classes de palavras e seus empregos",
+    "Flexão nominal e verbal; tempos e modos verbais",
+    "Concordância nominal e verbal",
+    "Regência nominal e verbal; crase",
+    "Colocação pronominal",
+    "Estrutura da oração e do período; coordenação e subordinação",
+    "Relações lógico-discursivas (conjunções, preposições, pronomes, advérbios)",
+    "Reescrita de frases preservando o sentido e a correção",
+    "Adequação à norma-padrão"
+   ],
+   "Matemática": [
+    "Operações com números inteiros, racionais e reais",
+    "Frações e números decimais",
+    "Razão e proporção",
+    "Porcentagem",
+    "Regra de três simples e composta",
+    "Equações do 1º grau e sistemas simples",
+    "Grandezas e medidas: tempo, comprimento, superfície, capacidade, massa e volume",
+    "Média aritmética simples",
+    "Interpretação de tabelas e gráficos",
+    "Sequências numéricas e padrões",
+    "Relações lógicas entre pessoas, lugares, objetos e acontecimentos",
+    "Ordenação, associação e exclusão de possibilidades"
+   ],
+   "Noções de Informática": [
+    "Hardware, software e periféricos",
+    "Windows 10 e 11: área de trabalho, configurações, arquivos e pastas",
+    "Editores de texto",
+    "Planilhas eletrônicas: fórmulas e funções básicas, filtros e gráficos",
+    "Apresentações",
+    "Correio eletrônico",
+    "Internet: navegadores, buscas, downloads e uploads",
+    "Nuvem: armazenamento e compartilhamento",
+    "Arquivos em PDF",
+    "Segurança da informação: senhas, autenticação, backup, malware, phishing, engenharia social e fraudes eletrônicas",
+    "Uso ético e seguro dos recursos de TI"
+   ],
+   "Conhecimentos Específicos": [
+    "CF/88 — art. 5º",
+    "CF/88 — arts. 6º e 144",
+    "Código Penal — arts. 121 a 129 (crimes contra a vida e lesão corporal)",
+    "Código Penal — arts. 146 a 150 (liberdade individual)",
+    "Código Penal — arts. 155 a 159 (furto, roubo e extorsão)",
+    "Código Penal — arts. 312 a 327 (crimes de funcionário público)",
+    "CPP — arts. 301 a 310 (prisão em flagrante)",
+    "ECA — arts. 1º a 6º e 103 a 109 (ato infracional)",
+    "ECA — arts. 131 a 137 (Conselho Tutelar)",
+    "ECA — arts. 225 a 244-B (crimes)",
+    "Estatuto da Pessoa Idosa — arts. 1º a 7º e 95 a 108",
+    "Estatuto do Desarmamento — arts. 6º a 11 (porte) e 12 a 21 (crimes)",
+    "Lei Maria da Penha — arts. 1º a 7º",
+    "Abuso de autoridade (Lei 13.869/2019)",
+    "Estatuto Geral das Guardas Municipais (Lei 13.022/2014)",
+    "Uso da força — Lei 13.060/2014 e Decreto 12.341/2024",
+    "Lei Municipal 7.792/2019 (Guarulhos)",
+    "Lei Municipal 8.361/2025, arts. 166 a 170 (Guarulhos)",
+    "Decreto Municipal 44.264/2026 (Guarulhos)"
+   ]
+  },
+  "fatos": [
+   [
+    "Prova",
+    "domingo, 29/11/2026"
+   ],
+   [
+    "Questões",
+    "40, com 4 alternativas"
+   ],
+   [
+    "Tempo",
+    "3h30 (5 min por questão)"
+   ],
+   [
+    "Passa",
+    "mínimo de 50 pontos e estar entre os 780 melhores"
+   ],
+   [
+    "Depois",
+    "o teste físico soma na nota final (previsto para 17/01/2027)"
+   ]
+  ],
+  "arq_fora": [
+   "Conhecimentos Específicos"
+  ],
+  "motivo": "Arquivada em 11/11/2026 a pedido do Douglas (\"pode tirar a GCM de Guarulhos\"). Não terá estudo nem dia de prova no plano. Ficam no Arquivo da aba Fichas o Estatuto das Guardas (Lei 13.022/2014); a Lei 13.060/2014 (uso da força) continua ativa, porque vale para qualquer agente de segurança. Erros de Específicos ficam guardados; os de Português, Matemática e Informática continuam na revisão."
+ },
+ {
+  "id": "GCM Paulínia",
+  "orgao": "Prefeitura de Paulínia",
+  "cargo": "Guarda Municipal",
+  "banca": "VUNESP",
+  "edital_ref": "Edital nº 01/2026",
+  "data": "2026-12-06",
+  "hora": "à tarde, 3 h de prova",
+  "status": "arquivada",
+  "motivo": "Inscrição não paga: o prazo era 08/10/2026. Saiu do planejamento em 12/10/2026.",
+  "alts": 5,
+  "minutos": 180,
+  "questoes": 60,
+  "taf": "Teste físico (VUNESP, 5 provas: barra fixa, abdominal em 1 minuto, impulsão horizontal, tiro de 50 m e corrida de 12 min). Apto com média 50 ou mais. A pontuação final soma a prova (até 100) e a média do teste físico (até 100).",
+  "kit": "",
+  "links": [],
+  "edital": {
+   "Língua Portuguesa": 10,
+   "Matemática e Raciocínio Lógico": 10,
+   "Conhecimentos Específicos": 40
+  },
+  "peso": {
+   "Língua Portuguesa": 1,
+   "Matemática e Raciocínio Lógico": 1,
+   "Conhecimentos Específicos": 2
+  },
+  "abs": {
+   "Conhecimentos Específicos": [
+    "CONST",
+    "PEN",
+    "PPEN",
+    "ADM"
+   ]
+  },
+  "disc": {
+   "Língua Portuguesa": [
+    "Leitura e interpretação de textos literários e não literários",
+    "Sinônimos e antônimos",
+    "Sentido próprio e figurado das palavras",
+    "Pontuação",
+    "Classes de palavras: emprego e sentido",
+    "Concordância verbal e nominal",
+    "Regência verbal e nominal",
+    "Colocação pronominal",
+    "Crase"
+   ],
+   "Matemática e Raciocínio Lógico": [
+    "Operações com números racionais (frações e decimais), potenciação e radiciação",
+    "MMC e MDC",
+    "Porcentagem",
+    "Razão e proporção",
+    "Regra de três simples ou composta",
+    "Equações do 1º ou do 2º grau",
+    "Sistema de equações do 1º grau",
+    "Grandezas e medidas",
+    "Relação entre grandezas: tabela ou gráfico",
+    "Média aritmética simples",
+    "Geometria: ângulos, área, perímetro, volume, Pitágoras e Tales",
+    "Estruturas lógicas",
+    "Lógica de argumentação",
+    "Diagramas lógicos",
+    "Sequências"
+   ],
+   "Conhecimentos Específicos": [
+    "CF/88 — arts. 1º a 6º",
+    "CF/88 — arts. 12 a 14 (nacionalidade e direitos políticos)",
+    "CF/88 — art. 37",
+    "CF/88 — art. 144",
+    "Código Penal — arts. 1º a 6º e 13 a 19 (lei penal, nexo causal, tentativa, dolo e culpa)",
+    "Código Penal — arts. 23 a 25 (excludentes de ilicitude)",
+    "Código Penal — arts. 121 a 129 e 135",
+    "Código Penal — arts. 146 a 150",
+    "Código Penal — arts. 155 a 159",
+    "Código Penal — arts. 163 a 167, 171 e 180",
+    "Código Penal — arts. 213 a 218-C (dignidade sexual)",
+    "Código Penal — arts. 311 a 334 (sinal de veículo e administração pública)",
+    "Código Penal — arts. 338 a 359 (administração da justiça)",
+    "CPP — arts. 158 a 187 (provas)",
+    "CPP — arts. 240 a 250 (busca e apreensão)",
+    "CPP — arts. 301 a 316 (flagrante e preventiva), 350-A e 350-B",
+    "ECA — arts. 1º a 6º, 103 a 109 e 225 a 244-C",
+    "Estatuto da Pessoa Idosa — arts. 1º a 7º e 95 a 108",
+    "Estatuto do Desarmamento — arts. 6º a 21",
+    "Lei Maria da Penha — arts. 1º a 24-A",
+    "Abuso de autoridade (Lei 13.869/2019)",
+    "Estatuto Geral das Guardas Municipais (Lei 13.022/2014)",
+    "CTB — arts. 26 a 67 (circulação e conduta)",
+    "CTB — arts. 291 a 312-B (crimes de trânsito)",
+    "SUSP (Lei 13.675/2018)",
+    "Súmula Vinculante 11 (uso de algemas)",
+    "Sisnad — Lei 11.343/2006, arts. 27 a 47",
+    "Lei 9.099/1995, art. 61",
+    "Improbidade administrativa (Lei 8.429/1992)",
+    "Estatuto da Igualdade Racial (Lei 12.288/2010)",
+    "Crimes de preconceito de raça ou de cor (Lei 7.716/1989)",
+    "Contravenções penais — arts. 21, 31 e 42",
+    "Lei de Tortura (Lei 9.455/1997)",
+    "Crimes hediondos (Lei 8.072/1990)",
+    "LGPD (Lei 13.709/2018)",
+    "Tema 656/STF e ADPF 995/STF (guardas municipais)",
+    "LC 139/2026 — Guarda Civil Municipal de Paulínia",
+    "Noções de primeiros socorros"
+   ]
+  },
+  "fatos": [
+   [
+    "Prova",
+    "domingo, 06/12/2026, à tarde"
+   ],
+   [
+    "Questões",
+    "60, com 5 alternativas"
+   ],
+   [
+    "Tempo",
+    "3 horas (3 min por questão)"
+   ],
+   [
+    "Passa",
+    "50% de acertos; a nota é Gerais + 2 × Específicos"
+   ],
+   [
+    "Depois",
+    "o teste físico soma na classificação"
+   ]
+  ]
+ },
+ {
+  "id": "PM SC Soldado",
+  "motivo": "Arquivada em 09/11/2026 a pedido do Douglas (\"pode arquivar tudo da central que tá com foco na PM SC\"). Em 11/11/2026 ele confirmou que não vai fazer a prova e pediu para deixar só o que serve como preparação comum: os erros de Penal Militar, Legislação Institucional (PMSC e SC) e Trânsito ficam guardados no Caderno; os de Português, Constitucional, Penal, Processo Penal, Legislação Especial, Direitos Humanos, Informática e RLM voltaram para a revisão. As fichas da PM SC ficam no Arquivo da aba Fichas, menos a de conectivos (foi para Português).",
+  "orgao": "Polícia Militar de Santa Catarina",
+  "cargo": "Soldado do Quadro de Praças Policial Militar (QPPM), código 401",
+  "banca": "AOCP",
+  "principal": false,
+  "edital_ref": "Edital de Concurso Público nº 002/CCP/2026 – CFP (PMSC, executado pelo Instituto AOCP), publicado em 19/10/2026. Anexos I e II conferidos no PDF assinado (processo PMSC 00057417/2026, código JZ229B9E) em 19/10/2026.",
+  "data": "2026-12-13",
+  "hora": "5 h para a objetiva e a redação (o horário sai no edital de local, em 02/12)",
+  "status": "arquivada",
+  "alts": 5,
+  "minutos": 300,
+  "min_obj": 240,
+  "questoes": 60,
+  "nota": "Prova principal até 13/12/2026 (decisão do Douglas em 19/10/2026, à noite: \"meu coração tende um pouco mais para PM SC\"). A GCM Guarulhos segue como segunda prova até 29/11 e o TJ-SP Escrevente volta a ser a prova da vez em 14/12. Não há prova anterior da AOCP para a PMSC (a de 2023 foi do Cebraspe): os simulados saem do gerador, no estilo AOCP.",
+  "kit": "",
+  "links": [
+   [
+    "Edital 002/CCP/2026 (PDF assinado, 49 páginas)",
+    "https://anexos-r2.selecao.net.br/uploads/738/concursos/3/anexos/fa9ddd3f-864c-4eda-873d-373b58d6216a.pdf"
+   ],
+   [
+    "Instituto AOCP: inscrições e publicações",
+    "https://www.institutoaocp.org.br"
+   ],
+   [
+    "Portaria 009/2001 — Regulamento do PAD da PMSC (ALESC, link do edital)",
+    "https://leis.alesc.sc.gov.br/ato-normativo/41689"
+   ]
+  ],
+  "edital": {
+   "Direito Constitucional": 8,
+   "Direito Penal": 6,
+   "Direito Processual Penal": 6,
+   "Direito Penal Militar": 6,
+   "Legislação Especial": 6,
+   "Legislação de Trânsito": 5,
+   "Legislação Institucional": 10,
+   "Língua Portuguesa": 8,
+   "Informática": 5
+  },
+  "peso": {},
+  "abs": {},
+  "mapa": {
+   "Conhecimentos Específicos": [
+    [
+     "Direito Constitucional",
+     "CF/88|constitui"
+    ],
+    [
+     "Direito Processual Penal",
+     "\\bCPP\\b|processo penal|flagrante"
+    ],
+    [
+     "Direito Penal",
+     "código penal|\\bCP\\b"
+    ],
+    [
+     "Legislação Especial",
+     "\\bECA\\b|criança|adolescente|idos|desarmamento|maria da penha|abuso de autoridade|tortura|drogas|hediond|preconceito|organização criminosa|identificação criminal"
+    ]
+   ],
+   "Legislação Interna do TJSP": [
+    null,
+    ""
+   ],
+   "Legislação Estadual e Institucional": [
+    "Legislação Especial",
+    "abuso de autoridade|13\\.869|identificação criminal|12\\.037"
+   ],
+   "Realidade do Paraná": [
+    null,
+    ""
+   ],
+   "Direitos Humanos": [
+    null,
+    ""
+   ],
+   "Raciocínio Lógico-Matemático": [
+    null,
+    ""
+   ],
+   "Tecnologia e Crimes Digitais": [
+    "Informática",
+    "windows|word|excel|planilha|libreoffice|correio eletr|e-?mail|navegador|nuvem|onedrive|lgpd|v[íi]rus|worm|malware|antiv|pasta|atalho|hardware|software"
+   ]
+  },
+  "disc": {
+   "Direito Constitucional": [
+    "Constituição: conceito, estrutura, elementos e classificação",
+    "Poder Constituinte",
+    "CF, arts. 1º a 4º — princípios fundamentais",
+    "CF, art. 5º — direitos e deveres individuais e coletivos",
+    "CF, arts. 6º a 17 — direitos sociais, nacionalidade, direitos políticos e partidos",
+    "CF, arts. 18 a 41 — organização do Estado e administração pública",
+    "CF, art. 42 — militares dos Estados",
+    "CF, arts. 44 a 75 — Poder Legislativo e processo legislativo",
+    "CF, arts. 76 a 100 — Poder Executivo e Poder Judiciário (até o art. 100)",
+    "CF, arts. 122 a 135 — Justiça Militar, Justiça dos Estados e funções essenciais à Justiça",
+    "CF, arts. 136 a 144 — estado de defesa e de sítio, Forças Armadas e segurança pública",
+    "Constituição de SC — arts. 1º a 40, 50 a 76, 90 e 105 a 109-C (Polícia Militar no art. 107)"
+   ],
+   "Direito Penal": [
+    "Princípios aplicáveis ao Direito Penal",
+    "Lei penal: interpretação, analogia, lei penal em branco, no tempo e no espaço, conflito aparente de normas",
+    "Teoria do crime: fato típico, dolo, culpa e preterdolo",
+    "Erro de tipo, erro de proibição, descriminantes putativas e crimes aberrantes",
+    "Iter criminis: tentativa, desistência voluntária, arrependimento eficaz e posterior, crime impossível",
+    "Ilicitude: excludentes e excesso",
+    "Culpabilidade e imputabilidade",
+    "Concurso de pessoas; crime e contravenção penal",
+    "Penas, aplicação, concurso de crimes, sursis, livramento condicional, efeitos da condenação, reabilitação e medidas de segurança",
+    "Extinção da punibilidade",
+    "Crimes contra a pessoa",
+    "Crimes contra o patrimônio",
+    "Crimes contra a dignidade sexual",
+    "Crimes contra a fé pública",
+    "Crimes contra a administração pública",
+    "Lei 9.605/1998 — crimes ambientais"
+   ],
+   "Direito Processual Penal": [
+    "Princípios, sistemas processuais e lei processual no tempo, no espaço e em relação às pessoas",
+    "Inquérito policial e investigações preliminares",
+    "Acordo de não persecução penal",
+    "Controle externo da atividade policial",
+    "Ação penal e ação civil ex delicto",
+    "Jurisdição e competência",
+    "Provas: teoria geral, meios de prova e meios de obtenção de prova",
+    "Prisões e medidas cautelares diversas da prisão",
+    "Liberdade provisória",
+    "Questões e processos incidentes; medidas assecuratórias",
+    "Sujeitos do processo; citações e intimações",
+    "Procedimento comum: ordinário, sumário e sumaríssimo",
+    "Nulidades",
+    "Sentença, recursos e ações autônomas de impugnação",
+    "Lei 7.960/1989 — prisão temporária",
+    "Lei 9.099/1995 — Juizados Especiais Criminais",
+    "Lei 9.296/1996 — interceptação telefônica"
+   ],
+   "Direito Penal Militar": [
+    "CPM, arts. 1º a 28 — aplicação da lei penal militar (art. 9º: crime militar em tempo de paz)",
+    "CPM, arts. 29 a 54 — crime, imputabilidade e concurso de agentes",
+    "CPM, arts. 55 a 135 — penas, medidas de segurança, ação penal e extinção da punibilidade",
+    "CPM, arts. 136 a 182 — crimes contra a segurança externa e contra a autoridade ou disciplina militar",
+    "CPM, arts. 183 a 204 — crimes contra o serviço militar e o dever militar",
+    "CPM, arts. 205 a 297 — crimes contra a pessoa, o patrimônio e a incolumidade pública",
+    "CPM, arts. 298 a 354 — crimes contra a administração militar e a administração da justiça militar"
+   ],
+   "Legislação Especial": [
+    "Lei 8.072/1990 — crimes hediondos",
+    "Lei 7.716/1989 — crimes de preconceito de raça ou de cor",
+    "Lei 9.455/1997 — tortura",
+    "Lei 12.850/2013 — organização criminosa",
+    "Lei 11.343/2006 — drogas",
+    "Lei 13.869/2019 — abuso de autoridade",
+    "Lei 10.826/2003 — Estatuto do Desarmamento",
+    "Lei 11.340/2006 — Maria da Penha",
+    "Lei 8.069/1990 — ECA",
+    "Lei 10.741/2003 — Estatuto da Pessoa Idosa",
+    "Lei 12.037/2009 — identificação criminal"
+   ],
+   "Legislação de Trânsito": [
+    "CTB, arts. 1º a 4º — disposições preliminares",
+    "CTB, art. 23 — competência das Polícias Militares",
+    "CTB, arts. 26 a 67 — normas gerais de circulação e conduta",
+    "CTB, arts. 80 a 90 — sinalização",
+    "CTB, arts. 96 a 102 — veículos",
+    "CTB, arts. 114 a 160 — identificação, registro e licenciamento de veículos e habilitação",
+    "CTB, arts. 256 a 279-A — penalidades e medidas administrativas",
+    "CTB, art. 280 — auto de infração",
+    "CTB, arts. 291 a 312-B — crimes de trânsito"
+   ],
+   "Legislação Institucional": [
+    "Lei 6.218/1983 — Estatuto dos Policiais Militares de SC",
+    "Portaria 009/2001 — Regulamento do PAD na PMSC",
+    "Lei 14.751/2023 — Lei Orgânica Nacional das PMs e Bombeiros Militares",
+    "LC 587/2013 — ingresso nas carreiras militares de SC",
+    "LC 801/2022 — promoção das praças",
+    "LC 765/2020 — regime remuneratório especial dos militares estaduais",
+    "Decreto 1.601/2021 — Organização Básica da PMSC (regulamento da Lei 6.217/1983)",
+    "Lei 5.209/1976 — Conselho de Disciplina da PMSC"
+   ],
+   "Língua Portuguesa": [
+    "Compreensão e interpretação de textos",
+    "Tipologias e gêneros textuais; elementos da comunicação e funções da linguagem",
+    "Semântica: denotação e conotação, sinonímia e antonímia, figuras de linguagem",
+    "Estrutura e formação das palavras; ortografia e acentuação",
+    "Emprego das classes de palavras no texto",
+    "Sintaxe da oração e do período",
+    "Concordância verbal e nominal",
+    "Regência verbal e nominal",
+    "Crase",
+    "Pontuação",
+    "Elementos de coesão",
+    "Reescrita de orações, períodos e parágrafos"
+   ],
+   "Informática": [
+    "Hardware e software",
+    "Windows 11",
+    "LibreOffice 7 Writer",
+    "LibreOffice 7 Calc",
+    "LibreOffice 7 Impress",
+    "Nuvem e ferramentas de colaboração",
+    "LGPD (Lei 13.709/2018)",
+    "Navegadores Edge, Chrome e Firefox; correio eletrônico",
+    "Segurança: vírus, worms e antivírus"
+   ]
+  },
+  "taf": "Teste físico eliminatório (08 a 12/03/2027, centralizado em Florianópolis): barra fixa (homens, mínimo 3) ou desenvolvimento com halteres (mulheres, mínimo 21), abdominal remador em 1 min (mínimo 30 H / 25 M), apoio de quatro tempos (meio-sugado) em 1 min (mínimo 16 H / 11 M), 100 m (até 17,5 s H / 19,0 s M) e Cooper de 12 min (2.400 m H / 1.970 m M). Anexo V do edital.",
+  "fatos": [
+   [
+    "Prova",
+    "domingo, 13/12/2026: objetiva e redação no mesmo dia"
+   ],
+   [
+    "Questões",
+    "60, com 5 alternativas, mais a redação (20 a 30 linhas, tema de Ordem Pública)"
+   ],
+   [
+    "Tempo",
+    "5 horas para a objetiva e a redação juntas"
+   ],
+   [
+    "Passa",
+    "50% da objetiva (30 de 60) e nenhuma área zerada (Direito, Legislação e Conhecimentos Comuns); a redação só é corrigida até a 2.000ª posição e exige 10 de 20"
+   ],
+   [
+    "Depois",
+    "nota final = (objetiva + redação) ÷ 8; só os 1.500 melhores (3 vezes as vagas) seguem para saúde e teste físico; depois investigação social e avaliação psicológica"
+   ]
+  ],
+  "meta": {
+   "pct": 80,
+   "desde": "2026-10-20",
+   "texto": "Meta proposta pelo Claude em 20/10/2026 (com o aval do Douglas para melhorias): 80% nos simulados (48 de 60). O edital pede só 50% (30 de 60) sem zerar nenhuma área, mas apenas os 1.500 melhores seguem para saúde e TAF; 80% dá folga para a classificação. Dá para mudar quando quiser.",
+   "blocos": [
+    {
+     "nome": "Direito",
+     "discs": [
+      "Direito Constitucional",
+      "Direito Penal",
+      "Direito Processual Penal",
+      "Direito Penal Militar"
+     ],
+     "meta": 21,
+     "min": 1
+    },
+    {
+     "nome": "Legislação",
+     "discs": [
+      "Legislação Especial",
+      "Legislação de Trânsito",
+      "Legislação Institucional"
+     ],
+     "meta": 17,
+     "min": 1
+    },
+    {
+     "nome": "Conhecimentos Comuns",
+     "discs": [
+      "Língua Portuguesa",
+      "Informática"
+     ],
+     "meta": 10,
+     "min": 1
+    }
+   ]
+  },
+  "inscricao": {
+   "ate": "2026-11-16",
+   "boleto": "2026-11-16",
+   "lembrar": "2026-11-13",
+   "txt": "Inscrição até as 16h de 16/11/2026, em institutoaocp.org.br. Taxa de R$ 200 por DARE, paga até 16/11 (Anexo I). O edital (item 5.7.1) manda gerar o DARE com antecedência para a compensação do banco, e 15/11 é domingo: o plano marca a inscrição e o pagamento para sexta, 13/11."
+  },
+  "arq_fora": [
+   "Direito Penal Militar",
+   "Legislação Institucional",
+   "Legislação de Trânsito"
+  ],
+  "arq_fora_ids_nota": "19/11/2026 (diagnóstico da Central; regra dele de 15/11: o Caderno filtra pelo TJ-SP, sem ruído): erros da PM SC em disciplina comum mas com assunto fora do edital do TJ-SP saem da revisão (ficam guardados no Caderno). Ficam na revisão: todo o Português e o RLM; CF art. 5º, remédios e arts. 37 a 41; Word, Excel, Windows, e-mail e navegador no Windows.",
+  "arq_fora_ids": [
+   "i3q8l2s5tmhbjsljntoq",
+   "k8xe695iksgeutp04roz",
+   "lhw46pu6pe8qcxk1l0op",
+   "pm24neaupf51momvskjc",
+   "y7tnw5rfs8809qcwmqpz",
+   "ic4jyf4umd11woglos87",
+   "q9l9c6gighmebtqdrs8p",
+   "yqgr3281mnxkym5ob3od",
+   "qc-1775973",
+   "qc-1897117",
+   "qc-2006427",
+   "qc-2006450",
+   "qc-3560626",
+   "qc-3627830",
+   "qc-3560629",
+   "fhxl4wqtdmz3gin6c03q",
+   "g2onek8bz894myji7bf0",
+   "jascl6z10jhq9q99o4kb",
+   "qc-3560645",
+   "h636836v7ters02msjwc",
+   "ze4jw45fu6rxi49h2nzi",
+   "nlm-pmsc-info-0811-01",
+   "nlm-pmsc-info-0811-02",
+   "nlm-pmsc-info-0811-03",
+   "nlm-pmsc-info-0811-06",
+   "nlm-pmsc-info-0811-08",
+   "nlm-pmsc-info-0811-09",
+   "nlm-pmsc-info-0811-10",
+   "qc-3738610",
+   "smaofjn64o09ceg2bzxo",
+   "td0qdektsfj63hdblowi"
+  ]
+ },
+ {
+  "id": "TJ-SP Escrevente",
+  "orgao": "Tribunal de Justiça do Estado de São Paulo",
+  "cargo": "Escrevente Técnico Judiciário (2ª a 10ª RAJ, cadastro de reserva)",
+  "banca": "VUNESP",
+  "principal": true,
+  "edital_ref": "Edital de Abertura nº 02/2026 — Escrevente Técnico Judiciário, Circunscrições da 2ª à 10ª RAJ (DJE de 19/10/2026)",
+  "data": "2027-03-14",
+  "hora": "à tarde, 5 h para a objetiva e a redação",
+  "status": "ativa",
+  "alts": 5,
+  "minutos": 300,
+  "questoes": 70,
+  "meta": {
+   "pct": 86,
+   "desde": "2026-11-21",
+   "texto": "Meta desde 21/11/2026 (auditoria v118, pedido dele): 86% nos simulados até março (60 de 70) — cadastro de reserva: quem nomeia é quem fica no topo da lista, não só quem passa do corte de Guaratinguetá em 2024 (71%). Antes: 75% (53 de 70).",
+   "blocos": [
+    {
+     "nome": "Português",
+     "discs": [
+      "Língua Portuguesa"
+     ],
+     "meta": 14,
+     "min": 8
+    },
+    {
+     "nome": "Direito",
+     "discs": [
+      "Direito Penal",
+      "Direito Processual Penal",
+      "Direito Processual Civil",
+      "Direito Constitucional",
+      "Direito Administrativo",
+      "Legislação Interna do TJSP"
+     ],
+     "meta": 27,
+     "min": 15
+    },
+    {
+     "nome": "Gerais",
+     "discs": [
+      "Atualidades",
+      "Matemática",
+      "Informática",
+      "Raciocínio Lógico"
+     ],
+     "meta": 19,
+     "min": 0
+    }
+   ]
+  },
+  "anteriores": [
+   {
+    "id": "tjsp25",
+    "nome": "Prova Vunesp TJ-SP Escrevente 2025 (07/12/2025)",
+    "pdf": "https://arquivos.qconcursos.com/prova/arquivo_prova/141825/vunesp-2025-tj-sp-escrevente-tecnico-judiciario-prova.pdf",
+    "gab_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/141825/vunesp-2025-tj-sp-escrevente-tecnico-judiciario-gabarito.pdf",
+    "gab": "ABACDABCECAADEEBDACEAEBBDCADBCEADBECCADBAECEABDEACBEBADCCBDEBDACABDEDE",
+    "gab_nota": "Gabarito da Vunesp, versão 1 (cópia do QConcursos). A lista de anulações do gabarito definitivo não foi encontrada em 19/10/2026; se alguma questão tiver sido anulada, ela conta como errada aqui.",
+    "mapa": [
+     [
+      "Língua Portuguesa",
+      1,
+      16
+     ],
+     [
+      "Direito Penal",
+      17,
+      20
+     ],
+     [
+      "Direito Processual Penal",
+      21,
+      25
+     ],
+     [
+      "Direito Processual Civil",
+      26,
+      30
+     ],
+     [
+      "Direito Constitucional",
+      31,
+      35
+     ],
+     [
+      "Direito Administrativo",
+      36,
+      41
+     ],
+     [
+      "Legislação Interna do TJSP",
+      42,
+      46
+     ],
+     [
+      "Atualidades",
+      47,
+      50
+     ],
+     [
+      "Matemática",
+      51,
+      54
+     ],
+     [
+      "Informática",
+      55,
+      63
+     ],
+     [
+      "Raciocínio Lógico",
+      64,
+      70
+     ]
+    ],
+    "redacao": {
+     "tema": "O envelhecimento da população: entre a capacidade produtiva dos idosos e os desafios de cuidar deles",
+     "pagina": 23,
+     "comando": "Com base nos textos apresentados e em seus próprios conhecimentos, escreva um texto dissertativo-argumentativo, empregando a norma-padrão da língua portuguesa, sobre o tema:",
+     "textos": [
+      {
+       "fonte": "Texto 1 · CNN Brasil, 04/08/2025",
+       "resumo": "Pesquisa em 32 países: os brasileiros esperam viver até os 80 anos, acima da média global (78) e da expectativa medida pelo IBGE (76,4). Para eles, a terceira idade começa aos 65 anos, o que dá cerca de 15 anos de velhice; 57% dizem estar ansiosos para chegar lá, contra 38%."
+      },
+      {
+       "fonte": "Texto 2 · O Estado de S. Paulo, 05/01/2022",
+       "resumo": "Por volta de 2030 o Brasil terá mais pessoas com 60 anos ou mais do que crianças e adolescentes até 14 anos. Uma pesquisadora da USP combate o mito de que envelhecer é adoecer: menos de 25% dos idosos têm alguma limitação funcional, a maioria é autônoma e contribui em casa; na pandemia, aposentadorias e pensões sustentaram muitas famílias."
+      },
+      {
+       "fonte": "Texto 3 · Estado de Minas, 03/07/2025",
+       "resumo": "No Japão, idosos pobres e sozinhos cometem crimes para ter comida e abrigo na prisão, e cuidadores familiares exaustos chegam à violência. O Brasil, com 33 milhões de pessoas com 60 anos ou mais (número que deve dobrar até 2050), segue na mesma direção, com um modelo de cuidado apoiado em famílias fragilizadas, aposentadorias insuficientes, pouco apoio público e mulheres sobrecarregadas."
+      }
+     ],
+     "nota": "Resumo dos textos motivadores feito pela Central; leia a coletânea original na prova."
+    }
+   },
+   {
+    "id": "tjsp24i-pd",
+    "pref": "tjsp24i",
+    "nome": "Prova Vunesp TJ-SP Escrevente 2024 · interior (08/09/2024) · Português e Direito",
+    "pdf": "https://arquivos.qconcursos.com/prova/arquivo_prova/126744/vunesp-2024-tj-sp-escrevente-tecnico-judiciario-prova.pdf",
+    "gab_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/126744/vunesp-2024-tj-sp-escrevente-tecnico-judiciario-gabarito.pdf",
+    "gab": "ACBDAECBDEBCACEBDAEDCABEDXCABXEDBABCADCDEABECDBEDECABADCEBABDCAXECBADCEADCBCEAEDABDCDAAEBCEDBCADBXCE",
+    "gab_nota": "Gabarito definitivo da Vunesp, versão 3 (a do caderno 001 do PDF, conferida em 19/10/2026). As anuladas (26, 30, 64 e 98) contam como certas, como na prova.",
+    "mapa": [
+     [
+      "Língua Portuguesa",
+      1,
+      24
+     ],
+     [
+      "Direito Penal",
+      25,
+      30
+     ],
+     [
+      "Direito Processual Penal",
+      31,
+      37
+     ],
+     [
+      "Direito Processual Civil",
+      38,
+      44
+     ],
+     [
+      "Direito Constitucional",
+      45,
+      51
+     ],
+     [
+      "Direito Administrativo",
+      52,
+      59
+     ],
+     [
+      "Legislação Interna do TJSP",
+      60,
+      64
+     ]
+    ]
+   },
+   {
+    "id": "tjsp24i-g",
+    "pref": "tjsp24i",
+    "nome": "Prova Vunesp TJ-SP Escrevente 2024 · interior (08/09/2024) · Conhecimentos Gerais",
+    "pdf": "https://arquivos.qconcursos.com/prova/arquivo_prova/126744/vunesp-2024-tj-sp-escrevente-tecnico-judiciario-prova.pdf",
+    "gab_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/126744/vunesp-2024-tj-sp-escrevente-tecnico-judiciario-gabarito.pdf",
+    "gab": "ACBDAECBDEBCACEBDAEDCABEDXCABXEDBABCADCDEABECDBEDECABADCEBABDCAXECBADCEADCBCEAEDABDCDAAEBCEDBCADBXCE",
+    "gab_nota": "Gabarito definitivo da Vunesp, versão 3 (a do caderno 001 do PDF, conferida em 19/10/2026). As anuladas (26, 30, 64 e 98) contam como certas, como na prova.",
+    "mapa": [
+     [
+      "Atualidades",
+      65,
+      70
+     ],
+     [
+      "Matemática",
+      71,
+      76
+     ],
+     [
+      "Informática",
+      77,
+      90
+     ],
+     [
+      "Raciocínio Lógico",
+      91,
+      100
+     ]
+    ],
+    "fora": [
+     65,
+     66,
+     67,
+     68
+    ],
+    "fora_nota": "As questões 65 a 68 (atualidades de 2024) não contam: o edital de 2026 cobra fatos a partir do 1º semestre de 2026. Digite qualquer letra ou - nelas."
+   },
+   {
+    "id": "tjsp24c-pd",
+    "pref": "tjsp24c",
+    "nome": "Prova Vunesp TJ-SP Escrevente 2024 · Capital (24/11/2024) · Português e Direito",
+    "pdf": "https://arquivos.qconcursos.com/prova/arquivo_prova/129326/vunesp-2024-tj-sp-escrevente-tecnico-judiciario-reaplicacao-prova.pdf",
+    "gab_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/129326/vunesp-2024-tj-sp-escrevente-tecnico-judiciario-reaplicacao-gabarito.pdf",
+    "gab": "BABDEDACCBDEBADCABEBXCEBCADECEBEADECBDACDEABDBACEBDBADCCECABDCAEEBDCACBEDACDBEBXECDACEBDCACBEBCEDBAE",
+    "gab_nota": "Gabarito definitivo da Vunesp, versão 3 (a do caderno 004 do PDF, conferida em 19/10/2026). As anuladas (21 e 80) contam como certas, como na prova.",
+    "mapa": [
+     [
+      "Língua Portuguesa",
+      1,
+      24
+     ],
+     [
+      "Direito Penal",
+      25,
+      30
+     ],
+     [
+      "Direito Processual Penal",
+      31,
+      37
+     ],
+     [
+      "Direito Processual Civil",
+      38,
+      44
+     ],
+     [
+      "Direito Constitucional",
+      45,
+      51
+     ],
+     [
+      "Direito Administrativo",
+      52,
+      59
+     ],
+     [
+      "Legislação Interna do TJSP",
+      60,
+      64
+     ]
+    ]
+   },
+   {
+    "id": "tjsp24c-g",
+    "pref": "tjsp24c",
+    "nome": "Prova Vunesp TJ-SP Escrevente 2024 · Capital (24/11/2024) · Conhecimentos Gerais",
+    "pdf": "https://arquivos.qconcursos.com/prova/arquivo_prova/129326/vunesp-2024-tj-sp-escrevente-tecnico-judiciario-reaplicacao-prova.pdf",
+    "gab_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/129326/vunesp-2024-tj-sp-escrevente-tecnico-judiciario-reaplicacao-gabarito.pdf",
+    "gab": "BABDEDACCBDEBADCABEBXCEBCADECEBEADECBDACDEABDBACEBDBADCCECABDCAEEBDCACBEDACDBEBXECDACEBDCACBEBCEDBAE",
+    "gab_nota": "Gabarito definitivo da Vunesp, versão 3 (a do caderno 004 do PDF, conferida em 19/10/2026). As anuladas (21 e 80) contam como certas, como na prova.",
+    "mapa": [
+     [
+      "Atualidades",
+      65,
+      70
+     ],
+     [
+      "Matemática",
+      71,
+      76
+     ],
+     [
+      "Informática",
+      77,
+      90
+     ],
+     [
+      "Raciocínio Lógico",
+      91,
+      100
+     ]
+    ],
+    "fora": [
+     65,
+     66,
+     67,
+     68
+    ],
+    "fora_nota": "As questões 65 a 68 (atualidades de 2024) não contam: o edital de 2026 cobra fatos a partir do 1º semestre de 2026. Digite qualquer letra ou - nelas."
+   }
+  ],
+  "nota": "Prova principal desde 19/10/2026 (decisão do Douglas): é o melhor cargo entre os editais abertos. Em 09/11/2026 ele arquivou a PM SC e o TJ-SP voltou a ser a prova da vez. O plano é só do TJ-SP, e a 1ª passagem do TJ-SP termina em janeiro, com 2ª passagem até março. A GCM Guarulhos foi arquivada em 11/11 (sai do plano; 28 e 29/11 viraram fim de semana normal do TJ-SP). O edital fixa 30 questões de Direito sem dividir por disciplina: os números por disciplina do Bloco II são os da prova Vunesp de Escrevente do TJ-SP de 2025 (mesmo modelo de 70 questões), contados questão por questão em 19/10/2026.",
+  "kit": "https://claude.ai/artifact/6BMjDiVgmtKwepQeg3cRPd",
+  "links": [
+   [
+    "Edital 02/2026 (cópia do DJE de 19/10/2026, págs. 125 a 156)",
+    "https://dhg1h5j42swfq.cloudfront.net/2026/10/19055019/download_caderno_10-125-156-1.pdf"
+   ],
+   [
+    "Prova Vunesp TJ-SP Escrevente 2025 (QConcursos, PDF)",
+    "https://arquivos.qconcursos.com/prova/arquivo_prova/141825/vunesp-2025-tj-sp-escrevente-tecnico-judiciario-prova.pdf"
+   ],
+   [
+    "Planilha QConcursos · 76 Cadernos TJ-SP (80/20)",
+    "https://docs.google.com/spreadsheets/d/1pCAK-Kpub7Hn9fj2PbKwyNQc2hIWxEjD63g6yJxgEbc/edit?usp=drivesdk"
+   ],
+   [
+    "NotebookLM · TJ-SP Simulados (Estratégia)",
+    "https://gemini.google.com/notebook/440a836e-8adb-44ff-891c-eda7fc1918de"
+   ],
+   [
+    "NotebookLM · 🚨 ERROS Língua Portuguesa",
+    "https://gemini.google.com/notebook/276a0488-35b7-47bf-986c-da35e2607615"
+   ],
+   [
+    "NotebookLM · 🚨 ERROS Raciocínio Lógico",
+    "https://gemini.google.com/notebook/ff93c725-1dfd-4f12-9a83-d603aedc2c96"
+   ]
+  ],
+  "edital": {
+   "Língua Portuguesa": 16,
+   "Direito Penal": 4,
+   "Direito Processual Penal": 5,
+   "Direito Processual Civil": 5,
+   "Direito Constitucional": 5,
+   "Direito Administrativo": 6,
+   "Legislação Interna do TJSP": 5,
+   "Atualidades": 4,
+   "Matemática": 4,
+   "Informática": 9,
+   "Raciocínio Lógico": 7
+  },
+  "peso": {},
+  "abs": {},
+  "mapa": {
+   "Tecnologia e Crimes Digitais": [
+    "Informática",
+    "windows|word|excel|planilha|correio eletr|e-?mail|navegador|onedrive|teams|office|microsoft 365|pasta|atalho"
+   ],
+   "Raciocínio Lógico-Matemático": [
+    "Raciocínio Lógico",
+    ""
+   ],
+   "Estatística": [
+    "Matemática",
+    "m[ée]dia|tend[êe]ncia central|tabela|gr[áa]fico"
+   ],
+   "Legislação Estadual e Institucional": [
+    null,
+    ""
+   ],
+   "Realidade do Paraná": [
+    null,
+    ""
+   ],
+   "Direitos Humanos": [
+    null,
+    ""
+   ],
+   "Legislação Especial": [
+    null,
+    ""
+   ]
+  },
+  "disc": {
+   "Língua Portuguesa": [
+    "Interpretação: informações literais e inferências",
+    "Ponto de vista do autor",
+    "Relações entre ideias e recursos de coesão",
+    "Significação contextual de palavras e expressões",
+    "Sinônimos e antônimos",
+    "Sentido próprio e figurado",
+    "Classes de palavras: emprego e sentido (conjunções, preposições, pronomes, advérbios)",
+    "Concordância verbal e nominal",
+    "Regência verbal e nominal",
+    "Colocação pronominal",
+    "Crase",
+    "Pontuação"
+   ],
+   "Direito Penal": [
+    "CP, arts. 293 a 305 — falsificação de papéis públicos e falsidade documental",
+    "CP, arts. 307, 308 e 311-A — falsa identidade e fraudes em certames",
+    "CP, arts. 312 a 317 — peculato, inserção de dados falsos, concussão e corrupção passiva",
+    "CP, arts. 319 a 327 — prevaricação, condescendência, advocacia administrativa e conceito de funcionário público",
+    "CP, arts. 328 a 333, 336 e 337 — crimes de particular contra a administração",
+    "CP, arts. 339 a 347, 357 e 359 — crimes contra a administração da justiça"
+   ],
+   "Direito Processual Penal": [
+    "CPP, arts. 251 a 258 e 274 — juiz, Ministério Público, impedimentos e suspeições",
+    "CPP, arts. 261 a 267 — acusado e defensor",
+    "CPP, arts. 351 a 372 — citações e intimações",
+    "CPP, arts. 394 a 405 — procedimento comum",
+    "CPP, arts. 406 a 497 — procedimento do Júri",
+    "CPP, arts. 531 a 538 e 541 a 548 — procedimento sumário e restauração de autos",
+    "CPP, arts. 574 a 646 — recursos",
+    "CPP, arts. 647 a 667 — habeas corpus",
+    "Lei 9.099/1995, arts. 60 a 83, 88 e 89 — Juizado Especial Criminal"
+   ],
+   "Direito Processual Civil": [
+    "CPC, arts. 144 a 155 — impedimento, suspeição e auxiliares da justiça",
+    "CPC, arts. 188 a 235 — forma, tempo, lugar e prazos dos atos processuais",
+    "CPC, arts. 236 a 275 — comunicação dos atos: cartas, citação e intimações",
+    "CPC, arts. 294 a 311 — tutela provisória",
+    "CPC, arts. 318 a 357 — petição inicial, contestação, revelia e saneamento",
+    "CPC, arts. 358 a 508 — audiência, provas, sentença e coisa julgada",
+    "CPC, arts. 509 a 538 — liquidação e cumprimento de sentença",
+    "CPC, arts. 994 a 1.026 — recursos",
+    "Lei 9.099/1995, arts. 3º a 19 — Juizado Especial Cível",
+    "Lei 12.153/2009 — Juizados Especiais da Fazenda Pública"
+   ],
+   "Direito Constitucional": [
+    "CF, art. 5º — direitos e deveres individuais e coletivos",
+    "CF, art. 5º — garantias processuais e remédios constitucionais",
+    "CF, arts. 6º a 11 — direitos sociais",
+    "CF, arts. 12 e 13 — nacionalidade",
+    "CF, arts. 37 e 38 — administração pública",
+    "CF, arts. 39 a 41 — servidores públicos",
+    "CF, art. 92 — órgãos do Poder Judiciário"
+   ],
+   "Direito Administrativo": [
+    "Lei 10.261/1968 (Estatuto dos Funcionários Públicos Civis de SP), arts. 1º a 86",
+    "Lei 10.261/1968, arts. 171 a 175 e 239 a 323",
+    "Lei 8.429/1992 (Improbidade) — atos de improbidade",
+    "Lei 8.429/1992 (Improbidade) — sanções, processo e prescrição"
+   ],
+   "Legislação Interna do TJSP": [
+    "Resolução TJSP 850/2021 — teletrabalho",
+    "Resolução TJSP 963/2025 — sistema eproc",
+    "LC 1.111/2010 — plano de cargos e carreiras do TJSP",
+    "Regimento Interno do TJSP",
+    "Normas da Corregedoria, Tomo I, Cap. II, Seção I (subseções I e II)",
+    "Normas da Corregedoria, Tomo I, Cap. III, Seções I, II, V, VI e VII",
+    "Normas da Corregedoria, Tomo I, Cap. III, Seções VIII (subseções I a III) a XIX",
+    "Normas da Corregedoria, Tomo I, Cap. XI, Seções I a VII"
+   ],
+   "Atualidades": [
+    "Fatos políticos, econômicos, sociais e culturais a partir do 1º semestre de 2026",
+    "Estatuto da Pessoa com Deficiência (Lei 13.146/2015), arts. 1º a 13",
+    "Estatuto da Pessoa com Deficiência (Lei 13.146/2015), arts. 34 a 38"
+   ],
+   "Matemática": [
+    "Operações com números reais; MMC e MDC",
+    "Razão, proporção e regra de três simples e composta",
+    "Porcentagem e juros simples",
+    "Média aritmética simples e ponderada",
+    "Equações do 1º e do 2º grau; sistemas do 1º grau",
+    "Tabelas e gráficos",
+    "Sistemas de medidas; geometria (perímetro, área, volume, ângulo, Pitágoras)",
+    "Resolução de situações-problema"
+   ],
+   "Informática": [
+    "Windows 10 ou superior: pastas, arquivos, atalhos, área de transferência",
+    "Word: formatação, parágrafos, colunas, marcadores e numeração",
+    "Word: tabelas, quebras, numeração de páginas, legendas, índices, campos e caixas de texto",
+    "Excel: células, fórmulas e funções",
+    "Excel: gráficos, classificação, impressão, dados externos e macros",
+    "Teams: chats, chamadas, grupos, reuniões e gravação",
+    "OneDrive: armazenamento e compartilhamento",
+    "Correio eletrônico e internet (URL, links, busca e impressão)"
+   ],
+   "Raciocínio Lógico": [
+    "Estruturas lógicas: proposições, conectivos, negação e equivalência",
+    "Lógica de argumentação",
+    "Diagramas lógicos",
+    "Sequências numéricas, de letras e figurais",
+    "Relações arbitrárias: associação e ordenação de pessoas, lugares e eventos"
+   ]
+  },
+  "fatos": [
+   [
+    "Prova",
+    "domingo, 14/03/2027, à tarde"
+   ],
+   [
+    "Questões",
+    "70, com 5 alternativas, mais a redação"
+   ],
+   [
+    "Tempo",
+    "5 horas para a objetiva e a redação juntas"
+   ],
+   [
+    "Passa",
+    "50% no Bloco I (Português, 16) e no Bloco II (Direito, 30); nota 5 ou mais no conjunto dos 3 blocos; redação com 24 de 40"
+   ],
+   [
+    "Redação",
+    "só é corrigida para os mais bem colocados de cada circunscrição: 55 na CJ de Taubaté (que inclui Pindamonhangaba)"
+   ]
+  ],
+  "inscricao": {
+   "ate": "2026-12-10",
+   "boleto": "2026-12-11",
+   "lembrar": "2026-12-09",
+   "txt": "Inscrição até as 23h59 de 10/12/2026, em vunesp.com.br. Taxa de R$ 81, paga até 11/12, no horário bancário (Cap. II, item 2.1). O plano marca a inscrição e o pagamento para 09/12."
+  }
+ },
+ {
+  "id": "GCM Campinas",
+  "estudo_desde": "2027-03-15",
+  "orgao": "Prefeitura Municipal de Campinas",
+  "cargo": "Guarda Municipal 3ª Classe",
+  "banca": "VUNESP",
+  "edital_ref": "Edital nº 02/2026 da Prefeitura de Campinas (VUNESP, PCAM2602), conferido no PDF em 11/11/2026",
+  "data": "2027-03-21",
+  "hora": "13h (portões das 11h30 às 12h30), 3 horas de prova",
+  "status": "ativa",
+  "alts": 5,
+  "minutos": 180,
+  "questoes": 50,
+  "inscricao": {
+   "ate": "2027-01-08",
+   "boleto": "2027-01-11",
+   "lembrar": "2026-11-25",
+   "txt": "Inscrição das 10h de 25/11/2026 às 23h59 de 08/01/2027, em vunesp.com.br. Taxa de R$ 67,90, boleto pago até 11/01/2027. Pedido de isenção só de 25/11 a 02/12/2026."
+  },
+  "nota": "Cadastrada em 11/11/2026 a pedido do Douglas, pelo edital 02/2026. Segunda prova: entra no plano em 14/12 (regra de uma prova só até 13/12). Português (12) e Matemática/RL (6) são VUNESP, os mesmos do TJ-SP. O que só a GCM cobra: 30 questões de Conhecimentos Específicos (lei seca) e 2 de Legislação Municipal de Campinas. Foco 80% pela incidência do Qconcursos (VUNESP para Guarda e Guarda de todas as bancas): ECA, Código Penal, Lei 13.022, CTB, Estatuto da Pessoa Idosa, Maria da Penha e DUDH = 81,2%. Cronograma semanal em Projeto 1\\Cronograma_GCMC.md: semana a semana pelo peso, 20 questões dos cadernos GCMC Inc80 antes da teoria, revisão em 48 h. Cadernos do NotebookLM: GCMC · (7 cadernos, opcionais para cartões e testes). Requisitos: ensino médio, CNH B, altura 1,60 m (H) ou 1,55 m (M), 18 a 35 anos no último dia de inscrição.",
+  "kit": "",
+  "links": [
+   [
+    "VUNESP: inscrições e publicações",
+    "https://www.vunesp.com.br"
+   ],
+   [
+    "Prefeitura de Campinas: Biblioteca Jurídica (Lei 1.399 e Decreto 21.019)",
+    "https://bibliotecajuridica.campinas.sp.gov.br"
+   ],
+   [
+    "Planilha QConcursos · Cadernos 80/20",
+    "https://docs.google.com/spreadsheets/d/1pCAK-Kpub7Hn9fj2PbKwyNQc2hIWxEjD63g6yJxgEbc/edit?usp=drivesdk"
+   ]
+  ],
+  "edital": {
+   "Língua Portuguesa": 12,
+   "Matemática e Raciocínio Lógico": 6,
+   "Legislação Municipal": 2,
+   "Conhecimentos Específicos": 30
+  },
+  "peso": {},
+  "abs": {
+   "Conhecimentos Específicos": [
+    "PEN",
+    "PPEN",
+    "DH",
+    "CONST"
+   ]
+  },
+  "disc": {
+   "Língua Portuguesa": [
+    "Interpretação de texto",
+    "Sintaxe",
+    "Morfologia",
+    "Pronomes"
+   ],
+   "Matemática e Raciocínio Lógico": [
+    "Matemática",
+    "Raciocínio Lógico"
+   ],
+   "Legislação Municipal": [
+    "Lei 1.399/1955 (Estatuto do Servidor de Campinas): art. 15 e arts. 184 a 204",
+    "Decreto 21.019/2020 (avaliação de desempenho no estágio probatório)"
+   ],
+   "Conhecimentos Específicos": [
+    "ECA (artigos do edital)",
+    "Código Penal: crimes contra a administração pública, o patrimônio e a vida",
+    "Estatuto Geral das Guardas Municipais (Lei 13.022/2014)",
+    "CTB (Lei 9.503/1997)",
+    "Estatuto da Pessoa Idosa (artigos do edital)",
+    "Lei Maria da Penha (arts. 1 a 24-A)",
+    "Declaração Universal dos Direitos Humanos",
+    "Decreto 11.615/2023 (armas)",
+    "CPP: inquérito (arts. 4 a 23) e flagrante (arts. 301 a 310-A)",
+    "Abuso de Autoridade (Lei 13.869/2019)",
+    "SUSP (Lei 13.675/2018)",
+    "Geografia da Região Metropolitana de Campinas e de Campinas",
+    "Crimes ambientais (Lei 9.605/1998, arts. 29 a 69-A)",
+    "CTN, arts. 77 a 79 (taxas e poder de polícia)",
+    "Lei 13.060/2014 e Decreto 12.341/2024 (instrumentos de menor potencial ofensivo)",
+    "Lei Estadual SP 14.187/2010 (discriminação racial)"
+   ]
+  },
+  "mapa": {
+   "Raciocínio Lógico": [
+    "Matemática e Raciocínio Lógico",
+    ""
+   ],
+   "Matemática": [
+    "Matemática e Raciocínio Lógico",
+    ""
+   ],
+   "Direito Penal": [
+    "Conhecimentos Específicos",
+    ""
+   ],
+   "Direito Processual Penal": [
+    "Conhecimentos Específicos",
+    ""
+   ],
+   "Direitos Humanos": [
+    "Conhecimentos Específicos",
+    ""
+   ]
+  },
+  "fatos": [
+   [
+    "Prova",
+    "domingo, 21/03/2027, 13h: objetiva de 50 questões em 3 horas"
+   ],
+   [
+    "Questões",
+    "50, com 5 alternativas, todas com peso 1: Português 12, Matemática e Raciocínio Lógico 6, Legislação Municipal 2 e Conhecimentos Específicos 30"
+   ],
+   [
+    "Passa",
+    "50% dos pontos (25 acertos) e estar entre os 1.750 mais bem classificados (12.30.1)"
+   ],
+   [
+    "Foco 80%",
+    "ECA, Código Penal, Lei 13.022, CTB, Estatuto da Pessoa Idosa, Maria da Penha e DUDH (81,2% da cobrança)"
+   ],
+   [
+    "Depois",
+    "exame antropométrico, teste físico, avaliação psicológica, exame médico com toxicológico, pesquisa social, avaliação psicológica para porte de arma e curso de formação"
+   ]
+  ]
+ },
+ {
+  "id": "PRF Policial",
+  "estudo_desde": "2027-03-22",
+  "orgao": "Polícia Rodoviária Federal",
+  "cargo": "Policial Rodoviário Federal",
+  "banca": "Cebraspe",
+  "edital_ref": "SEM EDITAL (pré-edital). Base: provas PRF 2019 e 2021 (Cebraspe) e cursos pré-edital do Estratégia",
+  "data": "2027-12-31",
+  "hora": "a definir (data provisória: não há edital)",
+  "status": "ativa",
+  "alts": 2,
+  "minutos": 270,
+  "questoes": 120,
+  "nota": "Cadastrada em 12/11/2026 a pedido do Douglas, só para deixar tudo pronto: estudar DEPOIS do TJ-SP (estudo_desde 22/03/2027). DATA FICTÍCIA 31/12/2027: trocar quando sair o edital. Cebraspe, certo/errado (um errado anula um certo). Pesos = proporção das 378 questões das provas PRF 2019+2021 no Qconcursos, levada a 120 itens. Material: 19 cursos pré-edital do Estratégia em 01_Estudos_Concursos (pastas 'PRF …'); 12 cadernos 'PRF · …' no NotebookLM com só as aulas do foco 80% e relatório 'Estudo Focado por Incidência'; 14 cadernos 'PRF Inc80 …' no Qconcursos. Lacunas: Direção Defensiva (Trânsito) e lógica proposicional (RL) sem aula própria. Língua estrangeira: Inglês no caderno; Espanhol baixado. Progresso em Projeto 1\\PRF_PROGRESSO.md.",
+  "kit": "",
+  "links": [
+   [
+    "Estratégia: goal PRF (pré-edital)",
+    "https://concursos.estrategia.com/todos-os-cursos?view=goal&goalId=3365459e-ad69-4b49-895a-2cef28d90102"
+   ],
+   [
+    "Planilha QConcursos · Cadernos 80/20",
+    "https://docs.google.com/spreadsheets/d/1pCAK-Kpub7Hn9fj2PbKwyNQc2hIWxEjD63g6yJxgEbc/edit?usp=drivesdk"
+   ]
+  ],
+  "edital": {
+   "Legislação de Trânsito": 25,
+   "Língua Portuguesa": 21,
+   "Direito Penal": 12,
+   "Direito Constitucional": 11,
+   "Matemática e Raciocínio Lógico": 10,
+   "Física": 8,
+   "Direito Administrativo": 7,
+   "Direito Processual Penal": 6,
+   "Direitos Humanos": 6,
+   "Informática": 5,
+   "Ética e Cidadania": 4,
+   "Geopolítica": 2,
+   "Legislação Penal Especial": 2,
+   "Língua Estrangeira": 1
+  },
+  "peso": {},
+  "disc": {
+   "Legislação de Trânsito": [
+    "Resoluções do CONTRAN",
+    "Normas gerais de circulação e conduta",
+    "Sinalização de trânsito",
+    "Infrações",
+    "Crimes de trânsito",
+    "Legislação específica de trânsito",
+    "Direção defensiva",
+    "Habilitação",
+    "Sistema Nacional de Trânsito",
+    "Penalidades e medidas administrativas"
+   ],
+   "Língua Portuguesa": [
+    "Interpretação de textos",
+    "Sintaxe",
+    "Pontuação",
+    "Discursiva"
+   ],
+   "Direito Penal": [
+    "Crimes contra a administração pública",
+    "Tipicidade e teoria do crime",
+    "Crimes contra o patrimônio",
+    "Culpabilidade",
+    "Extinção da punibilidade",
+    "Crimes contra a fé pública",
+    "Concurso de pessoas",
+    "Crimes contra a vida"
+   ],
+   "Direito Constitucional": [
+    "Organização político-administrativa",
+    "Teoria da Constituição",
+    "Direitos e garantias individuais e remédios",
+    "Reforma constitucional",
+    "Poder Executivo",
+    "Ordem social"
+   ],
+   "Matemática e Raciocínio Lógico": [
+    "Aritmética e problemas",
+    "Funções",
+    "Geometria plana",
+    "Probabilidade e combinatória",
+    "Estatística",
+    "Lógica proposicional"
+   ],
+   "Física": [
+    "Cinemática",
+    "Dinâmica (leis de Newton)",
+    "Trabalho, potência e energia",
+    "Impulso e quantidade de movimento"
+   ],
+   "Direito Administrativo": [
+    "Agentes públicos e Lei 8.112",
+    "Organização da administração",
+    "Atos administrativos",
+    "Licitações (Lei 14.133)",
+    "Controle",
+    "Poderes",
+    "Carreira PRF (Leis 9.654/1998 e 13.712/2018)"
+   ],
+   "Direito Processual Penal": [
+    "Provas",
+    "Prisão e liberdade provisória",
+    "Inquérito policial",
+    "Ação penal"
+   ],
+   "Direitos Humanos": [
+    "Sistema global e DUDH",
+    "Direito internacional dos DH",
+    "DH na Constituição",
+    "Sistema interamericano",
+    "ECA"
+   ],
+   "Informática": [
+    "Sistema operacional",
+    "Editores de texto e planilhas",
+    "Internet e navegadores",
+    "Segurança da informação",
+    "Correio eletrônico",
+    "Redes"
+   ],
+   "Ética e Cidadania": [
+    "Código de Ética (Decreto 1.171/1994)",
+    "Ética e moral",
+    "Decreto 9.203/2017"
+   ],
+   "Geopolítica": [
+    "Brasil político, transportes, urbanização, indústria, população e meio ambiente"
+   ],
+   "Legislação Penal Especial": [
+    "Drogas, armas, abuso de autoridade, tortura, hediondos, organizações criminosas, crimes ambientais, Lei 9.099"
+   ],
+   "Língua Estrangeira": [
+    "Inglês: interpretação, vocabulário, tempos verbais"
+   ]
+  },
+  "fatos": [
+   [
+    "Situação",
+    "sem edital; data provisória 31/12/2027; entra no plano só a partir de 22/03/2027"
+   ],
+   [
+    "Banca",
+    "Cebraspe, itens certo/errado: cada errado anula um certo"
+   ],
+   [
+    "Foco",
+    "Trânsito, Português, Penal e Constitucional = 57% dos itens"
+   ]
+  ]
+ }
+]

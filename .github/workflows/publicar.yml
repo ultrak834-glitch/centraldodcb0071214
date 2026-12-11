@@ -1,0 +1,32 @@
+# Publica o app sozinho: qualquer mudança em fonte/ (código da Central, fichas, lei, sincronização)
+# monta o index.html, o arquivo único offline e o app (PWA) na raiz, que o GitHub Pages serve.
+name: Publicar o app
+on:
+  push:
+    branches: [main]
+    paths: ['fonte/**', '.github/workflows/publicar.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: publicar, cancel-in-progress: false }
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow
+      - name: Montar a Central e o app
+        run: |
+          set -e
+          cd fonte/dev && python3 build.py && cd ../..
+          python3 fonte/ferramentas/gerar_offline.py fonte /tmp/central.html fonte/ferramentas/fontes_embutidas.css
+          python3 fonte/app/gerar_pwa.py /tmp/central.html .
+          rm -f fonte/index.html fonte/index_corpo.html
+      - name: Publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html sw.js sync.js sync-config.js manifest.webmanifest icones .nojekyll
+          git diff --cached --quiet && echo "nada mudou" || (git commit -m "Publicar o app (automático)" && git push)
