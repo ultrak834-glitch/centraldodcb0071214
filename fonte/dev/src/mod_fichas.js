@@ -32,6 +32,24 @@
       .then(d => { FD = d; fdErr = false; if (typeof entMesclar === "function") entMesclar(d); return d; })   // 09/12/2026: + o que ele trouxe pela Entrada (mod_entrada.js)
       .catch(e => { fdP = null; fdErr = true; throw e; });
   }
+  // 11/12/2026: sem internet, o aviso oferece tentar de novo aqui mesmo (antes mandava para o Raio-X, que também precisa de internet)
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-fd-retry]"); if (!b) return;
+    e.preventDefault(); b.disabled = true; b.textContent = "Tentando…";
+    fdErr = false;
+    const dep = () => {
+      try {
+        if (folha && FD){
+          if (folha.tipo === "flash" && !folha.deck){ folha.deck = montarDeck(folha.cfg); folhaRender(); }
+          else if (folha.tipo === "teste" && !folha.qs) abrirTeste(folha.cfg);
+          else folhaRender();
+        } else if (folha) folhaRender();
+        renderFichas();
+      } catch(_){}
+      if (!FD && typeof toast === "function") toast("Ainda sem conexão com o arquivo das fichas. Tente de novo quando a internet voltar.");
+    };
+    fdLoad().then(dep, dep);
+  });
   const fById = id => FD && FD.fichas.find(f => f.id === id);
   // lei em texto integral (grupo LS, 21/10/2026): lei/<id>.json, baixado uma vez; falha fica marcada até tentar de novo
   function leiExt(f){
@@ -122,8 +140,8 @@
     t.textContent = fichaRot(id);
     const nav = folha.lista ? `<div class="fnav"><button class="btn sm" type="button" data-fnav="-1" ${folha.lista.indexOf(id) <= 0 ? "disabled" : ""}>← anterior</button><span class="hint">${folha.lista.indexOf(id) + 1} de ${folha.lista.length}${folha.lista.length <= 8 ? " · " + folha.lista.map(x => `<button type="button" class="lnk${x === id ? " cur" : ""}" data-fir="${esc(x)}">${esc(x)}</button>`).join(" ") : ""}</span><button class="btn sm" type="button" data-fnav="1" ${folha.lista.indexOf(id) >= folha.lista.length - 1 ? "disabled" : ""}>próxima →</button></div>` : "";
     if (!f){
-      b.innerHTML = nav + (idx ? `<h3 class="ftit">${esc(idx[1])}</h3><p class="ftxt">${esc(idx[2] || "")}</p><p class="notice">Não deu para abrir a ficha completa agora. Este é o resumo curto; a versão inteira está no Raio-X.</p>` : `<p class="notice">Ficha ${esc(id)} não encontrada.</p>`)
-        + `<div class="row"><a class="btn" href="${RAIOX}#ficha-${esc(id)}" target="_blank" rel="noopener">Abrir no Raio-X ↗</a></div>`;
+      b.innerHTML = nav + (idx ? `<h3 class="ftit">${esc(idx[1])}</h3><p class="ftxt">${esc(idx[2] || "")}</p><p class="notice">Não deu para abrir a ficha completa agora (sem internet ou o arquivo não carregou). Este é o resumo curto.</p>` : `<p class="notice">Ficha ${esc(id)} não encontrada.</p>`)
+        + (FD ? "" : `<div class="row"><button type="button" class="btn" data-fd-retry>↻ Tentar de novo</button></div>`);
       return;
     }
     const nc = cardsDe(id).length, nq = qsDe(id).length, lida = est.lidas[id];
@@ -224,7 +242,7 @@
   }
   function flashRender(t, b){
     const f = folha; t.textContent = "Flashcards";
-    if (!FD){ b.innerHTML = `<p class="notice">Não deu para abrir os flashcards agora.</p><div class="row"><a class="btn" href="${RAIOX}#flashcards" target="_blank" rel="noopener">Abrir no Raio-X ↗</a></div>`; return; }
+    if (!FD){ b.innerHTML = `<p class="notice">Não deu para abrir os flashcards agora (sem internet ou o arquivo não carregou).</p><div class="row"><button type="button" class="btn" data-fd-retry>↻ Tentar de novo</button></div>`; return; }
     if (!f.deck) return;
     if (!f.deck.length){
       b.innerHTML = `<div class="empty"><strong>Nada para agora</strong>${f.cfg.modo === "rev" ? "A pilha “Para revisar” está vazia." : "Nenhum cartão vencido ou novo neste recorte."}</div><div class="row" style="justify-content:center"><button class="btn primary" type="button" data-fl="todos">Sessão geral (20 cartões)</button>${f.cfg.plano ? `<button class="btn" type="button" data-fl="feito">Concluir no plano</button>` : ""}</div>`;
@@ -279,7 +297,7 @@
   }
   function testeRender(t, b){
     const f = folha; t.textContent = f.cfg.ficha ? `Teste · ${f.cfg.ficha}` : "Questões-espelho";
-    if (!FD){ b.innerHTML = `<p class="notice">Não deu para abrir as questões agora.</p>`; return; }
+    if (!FD){ b.innerHTML = `<p class="notice">Não deu para abrir as questões agora (sem internet ou o arquivo não carregou).</p><div class="row"><button type="button" class="btn" data-fd-retry>↻ Tentar de novo</button></div>`; return; }
     if (!f.qs) return;
     if (!f.qs.length){ b.innerHTML = `<div class="empty"><strong>Nada neste recorte</strong>Você já respondeu todas as questões daqui.</div>`; return; }
     if (f.pos >= f.qs.length){
@@ -365,7 +383,7 @@
     renderAtual();
     const box = $("f-grid");
     if (!FD){
-      box.innerHTML = fdErr ? `<p class="notice">Não deu para carregar as fichas agora. Recarregue a página ou abra o material no Raio-X.</p>` : `<div class="gen-wait"><span class="dot" aria-hidden="true"></span><div class="hint">Carregando as fichas…</div></div>`;
+      box.innerHTML = fdErr ? `<p class="notice">Não deu para carregar as fichas agora (sem internet ou o arquivo não carregou).</p><div class="row"><button type="button" class="btn" data-fd-retry>↻ Tentar de novo</button></div>` : `<div class="gen-wait"><span class="dot" aria-hidden="true"></span><div class="hint">Carregando as fichas…</div></div>`;
       if (!fdErr) fdLoad().then(renderFichas, renderFichas);
       return;
     }

@@ -38,6 +38,9 @@
   }
   function nucVoltaHoje(){ return nucVolta(today()) > 0; }
   let nucCal = lsGet("nuc-cal") === "1";
+  // 11/12/2026: modo essencial (padrão ligado): a aba Hoje mostra só o plano do dia, a revisão e o registro;
+  // missões, insígnias e o nível de XP ficam escondidos até ele religar no rodapé
+  const nucEss = () => lsGet("nuc-ess") !== "0";
   var nucSimHero = false;   // 09/12/2026: o painel do dia está mostrando o passo do calendário (dia de simulado/prova); app.js esconde o cartão Agora antigo
   const NUC_EXTRA_FX = {
     "Direito Processual Civil|CPC, arts. 144 a 155 — impedimento, suspeição e auxiliares da justiça": ["LEI-CPC", "TJ-5"],
@@ -293,12 +296,31 @@
       if (qc) return {u:qc.u, t:"Caderno " + qc.cod + " · " + qc.n}; } catch(e){}
     return {u:NUC_QC_URL, t:"Meus cadernos do QConcursos"};
   }
+  // 11/12/2026: data do último erro do QConcursos que chegou ao Caderno (erro "qc-…" ou lote importado do QC).
+  // A importação automática parou em 04/12; o aviso no Hoje mostra há quantos dias nada chega, para ele trazer na mão.
+  function nucQcUlt(){
+    let u = "";
+    try {
+      (typeof items !== "undefined" && Array.isArray(items) ? items : []).forEach(it => {
+        if (it && (/^qc-/.test(String(it.id || "")) || it.origem === "qconcursos") && it.criado_em && it.criado_em > u) u = String(it.criado_em).slice(0, 10); });
+      (typeof entLotes !== "undefined" && Array.isArray(entLotes) ? entLotes : []).forEach(L => {
+        if (L && L.fonte === "qc" && L.criado_em && L.criado_em > u) u = String(L.criado_em).slice(0, 10); });
+    } catch(_){ return ""; }
+    return /^\d{4}-\d{2}-\d{2}$/.test(u) ? u : "";
+  }
+  function nucQcAviso(T){
+    const u = nucQcUlt(); if (!u) return "";
+    const n = nucDias(u, T);
+    if (n < 3) return `<p class="hint nuc-qcu">Último erro do QConcursos no Caderno: ${br(u)}${n === 0 ? " (hoje)" : n === 1 ? " (ontem)" : ""}.</p>`;
+    return `<p class="nuc-av nuc-qcu">Nenhum erro novo do QConcursos chega ao Caderno desde ${br(u)} (há ${n} dias). Toque em <b>📥 Trazer</b> e cole o que você errou lá: sem isso, a revisão de amanhã não vê esses erros.</p>`;
+  }
   function nucAvHtml(T){
     const av = nucAvHoje(T), discs = [...new Set(NUC_S.map(x => x.disc))], ult = lsGet("nuc-av-d"), sel = discs.includes(ult) ? ult : discs[0];
     const tot = av.reduce((a, x) => [a[0] + x[1], a[1] + x[2]], [0, 0]);
     const qcAb = nucQcProx(T);
     return `<section class="nuc-qc${av.length ? " tem" : ""}" aria-label="Questões fora da Sessão">
       <div class="nuc-qch"><span class="nuc-kl">🎯 Questões no QConcursos</span><span class="nuc-qcb"><button type="button" class="nuc-qca" data-ent-abrir="qc">📥 Trazer</button><a class="nuc-qca" href="${esc(qcAb.u)}" target="_blank" rel="noopener" title="${esc(qcAb.t)}">Abrir ↗</a></span></div>
+      ${nucQcAviso(T)}
       <p class="nuc-qct">${av.length ? `Hoje: <b>${tot[1]} de ${tot[0]}</b> · ${nucPct(tot[1], tot[0])}` : "Fez questões no QConcursos? Toque na disciplina e lance aqui."}</p>
       <form class="nuc-f nuc-qcf" data-nuc-avf novalidate>
         <div class="nuc-qcd" role="group" aria-label="Disciplina">${discs.map(d => `<button type="button" class="chip${d === sel ? " on" : ""}" data-nuc-avd="${esc(d)}" aria-pressed="${d === sel}" title="${esc(d)}">${esc(nucCurto(d))}</button>`).join("")}</div>
@@ -308,7 +330,7 @@
       </form>
       ${av.length ? `<ul class="nuc-qcl">${av.map((x, i) => { const p = x[1] ? Math.round(x[2] / x[1] * 100) : 0;
         return `<li><b>${esc(nucCurto(x[0]))}</b><span>${x[2]} de ${x[1]}</span><span class="nq-p ${p >= 80 ? "ok" : p >= 60 ? "mei" : "no"}">${p}%</span><button type="button" class="lnk" data-nuc-avx="${i}" aria-label="Apagar este lançamento" title="Apagar">✕</button></li>`; }).join("")}</ul>`
-        : `<p class="hint">Conta como dia estudado e entra no placar da semana. Os erros vão para o Caderno pela rotina do QConcursos.</p>`}
+        : `<p class="hint">Conta como dia estudado e entra no placar da semana. Os erros entram no Caderno quando você os traz pelo botão 📥 Trazer.</p>`}
     </section>`;
   }
   function nucAvTot(){ if (Array.isArray(nuc.avTot)) return nuc.avTot; let n = 0, ok = 0; for (const d in (nuc.ses || {})) ((nuc.ses[d] || {}).av || []).forEach(x => { n += +x[1] || 0; ok += +x[2] || 0; }); return [n, ok]; }
@@ -404,7 +426,7 @@
     const v = nucInsVistas(), ok = L.filter(x => x.ok).map(x => x.k), novas = v ? ok.filter(k => !v.includes(k)) : [];
     if (v && !novas.length) return;
     lsSet("ins-v", JSON.stringify([...new Set((v || []).concat(ok))]));
-    if (v && novas.length <= 2 && typeof toast === "function"){ const x = L.find(y => y.k === novas[novas.length - 1]); toast(`🎖 Nova insígnia: ${x.t}`); }
+    if (v && novas.length <= 2 && typeof toast === "function" && !nucEss()){ const x = L.find(y => y.k === novas[novas.length - 1]); toast(`🎖 Nova insígnia: ${x.t}`); }
   }
   document.addEventListener("click", e => {
     if (!e.target.closest) return; if (e.target.closest("#hud-lv")) return nucInsAbrir();
@@ -507,12 +529,12 @@
     let n14 = 0; for (let i = 13; i >= 0; i--) if (on(addDays(T, -i))) n14++;
     const dias = []; for (let i = 6; i >= 0; i--){ const d = addDays(T, -i), x = ses[d] || {}; let q = 0, a = 0, qc = 0;
       Object.values(x.done || {}).forEach(v => { q += +v[0] || 0; a += +v[1] || 0; }); (x.av || []).forEach(v => { qc += +v[1] || 0; a += +v[2] || 0; });
-      dias.push({d, on:on(d), q:q + qc, a, qc, hj:i === 0}); }
-    const max = Math.max(10, ...dias.map(x => x.q)), tq = dias.reduce((t, x) => t + x.q, 0), ta = dias.reduce((t, x) => t + x.a, 0), tqc = dias.reduce((t, x) => t + x.qc, 0), non = dias.filter(x => x.on).length;
+      dias.push({d, on:on(d), q:q + qc, a, qc, rv:+((m.get(d) || {}).rev) || 0, hj:i === 0}); }
+    const max = Math.max(10, ...dias.map(x => x.q)), tq = dias.reduce((t, x) => t + x.q, 0), ta = dias.reduce((t, x) => t + x.a, 0), tqc = dias.reduce((t, x) => t + x.qc, 0), trv = dias.reduce((t, x) => t + x.rv, 0), rvTxt = n => `${n} ${n === 1 ? "revisão" : "revisões"} no Caderno`, non = dias.filter(x => x.on).length;
     return `<div class="nuc-sem nuc-c" aria-label="Últimos 7 dias">
       <div class="ns-h"><span class="nuc-kl">Sua semana</span><span class="ns-c"><b>${non} de 7</b> dias com estudo</span></div>
-      <ol class="ns-g">${dias.map(x => `<li class="${x.on ? "on" : ""}${x.hj ? " hj" : ""}" title="${br(x.d)}: ${x.q} ${x.q === 1 ? "questão" : "questões"}"><span class="ns-n">${x.q || (x.on ? "✓" : "")}</span><span class="ns-b"><i style="height:${x.q ? Math.max(8, Math.round(x.q / max * 100)) : x.on ? 6 : 0}%"></i></span><span class="ns-d">${x.hj ? "HOJE" : wdOf(x.d)}<small>${+x.d.slice(8)}</small></span></li>`).join("")}</ol>
-      <p class="ns-t"><span>${tq ? `<b>${tq} questões</b> · ${nucPct(ta, tq)} de acerto${tqc ? ` · ${tqc} do QConcursos` : ""}` : "Nenhuma questão lançada nos últimos 7 dias."}</span><small>Sequência: <b>${nucSeqAtual(m, T)}</b> · constância: ${n14} de 14 dias</small></p>
+      <ol class="ns-g">${dias.map(x => `<li class="${x.on ? "on" : ""}${x.hj ? " hj" : ""}" title="${br(x.d)}: ${x.q} ${x.q === 1 ? "questão" : "questões"}${x.rv ? ", " + rvTxt(x.rv) : ""}"><span class="ns-n">${x.q || (x.on ? "✓" : "")}</span><span class="ns-b"><i style="height:${x.q ? Math.max(8, Math.round(x.q / max * 100)) : x.on ? 6 : 0}%"></i></span><span class="ns-d">${x.hj ? "HOJE" : wdOf(x.d)}<small>${+x.d.slice(8)}</small></span></li>`).join("")}</ol>
+      <p class="ns-t"><span>${tq ? `<b>${tq} questões</b> · ${nucPct(ta, tq)} de acerto${tqc ? ` · ${tqc} do QConcursos` : ""}${trv ? ` · ${rvTxt(trv)}` : ""}` : trv ? `Nenhuma questão lançada; <b>${rvTxt(trv)}</b> nos últimos 7 dias.` : "Nenhuma questão lançada nos últimos 7 dias."}</span><small>Sequência: <b>${nucSeqAtual(m, T)}</b> · constância: ${n14} de 14 dias</small></p>
       ${nucHorasHtml(T)}
       ${nucCalorHtml(m, T)}
     </div>`;
@@ -744,6 +766,7 @@
     const T0 = today(), volta = nucVolta(T0);
     if (volta && !nucMinDia() && nucMin !== 30){ nucMin = 30; nucVoltaForcou = true; nucCache = null; }
     else if (!volta && nucVoltaForcou && !nucMinDia()){ nucMin = nucMinPadrao(T0); nucVoltaForcou = false; nucCache = null; }   // os dados chegaram depois e não era dia de volta
+    try { document.body.classList.toggle("essencial", nucEss()); } catch(_){}
     const T = T0, P = nucPlano(T), s = nucSessao(T), pa = provaDe(alvo()), rf = rfFase(T);
     const dy = PLANX.find(d => d.d === T), especial = !!dy && (!!dy.cls || /simulado/i.test(dy.tag || ""));
     el.hidden = false;
@@ -822,7 +845,7 @@
         ${RF_DET()}
       </details>
       ${(() => { const {u, n, lembra} = nucBkInfo(T); return lembra ? `<p class="hint nuc-bk">${u ? `Último backup há ${n} dias.` : "Você ainda não baixou um backup neste aparelho."} <button type="button" class="lnk" data-nuc-bk>Baixar agora</button> (1 arquivo, guarda tudo).</p>` : ""; })()}
-      <div class="row nuc-ft">${(() => { const {u, n, lembra} = nucBkInfo(T); return lembra ? "" : `<button type="button" class="lnk" data-nuc-bk title="Baixar ou restaurar o backup da Central">💾 Backup${u ? ` · último ${n === 0 ? "hoje" : n === 1 ? "ontem" : "há " + n + " dias"}` : ""}</button>`; })()}<button type="button" class="lnk" data-nuc-cal>${cal ? (especial && !sh ? "" : "Esconder o calendário") : "Ver o calendário (simulados, redação, avisos)"}</button><span class="hint">${db ? (nucLoaded ? "Salvo na sua conta." : "Carregando…") : "Sem conexão: o que você registrar agora não fica salvo."}</span></div>
+      <div class="row nuc-ft">${(() => { const {u, n, lembra} = nucBkInfo(T); return lembra ? "" : `<button type="button" class="lnk" data-nuc-bk title="Baixar ou restaurar o backup da Central">💾 Backup${u ? ` · último ${n === 0 ? "hoje" : n === 1 ? "ontem" : "há " + n + " dias"}` : ""}</button>`; })()}<button type="button" class="lnk" data-nuc-ess title="${nucEss() ? "Mostrar missões, insígnias e nível de XP" : "Esconder missões, insígnias e nível de XP"}">${nucEss() ? "Mostrar missões e XP" : "Modo essencial"}</button><button type="button" class="lnk" data-nuc-cal>${cal ? (especial && !sh ? "" : "Esconder o calendário") : "Ver o calendário (simulados, redação, avisos)"}</button><span class="hint">${db ? (nucLoaded ? "Salvo na sua conta." : "Carregando…") : "Sem conexão: o que você registrar agora não fica salvo."}</span></div>
     </aside></div>`;
     setH(el, h);
     nucIrAtualiza(!nucSimHero ? ag : sh.rot === "Feito" ? "" : "__sd:" + (/^Correção/.test(sh.tit) ? "1" : "0"));   // 09/12/2026: em dia de simulado, o botão flutuante leva ao simulado
@@ -910,6 +933,7 @@
         if (typeof abrirFlash === "function") abrirFlash({disc: b.dataset.nucFlashDisc});
         return;
       }
+      if (b.hasAttribute("data-nuc-ess")){ lsSet("nuc-ess", nucEss() ? "0" : "1"); renderHoje(); return; }
       if (b.hasAttribute("data-nuc-cal")){ nucCal = !nucCal; lsSet("nuc-cal", nucCal ? "1" : "0"); renderHoje(); return; }
       if (b.dataset.nucTr){ const x = NUC_POR_K.get(b.dataset.nucTr); if (x) trainTopic({concurso:x.c || alvo(), disciplina:x.disc, assunto:x.a}); return; }
       // 09/12/2026 (Ficha 2.0): a ficha abre por cima da aba Hoje (antes trocava para Fichas e, ao fechar, ele ficava perdido lá);

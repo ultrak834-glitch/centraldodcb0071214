@@ -196,3 +196,4 @@
     db.collection("teoria").doc("meta").onSnapshot(snap => { if (typeof tiDoBanco === "function") tiDoBanco(snap.exists ? dbCopia(snap.data()) : null); }, () => {});   // 19/11/2026: índice da Teoria dirigida atualizado pela tarefa diária
     db.collection("manutencao").doc("briefing").onSnapshot(snap => { briefing = snap.exists ? dbCopia(snap.data()) : null; renderNoite(); }, () => {});
   })();
+  movIniciar();   // 11/12/2026: camada de movimento v2 (mod_movimento.js)

@@ -2504,3 +2504,73 @@ body{overflow-x:clip}
   body:has(#view-hoje:not([hidden])) .bk-top{display:inline-block}
 }
 body.v109-stealth .bk-top{display:none!important}
+
+/* 11/12/2026: modo essencial (aba Hoje): sem missões, insígnias e nível de XP; religa no rodapé da aba Hoje */
+body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #hud-lv{display:none!important}
+.nuc-qcu{margin:6px 0 4px}
+
+
+/* v263 (11/12/2026, pedido dele: "visual mais dinâmico, nível profissional"): camada de movimento v2 (mod_movimento.js).
+   Pílula dourada que desliza até a aba escolhida; barras da semana sobem e quadrados da constância acendem em sequência
+   ao abrir a tela; números da semana contam até o valor; faíscas ao marcar item do plano; cartões flutuam no hover (PC).
+   Só transform e opacity. Com "reduzir movimento" no sistema, nada disso roda e a aba volta ao destaque de antes. */
+.tab-ind{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .tabs.com-ind .tab{position:relative;z-index:1}
+  .tabs.com-ind .tab[aria-selected="true"]{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+  .tab-ind{display:block;position:absolute;left:0;top:0;z-index:0;pointer-events:none;box-sizing:border-box;opacity:0;
+    border-radius:14px;background:var(--primary);border:2px solid var(--primary-lip,var(--primary));border-bottom-width:4px;
+    box-shadow:0 4px 16px rgba(255,200,0,.28),inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .46s cubic-bezier(.34,1.32,.44,1),width .46s cubic-bezier(.34,1.32,.44,1),height .3s ease,opacity .2s;
+    will-change:transform}
+  html:not([data-theme="light"]) .tab-ind{border-width:1px}
+  .tabs.com-ind .tab{transition:transform .08s,color .22s ease .06s,background .14s,border-color .14s}
+  .tabs.com-ind .tab[aria-selected="true"] .t-ico{animation:icoSalta .5s cubic-bezier(.3,1.6,.5,1)}
+
+  :is(.view.tela-entra,body.mov-ini) .ns-b i{animation:barraSobe .6s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 100%}
+  :is(.view.tela-entra,body.mov-ini) .ns-g li:nth-child(1) .ns-b i{animation-delay:60ms}
+  :is(.view.tela-entra,body.mov-ini) .ns-g li:nth-child(2) .ns-b i{animation-delay:115ms}
+  :is(.view.tela-entra,body.mov-ini) .ns-g li:nth-child(3) .ns-b i{animation-delay:170ms}
+  :is(.view.tela-entra,body.mov-ini) .ns-g li:nth-child(4) .ns-b i{animation-delay:225ms}
+  :is(.view.tela-entra,body.mov-ini) .ns-g li:nth-child(5) .ns-b i{animation-delay:280ms}
+  :is(.view.tela-entra,body.mov-ini) .ns-g li:nth-child(6) .ns-b i{animation-delay:335ms}
+  :is(.view.tela-entra,body.mov-ini) .ns-g li:nth-child(7) .ns-b i{animation-delay:390ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq{animation:cqAcende .34s cubic-bezier(.3,1.4,.5,1) both}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(1){animation-delay:0ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(2){animation-delay:22ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(3){animation-delay:44ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(4){animation-delay:66ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(5){animation-delay:88ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(6){animation-delay:110ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(7){animation-delay:132ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(8){animation-delay:154ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(9){animation-delay:176ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(10){animation-delay:198ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(11){animation-delay:220ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(12){animation-delay:242ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(13){animation-delay:264ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(14){animation-delay:286ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(15){animation-delay:308ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(16){animation-delay:330ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(17){animation-delay:352ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(18){animation-delay:374ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(19){animation-delay:396ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(20){animation-delay:418ms}
+  :is(.view.tela-entra,body.mov-ini) #h-const .cq:nth-child(21){animation-delay:440ms}
+
+  .mov-faisca{position:fixed;width:0;height:0;z-index:60;pointer-events:none}
+  .mov-faisca i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--primary);
+    animation:faisca .72s cubic-bezier(.15,.75,.3,1) both}
+  .mov-faisca i:nth-child(3n){background:var(--green)}
+  .mov-faisca i:nth-child(3n+1){background:var(--amber);width:5px;height:5px}
+  .pitem.done{transition:opacity .3s}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  .fcard,.g-at,.nuc-sem{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,border-color .12s,background .12s}
+  .fcard:hover:not(:active),.g-at:hover:not(:active){transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+}
+@keyframes barraSobe{from{transform:scaleY(0)}to{transform:none}}
+@keyframes cqAcende{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+@keyframes icoSalta{0%{transform:none}35%{transform:translateY(-3px) scale(1.18)}100%{transform:none}}
+@keyframes faisca{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+@media (prefers-reduced-motion:no-preference) and (max-width:640px){.tab-ind{border-radius:12px;border-bottom-width:3px}}
