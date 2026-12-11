@@ -602,16 +602,6 @@
     return {d, n, novos};
   }
   const ponteMarcar = novos => ponteGrava(ponteChave(), Object.assign(ponteLer(ponteChave()), novos));
-  // 11/12/2026: o que acabou de chegar do outro lado não volta para lá na próxima troca (antes, o 1º 📤 do app levava tudo: 607 KB)
-  function ponteVisto(j){
-    try {
-      if (!j || typeof j !== "object" || Array.isArray(j)) return;
-      const vistos = ponteLer(ponteChave()), h = v => ponteHash(JSON.stringify(v) || "");
-      ["erros", "treinos", "espelhos", "meu_banco", "redacoes", "atualidades"].forEach(c => (Array.isArray(j[c]) ? j[c] : []).forEach(x => { if (x && x.id) vistos[c + "~" + x.id] = h(x); }));
-      ["plano", "concursos", "teoria", "simulados", "manutencao"].forEach(c => { const o = j[c] && typeof j[c] === "object" ? j[c] : {}; for (const k in o) vistos[c + "~" + k] = h(o[k]); });
-      ponteGrava(ponteChave(), vistos);
-    } catch(_){}
-  }
   // v269 (11/12/2026): o que acabou de chegar do outro lado já está lá. Sem esta marca, a faixa do app contava como
   // "ainda não foi para lá" cada item recebido, e o botão mandava de volta o que veio. Item que a troca juntou com o
   // daqui fica diferente do recebido, e por isso continua pendente (o outro lado ainda não tem a junção).
@@ -704,7 +694,7 @@
     const z = location.hash.slice(7);
     try { history.replaceState(null, "", location.pathname + location.search); } catch(_){}
     ponteFaixa("🔄 Recebendo o progresso da Central do claude.ai…");
-    ponteUnzip(z).then(j => restaurarBackup(j, {troca:true}).then(r => { ponteVisto(j); return r; })).then(r => ponteFaixa("🔄 Da Central do claude.ai: " + r + " (toque para fechar)"),
+    ponteUnzip(z).then(j => restaurarBackup(j, {troca:true})).then(r => ponteFaixa("🔄 Da Central do claude.ai: " + r + " (toque para fechar)"),
       () => ponteFaixa("Não consegui ler o que veio da Central. Lá, use Baixar o backup; aqui, 💾 Backup → 📂 Restaurar de um arquivo."));
   })(0, 0);
 
@@ -898,7 +888,7 @@
         const tx = $("bk-txt").value.trim();
         if (tx.indexOf(PONTE_PFX) >= 0 || /#ponte=/.test(tx)){ try { j = await ponteUnzip(tx); } catch(_){ toast("Esse código da troca veio incompleto. Copie de novo no app."); return; } }   // v255: código do app
         else { try { j = JSON.parse(tx); } catch(_){ toast("Isso não é um backup válido (JSON)."); return; } }
-        b.disabled = true; bkResultado("Restaurando…"); const r = await restaurarBackup(j, {troca:true}); ponteVisto(j); b.disabled = false; bkResultado(r); if (j && j.ponte) $("bk-txt").value = "";
+        b.disabled = true; bkResultado("Restaurando…"); const r = await restaurarBackup(j, {troca:true}); b.disabled = false; bkResultado(r); if (j && j.ponte) $("bk-txt").value = "";
         return;
       }
     });
@@ -907,7 +897,7 @@
       const inp = e.target; if (!inp || inp.id !== "bk-arq" || !inp.files || !inp.files[0]) return;
       let j = null;
       try { j = JSON.parse(await inp.files[0].text()); } catch(_){ inp.value = ""; toast("Esse arquivo não é um backup da Central (JSON)."); bkResultado("Esse arquivo não é um backup da Central (JSON)."); return; }
-      bkResultado("Restaurando…"); const r = await restaurarBackup(j, {troca:true}); ponteVisto(j); inp.value = ""; bkResultado(r);
+      bkResultado("Restaurando…"); const r = await restaurarBackup(j, {troca:true}); inp.value = ""; bkResultado(r);
     });
 
     // Hook into Fichas and Provas tab switches
