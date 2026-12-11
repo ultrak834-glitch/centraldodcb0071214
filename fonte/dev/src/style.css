@@ -2574,3 +2574,10 @@ body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #
 @keyframes icoSalta{0%{transform:none}35%{transform:translateY(-3px) scale(1.18)}100%{transform:none}}
 @keyframes faisca{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
 @media (prefers-reduced-motion:no-preference) and (max-width:640px){.tab-ind{border-radius:12px;border-bottom-width:3px}}
+
+/* 11/12/2026: faixa "A Central principal é a do claude.ai" no app e no arquivo offline (mod_zdefinitivo.js, pontePrincipal) */
+.pp{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.pp.pend{border-color:var(--primary);background:var(--primary-soft,var(--surface))}
+.pp-t{margin:0 0 6px}
+.pp-a{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.pp-h{margin:6px 0 0}

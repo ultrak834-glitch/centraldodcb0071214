@@ -383,8 +383,8 @@
     const o = backupObj(); bkTeoriaBuscar();
     const nf = Object.keys((o.estado.fichas || {}).cx || {}).length;
     const ponte = ponteLocal()
-      ? `<div class="row" style="margin:0 0 6px"><button type="button" class="btn primary" id="bk-ponte-cl">📤 Enviar para a Central do claude.ai</button></div><p class="hint" style="margin:0 0 10px">Copia um código só com o que mudou aqui desde a última troca. Na Central do claude.ai, cole em 💾 Backup → "Ou cole aqui" → Restaurar. O caminho contrário é lá: 🔄 Enviar para o app.</p><p class="hint" id="ponte-aviso" hidden></p>`
-      : `<div class="row" style="margin:0 0 6px"><button type="button" class="btn primary" id="bk-ponte">🔄 Enviar para o app</button></div><p class="hint" style="margin:0 0 10px">Abre o app (celular e PC, com a nuvem) levando só o que mudou aqui desde a última troca; ele junta sozinho. Para trazer o que você fez no app: lá, 💾 Backup → 📤 Enviar para a Central, e cole o código no campo abaixo.</p><p class="hint" id="ponte-aviso" hidden></p>`;
+      ? `<div class="row" style="margin:0 0 6px"><button type="button" class="btn primary" id="bk-ponte-cl">📤 Enviar para a Central do claude.ai</button></div><p class="hint" style="margin:0 0 10px">A Central principal é a do claude.ai: leve para lá o que fizer aqui. Copia um código só com o que mudou aqui desde a última troca. Na Central do claude.ai, cole em 💾 Backup → "Ou cole aqui" → Restaurar. O caminho contrário é lá: 🔄 Enviar para o app.</p><p class="hint" id="ponte-aviso" hidden></p>`
+      : `<div class="row" style="margin:0 0 6px"><button type="button" class="btn primary" id="bk-ponte">🔄 Enviar para o app</button></div><p class="hint" style="margin:0 0 10px">Esta é a Central principal (sua escolha em 11/12/2026). Abre o app (celular e PC, com a nuvem) levando só o que mudou aqui desde a última troca; ele junta sozinho. Para trazer o que você fez no app: lá, 💾 Backup → 📤 Enviar para a Central, e cole o código no campo abaixo.</p><p class="hint" id="ponte-aviso" hidden></p>`;
     b.innerHTML = ponte + `
       <p class="hint" style="margin-top:0">Um arquivo com tudo o que está no banco da Central: ${o.erros.length} erros (com o histórico de revisões), ${o.treinos.length} treinos, ${o.espelhos.length} questões-espelho, ${Object.keys(o.plano).length} dias do plano, a Sessão e o histórico dela, ${nf ? nf + " flashcards com caixa" : "os flashcards"}, o cadastro de provas, as redações, os simulados, ${o.meu_banco.length} ${o.meu_banco.length === 1 ? "material trazido" : "materiais trazidos"} pela Entrada, a Teoria do banco e os ajustes deste aparelho.</p>
       <div class="row">
@@ -527,6 +527,41 @@
     ponteMarcar(novos);
     ponteAviso(`📋 Código copiado (${ponteItens(n)}). Na Central do claude.ai: 💾 Backup → cole no campo "Ou cole aqui" → Restaurar.`);
   }
+  // 11/12/2026 (escolha dele: "Central do claude.ai" é a principal). No app e no arquivo offline, uma faixa no alto da aba Hoje
+  // diz isso e conta o que foi estudado aqui e ainda não foi levado; o botão copia o código da troca na hora. Não apaga nada de nenhum lado.
+  const PONTE_CLAUDE = "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG";
+  let ppUlt = 0;
+  function pontePrincipal(forca){
+    if (!ponteLocal()) return;
+    const v = $("view-hoje"); if (!v) return;
+    let el = $("ponte-principal");
+    if (!el){
+      el = document.createElement("section"); el.id = "ponte-principal"; el.className = "pp"; el.setAttribute("aria-label", "Central principal");
+      v.insertBefore(el, v.firstChild);
+      el.addEventListener("click", async e => {
+        const b = e.target.closest("[data-pp-env]"); if (!b) return;
+        b.disabled = true; try { await ponteEnviarClaude(); } finally { b.disabled = false; pontePrincipal(true); }
+      });
+    }
+    if (!forca && Date.now() - ppUlt < 30000) return;
+    if (!(db && nucLoaded && estLoaded)){ setTimeout(() => pontePrincipal(true), 1500); return; }
+    ppUlt = Date.now();
+    let n = 0; try { n = ponteDelta(false).n; } catch(_){ n = -1; }
+    const nunca = !Object.keys(ponteLer(ponteChave())).length;   // nunca enviou daqui: a conta inclui o que veio de lá (a restauração não duplica)
+    el.classList.toggle("pend", n > 0);
+    el.innerHTML = `<p class="pp-t"><b>A Central principal é a do claude.ai.</b> ${n > 0 && nunca
+        ? "Este aparelho ainda não mandou nada para lá. Envie uma vez: o que já existe lá não é duplicado."
+        : n > 0 ? `${ponteItens(n)} daqui ainda não ${n === 1 ? "foi" : "foram"} para lá.`
+        : n === 0 ? "Tudo o que você fez aqui já foi para lá." : "Use 💾 Backup para levar o que fizer aqui."}</p>
+      <div class="pp-a">${n > 0 ? `<button type="button" class="btn primary" data-pp-env>📤 Copiar para a Central</button>` : ""}<a class="lnk" href="${PONTE_CLAUDE}" target="_blank" rel="noopener">Abrir a Central do claude.ai ↗</a></div>
+      ${n > 0 ? `<p class="hint pp-h">Depois de copiar: na Central do claude.ai, 💾 Backup → cole em "Ou cole aqui" → Restaurar.</p>` : ""}`;
+  }
+  setTimeout(() => {   // a checagem fica dentro: o ambiente local é montado no boot, depois deste módulo
+    if (!ponteLocal()) return;
+    pontePrincipal(true);
+    const th = $("tab-hoje"); if (th) th.addEventListener("click", () => pontePrincipal(false));
+  }, 2500);
+
   function ponteFaixa(t){
     let el = document.getElementById("ponte-faixa");
     if (!el){ el = document.createElement("div"); el.id = "ponte-faixa"; el.setAttribute("role", "status"); el.title = "Toque para fechar"; el.addEventListener("click", () => el.remove()); el.style.cssText = "position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);z-index:9999;background:#111216;color:#f4f1ea;border:1px solid #ffc21a;border-radius:12px;padding:12px 14px;font:600 14px/1.4 sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);cursor:pointer"; document.body.appendChild(el); }
