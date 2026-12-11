@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 c39b5708d20a240d). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 0fca456585559d99). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
 (function(){
   var nativo = window.fetch ? window.fetch.bind(window) : null, mapa = null;
   var base = new URL(".", location.href).href;
@@ -12843,7 +12843,7 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
   // v254 (10/12/2026): backup com TUDO. Além do que já ia, leva a Teoria dirigida que a tarefa diária grava no banco (teoria/meta e as
   // partes p0, p1…; lida quando a folha abre, para o Baixar e o Copiar não esperarem a rede) e os ajustes deste aparelho (localStorage),
   // menos as cópias de segurança do próprio aparelho e o que só vale aqui.
-  const BK_LOCAL_FORA = /^(cad_v108_db_|nuc-espelho$|est-espelho$|foco-pend$|ia-fora$|cad-bk-ult$)/;
+  const BK_LOCAL_FORA = /^(cad_v108_db_|nuc-espelho$|est-espelho$|foco-pend$|ia-fora$|cad-bk-ult$|ponte-env-|__sync_)/;   // v255: + controle da troca e da nuvem, que são de cada aparelho
   function bkLocal(){
     const o = {};
     try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (!k || BK_LOCAL_FORA.test(k)) continue; const v = localStorage.getItem(k); if (v != null && v.length <= 200000) o[k] = v; } } catch(_){}
@@ -12861,8 +12861,8 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
     const o = backupObj(); bkTeoriaBuscar();
     const nf = Object.keys((o.estado.fichas || {}).cx || {}).length;
     const ponte = ponteLocal()
-      ? `<p class="hint" style="margin-top:0">🔄 Para juntar com a Central do claude.ai, toque lá em 💾 Backup → 🔄 Trocar com o app.</p>`
-      : `<div class="row" style="margin:0 0 6px"><button type="button" class="btn primary" id="bk-ponte">🔄 Trocar com o app</button></div><p class="hint" style="margin:0 0 10px">Abre o app (celular e PC, com a nuvem) e junta o progresso dos dois lados num toque: o que falta ou está mais avançado em cada um passa para o outro.</p><p class="hint" id="ponte-aviso" hidden></p>`;
+      ? `<div class="row" style="margin:0 0 6px"><button type="button" class="btn primary" id="bk-ponte-cl">📤 Enviar para a Central do claude.ai</button></div><p class="hint" style="margin:0 0 10px">Copia um código só com o que mudou aqui desde a última troca. Na Central do claude.ai, cole em 💾 Backup → "Ou cole aqui" → Restaurar. O caminho contrário é lá: 🔄 Enviar para o app.</p><p class="hint" id="ponte-aviso" hidden></p>`
+      : `<div class="row" style="margin:0 0 6px"><button type="button" class="btn primary" id="bk-ponte">🔄 Enviar para o app</button></div><p class="hint" style="margin:0 0 10px">Abre o app (celular e PC, com a nuvem) levando só o que mudou aqui desde a última troca; ele junta sozinho. Para trazer o que você fez no app: lá, 💾 Backup → 📤 Enviar para a Central, e cole o código no campo abaixo.</p><p class="hint" id="ponte-aviso" hidden></p>`;
     b.innerHTML = ponte + `
       <p class="hint" style="margin-top:0">Um arquivo com tudo o que está no banco da Central: ${o.erros.length} erros (com o histórico de revisões), ${o.treinos.length} treinos, ${o.espelhos.length} questões-espelho, ${Object.keys(o.plano).length} dias do plano, a Sessão e o histórico dela, ${nf ? nf + " flashcards com caixa" : "os flashcards"}, o cadastro de provas, as redações, os simulados, ${o.meu_banco.length} ${o.meu_banco.length === 1 ? "material trazido" : "materiais trazidos"} pela Entrada, a Teoria do banco e os ajustes deste aparelho.</p>
       <div class="row">
@@ -12951,55 +12951,75 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
   }
 
 
-  // v255 (11/12/2026): PONTE com o app (pedido dele: "as duas, com botão de troca"). A Central do claude.ai não alcança o Firebase,
-  // então o botão 🔄 abre o app (GitHub Pages) numa janela e as duas trocam o backup completo por postMessage: o app recebe o que
-  // falta ou está mais avançado, devolve o dele e a Central faz o mesmo. Do lado do app, o que entra vai para a nuvem pela sincronização.
-  const PONTE_APP = "https://ultrak834-glitch.github.io/centraldodcb0071214/";
-  const PONTE_ORIGEM_APP = new URL(PONTE_APP).origin, PONTE_CLAUDE = /^https:\/\/([a-z0-9-]+\.)*(claude\.ai|claudeusercontent\.com|anthropic\.com)$/;
-  let ponteJan = null, ponteOk = false, ponteRodou = false;
+  // v255 (11/12/2026): PONTE com o app (pedido dele: "as duas, com botão de troca"). A Central do claude.ai não alcança o Firebase e o
+  // claude.ai abre link externo só pelo diálogo "Abrir link", sem ligação com a página (testado: a janela nova não tem opener). Então:
+  // Central → app: o que mudou desde a última troca vai compactado no próprio link (#ponte=…), e o app junta sozinho e manda à nuvem;
+  // app → Central: o app copia um código (CENTRAL-PONTE:…) que se cola aqui em 💾 Backup. Grande demais (a 1ª vez): pelo arquivo.
+  const PONTE_APP = "https://ultrak834-glitch.github.io/centraldodcb0071214/", PONTE_PFX = "CENTRAL-PONTE:", PONTE_MAX = 400000;
   const ponteLocal = () => !!window.__centralLocal;
+  const ponteLer = k => { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch(_){ return {}; } };
+  const ponteGrava = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(_){} };
+  const ponteChave = () => ponteLocal() ? "ponte-env-claude" : "ponte-env-app";
   const ponteAviso = m => { bkResultado(m); toast(m); const el = $("ponte-aviso"); if (el){ el.hidden = false; el.textContent = m; } };
-  function ponteAbrir(){
-    ponteOk = false; bkTeoriaBuscar();
-    try { ponteJan = window.open(PONTE_APP + "#ponte", "central-app"); } catch(_){ ponteJan = null; }
-    if (!ponteJan){ ponteAviso("O navegador não abriu o app. Use Baixar o backup aqui e, no app, 📂 Restaurar de um arquivo."); return; }
-    bkResultado("Abrindo o app para trocar o progresso…");
-    setTimeout(() => { if (!ponteOk) ponteAviso("O app não respondeu (o claude.ai pode ter aberto o link sem ligação com esta página). Faça pela troca manual: Baixar o backup aqui → no app, 📂 Restaurar de um arquivo; e o contrário, se quiser trazer o que fez no app."); }, 25000);
+  function ponteHash(s){ let h = 2166136261; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + s.length.toString(36); }
+  function ponteDelta(tudo){
+    const o = backupCompleto(), vistos = tudo ? {} : ponteLer(ponteChave()), novos = {}, d = {gerado_em:o.gerado_em, versao:o.versao, ponte:1, estado:{}};
+    let n = 0;
+    const ve = (k, v) => { const h = ponteHash(JSON.stringify(v) || ""); novos[k] = h; if (vistos[k] !== h){ n++; return true; } return false; };
+    ["erros", "treinos", "espelhos", "meu_banco", "redacoes", "atualidades"].forEach(c => { d[c] = (Array.isArray(o[c]) ? o[c] : []).filter(x => x && x.id && ve(c + "~" + x.id, x)); });
+    ["plano", "concursos", "teoria", "simulados", "manutencao"].forEach(c => { const src = o[c] || {}, out = {}; for (const k in src) if (ve(c + "~" + k, src[k])) out[k] = src[k]; d[c] = out; });
+    if (ve("estado~nucleo", o.estado.nucleo)) d.estado.nucleo = o.estado.nucleo;
+    if (ve("estado~fichas", o.estado.fichas)) d.estado.fichas = o.estado.fichas;
+    return {d, n, novos};
   }
-  window.addEventListener("message", async ev => {
-    const m = ev.data; if (!m || m.ponte !== 1 || !ev.source) return;
-    if (!ponteLocal()){   // lado claude.ai
-      if (ev.origin !== PONTE_ORIGEM_APP) return;
-      if (m.tipo === "ola"){ if (ponteOk) return; ponteOk = true; bkResultado("App conectado. Enviando o progresso daqui…"); ev.source.postMessage({ponte:1, tipo:"dados", dados:backupCompleto()}, ev.origin); }
-      else if (m.tipo === "volta" && m.dados){
-        bkResultado("Recebendo o progresso do app…");
-        const r = await restaurarBackup(m.dados, {troca:true});
-        ev.source.postMessage({ponte:1, tipo:"fim", msg:r}, ev.origin);
-        ponteAviso("🔄 Troca feita. Aqui: " + r + (m.msg ? " No app: " + m.msg : ""));
-      }
-    } else {   // lado app
-      if (!PONTE_CLAUDE.test(ev.origin)) return;
-      if (m.tipo === "dados" && m.dados && !ponteRodou){
-        ponteRodou = true; ponteFaixa("Recebendo o progresso da Central do claude.ai…");
-        const r = await restaurarBackup(m.dados, {troca:true});
-        ponteFaixa("Aqui: " + r + " Enviando o progresso do app para lá…");
-        ev.source.postMessage({ponte:1, tipo:"volta", msg:r, dados:backupCompleto()}, ev.origin);
-      } else if (m.tipo === "fim"){ ponteFaixa("🔄 Troca feita. Na Central do claude.ai: " + (m.msg || "ok") + " Pode fechar esta janela."); }
-    }
-  });
+  const ponteMarcar = novos => ponteGrava(ponteChave(), Object.assign(ponteLer(ponteChave()), novos));
+  async function ponteZip(obj){
+    const st = new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("gzip"));
+    const buf = new Uint8Array(await new Response(st).arrayBuffer()); let bin = "";
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  async function ponteUnzip(t){
+    t = String(t).trim().replace(/^.*?(CENTRAL-PONTE:|#ponte=)/, "").replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(t), buf = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    return JSON.parse(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+  }
+  const ponteItens = n => `${n} ${n === 1 ? "item novo ou alterado" : "itens novos ou alterados"}`;
+  async function ponteEnviarApp(){   // claude.ai → app
+    if (typeof CompressionStream === "undefined"){ ponteAviso("Este navegador não compacta a troca: use Baixar o backup e, no app, 📂 Restaurar de um arquivo."); return; }
+    const {d, n, novos} = ponteDelta(false);
+    if (!n){ ponteAviso("Nada novo para mandar: o app já recebeu tudo o que está aqui. Abrindo o app…"); window.open(PONTE_APP, "_blank"); return; }
+    const z = await ponteZip(d);
+    if (z.length > PONTE_MAX){ ponteAviso(`São ${ponteItens(n)}, grande demais para ir pelo link (acontece na 1ª troca). Toque em "Baixar o backup (.json)" e, no app, 💾 Backup → 📂 Restaurar de um arquivo. Depois disso, o botão 🔄 leva só o que mudar.`); return; }
+    window.open(PONTE_APP + "#ponte=" + z, "_blank");
+    ponteMarcar(novos);
+    ponteAviso(`🔄 ${ponteItens(n)} a caminho do app. Toque em "Abrir link": o app abre e junta tudo sozinho (e manda para a nuvem).`);
+  }
+  async function ponteEnviarClaude(){   // app → claude.ai
+    if (typeof CompressionStream === "undefined"){ ponteAviso("Este navegador não compacta a troca: use Baixar o backup e, na Central do claude.ai, 📂 Restaurar de um arquivo."); return; }
+    const {d, n, novos} = ponteDelta(false);
+    if (!n){ ponteAviso("Nada novo para levar: a Central do claude.ai já recebeu tudo o que está aqui."); return; }
+    const code = PONTE_PFX + await ponteZip(d);
+    try { await navigator.clipboard.writeText(code); }
+    catch(_){ const t = $("bk-txt"); if (t){ t.value = code; t.select(); } ponteAviso("Não consegui copiar sozinho: o código está no campo abaixo. Copie-o e cole na Central do claude.ai."); return; }
+    ponteMarcar(novos);
+    ponteAviso(`📋 Código copiado (${ponteItens(n)}). Na Central do claude.ai: 💾 Backup → cole no campo "Ou cole aqui" → Restaurar.`);
+  }
   function ponteFaixa(t){
     let el = document.getElementById("ponte-faixa");
-    if (!el){ el = document.createElement("div"); el.id = "ponte-faixa"; el.setAttribute("role", "status"); el.style.cssText = "position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);z-index:9999;background:#111216;color:#f4f1ea;border:1px solid #ffc21a;border-radius:12px;padding:12px 14px;font:600 14px/1.4 sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5)"; document.body.appendChild(el); }
+    if (!el){ el = document.createElement("div"); el.id = "ponte-faixa"; el.setAttribute("role", "status"); el.title = "Toque para fechar"; el.addEventListener("click", () => el.remove()); el.style.cssText = "position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);z-index:9999;background:#111216;color:#f4f1ea;border:1px solid #ffc21a;border-radius:12px;padding:12px 14px;font:600 14px/1.4 sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);cursor:pointer"; document.body.appendChild(el); }
     el.textContent = t;
   }
-  // no app aberto pelo botão: avisa a Central quando o banco daqui estiver carregado
-  if (/^#ponte/.test(location.hash)) (function ola(n){
-    if (!ponteLocal()){ if (n < 40) setTimeout(() => ola(n + 1), 750); return; }   // o banco local só monta no boot
-    if (!window.opener){ ponteFaixa("Esta janela não veio do botão 🔄 da Central do claude.ai, então não há o que trocar. Use 💾 Backup para a troca manual."); return; }
-    if (ponteRodou) return;
-    if (db && nucLoaded && estLoaded && n > 2){ if (n === 3) ponteFaixa("Conectando com a Central do claude.ai…"); try { window.opener.postMessage({ponte:1, tipo:"ola"}, "*"); } catch(_){} }
-    if (n < 40) setTimeout(() => ola(n + 1), 750); else if (!ponteRodou) ponteFaixa("A Central do claude.ai não respondeu. Use 💾 Backup para a troca manual.");
-  })(0);
+  // no app aberto pelo link da Central: espera o banco daqui carregar e junta o que veio
+  if (/^#ponte=/.test(location.hash)) (function rec(n, pronto){
+    if (!ponteLocal() || !(db && nucLoaded && estLoaded)){ if (n < 80) setTimeout(() => rec(n + 1, 0), 500); return; }
+    if (pronto < 3){ setTimeout(() => rec(n + 1, pronto + 1), 500); return; }   // erros, treinos e o resto chegam junto com o núcleo
+    const z = location.hash.slice(7);
+    try { history.replaceState(null, "", location.pathname + location.search); } catch(_){}
+    ponteFaixa("🔄 Recebendo o progresso da Central do claude.ai…");
+    ponteUnzip(z).then(j => restaurarBackup(j, {troca:true})).then(r => ponteFaixa("🔄 Da Central do claude.ai: " + r + " (toque para fechar)"),
+      () => ponteFaixa("Não consegui ler o que veio da Central. Lá, use Baixar o backup; aqui, 💾 Backup → 📂 Restaurar de um arquivo."));
+  })(0, 0);
 
   // Fallback LocalDB quando aberto fora do claude.ai (mantém 100% da API claude.use("db"))
   // v254 (10/12/2026): fora do claude.ai (arquivo offline) o banco fica no IndexedDB do navegador, sem o teto de ~5 MB do localStorage,
@@ -13177,19 +13197,23 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
       if (b.hasAttribute("data-nuc-bk")){ abrirModalBackup(); return; }
       if (b.id === "bk-dl"){
         const txt = JSON.stringify(backupCompleto()), nome = `central-estudos-backup-${today()}.json`;   // v254: com a Teoria do banco
+        try { ponteMarcar(ponteDelta(true).novos); } catch(_){}   // v255: o arquivo leva tudo; a próxima 🔄 manda só o que mudar depois dele
         if (downloads){ try { await downloads.save({filename:nome, data:txt}); } catch(e){ toast("O download não foi concluído."); } }
         else { const blob = new Blob([txt], {type:"application/json;charset=utf-8"}); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); }
         return;
       }
-      if (b.id === "bk-ponte"){ ponteAbrir(); return; }
+      if (b.id === "bk-ponte"){ b.disabled = true; try { await ponteEnviarApp(); } finally { b.disabled = false; } return; }
+      if (b.id === "bk-ponte-cl"){ b.disabled = true; try { await ponteEnviarClaude(); } finally { b.disabled = false; } return; }
       if (b.id === "bk-cp"){
         try { await navigator.clipboard.writeText(JSON.stringify(backupCompleto())); toast("JSON do backup copiado."); } catch(_){ toast("Não foi possível copiar neste app: use Baixar o backup."); }
         return;
       }
       if (b.id === "bk-rest"){
         let j = null;
-        try { j = JSON.parse($("bk-txt").value); } catch(_){ toast("Isso não é um backup válido (JSON)."); return; }
-        b.disabled = true; bkResultado("Restaurando…"); const r = await restaurarBackup(j); b.disabled = false; bkResultado(r);
+        const tx = $("bk-txt").value.trim();
+        if (tx.indexOf(PONTE_PFX) >= 0 || /#ponte=/.test(tx)){ try { j = await ponteUnzip(tx); } catch(_){ toast("Esse código da troca veio incompleto. Copie de novo no app."); return; } }   // v255: código do app
+        else { try { j = JSON.parse(tx); } catch(_){ toast("Isso não é um backup válido (JSON)."); return; } }
+        b.disabled = true; bkResultado("Restaurando…"); const r = await restaurarBackup(j, {troca:true}); b.disabled = false; bkResultado(r); if (j && j.ponte) $("bk-txt").value = "";
         return;
       }
     });
@@ -13198,7 +13222,7 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
       const inp = e.target; if (!inp || inp.id !== "bk-arq" || !inp.files || !inp.files[0]) return;
       let j = null;
       try { j = JSON.parse(await inp.files[0].text()); } catch(_){ inp.value = ""; toast("Esse arquivo não é um backup da Central (JSON)."); bkResultado("Esse arquivo não é um backup da Central (JSON)."); return; }
-      bkResultado("Restaurando…"); const r = await restaurarBackup(j); inp.value = ""; bkResultado(r);
+      bkResultado("Restaurando…"); const r = await restaurarBackup(j, {troca:true}); inp.value = ""; bkResultado(r);
     });
 
     // Hook into Fichas and Provas tab switches
