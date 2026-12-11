@@ -292,6 +292,20 @@
     if (typeof vespera === "function" && vespera() && (it.proxima_revisao || "") <= (provaVesp() || {data: provaAlvo()}).data) return {k:"due", text:"Antecipada (véspera)"};
     return {k:"open", text: d===1 ? "Revisar amanhã" : `Revisar em ${d} dias`};
   }
+  // v270 (11/12/2026): questões do QConcursos com figura, gráfico ou expressão em imagem chegam só com o texto, e a parte
+  // em imagem fica em branco (ex.: "Procedimento I:" vazio, "conforme mostra a figura" sem figura). Sem aviso, a revisão
+  // parecia sem resposta possível. O aviso diz o que falta e põe o link da questão original, quando a fonte tem um.
+  function faltaParte(it){
+    const t = String(it.enunciado || ""); if (!t) return "";
+    const fig = /\b(mostra|indica|ilustra|representa)(da)? a figura(?! d[eoa]s? )|\bn[ao] figura\s*(abaixo|acima|a seguir|ao lado|seguinte|[,.;:)]|$)|\ba figura (abaixo|a seguir|seguinte)\b|\bo gr[aá]fico (abaixo|a seguir|seguinte)\b|\bconforme (a figura(?! d[eoa]s? )|o gr[aá]fico\b)/im.test(t);
+    const linhas = t.split("\n"), rotuloVazio = l => /^[^:]{1,40}:\s*$/.test(l.trim());
+    let vazio = /\b(express[aã]o|equa[cç][aã]o|express[oõ]es)\s*\n/i.test(t);
+    for (let i = 0; !vazio && i < linhas.length - 1; i++) if (rotuloVazio(linhas[i]) && rotuloVazio(linhas[i + 1])) vazio = true;
+    if (!fig && !vazio) return "";
+    const url = (String(it.fonte || "").match(/https?:\/\/[^\s<]*[^\s<.,;)]/) || [])[0] || "";
+    const lk = url ? fonteHtml(url) : "";
+    return `${fig ? "A figura desta questão" : "Parte desta questão (fórmula ou expressão)"} não veio com o texto. ${lk ? `Abra a original antes de responder: ${lk}` : "Se não lembrar dela, responda pela regra."}`;
+  }
   function hasAlts(it){ return it.alternativas && LETTERS.some(l => it.alternativas[l]); }
   // item sem alternativas com gabarito C/E (alternativa dissecada, 19/11/2026) é de Certo ou Errado
   const gabTxt = it => !hasAlts(it) && /^[CE]$/.test(it.gabarito || "") ? (it.gabarito === "C" ? "Certo" : "Errado") : (it.gabarito || "");
@@ -761,6 +775,7 @@
     }
 
     if (it.enunciado) h += `<div class="stem">${esc(it.enunciado)}</div>`;
+    { const fp = faltaParte(it); if (fp) h += `<div class="hint rv-falta">🖼 ${fp}</div>`; }
     if (hasAlts(it)){
       h += `<div class="alts">` + LETTERS.filter(l => it.alternativas[l]).map(l => {
         let cls = "";
