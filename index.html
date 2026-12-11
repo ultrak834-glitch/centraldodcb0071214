@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 71da534843b8e3d3). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 a2bc036c411837b3). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
 (function(){
   var nativo = window.fetch ? window.fetch.bind(window) : null, mapa = null;
   var base = new URL(".", location.href).href;
@@ -2621,6 +2621,10 @@ body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #
 .pp-t{margin:0 0 6px}
 .pp-a{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .pp-h{margin:6px 0 0}
+
+/* v270: aviso de figura ou expressão que não veio com o texto da questão */
+.rv-falta{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--amber-soft);border:1px solid var(--amber-lip);color:var(--ink-2)}
+.rv-falta a{font-weight:600}
 </style>
 
 
@@ -3320,6 +3324,20 @@ body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #
     if (typeof vespera === "function" && vespera() && (it.proxima_revisao || "") <= (provaVesp() || {data: provaAlvo()}).data) return {k:"due", text:"Antecipada (véspera)"};
     return {k:"open", text: d===1 ? "Revisar amanhã" : `Revisar em ${d} dias`};
   }
+  // v270 (11/12/2026): questões do QConcursos com figura, gráfico ou expressão em imagem chegam só com o texto, e a parte
+  // em imagem fica em branco (ex.: "Procedimento I:" vazio, "conforme mostra a figura" sem figura). Sem aviso, a revisão
+  // parecia sem resposta possível. O aviso diz o que falta e põe o link da questão original, quando a fonte tem um.
+  function faltaParte(it){
+    const t = String(it.enunciado || ""); if (!t) return "";
+    const fig = /\b(mostra|indica|ilustra|representa)(da)? a figura(?! d[eoa]s? )|\bn[ao] figura\s*(abaixo|acima|a seguir|ao lado|seguinte|[,.;:)]|$)|\ba figura (abaixo|a seguir|seguinte)\b|\bo gr[aá]fico (abaixo|a seguir|seguinte)\b|\bconforme (a figura(?! d[eoa]s? )|o gr[aá]fico\b)/im.test(t);
+    const linhas = t.split("\n"), rotuloVazio = l => /^[^:]{1,40}:\s*$/.test(l.trim());
+    let vazio = /\b(express[aã]o|equa[cç][aã]o|express[oõ]es)\s*\n/i.test(t);
+    for (let i = 0; !vazio && i < linhas.length - 1; i++) if (rotuloVazio(linhas[i]) && rotuloVazio(linhas[i + 1])) vazio = true;
+    if (!fig && !vazio) return "";
+    const url = (String(it.fonte || "").match(/https?:\/\/[^\s<]*[^\s<.,;)]/) || [])[0] || "";
+    const lk = url ? fonteHtml(url) : "";
+    return `${fig ? "A figura desta questão" : "Parte desta questão (fórmula ou expressão)"} não veio com o texto. ${lk ? `Abra a original antes de responder: ${lk}` : "Se não lembrar dela, responda pela regra."}`;
+  }
   function hasAlts(it){ return it.alternativas && LETTERS.some(l => it.alternativas[l]); }
   // item sem alternativas com gabarito C/E (alternativa dissecada, 19/11/2026) é de Certo ou Errado
   const gabTxt = it => !hasAlts(it) && /^[CE]$/.test(it.gabarito || "") ? (it.gabarito === "C" ? "Certo" : "Errado") : (it.gabarito || "");
@@ -3789,6 +3807,7 @@ body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #
     }
 
     if (it.enunciado) h += `<div class="stem">${esc(it.enunciado)}</div>`;
+    { const fp = faltaParte(it); if (fp) h += `<div class="hint rv-falta">🖼 ${fp}</div>`; }
     if (hasAlts(it)){
       h += `<div class="alts">` + LETTERS.filter(l => it.alternativas[l]).map(l => {
         let cls = "";
