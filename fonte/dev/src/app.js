@@ -98,8 +98,11 @@
   const arqv = it => { const p = it && it.concurso && provaDe(it.concurso); return !!(p && p.status === "arquivada"); };
   const concEsp = it => arqv(it) && alvo() && BANCA[alvo()] ? alvo() : it.concurso;
   const bancaEsp = it => BANCA[concEsp(it)] || it.banca || "";
-  // erros seguidos no fim do histórico (desde o último acerto)
-  const errosSeguidos = it => { const h = it.historico || []; let n = 0; for (let i = h.length - 1; i >= 0 && !h[i].acertou; i--) n++; return n; };
+  // 11/12/2026: acerto no chute fica gravado como acerto com certeza "chute", mas não é acerto firme:
+  // para a ordem da fila e para a contagem de tentativas seguidas ele vale como falha
+  const falhou = h => !h.acertou || h.certeza === "chute";
+  // tentativas seguidas sem acerto firme no fim do histórico (desde o último acerto de verdade)
+  const errosSeguidos = it => { const h = it.historico || []; let n = 0; for (let i = h.length - 1; i >= 0 && falhou(h[i]); i--) n++; return n; };
   const pesoQ = (conc, d) => (PESOQ[conc] && PESOQ[conc][d]) || 1;
   const kitDe = id => (provaDe(id) || {}).kit || "";
   // Meta de acertos da prova (campo "meta" do provas.json): % geral e, por bloco, a meta e o mínimo eliminatório em questões.
@@ -439,6 +442,8 @@
   // ---------- fila de revisão com triagem ----------
   // As disciplinas se revezam na proporção dos pontos em risco de cada uma; dentro da disciplina,
   // primeiro o que você errou de novo na última revisão, depois o mais atrasado.
+  // 11/12/2026: a cada três vagas da disciplina, uma é da primeira revisão mais atrasada (erro novo, nunca revisado).
+  // Antes os reincidentes ocupavam o lote inteiro todo dia e os erros novos passavam semanas sem o D+1.
   function isReincidente(it){
     if (!it || it.dominada) return false;
     if (it.reincidente) return true;
@@ -456,7 +461,21 @@
     if (!h.length && isReincidente(it) && diffDays(it.criado_em || t, t) <= 2) return true;
     return false;
   }
-  const reinc = it => { const h = it.historico || []; return (h.length && !h[h.length - 1].acertou ? 2 : 0) + (isReincidente(it) ? 1 : 0); };
+  const reinc = it => { const h = it.historico || []; return (h.length && falhou(h[h.length - 1]) ? 2 : 0) + (isReincidente(it) ? 1 : 0); };
+  const nuncaRevisado = it => !it.dominada && !(it.historico || []).length;
+  // intercala: duas vagas na ordem normal, a terceira para o erro novo mais atrasado; o que sobrar de um lado segue no fim
+  function intercalaNovos(lista){
+    const novos = lista.filter(nuncaRevisado), resto = lista.filter(x => !nuncaRevisado(x));
+    if (!novos.length || !resto.length) return lista;
+    novos.sort((a,b) => (a.proxima_revisao||"").localeCompare(b.proxima_revisao||"") || (a.criado_em||"").localeCompare(b.criado_em||"") || String(a.id).localeCompare(String(b.id)));
+    const out = [];
+    while (novos.length || resto.length){
+      if (out.length % 3 === 2 && novos.length) out.push(novos.shift());
+      else if (resto.length) out.push(resto.shift());
+      else out.push(novos.shift());
+    }
+    return out;
+  }
   function queue(){
     const P = perfMap(), by = {};
     items.filter(i => status(i).k === "due").forEach(i => (by[grupoFila(i)] ||= []).push(i));
@@ -466,7 +485,7 @@
     const out = [];
     for (const d in by){
       const r = Math.max(0.3, (P[d] && P[d].risco) || (d.includes(" · ") ? riscoSec(d) : 0.5));
-      by[d].sort((a,b) => (reinc(b) - reinc(a)) || (a.proxima_revisao||"").localeCompare(b.proxima_revisao||"") || (a.criado_em||"").localeCompare(b.criado_em||"") || String(a.id).localeCompare(String(b.id)))
+      intercalaNovos(by[d].sort((a,b) => (reinc(b) - reinc(a)) || (a.proxima_revisao||"").localeCompare(b.proxima_revisao||"") || (a.criado_em||"").localeCompare(b.criado_em||"") || String(a.id).localeCompare(String(b.id))))
         .forEach((it, k) => out.push({it, key:(k + (ja[d] || 0) + 0.5) / r + (it.dominada ? 1000 : 0)}));   // manutenção depois das revisões do ciclo
     }
     return out.sort((a,b) => a.key - b.key || String(a.it.id).localeCompare(String(b.it.id))).map(o => o.it);
@@ -591,7 +610,7 @@
       ct = `<div class="hint"><b>Da última vez (${br(ult.x.data)}) você marcou ${esc(mk)}:</b> “${esc(clip(m.alternativas[mk], 160))}”${cm[mk] ? ` ${esc(cm[mk])}` : ""}</div>`
         + (m.gabarito !== mk && m.alternativas[m.gabarito] ? `<div class="hint"><b>A certa era ${esc(m.gabarito)}:</b> “${esc(clip(m.alternativas[m.gabarito], 160))}”${cm[m.gabarito] ? ` ${esc(cm[m.gabarito])}` : ""}</div>` : "");
     } else if (it.explicacao) ct = `<div class="hint"><b>Par mínimo / armadilha:</b> ${esc(clip(it.explicacao, 500))}</div>`;
-    return `<div class="box pre-est"><b>🔁 ${errosSeguidos(it)} erros seguidos nesta regra: leia antes da questão</b>
+    return `<div class="box pre-est"><b>🔁 ${errosSeguidos(it)} vezes seguidas sem acerto firme nesta regra: leia antes da questão</b>
       <div class="rule">${esc(it.regra || "")}</div>${it.gatilho ? `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>` : ""}${ct}
       <div class="row rv-acts"><button class="btn primary" type="button" data-pre-ok>Li a regra: ir para a questão <span class="kb-h">(<kbd>1</kbd>)</span></button></div></div>`;
   }
