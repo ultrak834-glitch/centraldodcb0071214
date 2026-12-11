@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 c59568856b05b976). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 23bd006c56b6c3a0). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
 (function(){
   var nativo = window.fetch ? window.fetch.bind(window) : null, mapa = null;
   var base = new URL(".", location.href).href;
@@ -13153,10 +13153,12 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
   // 11/12/2026 (v266): na troca, um dia do plano ou uma questão espelho que já existe dos dois lados não era tocado, e o que
   // você marcou de um lado (passo feito, resultado do espelho) não chegava ao outro. Agora a troca junta: soma as marcações
   // que faltam, sem apagar nenhuma. Devolvem null quando não há nada novo para gravar.
+  // chave do registro com os campos em ordem fixa: cada banco pode devolver os campos de um objeto em outra ordem
+  const bkChave = v => JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, c) => (o[c] = x[c], o), {}) : x);
   function bkJuntaResultados(aqui, la){
     const A = Array.isArray(aqui) ? aqui : [], B = Array.isArray(la) ? la : [];
-    const vistos = new Set(A.map(r => JSON.stringify(r)));
-    const novos = B.filter(r => r && typeof r === "object" && !vistos.has(JSON.stringify(r)));
+    const vistos = new Set(A.map(bkChave));
+    const novos = B.filter(r => r && typeof r === "object" && !vistos.has(bkChave(r)));
     if (!novos.length) return null;
     return A.concat(novos).map((r, i) => [r, i]).sort((x, y) => String(x[0].data || "").localeCompare(String(y[0].data || "")) || x[1] - y[1]).map(x => x[0]);
   }
@@ -13174,8 +13176,8 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
     if (cur.pulados && cur.feitos) for (const ii in cur.feitos) if (cur.feitos[ii] && cur.pulados[ii]){ delete cur.pulados[ii]; n++; }
     if (inc.checkin && !cur.checkin){ cur.checkin = inc.checkin; n++; }
     if (Array.isArray(inc.livres) && inc.livres.length){
-      const tem = new Set((cur.livres || []).map(x => JSON.stringify(x)));
-      for (const x of inc.livres) if (!tem.has(JSON.stringify(x))){ (cur.livres = cur.livres || []).push(x); n++; }
+      const tem = new Set((cur.livres || []).map(bkChave));
+      for (const x of inc.livres) if (!tem.has(bkChave(x))){ (cur.livres = cur.livres || []).push(x); n++; }
     }
     for (const k in inc) if (cur[k] === undefined && !["ids", "atualizado"].includes(k)){ cur[k] = inc[k]; n++; }
     if (!n) return null;
@@ -13193,7 +13195,18 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
     for (const e of (Array.isArray(j) ? j : arr(j && j.erros))){
       if (!e || !e.id || !e.disciplina) continue;
       const a = porE.get(e.id);
-      if (!a || (troca && avanco(e) > avanco(a))) poe("erros", e.id, semId(e));
+      if (!a){ poe("erros", e.id, semId(e)); continue; }
+      if (!troca) continue;
+      // v267 (11/12/2026): o mesmo erro revisado nos dois lados entre uma troca e outra. Antes, o histórico mais longo apagava
+      // as revisões do outro lado. Agora as revisões dos dois lados ficam juntas, em ordem de data, e a agenda (etapa, próxima
+      // revisão, dominada) vem do lado que revisou por último.
+      const hA = Array.isArray(a.historico) ? a.historico : [], hE = Array.isArray(e.historico) ? e.historico : [];
+      const junto = bkJuntaResultados(hA, hE);
+      if (junto){
+        const ult = h => String((h[h.length - 1] || {}).data || "");
+        const base = ult(hE) > ult(hA) || (ult(hE) === ult(hA) && avanco(e) > avanco(a)) ? e : a;
+        poe("erros", e.id, Object.assign(semId(base), {historico:junto}));
+      } else if (avanco(e) > avanco(a)) poe("erros", e.id, semId(e));
     }
     if (Array.isArray(j)) j = {};
     const temT = new Set(treinos.map(x => x.id));
@@ -13263,7 +13276,9 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
   function ponteDelta(tudo){
     const o = backupCompleto(), vistos = tudo ? {} : ponteLer(ponteChave()), novos = {}, d = {gerado_em:o.gerado_em, versao:o.versao, ponte:1, estado:{}};
     let n = 0;
-    const ve = (k, v) => { const h = ponteHash(JSON.stringify(v) || ""); novos[k] = h; if (vistos[k] !== h){ n++; return true; } return false; };
+    // v267: a marca de "já foi" usa os campos em ordem fixa (o banco do outro lado pode devolvê-los em outra ordem e o item
+    // parecia mudado sem ter mudado); a marca antiga, na ordem em que vieram, continua valendo
+    const ve = (k, v) => { const h = ponteHash(bkChave(v) || ""), h0 = ponteHash(JSON.stringify(v) || ""); novos[k] = h; if (vistos[k] !== h && vistos[k] !== h0){ n++; return true; } return false; };
     ["erros", "treinos", "espelhos", "meu_banco", "redacoes", "atualidades"].forEach(c => { d[c] = (Array.isArray(o[c]) ? o[c] : []).filter(x => x && x.id && ve(c + "~" + x.id, x)); });
     ["plano", "concursos", "teoria", "simulados", "manutencao"].forEach(c => { const src = o[c] || {}, out = {}; for (const k in src) if (ve(c + "~" + k, src[k])) out[k] = src[k]; d[c] = out; });
     if (ve("estado~nucleo", o.estado.nucleo)) d.estado.nucleo = o.estado.nucleo;
