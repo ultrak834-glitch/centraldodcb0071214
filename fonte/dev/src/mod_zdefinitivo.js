@@ -383,8 +383,8 @@
     const o = backupObj(); bkTeoriaBuscar();
     const nf = Object.keys((o.estado.fichas || {}).cx || {}).length;
     const ponte = ponteLocal()
-      ? `<div class="row" style="margin:0 0 6px"><button type="button" class="btn primary" id="bk-ponte-cl">📤 Enviar para a Central do claude.ai</button></div><p class="hint" style="margin:0 0 10px">A Central principal é a do claude.ai: leve para lá o que fizer aqui. Copia um código só com o que mudou aqui desde a última troca. Na Central do claude.ai, cole em 💾 Backup → "Ou cole aqui" → Restaurar. O caminho contrário é lá: 🔄 Enviar para o app.</p><p class="hint" id="ponte-aviso" hidden></p>`
-      : `<div class="row" style="margin:0 0 6px"><button type="button" class="btn primary" id="bk-ponte">🔄 Enviar para o app</button></div><p class="hint" style="margin:0 0 10px">Esta é a Central principal (sua escolha em 11/12/2026). Abre o app (celular e PC, com a nuvem) levando só o que mudou aqui desde a última troca; ele junta sozinho. Para trazer o que você fez no app: lá, 💾 Backup → 📤 Enviar para a Central, e cole o código no campo abaixo.</p><p class="hint" id="ponte-aviso" hidden></p>`;
+      ? `<div class="row" style="margin:0 0 6px"><button type="button" class="btn primary" id="bk-ponte-cl">📤 Enviar para a Central do claude.ai</button></div><p class="hint" style="margin:0 0 10px">Copia um código só com o que mudou aqui desde a última troca. Na Central do claude.ai, cole em 💾 Backup → "Ou cole aqui" → Restaurar. O caminho contrário é lá: 🔄 Enviar para o app.</p><p class="hint" id="ponte-aviso" hidden></p>`
+      : `<div class="row" style="margin:0 0 6px"><button type="button" class="btn primary" id="bk-ponte">🔄 Enviar para o app</button></div><p class="hint" style="margin:0 0 10px">Abre o app (celular e PC, com a nuvem) levando só o que mudou aqui desde a última troca; ele junta sozinho. Para trazer o que você fez no app: lá, 💾 Backup → 📤 Enviar para a Central, e cole o código no campo abaixo.</p><p class="hint" id="ponte-aviso" hidden></p>`;
     b.innerHTML = ponte + `
       <p class="hint" style="margin-top:0">Um arquivo com tudo o que está no banco da Central: ${o.erros.length} erros (com o histórico de revisões), ${o.treinos.length} treinos, ${o.espelhos.length} questões-espelho, ${Object.keys(o.plano).length} dias do plano, a Sessão e o histórico dela, ${nf ? nf + " flashcards com caixa" : "os flashcards"}, o cadastro de provas, as redações, os simulados, ${o.meu_banco.length} ${o.meu_banco.length === 1 ? "material trazido" : "materiais trazidos"} pela Entrada, a Teoria do banco e os ajustes deste aparelho.</p>
       <div class="row">
@@ -422,84 +422,6 @@
     fichas:["item dos flashcards", "itens dos flashcards"], sessao:["registro da Sessão", "registros da Sessão"], concursos:["prova cadastrada", "provas cadastradas"],
     redacoes:["redação", "redações"], simulados:["simulado", "simulados"], meu_banco:["material trazido", "materiais trazidos"], atualidades:["notícia de Atualidades", "notícias de Atualidades"],
     teoria:["parte da Teoria", "partes da Teoria"], manutencao:["resumo da noite", "resumos da noite"], local:["ajuste deste aparelho", "ajustes deste aparelho"]};
-  // 11/12/2026 (v266): na troca, um dia do plano ou uma questão espelho que já existe dos dois lados não era tocado, e o que
-  // você marcou de um lado (passo feito, resultado do espelho) não chegava ao outro. Agora a troca junta: soma as marcações
-  // que faltam, sem apagar nenhuma. Devolvem null quando não há nada novo para gravar.
-  // chave do registro com os campos em ordem fixa: cada banco pode devolver os campos de um objeto em outra ordem
-  const bkChave = v => JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, c) => (o[c] = x[c], o), {}) : x);
-  function bkJuntaResultados(aqui, la){
-    const A = Array.isArray(aqui) ? aqui : [], B = Array.isArray(la) ? la : [];
-    const vistos = new Set(A.map(bkChave));
-    const novos = B.filter(r => r && typeof r === "object" && !vistos.has(bkChave(r)));
-    if (!novos.length) return null;
-    return A.concat(novos).map((r, i) => [r, i]).sort((x, y) => String(x[0].data || "").localeCompare(String(y[0].data || "")) || x[1] - y[1]).map(x => x[0]);
-  }
-  function bkJuntaDia(d, aqui, la){
-    const cur = JSON.parse(JSON.stringify(aqui)), inc = typeof remapIds === "function" ? remapIds(d, JSON.parse(JSON.stringify(la))) : JSON.parse(JSON.stringify(la));
-    let n = 0;
-    for (const c of ["feitos", "em", "res", "ct", "pulados"]){
-      const src = inc[c]; if (!src || typeof src !== "object") continue;
-      for (const ii in src){
-        if (src[ii] == null || (cur[c] && cur[c][ii] != null)) continue;
-        if (c === "pulados" && cur.feitos && cur.feitos[ii]) continue;   // feito de um lado vale mais que dispensado do outro
-        (cur[c] = cur[c] || {})[ii] = src[ii]; n++;
-      }
-    }
-    if (cur.pulados && cur.feitos) for (const ii in cur.feitos) if (cur.feitos[ii] && cur.pulados[ii]){ delete cur.pulados[ii]; n++; }
-    if (inc.checkin && !cur.checkin){ cur.checkin = inc.checkin; n++; }
-    if (Array.isArray(inc.livres) && inc.livres.length){
-      const tem = new Set((cur.livres || []).map(bkChave));
-      for (const x of inc.livres) if (!tem.has(bkChave(x))){ (cur.livres = cur.livres || []).push(x); n++; }
-    }
-    for (const k in inc) if (cur[k] === undefined && !["ids", "atualizado"].includes(k)){ cur[k] = inc[k]; n++; }
-    if (!n) return null;
-    if (typeof marcarIds === "function") marcarIds(d, cur);
-    cur.atualizado = new Date().toISOString();
-    return cur;
-  }
-  // v268 (11/12/2026): o mesmo vale para a Sessão e os flashcards. Um dia da Sessão ou um assunto estudado nos dois lados
-  // ficava só com o que estava aqui; um flashcard revisado lá não mudava de caixa aqui. Agora a troca junta por dentro.
-  function bkJuntaSessao(dst, src){
-    let n = 0;
-    const sesL = src.ses && typeof src.ses === "object" ? src.ses : {}, sesA = dst.ses || (dst.ses = {});
-    for (const d in sesL){
-      const a = sesA[d], b = sesL[d]; if (!a || !b || typeof b !== "object" || a === b) continue;
-      if (b.done && typeof b.done === "object") for (const k in b.done) if (b.done[k] != null && !(a.done && a.done[k] != null)){ (a.done = a.done || {})[k] = b.done[k]; n++; }
-      if (Array.isArray(b.av) && b.av.length){
-        const tem = new Set((a.av || []).map(bkChave));
-        for (const x of b.av) if (Array.isArray(x) && !tem.has(bkChave(x))){
-          (a.av = a.av || []).push(x); n++;
-          if (Array.isArray(dst.avTot)) dst.avTot = [dst.avTot[0] + (+x[1] || 0), dst.avTot[1] + (+x[2] || 0)];
-        }
-      }
-      if (Array.isArray(b.skip)) for (const k of b.skip) if (!(a.skip || []).includes(k) && !(a.done && a.done[k])){ (a.skip = a.skip || []).push(k); n++; }
-      if ((+b.foco || 0) > (+a.foco || 0)){ a.foco = b.foco; n++; }
-    }
-    const tpL = src.tp && typeof src.tp === "object" ? src.tp : {}, tpA = dst.tp || (dst.tp = {});
-    for (const k in tpL){
-      const a = tpA[k], b = tpL[k]; if (!a || !b || typeof b !== "object" || a === b) continue;
-      const hA = Array.isArray(a.h) ? a.h : [], hB = Array.isArray(b.h) ? b.h : [];
-      const junto = bkJuntaResultados(hA.map(x => ({data:x[0], x})), hB.map(x => ({data:x[0], x})));
-      if (!junto) continue;
-      const ult = h => String((h[h.length - 1] || [])[0] || "");
-      const base = ult(hB) > ult(hA) ? b : a;   // o intervalo e a próxima data vêm de quem estudou o assunto por último
-      tpA[k] = Object.assign({}, base, {h:junto.map(o => o.x).slice(-6), ini:[a.ini, b.ini].filter(Boolean).sort()[0] || base.ini});
-      if (!tpA[k].ini) delete tpA[k].ini;
-      n++;
-    }
-    return n;
-  }
-  function bkJuntaFichas(dst, src){
-    let n = 0;
-    // caixa [n, próxima]: o dia da última revisão é a próxima menos o intervalo da caixa; vale a revisão mais recente
-    const dias = typeof CX_DIAS !== "undefined" ? CX_DIAS : [1, 2, 4, 7, 15];
-    const revisto = v => Array.isArray(v) && v[1] ? addDays(v[1], -(v[0] > 0 ? dias[v[0] - 1] || 1 : 1)) : "";
-    const cx = src.cx && typeof src.cx === "object" ? src.cx : {};
-    for (const id in cx){ const a = (dst.cx || {})[id], b = cx[id]; if (a && Array.isArray(b) && revisto(b) > revisto(a)){ dst.cx[id] = b.slice(); n++; } }
-    const qa = src.qa && typeof src.qa === "object" ? src.qa : {};
-    for (const id in qa){ const a = (dst.qa || {})[id], b = qa[id]; if (a && Array.isArray(b) && String(b[1] || "") > String(a[1] || "")){ dst.qa[id] = b.slice(); n++; } }
-    return n;
-  }
   async function restaurarBackup(j, op){
     const troca = !!(op && op.troca);   // v255 (11/12/2026): na troca com o app, o erro mais avançado (mais revisões feitas) também vale
     if (!db || readOnly){ toast("Sem permissão para gravar no banco."); return "Sem permissão para gravar no banco."; }
@@ -510,43 +432,17 @@
     for (const e of (Array.isArray(j) ? j : arr(j && j.erros))){
       if (!e || !e.id || !e.disciplina) continue;
       const a = porE.get(e.id);
-      if (!a){ poe("erros", e.id, semId(e)); continue; }
-      if (!troca) continue;
-      // v267 (11/12/2026): o mesmo erro revisado nos dois lados entre uma troca e outra. Antes, o histórico mais longo apagava
-      // as revisões do outro lado. Agora as revisões dos dois lados ficam juntas, em ordem de data, e a agenda (etapa, próxima
-      // revisão, dominada) vem do lado que revisou por último.
-      const hA = Array.isArray(a.historico) ? a.historico : [], hE = Array.isArray(e.historico) ? e.historico : [];
-      const junto = bkJuntaResultados(hA, hE);
-      if (junto){
-        const ult = h => String((h[h.length - 1] || {}).data || "");
-        const base = ult(hE) > ult(hA) || (ult(hE) === ult(hA) && avanco(e) > avanco(a)) ? e : a;
-        poe("erros", e.id, Object.assign(semId(base), {historico:junto}));
-      } else if (avanco(e) > avanco(a)) poe("erros", e.id, semId(e));
+      if (!a || (troca && avanco(e) > avanco(a))) poe("erros", e.id, semId(e));
     }
     if (Array.isArray(j)) j = {};
     const temT = new Set(treinos.map(x => x.id));
     for (const x of arr(j.treinos)) if (x && x.id && !temT.has(x.id)) poe("treinos", x.id, semId(x));
     const temM = new Set((typeof entLotes !== "undefined" ? entLotes : []).map(L => L.id));   // 10/12/2026 (v229): o material trazido pela Entrada
     for (const L of arr(j.meu_banco)) if (L && L.id && !temM.has(L.id)) poe("meu_banco", L.id, semId(L));
-    const porEsp = new Map([].concat(...Object.values(espDb || {})).map(m => [m.dbId, m]));
-    for (const m of arr(j.espelhos)){
-      if (!m || !m.id) continue;
-      const a = porEsp.get(m.id);
-      if (!a) poe("espelhos", m.id, semId(m));
-      else if (troca){ const u = bkJuntaResultados(a.resultados, m.resultados); if (u) poe("espelhos", m.id, Object.assign(semId(a), {resultados:u})); }
-    }
-    const pl = obj(j.plano);
-    for (const k in pl){
-      if (!pl[k] || typeof pl[k] !== "object") continue;
-      if (!plano[k]) poe("plano", k, cp(pl[k]));
-      else if (troca){ const u = bkJuntaDia(k, plano[k], pl[k]); if (u) poe("plano", k, u); }
-    }
-    const pv = obj(j.concursos);
-    for (const k in pv){
-      if (!pv[k] || typeof pv[k] !== "object") continue;
-      const a = (provasDb || {})[k];
-      if (!a || (troca && (pv[k].atualizado || "") > (a.atualizado || ""))) poe("concursos", k, cp(pv[k]));   // na troca, a prova editada por último vale
-    }
+    const temEsp = new Set([].concat(...Object.values(espDb || {})).map(m => m.dbId));
+    for (const m of arr(j.espelhos)) if (m && m.id && !temEsp.has(m.id)) poe("espelhos", m.id, semId(m));
+    const pl = obj(j.plano); for (const k in pl) if (pl[k] && typeof pl[k] === "object" && !plano[k]) poe("plano", k, cp(pl[k]));
+    const pv = obj(j.concursos); for (const k in pv) if (pv[k] && typeof pv[k] === "object" && !(provasDb || {})[k]) poe("concursos", k, cp(pv[k]));
     const temR = new Set((typeof redDocs !== "undefined" ? redDocs : []).map(r => r.id));
     for (const r of arr(j.redacoes)) if (r && r.id && !temR.has(r.id)) poe("redacoes", r.id, semId(r));
     if (obj(j.simulados).s2 && typeof j.simulados.s2 === "object" && !sim2) poe("simulados", "s2", cp(j.simulados.s2));
@@ -564,15 +460,14 @@
     }
     // 08/12/2026: histórico da Sessão (assuntos e dias) que falta; v254: + o resto do núcleo (horas, questões do QC) e o estado dos flashcards
     const bn = obj(obj(j.estado).nucleo), bf = obj(obj(j.estado).fichas);
-    if (Object.keys(bn).length && typeof nuc !== "undefined" && nucLoaded){ const n = bkMesclar(nuc, bn, ["tp", "ses", "teo"]) + (troca ? bkJuntaSessao(nuc, bn) : 0); if (n){ cont.sessao = n; nucGravar(); } }
-    if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas"]) + (troca ? bkJuntaFichas(est, bf) : 0); if (n){ cont.fichas = n; estSalvar(); } }
+    if (Object.keys(bn).length && typeof nuc !== "undefined" && nucLoaded){ const n = bkMesclar(nuc, bn, ["tp", "ses", "teo"]); if (n){ cont.sessao = n; nucGravar(); } }
+    if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas"]); if (n){ cont.fichas = n; estSalvar(); } }
     const lo = obj(j.local); let nl = 0;
     for (const k in lo){ if (BK_LOCAL_FORA.test(k) || typeof lo[k] !== "string") continue; try { if (localStorage.getItem(k) == null){ localStorage.setItem(k, lo[k]); nl++; } } catch(_){} }
     if (nl) cont.local = nl;
-    if (troca && j && j.ponte) ponteMarcarRecebido(j);   // v269: só o código da troca (não um arquivo de backup deste mesmo aparelho)
     const partes = Object.keys(BK_ROT).filter(k => cont[k]).map(k => `${cont[k].toLocaleString("pt-BR")} ${BK_ROT[k][cont[k] === 1 ? 0 : 1]}`);
     const lista = partes.length > 1 ? partes.slice(0, -1).join(", ") + " e " + partes[partes.length - 1] : partes[0];
-    const msg = troca ? (partes.length ? `Chegaram ${lista} (novos ou atualizados).` : "Nada novo: já estava tudo aqui.")
+    const msg = troca ? (partes.length ? `Chegaram ${lista} (novos ou mais avançados).` : "Nada novo: já estava tudo aqui.")
       : partes.length ? `Restaurado: ${lista} que faltavam.` : "Nada a restaurar: tudo o que está no arquivo já está no banco.";
     toast(msg); return msg;
   }
@@ -592,9 +487,7 @@
   function ponteDelta(tudo){
     const o = backupCompleto(), vistos = tudo ? {} : ponteLer(ponteChave()), novos = {}, d = {gerado_em:o.gerado_em, versao:o.versao, ponte:1, estado:{}};
     let n = 0;
-    // v267: a marca de "já foi" usa os campos em ordem fixa (o banco do outro lado pode devolvê-los em outra ordem e o item
-    // parecia mudado sem ter mudado); a marca antiga, na ordem em que vieram, continua valendo
-    const ve = (k, v) => { const h = ponteHash(bkChave(v) || ""), h0 = ponteHash(JSON.stringify(v) || ""); novos[k] = h; if (vistos[k] !== h && vistos[k] !== h0){ n++; return true; } return false; };
+    const ve = (k, v) => { const h = ponteHash(JSON.stringify(v) || ""); novos[k] = h; if (vistos[k] !== h){ n++; return true; } return false; };
     ["erros", "treinos", "espelhos", "meu_banco", "redacoes", "atualidades"].forEach(c => { d[c] = (Array.isArray(o[c]) ? o[c] : []).filter(x => x && x.id && ve(c + "~" + x.id, x)); });
     ["plano", "concursos", "teoria", "simulados", "manutencao"].forEach(c => { const src = o[c] || {}, out = {}; for (const k in src) if (ve(c + "~" + k, src[k])) out[k] = src[k]; d[c] = out; });
     if (ve("estado~nucleo", o.estado.nucleo)) d.estado.nucleo = o.estado.nucleo;
@@ -602,18 +495,15 @@
     return {d, n, novos};
   }
   const ponteMarcar = novos => ponteGrava(ponteChave(), Object.assign(ponteLer(ponteChave()), novos));
-  // v269 (11/12/2026): o que acabou de chegar do outro lado já está lá. Sem esta marca, a faixa do app contava como
-  // "ainda não foi para lá" cada item recebido, e o botão mandava de volta o que veio. Item que a troca juntou com o
-  // daqui fica diferente do recebido, e por isso continua pendente (o outro lado ainda não tem a junção).
-  function ponteMarcarRecebido(j){
-    if (!j || typeof j !== "object" || Array.isArray(j)) return;
-    const m = {}, h = (k, v) => { m[k] = ponteHash(bkChave(v) || ""); };
-    ["erros", "treinos", "espelhos", "meu_banco", "redacoes", "atualidades"].forEach(c => (Array.isArray(j[c]) ? j[c] : []).forEach(x => { if (x && x.id) h(c + "~" + x.id, x); }));
-    ["plano", "concursos", "teoria", "simulados", "manutencao"].forEach(c => { const o = j[c] && typeof j[c] === "object" ? j[c] : {}; for (const k in o) h(c + "~" + k, o[k]); });
-    const e = j.estado && typeof j.estado === "object" ? j.estado : {};
-    if (e.nucleo) h("estado~nucleo", e.nucleo);
-    if (e.fichas) h("estado~fichas", e.fichas);
-    ponteMarcar(m);
+  // 11/12/2026: o que acabou de chegar do outro lado não volta para lá na próxima troca (antes, o 1º 📤 do app levava tudo: 607 KB)
+  function ponteVisto(j){
+    try {
+      if (!j || typeof j !== "object" || Array.isArray(j)) return;
+      const vistos = ponteLer(ponteChave()), h = v => ponteHash(JSON.stringify(v) || "");
+      ["erros", "treinos", "espelhos", "meu_banco", "redacoes", "atualidades"].forEach(c => (Array.isArray(j[c]) ? j[c] : []).forEach(x => { if (x && x.id) vistos[c + "~" + x.id] = h(x); }));
+      ["plano", "concursos", "teoria", "simulados", "manutencao"].forEach(c => { const o = j[c] && typeof j[c] === "object" ? j[c] : {}; for (const k in o) vistos[c + "~" + k] = h(o[k]); });
+      ponteGrava(ponteChave(), vistos);
+    } catch(_){}
   }
   async function ponteZip(obj){
     const st = new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("gzip"));
@@ -647,41 +537,6 @@
     ponteMarcar(novos);
     ponteAviso(`📋 Código copiado (${ponteItens(n)}). Na Central do claude.ai: 💾 Backup → cole no campo "Ou cole aqui" → Restaurar.`);
   }
-  // 11/12/2026 (escolha dele: "Central do claude.ai" é a principal). No app e no arquivo offline, uma faixa no alto da aba Hoje
-  // diz isso e conta o que foi estudado aqui e ainda não foi levado; o botão copia o código da troca na hora. Não apaga nada de nenhum lado.
-  const PONTE_CLAUDE = "https://claude.ai/artifact/NajS3bM5GuowQQ76psK3TG";
-  let ppUlt = 0;
-  function pontePrincipal(forca){
-    if (!ponteLocal()) return;
-    const v = $("view-hoje"); if (!v) return;
-    let el = $("ponte-principal");
-    if (!el){
-      el = document.createElement("section"); el.id = "ponte-principal"; el.className = "pp"; el.setAttribute("aria-label", "Central principal");
-      v.insertBefore(el, v.firstChild);
-      el.addEventListener("click", async e => {
-        const b = e.target.closest("[data-pp-env]"); if (!b) return;
-        b.disabled = true; try { await ponteEnviarClaude(); } finally { b.disabled = false; pontePrincipal(true); }
-      });
-    }
-    if (!forca && Date.now() - ppUlt < 30000) return;
-    if (!(db && nucLoaded && estLoaded)){ setTimeout(() => pontePrincipal(true), 1500); return; }
-    ppUlt = Date.now();
-    let n = 0; try { n = ponteDelta(false).n; } catch(_){ n = -1; }
-    const nunca = !Object.keys(ponteLer(ponteChave())).length;   // nunca enviou daqui: a conta inclui o que veio de lá (a restauração não duplica)
-    el.classList.toggle("pend", n > 0);
-    el.innerHTML = `<p class="pp-t"><b>A Central principal é a do claude.ai.</b> ${n > 0 && nunca
-        ? "Este aparelho ainda não mandou nada para lá. Envie uma vez: o que já existe lá não é duplicado."
-        : n > 0 ? `${ponteItens(n)} daqui ainda não ${n === 1 ? "foi" : "foram"} para lá.`
-        : n === 0 ? "Tudo o que você fez aqui já foi para lá." : "Use 💾 Backup para levar o que fizer aqui."}</p>
-      <div class="pp-a">${n > 0 ? `<button type="button" class="btn primary" data-pp-env>📤 Copiar para a Central</button>` : ""}<a class="lnk" href="${PONTE_CLAUDE}" target="_blank" rel="noopener">Abrir a Central do claude.ai ↗</a></div>
-      ${n > 0 ? `<p class="hint pp-h">Depois de copiar: na Central do claude.ai, 💾 Backup → cole em "Ou cole aqui" → Restaurar.</p>` : ""}`;
-  }
-  setTimeout(() => {   // a checagem fica dentro: o ambiente local é montado no boot, depois deste módulo
-    if (!ponteLocal()) return;
-    pontePrincipal(true);
-    const th = $("tab-hoje"); if (th) th.addEventListener("click", () => pontePrincipal(false));
-  }, 2500);
-
   function ponteFaixa(t){
     let el = document.getElementById("ponte-faixa");
     if (!el){ el = document.createElement("div"); el.id = "ponte-faixa"; el.setAttribute("role", "status"); el.title = "Toque para fechar"; el.addEventListener("click", () => el.remove()); el.style.cssText = "position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);z-index:9999;background:#111216;color:#f4f1ea;border:1px solid #ffc21a;border-radius:12px;padding:12px 14px;font:600 14px/1.4 sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);cursor:pointer"; document.body.appendChild(el); }
@@ -694,7 +549,7 @@
     const z = location.hash.slice(7);
     try { history.replaceState(null, "", location.pathname + location.search); } catch(_){}
     ponteFaixa("🔄 Recebendo o progresso da Central do claude.ai…");
-    ponteUnzip(z).then(j => restaurarBackup(j, {troca:true})).then(r => ponteFaixa("🔄 Da Central do claude.ai: " + r + " (toque para fechar)"),
+    ponteUnzip(z).then(j => restaurarBackup(j, {troca:true}).then(r => { ponteVisto(j); return r; })).then(r => ponteFaixa("🔄 Da Central do claude.ai: " + r + " (toque para fechar)"),
       () => ponteFaixa("Não consegui ler o que veio da Central. Lá, use Baixar o backup; aqui, 💾 Backup → 📂 Restaurar de um arquivo."));
   })(0, 0);
 
@@ -888,7 +743,7 @@
         const tx = $("bk-txt").value.trim();
         if (tx.indexOf(PONTE_PFX) >= 0 || /#ponte=/.test(tx)){ try { j = await ponteUnzip(tx); } catch(_){ toast("Esse código da troca veio incompleto. Copie de novo no app."); return; } }   // v255: código do app
         else { try { j = JSON.parse(tx); } catch(_){ toast("Isso não é um backup válido (JSON)."); return; } }
-        b.disabled = true; bkResultado("Restaurando…"); const r = await restaurarBackup(j, {troca:true}); b.disabled = false; bkResultado(r); if (j && j.ponte) $("bk-txt").value = "";
+        b.disabled = true; bkResultado("Restaurando…"); const r = await restaurarBackup(j, {troca:true}); ponteVisto(j); b.disabled = false; bkResultado(r); if (j && j.ponte) $("bk-txt").value = "";
         return;
       }
     });
@@ -897,7 +752,7 @@
       const inp = e.target; if (!inp || inp.id !== "bk-arq" || !inp.files || !inp.files[0]) return;
       let j = null;
       try { j = JSON.parse(await inp.files[0].text()); } catch(_){ inp.value = ""; toast("Esse arquivo não é um backup da Central (JSON)."); bkResultado("Esse arquivo não é um backup da Central (JSON)."); return; }
-      bkResultado("Restaurando…"); const r = await restaurarBackup(j, {troca:true}); inp.value = ""; bkResultado(r);
+      bkResultado("Restaurando…"); const r = await restaurarBackup(j, {troca:true}); ponteVisto(j); inp.value = ""; bkResultado(r);
     });
 
     // Hook into Fichas and Provas tab switches
@@ -1270,8 +1125,6 @@
     if (e.key === "1"){
       const bSelf1 = revBox.querySelector('button[data-self="1"]');
       const bNext = revBox.querySelector("button[data-next]");
-      const bPre = revBox.querySelector("button[data-pre-ok]");
-      if (bPre){ e.preventDefault(); bPre.click(); return; }
       if (bSelf1){ e.preventDefault(); bSelf1.click(); return; }
       if (bNext){ e.preventDefault(); bNext.click(); return; }
     }
