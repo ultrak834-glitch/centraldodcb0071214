@@ -93,6 +93,13 @@
     // 19/11/2026: arq_fora_ids = erros da disciplina comum com assunto fora do edital do TJ-SP (ver arq_fora_ids_nota no provas.json)
     return !Array.isArray(p.arq_fora) || p.arq_fora.includes(it.disciplina) || (Array.isArray(p.arq_fora_ids) && p.arq_fora_ids.includes(it.id));
   };
+  // 11/12/2026 (pedido dele: "As duas"): erro de prova arquivada que continua valendo (disciplina comum) gera questão espelho
+  // no padrão da prova da vez (hoje TJ-SP, VUNESP), não mais no da banca original (AOCP da PM SC).
+  const arqv = it => { const p = it && it.concurso && provaDe(it.concurso); return !!(p && p.status === "arquivada"); };
+  const concEsp = it => arqv(it) && alvo() && BANCA[alvo()] ? alvo() : it.concurso;
+  const bancaEsp = it => BANCA[concEsp(it)] || it.banca || "";
+  // erros seguidos no fim do histórico (desde o último acerto)
+  const errosSeguidos = it => { const h = it.historico || []; let n = 0; for (let i = h.length - 1; i >= 0 && !h[i].acertou; i--) n++; return n; };
   const pesoQ = (conc, d) => (PESOQ[conc] && PESOQ[conc][d]) || 1;
   const kitDe = id => (provaDe(id) || {}).kit || "";
   // Meta de acertos da prova (campo "meta" do provas.json): % geral e, por bloco, a meta e o mínimo eliminatório em questões.
@@ -484,17 +491,18 @@
   const passes = it => (it.historico||[]).length;
   const wantsMirror = it => !!(it.ger && espLocal(it, true)) || (passes(it) >= ESPELHO_APOS || isReincidente(it) || !!it.certeza) && !!(it.enunciado || it.regra);
   function altsFor(it){
-    if (CONC[it.concurso]) return CONC[it.concurso].alts;
+    if (CONC[concEsp(it)]) return CONC[concEsp(it)].alts;
     const n = hasAlts(it) ? LETTERS.filter(l => it.alternativas[l]).length : 5;
     return Math.max(4, Math.min(5, n));
   }
   function buildMirrorPrompt(it, letra, L, bloco){
-    const banca = BANCA[it.concurso] || it.banca || "FGV", cfg = CONC[it.concurso];
+    const ce = concEsp(it), banca = bancaEsp(it) || "FGV", cfg = CONC[ce];
     const lines = [];
     lines.push(`Você elabora questões de concurso público no estilo da banca ${banca}. O candidato errou a questão abaixo e já passou por ela ${passes(it)} vezes na revisão, então pode estar decorando a resposta em vez de aprender a regra.`);
     lines.push(`Escreva UMA questão ESPELHO inédita, em português do Brasil: ela cobra a MESMA regra e a MESMA armadilha da original, mas com outra situação, outros personagens, outra redação e outra ordem de ideias, de modo que lembrar a letra ou a frase da questão original não ajude em nada. A alternativa correta não pode repetir a redação da alternativa correta original.`);
     lines.push(`Mude o ângulo de cobrança: se a original pedia a correta, você pode pedir a incorreta; se era conceito, faça caso prático; se era caso prático, mude os fatos de modo que a mesma regra decida a questão.`);
-    lines.push(`Concurso ${it.concurso}${cfg ? ` (cargo: ${cfg.cargo})` : ""}, disciplina ${it.disciplina}, assunto ${it.assunto}.`);
+    lines.push(`Concurso ${ce}${cfg ? ` (cargo: ${cfg.cargo})` : ""}, disciplina ${it.disciplina}, assunto ${it.assunto}.`);
+    if (ce !== it.concurso) lines.push(`O erro veio de ${it.concurso}, prova que o candidato não vai mais fazer. Escreva a questão no padrão de ${ce} e da banca ${banca}: personagens, situações e estilo de cobrança dessa prova, não os da original.`);
     if (banca) lines.push(`Estilo da banca ${banca}: ${estiloDe(banca)}`);
     lines.push(`Formato: exatamente ${L.length} alternativas (${L.join(", ")}), só uma correta. A alternativa correta deve ser a letra ${letra}. Não use "todas as anteriores" nem "nenhuma das anteriores".`);
     if (it.disciplina === "Língua Portuguesa") lines.push(`Crie um texto-base ORIGINAL e diferente do da questão original (de 6 a 14 linhas) e baseie a questão nele. Não reproduza textos de outros autores.`);
@@ -529,7 +537,7 @@
     const prep = await prepararBase(it.concurso, it.disciplina, it.assunto, {fonte:it.fonte, regra:it.regra, enunciado:clip(it.enunciado, 300)});
     if (prep.modo === "falta") throw {code:"sem_texto", motivo:prep.motivo + " Revise a questão original desta vez."};
     const ruim = q => { const alts = q && q.alternativas; return !q || !q.enunciado || !alts || !L.every(l => alts[l] && String(alts[l]).trim()) || !L.includes(q.gabarito); };
-    const g = await gerarConferida(bloco => buildMirrorPrompt(it, letra, L, bloco), prep, {modelTier:"default", cache:false}, q => ruim(q) ? {erro:{code:"invalid_json"}} : null, {banca:BANCA[it.concurso] || it.banca || "", disc:it.disciplina, tier});
+    const g = await gerarConferida(bloco => buildMirrorPrompt(it, letra, L, bloco), prep, {modelTier:"default", cache:false}, q => ruim(q) ? {erro:{code:"invalid_json"}} : null, {banca:bancaEsp(it), disc:it.disciplina, tier});
     const q = g.q, base = g.base;
     const alts = q.alternativas;
     const com = q.comentarios || {};
@@ -551,7 +559,7 @@
     if (st && conferida(st)){ const r = mirrors[it.id] = {q:st, err:null, gen:false}; if (!st.check) checkMirror(st, it, true); return r; }
     if (it.ger){ const lq = espLocal(it); if (lq) return mirrors[it.id] = {q:lq, err:null, gen:false};
       if (/^(lei|at|prz)$/.test(it.ger)){   // lei seca literal / atalhos: outra questão do mesmo assunto, montada na página
-        const s = mirrors[it.id] = {q:null, err:null, gen:true}, r = {cfg:{alts:Math.max(2, Object.keys(it.alternativas || {}).length || 5), banca:it.banca || BANCA[it.concurso] || "", conc:it.concurso}}, slot = {disc:it.disciplina, assunto:it.assunto, inc:false};
+        const s = mirrors[it.id] = {q:null, err:null, gen:true}, r = {cfg:{alts:Math.max(2, Object.keys(it.alternativas || {}).length || 5), banca:arqv(it) ? bancaEsp(it) : it.banca || BANCA[it.concurso] || "", conc:it.concurso}}, slot = {disc:it.disciplina, assunto:it.assunto, inc:false};
         (it.ger === "lei" ? semIaQuestao(r, slot) : it.ger === "prz" ? siPrazo(r, slot).then(q => q || semIaQuestao(r, slot)) : siAtalho(r, slot)).then(q => { if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); s.q = q; } else s.err = {code:"sem_ia"}; }, () => { s.err = {code:"sem_ia"}; })
           .finally(() => { s.gen = false; if (reviewing && reviewing.id === it.id) renderReview(); });
         return s; } }   // v236: espelho gerado na página (mesmo tipo, números/frases novos), sem IA e sem custo
@@ -568,10 +576,24 @@
   function espLocal(it, so){
     const g = String(it.ger || ""), k = g.split(":")[0];
     if (!/^(lg|xl|mat|seq|pt|lei|at|prz|em|cx|qt|as)$/.test(k)) return null; if (so) return true; if (k === "lei" || k === "at" || k === "prz") return null;
-    const r = {cfg:{alts:Math.max(2, Object.keys(it.alternativas || {}).length || 5), banca:it.banca || BANCA[it.concurso] || "", conc:it.concurso}}, slot = {disc:it.disciplina, assunto:it.assunto, inc:false};
+    const r = {cfg:{alts:Math.max(2, Object.keys(it.alternativas || {}).length || 5), banca:arqv(it) ? bancaEsp(it) : it.banca || BANCA[it.concurso] || "", conc:it.concurso}}, slot = {disc:it.disciplina, assunto:it.assunto, inc:false};
     espDuro = isReincidente(it);
     try { const q = k === "qt" ? siQuant(r, slot) : k === "as" ? siAssoc(r, slot) : k === "cx" ? siConect(r, slot, g) : k === "em" ? siEmail(r, slot) : k === "lg" ? siLogica(r, slot, g) : k === "xl" ? siExcel(r, slot, g) : k === "pt" ? siPortugues(r, slot, g) : siConta(r, slot, k === "seq", g);
       if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; } catch(e){ return null; } finally { espDuro = false; }
+  }
+  // contraste da última escolha errada: a alternativa que ele marcou x a certa, com os comentários do espelho (ou a explicação da original)
+  function preEstudoHtml(it){
+    let ult = null;
+    espList(it.id).forEach(m => (m.resultados || []).forEach(x => { if (!x.acertou && x.marcada && m.alternativas && m.alternativas[x.marcada] && (!ult || x.data >= ult.x.data)) ult = {m, x}; }));
+    let ct = "";
+    if (ult){
+      const m = ult.m, mk = ult.x.marcada, cm = m.comentarios || {};
+      ct = `<div class="hint"><b>Da última vez (${br(ult.x.data)}) você marcou ${esc(mk)}:</b> “${esc(clip(m.alternativas[mk], 160))}”${cm[mk] ? ` ${esc(cm[mk])}` : ""}</div>`
+        + (m.gabarito !== mk && m.alternativas[m.gabarito] ? `<div class="hint"><b>A certa era ${esc(m.gabarito)}:</b> “${esc(clip(m.alternativas[m.gabarito], 160))}”${cm[m.gabarito] ? ` ${esc(cm[m.gabarito])}` : ""}</div>` : "");
+    } else if (it.explicacao) ct = `<div class="hint"><b>Par mínimo / armadilha:</b> ${esc(clip(it.explicacao, 500))}</div>`;
+    return `<div class="box pre-est"><b>🔁 ${errosSeguidos(it)} erros seguidos nesta regra: leia antes da questão</b>
+      <div class="rule">${esc(it.regra || "")}</div>${it.gatilho ? `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>` : ""}${ct}
+      <div class="row rv-acts"><button class="btn primary" type="button" data-pre-ok>Li a regra: ir para a questão <span class="kb-h">(<kbd>1</kbd>)</span></button></div></div>`;
   }
   function prefetchNext(currentId){
     const nx = batch().find(i => i.id !== currentId);
@@ -606,7 +628,7 @@
     mq.checking = true;
     const show = () => { if (reviewing && (reviewing.mq === mq || reviewing.id === it.id)) renderReview(); };
     show();
-    try { mq.check = await indepCheck(mq, BANCA[it.concurso] || it.banca || "", it.disciplina); persistMirror(mq, {check: mq.check}); }
+    try { mq.check = await indepCheck(mq, bancaEsp(it), it.disciplina); persistMirror(mq, {check: mq.check}); }
     catch(e){ if (e && e.code !== "cancelled" && !silent) toast(GERR[e && e.code] || GERR.upstream_error); }
     mq.checking = false; show();
   }
@@ -654,8 +676,15 @@
       <div class="duo-prog-track"><div class="duo-prog-fill" style="width:${Math.max(6, _pctLote)}%"></div></div>
       <span class="duo-prog-lbl">⚡ ${_fh}/${_totLote} · +15 XP</span>
     </div>
-    <div class="meta">${it.concurso !== alvo() ? `<span class="chip">${esc(it.concurso)} · ${esc(BANCA[it.concurso]||it.banca||"")}</span>` : ""}<span>${esc(it.disciplina)}</span><span>·</span><span>${esc(it.assunto)}</span>${isReincidente(it)?'<span class="reinc-badge">🔥 REINCIDENTE</span>':""}${emTrava48h(it)?'<span class="trava-badge">⏳ Trava 48h</span>':""}${esp?'<span class="chip today">questão espelho</span>':""}${it.exemplo?'<span class="chip ex">exemplo</span>':""}</div>`;
+    <div class="meta">${it.concurso !== alvo() ? `<span class="chip">${esc(it.concurso)} · ${esc(BANCA[it.concurso]||it.banca||"")}</span>` : ""}<span>${esc(it.disciplina)}</span><span>·</span><span>${esc(it.assunto)}</span>${isReincidente(it)?'<span class="reinc-badge">🔥 REINCIDENTE</span>':""}${emTrava48h(it)?'<span class="trava-badge">⏳ Trava 48h</span>':""}${esp?`<span class="chip today">questão espelho${arqv(it) && bancaEsp(it) !== (BANCA[it.concurso]||it.banca) ? ` no padrão ${esc(bancaEsp(it))}` : ""}</span>`:""}${it.exemplo?'<span class="chip ex">exemplo</span>':""}</div>`;
     h += `<div class="hint">${it.dominada ? "Manutenção, 30 dias depois do domínio: acertou, fica dominado de vez" : `Revisão ${Math.min(st+1, nIv(it))} de ${nIv(it)}${it.certeza ? " (errou com certeza: uma revisão a mais)" : ""}`} · errou em ${brA(it.criado_em)}${it.marcada ? ` marcando ${esc(it.marcada)}` : ""}${esp ? ` · mesma regra, outra questão: você já passou ${passes(it)} vezes pela original` : ""}</div>`;
+    // 11/12/2026 (pedido dele: "As duas"): 3 erros seguidos na mesma regra → regra, gatilho e o contraste da última escolha errada
+    // ANTES da questão; ela só aparece depois de "Li a regra". Errar de novo sem rever a regra só repetia o erro.
+    if (!r.revealed && !r.preOk && !r.pratica && errosSeguidos(it) >= 3 && (it.regra || it.gatilho)){
+      if (r.mode === "espelho" && !r.mq) ensureMirror(it);   // a questão já vai sendo montada enquanto ele lê
+      h += preEstudoHtml(it);
+      box.innerHTML = h; revProxAtualiza(); return;
+    }
     if (!r.revealed && (it.gatilho || it.regra)){
       h += `<div class="flash-strip"><span><b>⚡ Recuperação ativa:</b> lembre o gatilho antes de marcar <span class="hint kb-h">(<kbd>Espaço</kbd> dica · <kbd>A-E</kbd> responde)</span></span><button type="button" class="btn sm ghost" data-flash-peek>${r.peekGatilho ? "Ocultar dica" : "👁️ Dica"}</button></div>`;
       if (r.peekGatilho) h += `<div class="gat-pill"><b>⚡ Pista (&lt;10s):</b> ${esc(it.gatilho || clip(it.regra, 95))}</div>`;
@@ -874,6 +903,7 @@
     else if (b.hasAttribute("data-show")){ const el = $("rv-rec"), v = el ? el.value.trim() : ""; if (el && v.length < 3){ toast("Escreva primeiro o que você lembra: é a tentativa de lembrar que fixa."); el.focus(); return; } r.rec = v; r.revealed = true; renderReview(); }
     else if (b.dataset.self){ r.revealed=false; grade(b.dataset.self==="1", null); }
     else if (b.hasAttribute("data-flash-peek")){ r.peekGatilho = !r.peekGatilho; renderReview(); }
+    else if (b.hasAttribute("data-pre-ok")){ r.preOk = true; r.startedAt = Date.now(); renderReview(); }
     // 19/11/2026 (revisão completa): a espelho pedida logo depois de errar é TREINO da mesma regra, não uma segunda revisão do erro.
     // Antes ela reabria a revisão: o 2º grade() regravava o histórico a partir do erro antigo (o erro de agora sumia) e, se acertasse,
     // a etapa subia; ou a próxima atualização do banco (erro já fora da fila) fechava a revisão no meio. E, se a revisão já era
@@ -3325,10 +3355,14 @@
   // ---------- questões espelho guardadas ----------
   // Cada espelho gerado vai para a coleção "espelhos". Na revisão, antes de gerar outro, o Caderno reaproveita
   // um espelho ainda não respondido ou um que você errou há 3 dias ou mais. Espelho com gabarito em dúvida não volta.
+  // 11/12/2026 (pedido dele: "As duas"): espelho errado 2 vezes se aposenta e sai outro (a mesma questão da manchete voltou em 23/11,
+  // 03/12 e 10/12 com a mesma letra errada: ele decorava a questão, não a regra). Erro de prova arquivada só reaproveita espelho
+  // já feito no padrão da prova da vez.
+  const espErros = m => (m.resultados || []).filter(x => !x.acertou).length;
   let espDb = {}, espLoaded = false;
   const espList = id => espDb[id] || [];
   function pickStored(it){
-    const list = espList(it.id).filter(m => m.enunciado && m.alternativas && m.gabarito && !anulada(m));
+    const list = espList(it.id).filter(m => m.enunciado && m.alternativas && m.gabarito && !anulada(m) && espErros(m) < 2 && (!arqv(it) || m.banca === bancaEsp(it)));
     const unused = list.find(m => !(m.resultados || []).length);
     if (unused) return unused;
     const t = today(), last = m => (m.resultados || []).slice(-1)[0];
@@ -3337,7 +3371,7 @@
   }
   async function saveMirrorDb(it, q){
     if (!db || readOnly) return;
-    const doc = {erro_id:it.id, concurso:it.concurso, disciplina:it.disciplina, assunto:it.assunto, criado_em:today(),
+    const doc = {erro_id:it.id, concurso:it.concurso, banca:bancaEsp(it), disciplina:it.disciplina, assunto:it.assunto, criado_em:today(),
       texto_base:q.texto_base, enunciado:q.enunciado, alternativas:q.alternativas, gabarito:q.gabarito, comentarios:q.comentarios,
       regra:q.regra, fonte:q.fonte, aviso:q.aviso, check:q.check || null, resultados:[], base:q.base || null, doutrina:!!q.doutrina, ctxLei:q.ctxLei || "", prova:q.prova || "", textoProva:q.textoProva || "", checks:q.checks || 0};
     try { const ref = await db.collection("espelhos").add(doc); q.dbId = ref && ref.id; } catch(e){}

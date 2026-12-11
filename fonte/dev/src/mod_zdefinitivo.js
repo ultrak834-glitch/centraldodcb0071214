@@ -1150,6 +1150,8 @@
     if (e.key === "1"){
       const bSelf1 = revBox.querySelector('button[data-self="1"]');
       const bNext = revBox.querySelector("button[data-next]");
+      const bPre = revBox.querySelector("button[data-pre-ok]");
+      if (bPre){ e.preventDefault(); bPre.click(); return; }
       if (bSelf1){ e.preventDefault(); bSelf1.click(); return; }
       if (bNext){ e.preventDefault(); bNext.click(); return; }
     }
