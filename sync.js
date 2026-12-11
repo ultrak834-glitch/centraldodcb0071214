@@ -1,32 +1,21 @@
 /* Central de Estudos · sincronização na nuvem (Firebase, login Google).
-   Espelha o banco local da Central (chaves cad_v108_db_<coleção> do localStorage) em
+   Espelha o banco local da Central (IndexedDB "central-estudos", exposto pelo gerar_pwa.py em window.__cadLocal) em
    Firestore: users/{uid}/docs/{coleção~id} = {c, i, d (JSON), t, del, dev}.
    Documento a documento, vence a gravação mais recente. Sem internet, guarda a fila e envia depois. */
 (function(){
   "use strict";
-  var P = "cad_v108_db_", MK = "__sync_meta", FK = "__sync_fila", SK = "__sync_since", DK = "__sync_dev";
+  var MK = "__sync_meta", FK = "__sync_fila", SK = "__sync_since", DK = "__sync_dev";
   var LS = window.localStorage, setOrig = LS.setItem.bind(LS), getOrig = LS.getItem.bind(LS), rmOrig = LS.removeItem.bind(LS);
   function lj(k, d){ try { var v = getOrig(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
   var meta = lj(MK, {}), fila = lj(FK, {}), dev = getOrig(DK);
   if (!dev){ dev = Math.random().toString(36).slice(2, 10); setOrig(DK, dev); }
   var primeira = !getOrig(SK), puxou = false, ativo = false;
-  var cache = {};   // coleção -> {id: json}
-  function colDe(k){ return k && k.indexOf(P) === 0 ? k.slice(P.length) : null; }
-  function lerCol(c){ var o = lj(P + c, {}); var m = {}; for (var id in o) m[id] = JSON.stringify(o[id]); return m; }
-  for (var i = 0; i < LS.length; i++){ var c0 = colDe(LS.key(i)); if (c0) cache[c0] = lerCol(c0); }
+  function L(){ return window.__cadLocal; }   // {pronto, mem, aplicar(col, id, dados|undefined)}
   function salvarMeta(){ setOrig(MK, JSON.stringify(meta)); setOrig(FK, JSON.stringify(fila)); }
   function marcar(c, id){ var k = c + "~" + id; meta[k] = {t: (primeira && !puxou) ? 1 : Date.now()}; fila[k] = 1; }
 
-  // Toda gravação da Central no banco local passa por aqui: descobre os documentos que mudaram.
-  LS.setItem = function(k, v){
-    setOrig(k, v);
-    var c = colDe(k); if (!c) return;
-    var ant = cache[c] || {}, nov = lerCol(c), mud = 0;
-    for (var id in nov) if (nov[id] !== ant[id]){ marcar(c, id); mud++; }
-    for (var id2 in ant) if (!(id2 in nov)){ marcar(c, id2); mud++; }
-    cache[c] = nov;
-    if (mud){ salvarMeta(); agendar(); }
-  };
+  // Toda gravação da Central no banco local passa por aqui (gancho posto no gravar() do montarAmbienteLocal).
+  window.__syncHook = function(c, id){ marcar(c, id); salvarMeta(); agendar(); };
 
   var cfg = window.CENTRAL_FIREBASE || null, fb = null, user = null, tEnvio = null;
   function status(txt){ var el = document.getElementById("sync-st"); if (el) el.textContent = txt; var b = document.getElementById("sync-pill"); if (b) b.dataset.on = user ? "1" : "0"; }
@@ -50,7 +39,7 @@
       for (var s = 0; s < ks.length; s += 400){
         var lote = fb.fs.writeBatch(fb.db), parte = ks.slice(s, s + 400);
         parte.forEach(function(k){
-          var j = k.indexOf("~"), c = k.slice(0, j), id = k.slice(j + 1), col = lj(P + c, {}), m = meta[k] || {t: Date.now()};
+          var j = k.indexOf("~"), c = k.slice(0, j), id = k.slice(j + 1), col = (L().mem[c] || {}), m = meta[k] || {t: Date.now()};
           var d = col[id] === undefined ? null : JSON.stringify(col[id]);
           if (d && d.length > 900000){ console.warn("[sync] documento grande demais, fica só neste aparelho:", k); return; }
           lote.set(ref(k), {c: c, i: id, d: d, del: d === null, t: m.t || Date.now(), dev: dev});
@@ -69,15 +58,11 @@
       var k = r.c + "~" + r.i, m = meta[k];
       if (r.t > maxT) maxT = r.t;
       if (r.dev === dev || (m && m.t >= r.t)) return;
-      var col = lj(P + r.c, {});
-      if (r.del || r.d === null) delete col[r.i]; else col[r.i] = JSON.parse(r.d);
-      setOrig(P + r.c, JSON.stringify(col));
-      cache[r.c] = lerCol(r.c); meta[k] = {t: r.t}; delete fila[k]; mudou[r.c] = 1;
+      L().aplicar(r.c, r.i, (r.del || r.d === null) ? undefined : JSON.parse(r.d));   // grava e avisa a tela, sem voltar para a fila
+      meta[k] = {t: r.t}; delete fila[k]; mudou[r.c] = 1;
     });
     salvarMeta(); setOrig(SK, String(maxT));
-    var cs = Object.keys(mudou);
-    if (cs.length && typeof window.__cadNotify === "function") cs.forEach(function(c){ try { window.__cadNotify(c); } catch(e){} });
-    return cs.length;
+    return Object.keys(mudou).length;
   }
 
   var pararOuvir = null;
@@ -100,6 +85,7 @@
 
   async function iniciar(){
     if (!cfg || !cfg.apiKey){ status("Sem configuração do Firebase"); return; }
+    if (!L()){ status("Banco local indisponível"); return; }
     if (ativo) return; ativo = true;
     try {
       await carregar();
@@ -109,12 +95,16 @@
         if (!user){ status("Desconectado"); return; }
         status("Conectando como " + (user.email || "") + "…");
         // novo dono neste aparelho: tudo o que há aqui vai para a conta (a nuvem vence onde for mais nova)
-        if (getOrig("__sync_uid") !== user.uid){
-          setOrig("__sync_uid", user.uid); rmOrig(SK); primeira = true; puxou = false;
-          for (var c in cache) for (var id in cache[c]){ var k = c + "~" + id; if (!meta[k]) meta[k] = {t: 1}; fila[k] = 1; }
-          salvarMeta();
-        }
-        ouvir().catch(function(e){ console.warn("[sync] leitura", e); status("Erro ao ler a nuvem: " + (e.code || e.message)); });
+        var novo = getOrig("__sync_uid") !== user.uid;
+        L().pronto.then(function(){
+          if (novo){
+            setOrig("__sync_uid", user.uid); rmOrig(SK); primeira = true; puxou = false;
+            var mem = L().mem;
+            for (var c in mem) for (var id in mem[c]){ var k = c + "~" + id; if (!meta[k]) meta[k] = {t: 1}; fila[k] = 1; }
+            salvarMeta();
+          }
+          return ouvir();
+        }).catch(function(e){ console.warn("[sync] leitura", e); status("Erro ao ler a nuvem: " + (e.code || e.message)); });
       });
       if (fb.au.getRedirectResult) fb.au.getRedirectResult(fb.auth).catch(function(){});
     } catch(e){ ativo = false; console.warn("[sync] firebase", e); status(navigator.onLine ? "Erro ao carregar o Firebase" : "Sem internet: sincroniza quando voltar"); }
