@@ -569,6 +569,7 @@
     const lo = obj(j.local); let nl = 0;
     for (const k in lo){ if (BK_LOCAL_FORA.test(k) || typeof lo[k] !== "string") continue; try { if (localStorage.getItem(k) == null){ localStorage.setItem(k, lo[k]); nl++; } } catch(_){} }
     if (nl) cont.local = nl;
+    if (troca && j && j.ponte) ponteMarcarRecebido(j);   // v269: só o código da troca (não um arquivo de backup deste mesmo aparelho)
     const partes = Object.keys(BK_ROT).filter(k => cont[k]).map(k => `${cont[k].toLocaleString("pt-BR")} ${BK_ROT[k][cont[k] === 1 ? 0 : 1]}`);
     const lista = partes.length > 1 ? partes.slice(0, -1).join(", ") + " e " + partes[partes.length - 1] : partes[0];
     const msg = troca ? (partes.length ? `Chegaram ${lista} (novos ou atualizados).` : "Nada novo: já estava tudo aqui.")
@@ -601,6 +602,19 @@
     return {d, n, novos};
   }
   const ponteMarcar = novos => ponteGrava(ponteChave(), Object.assign(ponteLer(ponteChave()), novos));
+  // v269 (11/12/2026): o que acabou de chegar do outro lado já está lá. Sem esta marca, a faixa do app contava como
+  // "ainda não foi para lá" cada item recebido, e o botão mandava de volta o que veio. Item que a troca juntou com o
+  // daqui fica diferente do recebido, e por isso continua pendente (o outro lado ainda não tem a junção).
+  function ponteMarcarRecebido(j){
+    if (!j || typeof j !== "object" || Array.isArray(j)) return;
+    const m = {}, h = (k, v) => { m[k] = ponteHash(bkChave(v) || ""); };
+    ["erros", "treinos", "espelhos", "meu_banco", "redacoes", "atualidades"].forEach(c => (Array.isArray(j[c]) ? j[c] : []).forEach(x => { if (x && x.id) h(c + "~" + x.id, x); }));
+    ["plano", "concursos", "teoria", "simulados", "manutencao"].forEach(c => { const o = j[c] && typeof j[c] === "object" ? j[c] : {}; for (const k in o) h(c + "~" + k, o[k]); });
+    const e = j.estado && typeof j.estado === "object" ? j.estado : {};
+    if (e.nucleo) h("estado~nucleo", e.nucleo);
+    if (e.fichas) h("estado~fichas", e.fichas);
+    ponteMarcar(m);
+  }
   async function ponteZip(obj){
     const st = new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("gzip"));
     const buf = new Uint8Array(await new Response(st).arrayBuffer()); let bin = "";
