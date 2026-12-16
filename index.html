@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 a2bc036c411837b3). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 45c53f230e1e4508). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
 (function(){
   var nativo = window.fetch ? window.fetch.bind(window) : null, mapa = null;
   var base = new URL(".", location.href).href;
@@ -2625,6 +2625,8 @@ body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #
 /* v270: aviso de figura ou expressão que não veio com o texto da questão */
 .rv-falta{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--amber-soft);border:1px solid var(--amber-lip);color:var(--ink-2)}
 .rv-falta a{font-weight:600}
+/* 16/12/2026: aviso "dia perdido não pula" no alto dos blocos da Sessão */
+.nuc-herda{list-style:none;margin:2px 0 6px;padding:8px 12px;border-radius:10px;border-left:3px solid var(--primary);background:var(--sunken);color:var(--ink);font-size:13.5px;line-height:1.35}
 </style>
 
 
@@ -3614,7 +3616,7 @@ body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #
       regra:String(q.regra||""), fonte:base ? base.disp : String(q.fonte||""), aviso:""
     };
   }
-  const espPronto = it => { if (mirrors[it.id] && mirrors[it.id].q) return true; if (it.ger && espLocal(it, true)) return true; const st = espLoaded && pickStored(it); return !!(st && conferida(st)); };
+  const espPronto = it => { if (mirrors[it.id] && mirrors[it.id].q) return true; if (it.ger && espLocal(it, true)) return true; if (semIa() && espAssTipo(it)) return true; const st = espLoaded && pickStored(it); return !!(st && conferida(st)); };
   function ensureMirror(it){
     const have = mirrors[it.id];
     if (have) return have;
@@ -3629,7 +3631,7 @@ body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #
           .finally(() => { s.gen = false; if (reviewing && reviewing.id === it.id) renderReview(); });
         return s; } }   // v236: espelho gerado na página (mesmo tipo, números/frases novos), sem IA e sem custo
     const s = mirrors[it.id] = {q:null, err:null, gen:false};
-    if (semIa()){ s.err = {code:"sem_ia"}; delete mirrors[it.id]; return s; }
+    if (semIa()){ const lq = espPorAssunto(it); if (lq){ s.q = lq; return s; } s.err = {code:"sem_ia"}; delete mirrors[it.id]; return s; }
     if (!sample){ s.err = {code: sampleChecked ? "sampling_disabled" : "loading"}; return s; }
     s.gen = true;
     genMirror(it).then(q => { s.q = q; q._saving = saveMirrorDb(it, q); checkMirror(q, it, true); }, e => { s.err = (e && e.code) ? e : {code:"upstream_error"}; })
@@ -3645,6 +3647,22 @@ body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #
     espDuro = isReincidente(it);
     try { const q = k === "qt" ? siQuant(r, slot) : k === "as" ? siAssoc(r, slot) : k === "cx" ? siConect(r, slot, g) : k === "em" ? siEmail(r, slot) : k === "lg" ? siLogica(r, slot, g) : k === "xl" ? siExcel(r, slot, g) : k === "pt" ? siPortugues(r, slot, g) : siConta(r, slot, k === "seq", g);
       if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; } catch(e){ return null; } finally { espDuro = false; }
+  }
+  // 16/12/2026: erro sem gerador (QConcursos, prova antiga) no modo sem IA (o app no celular não tem IA): espelho do mesmo assunto,
+  // montado na página, quando um gerador local cobre o assunto. Fica de fora o que o gerador não cobre de verdade (interpretação,
+  // verdades e mentiras, coesão que não é de conectivos) e a lei seca: o assunto do QC nem sempre aponta o artigo do erro.
+  function espAssTipo(it){
+    if (!it || it.ger || typeof localTipo !== "function") return null;
+    const a = String(it.assunto || "");
+    if (!a || /interpreta/i.test(a) || (/verdade|mentira/i.test(a) && !LG_ASS.test(a))) return null;
+    const t = localTipo(String(it.disciplina || ""), a);
+    return t === "cx" && !/conjun|conect|rela[çc][õo]es entre|classes de palavras/i.test(a) ? null : t;
+  }
+  function espPorAssunto(it){
+    const t = espAssTipo(it); if (!t) return null;
+    const r = {cfg:{alts:Math.max(2, Object.keys(it.alternativas || {}).length || 5), banca:arqv(it) ? bancaEsp(it) : it.banca || BANCA[it.concurso] || "", conc:it.concurso}}, slot = {disc:it.disciplina, assunto:it.assunto, inc:false};
+    espDuro = isReincidente(it);
+    try { const q = localPorTipo(r, slot, t); if (q){ q.local = true; q.espAss = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; } catch(e){ return null; } finally { espDuro = false; }
   }
   // contraste da última escolha errada: a alternativa que ele marcou x a certa, com os comentários do espelho (ou a explicação da original)
   function preEstudoHtml(it){
@@ -3769,7 +3787,7 @@ body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #
       }
       r.mq = mq;
       const prevR = (mq.resultados || []).filter(x => x.data !== today()), lastR = prevR.slice(-1)[0];
-      const cc = baseChip(mq) + checkChip(mq) + (lastR ? `<span class="chip today">espelho guardado · errou em ${br(lastR.data)}</span>` : mq.dbId && mq.criado_em && mq.criado_em !== today() ? `<span class="chip">espelho guardado de ${br(mq.criado_em)}</span>` : "");
+      const cc = (mq.espAss ? `<span class="chip ex" title="Sem IA: questão nova do mesmo assunto, montada e conferida na página">espelho do assunto · sem IA</span>` : "") + baseChip(mq) + checkChip(mq) + (lastR ? `<span class="chip today">espelho guardado · errou em ${br(lastR.data)}</span>` : mq.dbId && mq.criado_em && mq.criado_em !== today() ? `<span class="chip">espelho guardado de ${br(mq.criado_em)}</span>` : "");
       if (cc) h += `<div class="meta">${cc}</div>`;
       if (mq.aviso) h += `<div class="notice">${esc(mq.aviso)}</div>`;
       if (mq.texto_base) h += `<div class="textbase">${esc(mq.texto_base)}</div>`;
@@ -3785,6 +3803,8 @@ body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #
         h += rvCmsg(r);
         if (!r.showAll) h += `<div><button class="btn ghost sm" type="button" data-mall>Ver comentário de todas as alternativas</button></div>`;
         h += `<div class="rule">${esc(it.regra || mq.regra)}</div>${it.gatilho ? `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>` : ""}`;
+        // 16/12/2026: erro trazido sem explicação que cai no espelho (sem IA, o espelho do assunto): o pedido ao Gemini continua à mão
+        if (!it.regra && it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>A original ainda está sem Regra e Gatilho</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;
         { const fl = fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
         if (typeof teoriaDoErroHtml === "function") h += rvTeoria(teoriaDoErroHtml(it, r.acertou === false), r.acertou === false);   // 19/11/2026: teoria deste erro (mod_teoria.js)
         h += baseHtml(mq);
@@ -8789,7 +8809,11 @@ Responda somente com JSON: {"fonte":"...","trecho":"..."}`;
   function movIndicador(){
     const nav = document.querySelector("nav.tabs"); if (!nav || nav.querySelector(".tab-ind")) return;
     const ind = document.createElement("span"); ind.className = "tab-ind"; ind.setAttribute("aria-hidden", "true");
-    if (getComputedStyle(nav).position === "static") nav.style.position = "relative";
+    // 16/12/2026: a regra que gruda as abas no alto do PC (extra.html) vem depois deste script. Medida aqui, a posição dava
+    // "static" e o position:relative em linha desgrudava as abas (a barra de busca do Caderno ficava solta a 68 px do topo).
+    // Agora a conta se refaz com a página inteira lida: relative só se a aba continuar static.
+    const pos = () => { nav.style.position = ""; if (getComputedStyle(nav).position === "static") nav.style.position = "relative"; };
+    pos(); if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pos, {once:true});
     nav.appendChild(ind); nav.classList.add("com-ind");
     let primeira = true;
     const posiciona = () => {
@@ -9109,6 +9133,33 @@ Responda somente com JSON: {"fonte":"...","trecho":"..."}`;
     const w = nucRlmSemana(T), n = Math.min(2, w.feitos + Object.keys((s && s.done) || {}).filter(nucEhRlm).length);
     return `RLM da semana: ${n} de 2 blocos${n >= 2 ? " (feito)" : ""}. Os dias fixos são segunda e quinta; se um deles passar sem estudo, o bloco vai para o próximo dia de estudo da semana.`;
   }
+  // 16/12/2026 (pedido dele: "a Central deveria ser deslizante, eu não deveria ter que pedir isso"): dia perdido não pula.
+  // nucHerda junta o que ficou sem fazer nos dias planejados dos últimos 7 dias (o mais recente primeiro): assunto do plano daquele
+  // dia, sem registro de estudo depois dele, que ele não tirou da Sessão (skip) e que ainda existe no plano. Na Afiação, nada novo.
+  // O plano de cada dia fica em nuc.plano[dia] ("k1~k2") na 1ª vez que a Sessão aparece, mesmo sem nada feito (nucPlanoGuarda).
+  function nucHerda(T, excl){
+    const ses = nuc.ses || {}, pl = nuc.plano || {}, tp = nuc.tp || {}, f = rfFase(T), ks = [], de = {}, vistos = new Set(excl);
+    const ds = [...new Set(Object.keys(pl).concat(Object.keys(ses)))].filter(d => d < T && nucDias(d, T) <= 7).sort().reverse();
+    for (const d of ds){
+      const o = ses[d] || {}, base = Array.isArray(o.keys) && o.keys.length ? o.keys : String(pl[d] || "").split("~").filter(Boolean);
+      const dn = o.done || {}, sk = new Set(o.skip || []);
+      for (const k of base){
+        if (vistos.has(k) || !NUC_POR_K.has(k) || dn[k] != null || sk.has(k)) continue;
+        if (((tp[k] || {}).h || []).some(x => x[0] > d && x[0] < T)) continue;   // estudado depois daquele dia: em dia
+        if (f >= 2 && !nucVisto(k)) continue;
+        vistos.add(k); ks.push(k); de[k] = d;
+      }
+    }
+    return {d:ds[0] || null, ks, de};
+  }
+  function nucPlanoGuarda(T, s){
+    // só com o histórico lido do banco: antes disso, nucSujo > 0 faria a leitura do banco ser ignorada
+    if (!db || !nucLoaded || readOnly || !s || !Array.isArray(s.keys) || !s.keys.length || ((nuc.ses || {})[T] || {}).keys) return;
+    const v = s.keys.join("~"), pl = nuc.plano || (nuc.plano = {});
+    if (pl[T] === v) return;
+    pl[T] = v; for (const d in pl) if (nucDias(d, T) > 14) delete pl[d];
+    nucSujo++; nucSalvar();
+  }
   function nucSessao(T){
     let sv = (nuc.ses || {})[T];
     // 19/11/2026: a sessão de 19/11 veio com o RLM "concluído" com os números de 18/11, sem registro em 19/11 no histórico.
@@ -9118,12 +9169,14 @@ Responda somente com JSON: {"fonte":"...","trecho":"..."}`;
     if (nucCache && nucCache.T === T && nucCache.min === nucMin && nucCache.v === nucSujo && !sv) return nucCache.s;
     const done = Object.assign({}, sv && sv.done), skip = (sv && sv.skip) || [];
     const nb = nucPlano(T).bl.length, keys = Object.keys(done).filter(k => NUC_POR_K.has(k)), f = rfFase(T);
+    // 16/12/2026: dia perdido não pula: o que ficou por fazer nos últimos dias planejados abre a Sessão (antes de qualquer assunto novo)
+    const her = nucHerda(T, new Set([...keys, ...skip])).ks.slice(0, Math.max(0, nb - keys.length)); keys.push(...her);
     const {venc, novos} = nucFila(T, new Set([...keys, ...skip]));
     const discs = new Set(keys.map(k => k.split("|")[0]));
     const pega = arr => { let i = arr.findIndex(x => !discs.has(x.disc)); if (i < 0) i = 0; const x = arr.splice(i, 1)[0]; if (x) discs.add(x.disc); return x; };
     let vez = venc.length && (nb > 1 || nuc.ult !== "v") ? "v" : "n";
     // blocos de hoje que têm de ser assunto novo do foco 80% (nucCobertura), descontando os novos já feitos hoje
-    let forca = Math.max(0, nucCobertura(T, nb) - Object.values(done).filter(d => d && !(d[3] || d[2])).length);
+    let forca = Math.max(0, nucCobertura(T, nb) - Object.values(done).filter(d => d && !(d[3] || d[2])).length - her.filter(k => !nucVisto(k)).length);
     // 28/11/2026: bloco fixo de RLM (2 por semana), antes dos outros blocos de hoje
     if (keys.length < nb && !keys.some(nucEhRlm) && nucRlmDevido(T)){
       const x = nucRlmPega(venc, novos, discs, new Set([...keys, ...skip]), forca >= nb - keys.length);
@@ -9144,7 +9197,9 @@ Responda somente com JSON: {"fonte":"...","trecho":"..."}`;
   function nucGravar(){
     nucSujo++; nucCache = null;
     const T = today(); for (const d in nuc.ses) if (nucDias(d, T) > 30) delete nuc.ses[d];
-    renderHoje();
+    renderHoje(); nucSalvar();
+  }
+  function nucSalvar(){
     if (!db || readOnly) return;
     clearTimeout(nucT);
     nucT = setTimeout(() => { const n = nucSujo, doc = JSON.parse(JSON.stringify(Object.assign({at:Date.now()}, nuc))); db.collection("estado").doc("nucleo").set(doc).catch(handleWriteError).then(() => { if (nucSujo === n) nucSujo = 0; }); try { lsSet("nuc-espelho", JSON.stringify(doc)); } catch(_){} }, 350);   // 08/12/2026: cópia local (mesmo "at" do banco) para recuperar
@@ -9671,6 +9726,11 @@ Responda somente com JSON: {"fonte":"...","trecho":"..."}`;
       : `<p class="hint">Nada vencido hoje. O Caderno enche sozinho com os erros dos blocos abaixo.</p>`}</li>`;
     const pausa = `<li class="nuc-pz">Pausa de 10 min: levante, água, longe do celular.</li>`;
     let resto = (typeof teoriaBlocoHtml === "function" ? teoriaBlocoHtml(T, s) : "") + s.keys.map((k, i) => (i && nucMin >= 180 ? pausa : "") + nucBloco(k, i, T, s, ag)).join("");   // 19/11/2026: teoria dirigida (mod_teoria.js)
+    nucPlanoGuarda(T, s);
+    { const hz = nucHerda(T, new Set()), dentro = hz.ks.filter(k => s.keys.includes(k)), hk = dentro.filter(k => !s.done[k]);   // 16/12/2026: aviso do que veio do dia perdido (o que já foi feito hoje sai do aviso)
+      if (hk.length){ const dd = [...new Set(hk.map(k => hz.de[k]))], q = dd.length > 1 ? "Nos últimos dias" : nucDias(dd[0], T) === 1 ? "Ontem" : `Em ${br(dd[0])}`;
+        const nm = [...new Set(hk.map(k => nucCurto(NUC_POR_K.get(k).disc)))], lista = nm.length > 1 ? nm.slice(0, -1).join(", ") + " e " + nm[nm.length - 1] : nm[0], fora = hz.ks.length - dentro.length;
+        resto = `<li class="nuc-herda" role="note">↻ ${q} ficou por fazer: <b>${esc(lista)}</b>. ${hk.length > 1 ? "Abrem" : "Abre"} a Sessão de hoje, sem pular nada.${fora > 0 ? ` ${fora > 1 ? `Os outros ${fora} assuntos entram` : "O outro assunto entra"} na próxima Sessão.` : ""}</li>` + resto; } }
     if (!s.keys.length) resto += `<li class="nuc-b vazio"><p class="hint">A fila acabou por hoje: nenhum assunto novo e nada para reaprender. Faça um simulado no Treino.</p></li>`;
     if (P.mixQ && vistos.length >= 2) resto += `<li class="nuc-b"><div class="nuc-bh"><span class="chip">Misturadas</span><span class="nuc-t">${P.mixQ} questões de assuntos já vistos</span><span class="hint">≈ ${P.mixMin} min</span></div><p class="hint">No Treino, marque assuntos já estudados de disciplinas diferentes: misturar treina reconhecer a regra, como na prova.</p><div class="row"><button type="button" class="btn sm" data-nuc-mix>Abrir o Treino</button></div></li>`;
     const rh = !especial && typeof redHoje === "function" ? redHoje(T) : null;
@@ -11665,6 +11725,21 @@ Responda somente com JSON:
       ["Houve um período em que os prazos ficaram suspensos.", "Houve um período onde os prazos ficaram suspensos.", "“Onde” só para lugar; tempo pede “em que”.", "“onde” com tempo = errado."],
       ["A lei a que o juiz se referiu foi revogada.", "A lei que o juiz se referiu foi revogada.", "Referir-se A: a que / à qual.", "Referir-se → “a que”."],
       ["Os candidatos cujas notas foram anuladas recorreram.", "Os candidatos cujas as notas foram anuladas recorreram.", "“Cujo” concorda com o possuído e dispensa artigo.", "“cujas as” = errado."]]},
+    // 16/12/2026: pronomes (erros reincidentes dele no QC de 14/12: VTD pede o/a e nunca lhe, damo-nos, comê-lo)
+    pron:{nome:"o emprego do pronome está", ass:"Pronomes oblíquos e de tratamento", it:[
+      ["O juiz cumprimentou-o ao fim da audiência.", "O juiz cumprimentou-lhe ao fim da audiência.", "Cumprimentar é transitivo direto: pede o/a, nunca lhe.", "Verbo sem preposição (VTD) → o/a."],
+      ["Não o vi no fórum ontem.", "Não lhe vi no fórum ontem.", "Ver é transitivo direto: ver alguém → o/a.", "Ver/encontrar/convidar alguém → o/a, nunca lhe."],
+      ["Encontrei-a no corredor do fórum.", "Encontrei-lhe no corredor do fórum.", "Encontrar é transitivo direto: pede o/a.", "Encontrar alguém → o/a."],
+      ["Entreguei-lhe os autos ontem.", "Entreguei-o os autos ontem.", "Entregar algo a alguém: quem recebe vira lhe.", "Já tem objeto (os autos)? A pessoa vira lhe."],
+      ["O escrevente conferiu os autos e arquivou-os.", "O escrevente conferiu os autos e arquivou-lhes.", "Arquivar é transitivo direto: os autos → os.", "Coisa sem preposição → o/a/os/as."],
+      ["É preciso analisá-lo com cuidado.", "É preciso analisar-lo com cuidado.", "Verbo terminado em r, s ou z perde a consoante, e o pronome vira lo/la.", "Infinitivo + o → analisá-lo, comê-lo."],
+      ["Entregaram-no ao oficial de justiça.", "Entregaram-o ao oficial de justiça.", "Verbo terminado em som nasal (-m, -ão, -õe): o pronome vira no/na.", "Terminou em -m/-ão/-õe → -no/-na."],
+      ["Damo-nos por satisfeitos com a decisão.", "Damos-nos por satisfeitos com a decisão.", "1ª pessoa do plural + nos: cai o -s final do verbo.", "-mos + nos → -mo-nos."],
+      ["Precisamos resolvê-lo ainda hoje.", "Precisamos resolver ele ainda hoje.", "Pronome reto (ele) não é objeto direto: resolvê-lo.", "Verbo + ele/ela como objeto = errado."],
+      ["Eu o vi saindo do cartório.", "Eu vi ele saindo do cartório.", "Pronome reto não funciona como objeto direto: o vi.", "“vi ele” = errado."],
+      ["O processo é para eu analisar até amanhã.", "O processo é para mim analisar até amanhã.", "Sujeito de verbo no infinitivo é pronome reto: para eu fazer.", "“para mim” + infinitivo = errado."],
+      ["Não há desavença entre mim e o réu.", "Não há desavença entre eu e o réu.", "Depois de preposição, pronome oblíquo tônico: entre mim e ele.", "Preposição + eu (sem infinitivo) = errado."],
+      ["Vossa Excelência deve assinar o seu despacho.", "Vossa Excelência deveis assinar o vosso despacho.", "Pronome de tratamento: verbo e possessivo na 3ª pessoa.", "Vossa Excelência + vós/vosso = errado."]]},
     col:{nome:"a colocação pronominal está", ass:"Colocação pronominal", it:[
       ["Nunca se esqueça dos prazos.", "Nunca esqueça-se dos prazos.", "Palavra negativa atrai o pronome (próclise).", "Não/nunca/jamais → pronome antes do verbo."],
       ["Disseram-me que o prazo acabou.", "Me disseram que o prazo acabou.", "Não se inicia frase com pronome oblíquo átono.", "Frase começando com “me/te/se” = errado."],
@@ -11674,25 +11749,28 @@ Responda somente com JSON:
       ["Não o encontrei no cartório.", "Não encontrei-o no cartório.", "Palavra negativa atrai o pronome.", "“não” → próclise."],
       ["Tudo se resolveu na audiência.", "Tudo resolveu-se na audiência.", "Pronome indefinido (tudo, ninguém) atrai o pronome.", "Tudo/ninguém/alguém → próclise."],
       ["Ninguém me avisou da mudança.", "Ninguém avisou-me da mudança.", "Pronome indefinido negativo (ninguém) atrai o pronome.", "Ninguém/nada → próclise."]]}};
-  const PT_ASS = {rel:/relativ/i, pont:/pontua/i, crase:/crase/i, reg:/reg[êe]ncia/i, conc:/concord/i, col:/coloca[çc][ãa]o/i};
+  const PT_ASS = {rel:/relativ/i, pont:/pontua/i, crase:/crase/i, reg:/reg[êe]ncia/i, conc:/concord/i, pron:/obl[íi]quo|pronomes? (pessoa|reto|de tratamento)|emprego d[oe]s? pronome/i, col:/coloca[çc][ãa]o/i};
   function ptTema(ass){ const k = Object.keys(PT_ASS).find(k => PT_ASS[k].test(ass || "")); return k || null; }
+  // 16/12/2026: assunto do QC com dois temas ("Colocação Pronominal, Pronomes pessoais oblíquos"): sorteia entre eles
+  const ptTemas = ass => Object.keys(PT_ASS).filter(k => PT_ASS[k].test(ass || ""));
   function ptQuestao(tema, nAlts){
     const T = PT_PARES[tema], its = T.it.slice().sort(() => Math.random() - 0.5).slice(0, nAlts), inv = espDuro || Math.random() < 0.3;
     const alts = its.map((p, i) => ({p, ok:i === 0, s:(i === 0) !== inv ? p[0] : p[1]})).sort(() => Math.random() - 0.5);
     return {T, inv, alts, alvo:its[0]};
   }
   function siPortugues(r, slot, ger){
-    const tema = (String(ger || "").split(":")[1] && PT_PARES[String(ger).split(":")[1]] ? String(ger).split(":")[1] : null) || ptTema(slot.assunto) || (!slot.assunto || slot.inc ? ["crase", "reg", "conc", "col", "pont", "rel"][Math.floor(Math.random() * 6)] : null); if (!tema) return null;
+    const tg = String(ger || "").split(":")[1], ts = ptTemas(slot.assunto), TL = ["crase", "reg", "conc", "col", "pont", "rel", "pron"];
+    const tema = (tg && PT_PARES[tg] ? tg : null) || (ts.length ? ts[Math.floor(Math.random() * ts.length)] : null) || (!slot.assunto || slot.inc ? TL[Math.floor(Math.random() * TL.length)] : null); if (!tema) return null;
     const L = LETTERS.slice(0, r.cfg.alts), g = ptQuestao(tema, L.length), gab = L[g.alts.findIndex(a => a.ok)], a0 = g.alvo;
     return {base:null, prova:"", textoProva:"", check:{gabarito:gab, semIa:true}, checks:null, doutrina:false, ctxLei:"", banco:null, semIa:true, ptpar:true, ger:`pt:${tema}`,
-      disc:slot.disc, banca:r.cfg.banca, assunto:ptTema(slot.assunto) ? String(slot.assunto) : g.T.ass, pedido:String(slot.assunto || ""), inc:!slot.assunto,
+      disc:slot.disc, banca:r.cfg.banca, assunto:slot.assunto && !slot.inc && (ts.length || (tg && PT_PARES[tg])) ? String(slot.assunto) : g.T.ass, pedido:String(slot.assunto || ""), inc:!slot.assunto,
       texto_base:"", enunciado:`Assinale a alternativa em que ${g.T.nome} ${g.inv ? "em desacordo" : "de acordo"} com a norma-padrão da língua portuguesa.`,
       alternativas:Object.fromEntries(g.alts.map((a, i) => [L[i], a.s])), gabarito:gab,
       comentarios:Object.fromEntries(g.alts.map((a, i) => [L[i], (a.ok ? "Certa. " : "Errada. ") + (a.s === a.p[0] ? "Frase correta" : `Frase errada (correto: “${a.p[0]}”)`) + `: ${a.p[2]}`])),
       regra:a0[2], gatilho:a0[3], fonte:"Gramática normativa (regra pacífica; banco fechado da Central)", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
   }
-  function siPortuguesCE(o, a, n){
-    const tema = ptTema(a.tema), ks = tema ? [tema] : Object.keys(PT_PARES), out = [], us = new Set();
+  function siPortuguesCE(o, a, n, forca){
+    const tema = ptTema(a.tema) || (forca ? forca[0] : null), ks = forca || (tema ? ptTemas(a.tema) : Object.keys(PT_PARES)), out = [], us = new Set();
     for (let k = 0; k < (n || 4) * 3 && out.length < (n || 4); k++){
       const t = ks[Math.floor(Math.random() * ks.length)], p = PT_PARES[t].it[Math.floor(Math.random() * PT_PARES[t].it.length)]; if (us.has(p[0])) continue; us.add(p[0]);
       const certo = Math.random() < 0.45;
@@ -11992,7 +12070,7 @@ Responda somente com JSON:
       if (out.length >= o.n * 2) break;
       if (/Inform/i.test(a.disc || "") && a.tema && EM_ASS.test(a.tema)){ out.push(...siEmailCE(o, a, (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)))); continue; }   // v244
       if (/Inform/i.test(a.disc || "")){ if (!a.tema) out.push(...siEmailCE(o, a, 2)); const soXl = a.tema && XL_ASS.test(a.tema); if (!soXl) out.push(...await siAtalhoCE(o, a).catch(() => [])); if (soXl || !a.tema) out.push(...siExcelCE(o, a, soXl && (o.ancs || []).length <= 1 ? Math.min(12, o.n || 4) : 2)); continue; }   // v223: atalhos das tabelas oficiais
-      if (/Portugu/i.test(a.disc || "") && a.tema && CX_ASS.test(a.tema) && !ptTema(a.tema)){ out.push(...siConectCE(o, a, (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)))); continue; }   // v245
+      if (/Portugu/i.test(a.disc || "") && a.tema && CX_ASS.test(a.tema) && !ptTema(a.tema)){ const n = (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)), np = /pronome/i.test(a.tema) ? Math.round(n / 3) : 0; out.push(...siConectCE(o, a, n - np)); if (np) out.push(...siPortuguesCE(o, a, np, ["pron"])); continue; }   // v245 (16/12: "Classes de palavras" cobra pronomes também)
       if (/Portugu/i.test(a.disc || "") && !a.tema) out.push(...siConectCE(o, a, 2));
       if (/Portugu/i.test(a.disc || "") && (!a.tema || ptTema(a.tema))){ out.push(...siPortuguesCE(o, a, (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)))); continue; }   // v234
       if ((/Matem/i.test(a.disc || "") && (!a.tema || CT_MAT.test(a.tema))) || (/Racioc/i.test(a.disc || "") && a.tema && CT_SEQ.test(a.tema))){ out.push(...siContaCE(o, a, /Racioc/i.test(a.disc || ""), (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)))); continue; }   // v241
@@ -12086,7 +12164,7 @@ Responda somente com JSON:
       if (slot.assunto && !slot.inc && EM_ASS.test(slot.assunto)) q = Math.random() < 0.5 ? siEmail(r, slot) || banco() : banco() || siEmail(r, slot);   // v244
       else if (slot.assunto && !slot.inc && XL_ASS.test(slot.assunto) && !/gr[áa]fico|classifica|impress|macro/i.test(slot.assunto)) q = Math.random() < 0.6 ? xl() || banco() : banco() || xl();   // v232: fórmula do Excel calculada pela Central
       else { const x = Math.random(); q = !slot.assunto || slot.inc ? (x < 0.25 ? xl() : x < 0.45 ? siEmail(r, slot) : x < 0.7 ? (await at()) || banco() : banco() || await at()) : x < 0.5 ? (await at()) || banco() : banco() || await at(); } }
-    else if (/Portugu/i.test(slot.disc || "") && slot.assunto && !slot.inc && CX_ASS.test(slot.assunto) && !ptTema(slot.assunto)) q = Math.random() < 0.6 ? siConect(r, slot) || banco() : banco() || siConect(r, slot);   // v245: conectivos
+    else if (/Portugu/i.test(slot.disc || "") && slot.assunto && !slot.inc && CX_ASS.test(slot.assunto) && !ptTema(slot.assunto)){ const cx = () => cxPron(r, slot); q = Math.random() < 0.6 ? cx() || banco() : banco() || cx(); }   // v245: conectivos (16/12: + pronomes)
     else if (/Portugu/i.test(slot.disc || "") && ((slot.assunto && !slot.inc && ptTema(slot.assunto)) || ((!slot.assunto || slot.inc) && Math.random() < 0.35))) q = slot.assunto && !slot.inc ? (Math.random() < 0.6 ? siPortugues(r, slot) || banco() : banco() || siPortugues(r, slot)) : (Math.random() < 0.4 ? siConect(r, slot) : siPortugues(r, slot)) || banco();   // v234 (+ v245 conectivos)
     else if (/Racioc/i.test(slot.disc || "") && slot.assunto && !slot.inc && AS_ASS.test(slot.assunto)) q = Math.random() < 0.7 ? siAssoc(r, slot) || banco() : banco() || siAssoc(r, slot);   // v246
     else if (/Racioc/i.test(slot.disc || "") && slot.assunto && !slot.inc && QT_ASS.test(slot.assunto)) q = Math.random() < 0.7 ? siQuant(r, slot) || banco() : banco() || siQuant(r, slot);   // v246
@@ -12108,21 +12186,38 @@ Responda somente com JSON:
   // v240: com a IA ligada, parte das questões de assuntos que a página sabe montar e conferir sai daqui (menos chamadas e gabarito
   // por conta/tabela-verdade): 40% quando o assunto foi escolhido, 35% quando foi sorteado
   function localTirar(r, slot){
-    const d = slot.disc || "", a = slot.assunto || "";
+    const a = slot.assunto || "";
     if (!a || Math.random() >= (slot.inc ? 0.35 : 0.4)) return null;
+    return localPorTipo(r, slot, localTipo(slot.disc || "", a));
+  }
+  // 16/12/2026: qual gerador da página cobre o assunto (o mesmo serve ao espelho sem IA dos erros do QConcursos, em app.js)
+  function localTipo(d, a){
+    if (/Portugu/i.test(d) && ptTema(a)) return "pt";
+    if (/Portugu/i.test(d) && CX_ASS.test(a)) return "cx";
+    if (/Racioc/i.test(d) && AS_ASS.test(a)) return "as";
+    if (/Racioc/i.test(d) && QT_ASS.test(a)) return "qt";
+    if (/Racioc/i.test(d) && LG_ASS.test(a)) return "lg";
+    if (/Racioc/i.test(d) && CT_SEQ.test(a)) return "seq";
+    if (/Matem/i.test(d) && CT_MAT.test(a)) return "mat";
+    if (/Inform/i.test(d) && EM_ASS.test(a)) return "em";
+    if (/Inform/i.test(d) && XL_ASS.test(a) && !/gr[áa]fico|classifica|impress|macro/i.test(a)) return "xl";
+    return null;
+  }
+  function localPorTipo(r, slot, t){
     try {
-      if (/Portugu/i.test(d) && ptTema(a)) return siPortugues(r, slot);
-      if (/Portugu/i.test(d) && CX_ASS.test(a)) return siConect(r, slot);
-      if (/Racioc/i.test(d) && AS_ASS.test(a)) return siAssoc(r, slot);
-      if (/Racioc/i.test(d) && QT_ASS.test(a)) return siQuant(r, slot);
-      if (/Racioc/i.test(d) && LG_ASS.test(a)) return siLogica(r, slot);
-      if (/Racioc/i.test(d) && CT_SEQ.test(a)) return siConta(r, slot, true);
-      if (/Matem/i.test(d) && CT_MAT.test(a)) return siConta(r, slot, false);
-      if (/Inform/i.test(d) && EM_ASS.test(a)) return siEmail(r, slot);
-      if (/Inform/i.test(d) && XL_ASS.test(a) && !/gr[áa]fico|classifica|impress|macro/i.test(a)) return siExcel(r, slot);
+      if (t === "pt") return siPortugues(r, slot);
+      if (t === "cx") return cxPron(r, slot);
+      if (t === "as") return siAssoc(r, slot);
+      if (t === "qt") return siQuant(r, slot);
+      if (t === "lg") return siLogica(r, slot);
+      if (t === "seq" || t === "mat") return siConta(r, slot, t === "seq");
+      if (t === "em") return siEmail(r, slot);
+      if (t === "xl") return siExcel(r, slot);
     } catch(e){}
     return null;
   }
+  // "Classes de palavras (conjunções, preposições, pronomes, advérbios)": 1 em 3 sai de pronomes; o resto, conectivos
+  const cxPron = (r, slot) => (/pronome/i.test(slot.assunto || "") && Math.random() < 0.35 && siPortugues(r, slot, "pt:pron")) || siConect(r, slot);
   // v245: Relâmpago · 10 — gira entre os geradores da disciplina (ordem sorteada no começo da bateria)
   async function relTirar(r, slot, i){
     const G = {pt:[s => siPortugues(r, s), s => siConect(r, s)], rl:[s => siLogica(r, s), s => siQuant(r, s), s => siAssoc(r, s), s => siConta(r, s, true)],
@@ -13222,6 +13317,7 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
       if (Array.isArray(b.skip)) for (const k of b.skip) if (!(a.skip || []).includes(k) && !(a.done && a.done[k])){ (a.skip = a.skip || []).push(k); n++; }
       if ((+b.foco || 0) > (+a.foco || 0)){ a.foco = b.foco; n++; }
     }
+    if (src.plano && typeof src.plano === "object"){ const pA = dst.plano || (dst.plano = {}); for (const d in src.plano) if (!pA[d] && typeof src.plano[d] === "string"){ pA[d] = src.plano[d]; n++; } }   // 16/12/2026: plano de cada dia
     const tpL = src.tp && typeof src.tp === "object" ? src.tp : {}, tpA = dst.tp || (dst.tp = {});
     for (const k in tpL){
       const a = tpA[k], b = tpL[k]; if (!a || !b || typeof b !== "object" || a === b) continue;
@@ -14427,10 +14523,11 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
       let d = snap.exists ? dbCopia(snap.data()) : null;
       if (!d || !d.tp || !Object.keys(d.tp).length){
         let e = null; try { e = JSON.parse(lsGet("nuc-espelho") || "null"); } catch(_){}
-        if (e && e.tp && Object.keys(e.tp).length && !(d && +d.at >= +e.at)){ nuc = {tp:e.tp, ses:e.ses || {}, ult:e.ult || "", teo:e.teo || {}}; if (Array.isArray(e.avTot)) nuc.avTot = e.avTot; if (typeof e.focoTot === "number") nuc.focoTot = e.focoTot; nucLoaded = true; nucCache = null; toast("Recuperei o histórico da Sessão guardado neste aparelho."); nucGravar(); return; }
+        if (e && e.tp && Object.keys(e.tp).length && !(d && +d.at >= +e.at)){ nuc = {tp:e.tp, ses:e.ses || {}, ult:e.ult || "", teo:e.teo || {}}; if (Array.isArray(e.avTot)) nuc.avTot = e.avTot; if (typeof e.focoTot === "number") nuc.focoTot = e.focoTot; if (e.plano && typeof e.plano === "object") nuc.plano = e.plano; nucLoaded = true; nucCache = null; toast("Recuperei o histórico da Sessão guardado neste aparelho."); nucGravar(); return; }
       }
       nuc = {tp:Object.assign({}, d && d.tp), ses:Object.assign({}, d && d.ses), ult:(d && d.ult) || "", teo:Object.assign({}, d && d.teo)}; nucLoaded = true; nucCache = null;   // teo: teoria dirigida lida (mod_teoria.js)
       if (d && Array.isArray(d.avTot)) nuc.avTot = d.avTot.slice();
+      if (d && d.plano && typeof d.plano === "object") nuc.plano = Object.assign({}, d.plano);   // 16/12/2026: plano de cada dia (dia perdido não pula)
       if (d && typeof d.focoTot === "number") nuc.focoTot = d.focoTot;   // horas líquidas acumuladas (v212)   // 09/12/2026: total acumulado do QConcursos (v208) sumia na leitura e voltava a ser só a soma dos últimos 30 dias
       try { if (d) lsSet("nuc-espelho", JSON.stringify(Object.assign({at:+d.at || 0}, d))); } catch(_){}
       renderHojeLogo();
