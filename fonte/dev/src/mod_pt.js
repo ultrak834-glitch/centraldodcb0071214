@@ -68,6 +68,21 @@
       ["Houve um período em que os prazos ficaram suspensos.", "Houve um período onde os prazos ficaram suspensos.", "“Onde” só para lugar; tempo pede “em que”.", "“onde” com tempo = errado."],
       ["A lei a que o juiz se referiu foi revogada.", "A lei que o juiz se referiu foi revogada.", "Referir-se A: a que / à qual.", "Referir-se → “a que”."],
       ["Os candidatos cujas notas foram anuladas recorreram.", "Os candidatos cujas as notas foram anuladas recorreram.", "“Cujo” concorda com o possuído e dispensa artigo.", "“cujas as” = errado."]]},
+    // 16/12/2026: pronomes (erros reincidentes dele no QC de 14/12: VTD pede o/a e nunca lhe, damo-nos, comê-lo)
+    pron:{nome:"o emprego do pronome está", ass:"Pronomes oblíquos e de tratamento", it:[
+      ["O juiz cumprimentou-o ao fim da audiência.", "O juiz cumprimentou-lhe ao fim da audiência.", "Cumprimentar é transitivo direto: pede o/a, nunca lhe.", "Verbo sem preposição (VTD) → o/a."],
+      ["Não o vi no fórum ontem.", "Não lhe vi no fórum ontem.", "Ver é transitivo direto: ver alguém → o/a.", "Ver/encontrar/convidar alguém → o/a, nunca lhe."],
+      ["Encontrei-a no corredor do fórum.", "Encontrei-lhe no corredor do fórum.", "Encontrar é transitivo direto: pede o/a.", "Encontrar alguém → o/a."],
+      ["Entreguei-lhe os autos ontem.", "Entreguei-o os autos ontem.", "Entregar algo a alguém: quem recebe vira lhe.", "Já tem objeto (os autos)? A pessoa vira lhe."],
+      ["O escrevente conferiu os autos e arquivou-os.", "O escrevente conferiu os autos e arquivou-lhes.", "Arquivar é transitivo direto: os autos → os.", "Coisa sem preposição → o/a/os/as."],
+      ["É preciso analisá-lo com cuidado.", "É preciso analisar-lo com cuidado.", "Verbo terminado em r, s ou z perde a consoante, e o pronome vira lo/la.", "Infinitivo + o → analisá-lo, comê-lo."],
+      ["Entregaram-no ao oficial de justiça.", "Entregaram-o ao oficial de justiça.", "Verbo terminado em som nasal (-m, -ão, -õe): o pronome vira no/na.", "Terminou em -m/-ão/-õe → -no/-na."],
+      ["Damo-nos por satisfeitos com a decisão.", "Damos-nos por satisfeitos com a decisão.", "1ª pessoa do plural + nos: cai o -s final do verbo.", "-mos + nos → -mo-nos."],
+      ["Precisamos resolvê-lo ainda hoje.", "Precisamos resolver ele ainda hoje.", "Pronome reto (ele) não é objeto direto: resolvê-lo.", "Verbo + ele/ela como objeto = errado."],
+      ["Eu o vi saindo do cartório.", "Eu vi ele saindo do cartório.", "Pronome reto não funciona como objeto direto: o vi.", "“vi ele” = errado."],
+      ["O processo é para eu analisar até amanhã.", "O processo é para mim analisar até amanhã.", "Sujeito de verbo no infinitivo é pronome reto: para eu fazer.", "“para mim” + infinitivo = errado."],
+      ["Não há desavença entre mim e o réu.", "Não há desavença entre eu e o réu.", "Depois de preposição, pronome oblíquo tônico: entre mim e ele.", "Preposição + eu (sem infinitivo) = errado."],
+      ["Vossa Excelência deve assinar o seu despacho.", "Vossa Excelência deveis assinar o vosso despacho.", "Pronome de tratamento: verbo e possessivo na 3ª pessoa.", "Vossa Excelência + vós/vosso = errado."]]},
     col:{nome:"a colocação pronominal está", ass:"Colocação pronominal", it:[
       ["Nunca se esqueça dos prazos.", "Nunca esqueça-se dos prazos.", "Palavra negativa atrai o pronome (próclise).", "Não/nunca/jamais → pronome antes do verbo."],
       ["Disseram-me que o prazo acabou.", "Me disseram que o prazo acabou.", "Não se inicia frase com pronome oblíquo átono.", "Frase começando com “me/te/se” = errado."],
@@ -77,25 +92,28 @@
       ["Não o encontrei no cartório.", "Não encontrei-o no cartório.", "Palavra negativa atrai o pronome.", "“não” → próclise."],
       ["Tudo se resolveu na audiência.", "Tudo resolveu-se na audiência.", "Pronome indefinido (tudo, ninguém) atrai o pronome.", "Tudo/ninguém/alguém → próclise."],
       ["Ninguém me avisou da mudança.", "Ninguém avisou-me da mudança.", "Pronome indefinido negativo (ninguém) atrai o pronome.", "Ninguém/nada → próclise."]]}};
-  const PT_ASS = {rel:/relativ/i, pont:/pontua/i, crase:/crase/i, reg:/reg[êe]ncia/i, conc:/concord/i, col:/coloca[çc][ãa]o/i};
+  const PT_ASS = {rel:/relativ/i, pont:/pontua/i, crase:/crase/i, reg:/reg[êe]ncia/i, conc:/concord/i, pron:/obl[íi]quo|pronomes? (pessoa|reto|de tratamento)|emprego d[oe]s? pronome/i, col:/coloca[çc][ãa]o/i};
   function ptTema(ass){ const k = Object.keys(PT_ASS).find(k => PT_ASS[k].test(ass || "")); return k || null; }
+  // 16/12/2026: assunto do QC com dois temas ("Colocação Pronominal, Pronomes pessoais oblíquos"): sorteia entre eles
+  const ptTemas = ass => Object.keys(PT_ASS).filter(k => PT_ASS[k].test(ass || ""));
   function ptQuestao(tema, nAlts){
     const T = PT_PARES[tema], its = T.it.slice().sort(() => Math.random() - 0.5).slice(0, nAlts), inv = espDuro || Math.random() < 0.3;
     const alts = its.map((p, i) => ({p, ok:i === 0, s:(i === 0) !== inv ? p[0] : p[1]})).sort(() => Math.random() - 0.5);
     return {T, inv, alts, alvo:its[0]};
   }
   function siPortugues(r, slot, ger){
-    const tema = (String(ger || "").split(":")[1] && PT_PARES[String(ger).split(":")[1]] ? String(ger).split(":")[1] : null) || ptTema(slot.assunto) || (!slot.assunto || slot.inc ? ["crase", "reg", "conc", "col", "pont", "rel"][Math.floor(Math.random() * 6)] : null); if (!tema) return null;
+    const tg = String(ger || "").split(":")[1], ts = ptTemas(slot.assunto), TL = ["crase", "reg", "conc", "col", "pont", "rel", "pron"];
+    const tema = (tg && PT_PARES[tg] ? tg : null) || (ts.length ? ts[Math.floor(Math.random() * ts.length)] : null) || (!slot.assunto || slot.inc ? TL[Math.floor(Math.random() * TL.length)] : null); if (!tema) return null;
     const L = LETTERS.slice(0, r.cfg.alts), g = ptQuestao(tema, L.length), gab = L[g.alts.findIndex(a => a.ok)], a0 = g.alvo;
     return {base:null, prova:"", textoProva:"", check:{gabarito:gab, semIa:true}, checks:null, doutrina:false, ctxLei:"", banco:null, semIa:true, ptpar:true, ger:`pt:${tema}`,
-      disc:slot.disc, banca:r.cfg.banca, assunto:ptTema(slot.assunto) ? String(slot.assunto) : g.T.ass, pedido:String(slot.assunto || ""), inc:!slot.assunto,
+      disc:slot.disc, banca:r.cfg.banca, assunto:slot.assunto && !slot.inc && (ts.length || (tg && PT_PARES[tg])) ? String(slot.assunto) : g.T.ass, pedido:String(slot.assunto || ""), inc:!slot.assunto,
       texto_base:"", enunciado:`Assinale a alternativa em que ${g.T.nome} ${g.inv ? "em desacordo" : "de acordo"} com a norma-padrão da língua portuguesa.`,
       alternativas:Object.fromEntries(g.alts.map((a, i) => [L[i], a.s])), gabarito:gab,
       comentarios:Object.fromEntries(g.alts.map((a, i) => [L[i], (a.ok ? "Certa. " : "Errada. ") + (a.s === a.p[0] ? "Frase correta" : `Frase errada (correto: “${a.p[0]}”)`) + `: ${a.p[2]}`])),
       regra:a0[2], gatilho:a0[3], fonte:"Gramática normativa (regra pacífica; banco fechado da Central)", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
   }
-  function siPortuguesCE(o, a, n){
-    const tema = ptTema(a.tema), ks = tema ? [tema] : Object.keys(PT_PARES), out = [], us = new Set();
+  function siPortuguesCE(o, a, n, forca){
+    const tema = ptTema(a.tema) || (forca ? forca[0] : null), ks = forca || (tema ? ptTemas(a.tema) : Object.keys(PT_PARES)), out = [], us = new Set();
     for (let k = 0; k < (n || 4) * 3 && out.length < (n || 4); k++){
       const t = ks[Math.floor(Math.random() * ks.length)], p = PT_PARES[t].it[Math.floor(Math.random() * PT_PARES[t].it.length)]; if (us.has(p[0])) continue; us.add(p[0]);
       const certo = Math.random() < 0.45;

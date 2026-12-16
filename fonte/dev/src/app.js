@@ -582,7 +582,7 @@
       regra:String(q.regra||""), fonte:base ? base.disp : String(q.fonte||""), aviso:""
     };
   }
-  const espPronto = it => { if (mirrors[it.id] && mirrors[it.id].q) return true; if (it.ger && espLocal(it, true)) return true; const st = espLoaded && pickStored(it); return !!(st && conferida(st)); };
+  const espPronto = it => { if (mirrors[it.id] && mirrors[it.id].q) return true; if (it.ger && espLocal(it, true)) return true; if (semIa() && espAssTipo(it)) return true; const st = espLoaded && pickStored(it); return !!(st && conferida(st)); };
   function ensureMirror(it){
     const have = mirrors[it.id];
     if (have) return have;
@@ -597,7 +597,7 @@
           .finally(() => { s.gen = false; if (reviewing && reviewing.id === it.id) renderReview(); });
         return s; } }   // v236: espelho gerado na página (mesmo tipo, números/frases novos), sem IA e sem custo
     const s = mirrors[it.id] = {q:null, err:null, gen:false};
-    if (semIa()){ s.err = {code:"sem_ia"}; delete mirrors[it.id]; return s; }
+    if (semIa()){ const lq = espPorAssunto(it); if (lq){ s.q = lq; return s; } s.err = {code:"sem_ia"}; delete mirrors[it.id]; return s; }
     if (!sample){ s.err = {code: sampleChecked ? "sampling_disabled" : "loading"}; return s; }
     s.gen = true;
     genMirror(it).then(q => { s.q = q; q._saving = saveMirrorDb(it, q); checkMirror(q, it, true); }, e => { s.err = (e && e.code) ? e : {code:"upstream_error"}; })
@@ -613,6 +613,22 @@
     espDuro = isReincidente(it);
     try { const q = k === "qt" ? siQuant(r, slot) : k === "as" ? siAssoc(r, slot) : k === "cx" ? siConect(r, slot, g) : k === "em" ? siEmail(r, slot) : k === "lg" ? siLogica(r, slot, g) : k === "xl" ? siExcel(r, slot, g) : k === "pt" ? siPortugues(r, slot, g) : siConta(r, slot, k === "seq", g);
       if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; } catch(e){ return null; } finally { espDuro = false; }
+  }
+  // 16/12/2026: erro sem gerador (QConcursos, prova antiga) no modo sem IA (o app no celular não tem IA): espelho do mesmo assunto,
+  // montado na página, quando um gerador local cobre o assunto. Fica de fora o que o gerador não cobre de verdade (interpretação,
+  // verdades e mentiras, coesão que não é de conectivos) e a lei seca: o assunto do QC nem sempre aponta o artigo do erro.
+  function espAssTipo(it){
+    if (!it || it.ger || typeof localTipo !== "function") return null;
+    const a = String(it.assunto || "");
+    if (!a || /interpreta/i.test(a) || (/verdade|mentira/i.test(a) && !LG_ASS.test(a))) return null;
+    const t = localTipo(String(it.disciplina || ""), a);
+    return t === "cx" && !/conjun|conect|rela[çc][õo]es entre|classes de palavras/i.test(a) ? null : t;
+  }
+  function espPorAssunto(it){
+    const t = espAssTipo(it); if (!t) return null;
+    const r = {cfg:{alts:Math.max(2, Object.keys(it.alternativas || {}).length || 5), banca:arqv(it) ? bancaEsp(it) : it.banca || BANCA[it.concurso] || "", conc:it.concurso}}, slot = {disc:it.disciplina, assunto:it.assunto, inc:false};
+    espDuro = isReincidente(it);
+    try { const q = localPorTipo(r, slot, t); if (q){ q.local = true; q.espAss = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; } catch(e){ return null; } finally { espDuro = false; }
   }
   // contraste da última escolha errada: a alternativa que ele marcou x a certa, com os comentários do espelho (ou a explicação da original)
   function preEstudoHtml(it){
@@ -737,7 +753,7 @@
       }
       r.mq = mq;
       const prevR = (mq.resultados || []).filter(x => x.data !== today()), lastR = prevR.slice(-1)[0];
-      const cc = baseChip(mq) + checkChip(mq) + (lastR ? `<span class="chip today">espelho guardado · errou em ${br(lastR.data)}</span>` : mq.dbId && mq.criado_em && mq.criado_em !== today() ? `<span class="chip">espelho guardado de ${br(mq.criado_em)}</span>` : "");
+      const cc = (mq.espAss ? `<span class="chip ex" title="Sem IA: questão nova do mesmo assunto, montada e conferida na página">espelho do assunto · sem IA</span>` : "") + baseChip(mq) + checkChip(mq) + (lastR ? `<span class="chip today">espelho guardado · errou em ${br(lastR.data)}</span>` : mq.dbId && mq.criado_em && mq.criado_em !== today() ? `<span class="chip">espelho guardado de ${br(mq.criado_em)}</span>` : "");
       if (cc) h += `<div class="meta">${cc}</div>`;
       if (mq.aviso) h += `<div class="notice">${esc(mq.aviso)}</div>`;
       if (mq.texto_base) h += `<div class="textbase">${esc(mq.texto_base)}</div>`;
@@ -753,6 +769,8 @@
         h += rvCmsg(r);
         if (!r.showAll) h += `<div><button class="btn ghost sm" type="button" data-mall>Ver comentário de todas as alternativas</button></div>`;
         h += `<div class="rule">${esc(it.regra || mq.regra)}</div>${it.gatilho ? `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>` : ""}`;
+        // 16/12/2026: erro trazido sem explicação que cai no espelho (sem IA, o espelho do assunto): o pedido ao Gemini continua à mão
+        if (!it.regra && it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>A original ainda está sem Regra e Gatilho</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;
         { const fl = fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
         if (typeof teoriaDoErroHtml === "function") h += rvTeoria(teoriaDoErroHtml(it, r.acertou === false), r.acertou === false);   // 19/11/2026: teoria deste erro (mod_teoria.js)
         h += baseHtml(mq);

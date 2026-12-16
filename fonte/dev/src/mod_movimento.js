@@ -9,7 +9,11 @@
   function movIndicador(){
     const nav = document.querySelector("nav.tabs"); if (!nav || nav.querySelector(".tab-ind")) return;
     const ind = document.createElement("span"); ind.className = "tab-ind"; ind.setAttribute("aria-hidden", "true");
-    if (getComputedStyle(nav).position === "static") nav.style.position = "relative";
+    // 16/12/2026: a regra que gruda as abas no alto do PC (extra.html) vem depois deste script. Medida aqui, a posição dava
+    // "static" e o position:relative em linha desgrudava as abas (a barra de busca do Caderno ficava solta a 68 px do topo).
+    // Agora a conta se refaz com a página inteira lida: relative só se a aba continuar static.
+    const pos = () => { nav.style.position = ""; if (getComputedStyle(nav).position === "static") nav.style.position = "relative"; };
+    pos(); if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pos, {once:true});
     nav.appendChild(ind); nav.classList.add("com-ind");
     let primeira = true;
     const posiciona = () => {

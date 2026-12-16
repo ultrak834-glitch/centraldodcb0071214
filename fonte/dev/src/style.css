@@ -2585,3 +2585,5 @@ body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #
 /* v270: aviso de figura ou expressão que não veio com o texto da questão */
 .rv-falta{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--amber-soft);border:1px solid var(--amber-lip);color:var(--ink-2)}
 .rv-falta a{font-weight:600}
+/* 16/12/2026: aviso "dia perdido não pula" no alto dos blocos da Sessão */
+.nuc-herda{list-style:none;margin:2px 0 6px;padding:8px 12px;border-radius:10px;border-left:3px solid var(--primary);background:var(--sunken);color:var(--ink);font-size:13.5px;line-height:1.35}

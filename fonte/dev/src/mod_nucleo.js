@@ -227,6 +227,33 @@
     const w = nucRlmSemana(T), n = Math.min(2, w.feitos + Object.keys((s && s.done) || {}).filter(nucEhRlm).length);
     return `RLM da semana: ${n} de 2 blocos${n >= 2 ? " (feito)" : ""}. Os dias fixos são segunda e quinta; se um deles passar sem estudo, o bloco vai para o próximo dia de estudo da semana.`;
   }
+  // 16/12/2026 (pedido dele: "a Central deveria ser deslizante, eu não deveria ter que pedir isso"): dia perdido não pula.
+  // nucHerda junta o que ficou sem fazer nos dias planejados dos últimos 7 dias (o mais recente primeiro): assunto do plano daquele
+  // dia, sem registro de estudo depois dele, que ele não tirou da Sessão (skip) e que ainda existe no plano. Na Afiação, nada novo.
+  // O plano de cada dia fica em nuc.plano[dia] ("k1~k2") na 1ª vez que a Sessão aparece, mesmo sem nada feito (nucPlanoGuarda).
+  function nucHerda(T, excl){
+    const ses = nuc.ses || {}, pl = nuc.plano || {}, tp = nuc.tp || {}, f = rfFase(T), ks = [], de = {}, vistos = new Set(excl);
+    const ds = [...new Set(Object.keys(pl).concat(Object.keys(ses)))].filter(d => d < T && nucDias(d, T) <= 7).sort().reverse();
+    for (const d of ds){
+      const o = ses[d] || {}, base = Array.isArray(o.keys) && o.keys.length ? o.keys : String(pl[d] || "").split("~").filter(Boolean);
+      const dn = o.done || {}, sk = new Set(o.skip || []);
+      for (const k of base){
+        if (vistos.has(k) || !NUC_POR_K.has(k) || dn[k] != null || sk.has(k)) continue;
+        if (((tp[k] || {}).h || []).some(x => x[0] > d && x[0] < T)) continue;   // estudado depois daquele dia: em dia
+        if (f >= 2 && !nucVisto(k)) continue;
+        vistos.add(k); ks.push(k); de[k] = d;
+      }
+    }
+    return {d:ds[0] || null, ks, de};
+  }
+  function nucPlanoGuarda(T, s){
+    // só com o histórico lido do banco: antes disso, nucSujo > 0 faria a leitura do banco ser ignorada
+    if (!db || !nucLoaded || readOnly || !s || !Array.isArray(s.keys) || !s.keys.length || ((nuc.ses || {})[T] || {}).keys) return;
+    const v = s.keys.join("~"), pl = nuc.plano || (nuc.plano = {});
+    if (pl[T] === v) return;
+    pl[T] = v; for (const d in pl) if (nucDias(d, T) > 14) delete pl[d];
+    nucSujo++; nucSalvar();
+  }
   function nucSessao(T){
     let sv = (nuc.ses || {})[T];
     // 19/11/2026: a sessão de 19/11 veio com o RLM "concluído" com os números de 18/11, sem registro em 19/11 no histórico.
@@ -236,12 +263,14 @@
     if (nucCache && nucCache.T === T && nucCache.min === nucMin && nucCache.v === nucSujo && !sv) return nucCache.s;
     const done = Object.assign({}, sv && sv.done), skip = (sv && sv.skip) || [];
     const nb = nucPlano(T).bl.length, keys = Object.keys(done).filter(k => NUC_POR_K.has(k)), f = rfFase(T);
+    // 16/12/2026: dia perdido não pula: o que ficou por fazer nos últimos dias planejados abre a Sessão (antes de qualquer assunto novo)
+    const her = nucHerda(T, new Set([...keys, ...skip])).ks.slice(0, Math.max(0, nb - keys.length)); keys.push(...her);
     const {venc, novos} = nucFila(T, new Set([...keys, ...skip]));
     const discs = new Set(keys.map(k => k.split("|")[0]));
     const pega = arr => { let i = arr.findIndex(x => !discs.has(x.disc)); if (i < 0) i = 0; const x = arr.splice(i, 1)[0]; if (x) discs.add(x.disc); return x; };
     let vez = venc.length && (nb > 1 || nuc.ult !== "v") ? "v" : "n";
     // blocos de hoje que têm de ser assunto novo do foco 80% (nucCobertura), descontando os novos já feitos hoje
-    let forca = Math.max(0, nucCobertura(T, nb) - Object.values(done).filter(d => d && !(d[3] || d[2])).length);
+    let forca = Math.max(0, nucCobertura(T, nb) - Object.values(done).filter(d => d && !(d[3] || d[2])).length - her.filter(k => !nucVisto(k)).length);
     // 28/11/2026: bloco fixo de RLM (2 por semana), antes dos outros blocos de hoje
     if (keys.length < nb && !keys.some(nucEhRlm) && nucRlmDevido(T)){
       const x = nucRlmPega(venc, novos, discs, new Set([...keys, ...skip]), forca >= nb - keys.length);
@@ -262,7 +291,9 @@
   function nucGravar(){
     nucSujo++; nucCache = null;
     const T = today(); for (const d in nuc.ses) if (nucDias(d, T) > 30) delete nuc.ses[d];
-    renderHoje();
+    renderHoje(); nucSalvar();
+  }
+  function nucSalvar(){
     if (!db || readOnly) return;
     clearTimeout(nucT);
     nucT = setTimeout(() => { const n = nucSujo, doc = JSON.parse(JSON.stringify(Object.assign({at:Date.now()}, nuc))); db.collection("estado").doc("nucleo").set(doc).catch(handleWriteError).then(() => { if (nucSujo === n) nucSujo = 0; }); try { lsSet("nuc-espelho", JSON.stringify(doc)); } catch(_){} }, 350);   // 08/12/2026: cópia local (mesmo "at" do banco) para recuperar
@@ -789,6 +820,11 @@
       : `<p class="hint">Nada vencido hoje. O Caderno enche sozinho com os erros dos blocos abaixo.</p>`}</li>`;
     const pausa = `<li class="nuc-pz">Pausa de 10 min: levante, água, longe do celular.</li>`;
     let resto = (typeof teoriaBlocoHtml === "function" ? teoriaBlocoHtml(T, s) : "") + s.keys.map((k, i) => (i && nucMin >= 180 ? pausa : "") + nucBloco(k, i, T, s, ag)).join("");   // 19/11/2026: teoria dirigida (mod_teoria.js)
+    nucPlanoGuarda(T, s);
+    { const hz = nucHerda(T, new Set()), dentro = hz.ks.filter(k => s.keys.includes(k)), hk = dentro.filter(k => !s.done[k]);   // 16/12/2026: aviso do que veio do dia perdido (o que já foi feito hoje sai do aviso)
+      if (hk.length){ const dd = [...new Set(hk.map(k => hz.de[k]))], q = dd.length > 1 ? "Nos últimos dias" : nucDias(dd[0], T) === 1 ? "Ontem" : `Em ${br(dd[0])}`;
+        const nm = [...new Set(hk.map(k => nucCurto(NUC_POR_K.get(k).disc)))], lista = nm.length > 1 ? nm.slice(0, -1).join(", ") + " e " + nm[nm.length - 1] : nm[0], fora = hz.ks.length - dentro.length;
+        resto = `<li class="nuc-herda" role="note">↻ ${q} ficou por fazer: <b>${esc(lista)}</b>. ${hk.length > 1 ? "Abrem" : "Abre"} a Sessão de hoje, sem pular nada.${fora > 0 ? ` ${fora > 1 ? `Os outros ${fora} assuntos entram` : "O outro assunto entra"} na próxima Sessão.` : ""}</li>` + resto; } }
     if (!s.keys.length) resto += `<li class="nuc-b vazio"><p class="hint">A fila acabou por hoje: nenhum assunto novo e nada para reaprender. Faça um simulado no Treino.</p></li>`;
     if (P.mixQ && vistos.length >= 2) resto += `<li class="nuc-b"><div class="nuc-bh"><span class="chip">Misturadas</span><span class="nuc-t">${P.mixQ} questões de assuntos já vistos</span><span class="hint">≈ ${P.mixMin} min</span></div><p class="hint">No Treino, marque assuntos já estudados de disciplinas diferentes: misturar treina reconhecer a regra, como na prova.</p><div class="row"><button type="button" class="btn sm" data-nuc-mix>Abrir o Treino</button></div></li>`;
     const rh = !especial && typeof redHoje === "function" ? redHoje(T) : null;

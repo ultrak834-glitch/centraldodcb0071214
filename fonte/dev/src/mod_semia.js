@@ -177,7 +177,7 @@
       if (out.length >= o.n * 2) break;
       if (/Inform/i.test(a.disc || "") && a.tema && EM_ASS.test(a.tema)){ out.push(...siEmailCE(o, a, (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)))); continue; }   // v244
       if (/Inform/i.test(a.disc || "")){ if (!a.tema) out.push(...siEmailCE(o, a, 2)); const soXl = a.tema && XL_ASS.test(a.tema); if (!soXl) out.push(...await siAtalhoCE(o, a).catch(() => [])); if (soXl || !a.tema) out.push(...siExcelCE(o, a, soXl && (o.ancs || []).length <= 1 ? Math.min(12, o.n || 4) : 2)); continue; }   // v223: atalhos das tabelas oficiais
-      if (/Portugu/i.test(a.disc || "") && a.tema && CX_ASS.test(a.tema) && !ptTema(a.tema)){ out.push(...siConectCE(o, a, (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)))); continue; }   // v245
+      if (/Portugu/i.test(a.disc || "") && a.tema && CX_ASS.test(a.tema) && !ptTema(a.tema)){ const n = (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)), np = /pronome/i.test(a.tema) ? Math.round(n / 3) : 0; out.push(...siConectCE(o, a, n - np)); if (np) out.push(...siPortuguesCE(o, a, np, ["pron"])); continue; }   // v245 (16/12: "Classes de palavras" cobra pronomes também)
       if (/Portugu/i.test(a.disc || "") && !a.tema) out.push(...siConectCE(o, a, 2));
       if (/Portugu/i.test(a.disc || "") && (!a.tema || ptTema(a.tema))){ out.push(...siPortuguesCE(o, a, (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)))); continue; }   // v234
       if ((/Matem/i.test(a.disc || "") && (!a.tema || CT_MAT.test(a.tema))) || (/Racioc/i.test(a.disc || "") && a.tema && CT_SEQ.test(a.tema))){ out.push(...siContaCE(o, a, /Racioc/i.test(a.disc || ""), (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)))); continue; }   // v241
@@ -271,7 +271,7 @@
       if (slot.assunto && !slot.inc && EM_ASS.test(slot.assunto)) q = Math.random() < 0.5 ? siEmail(r, slot) || banco() : banco() || siEmail(r, slot);   // v244
       else if (slot.assunto && !slot.inc && XL_ASS.test(slot.assunto) && !/gr[áa]fico|classifica|impress|macro/i.test(slot.assunto)) q = Math.random() < 0.6 ? xl() || banco() : banco() || xl();   // v232: fórmula do Excel calculada pela Central
       else { const x = Math.random(); q = !slot.assunto || slot.inc ? (x < 0.25 ? xl() : x < 0.45 ? siEmail(r, slot) : x < 0.7 ? (await at()) || banco() : banco() || await at()) : x < 0.5 ? (await at()) || banco() : banco() || await at(); } }
-    else if (/Portugu/i.test(slot.disc || "") && slot.assunto && !slot.inc && CX_ASS.test(slot.assunto) && !ptTema(slot.assunto)) q = Math.random() < 0.6 ? siConect(r, slot) || banco() : banco() || siConect(r, slot);   // v245: conectivos
+    else if (/Portugu/i.test(slot.disc || "") && slot.assunto && !slot.inc && CX_ASS.test(slot.assunto) && !ptTema(slot.assunto)){ const cx = () => cxPron(r, slot); q = Math.random() < 0.6 ? cx() || banco() : banco() || cx(); }   // v245: conectivos (16/12: + pronomes)
     else if (/Portugu/i.test(slot.disc || "") && ((slot.assunto && !slot.inc && ptTema(slot.assunto)) || ((!slot.assunto || slot.inc) && Math.random() < 0.35))) q = slot.assunto && !slot.inc ? (Math.random() < 0.6 ? siPortugues(r, slot) || banco() : banco() || siPortugues(r, slot)) : (Math.random() < 0.4 ? siConect(r, slot) : siPortugues(r, slot)) || banco();   // v234 (+ v245 conectivos)
     else if (/Racioc/i.test(slot.disc || "") && slot.assunto && !slot.inc && AS_ASS.test(slot.assunto)) q = Math.random() < 0.7 ? siAssoc(r, slot) || banco() : banco() || siAssoc(r, slot);   // v246
     else if (/Racioc/i.test(slot.disc || "") && slot.assunto && !slot.inc && QT_ASS.test(slot.assunto)) q = Math.random() < 0.7 ? siQuant(r, slot) || banco() : banco() || siQuant(r, slot);   // v246
@@ -293,21 +293,38 @@
   // v240: com a IA ligada, parte das questões de assuntos que a página sabe montar e conferir sai daqui (menos chamadas e gabarito
   // por conta/tabela-verdade): 40% quando o assunto foi escolhido, 35% quando foi sorteado
   function localTirar(r, slot){
-    const d = slot.disc || "", a = slot.assunto || "";
+    const a = slot.assunto || "";
     if (!a || Math.random() >= (slot.inc ? 0.35 : 0.4)) return null;
+    return localPorTipo(r, slot, localTipo(slot.disc || "", a));
+  }
+  // 16/12/2026: qual gerador da página cobre o assunto (o mesmo serve ao espelho sem IA dos erros do QConcursos, em app.js)
+  function localTipo(d, a){
+    if (/Portugu/i.test(d) && ptTema(a)) return "pt";
+    if (/Portugu/i.test(d) && CX_ASS.test(a)) return "cx";
+    if (/Racioc/i.test(d) && AS_ASS.test(a)) return "as";
+    if (/Racioc/i.test(d) && QT_ASS.test(a)) return "qt";
+    if (/Racioc/i.test(d) && LG_ASS.test(a)) return "lg";
+    if (/Racioc/i.test(d) && CT_SEQ.test(a)) return "seq";
+    if (/Matem/i.test(d) && CT_MAT.test(a)) return "mat";
+    if (/Inform/i.test(d) && EM_ASS.test(a)) return "em";
+    if (/Inform/i.test(d) && XL_ASS.test(a) && !/gr[áa]fico|classifica|impress|macro/i.test(a)) return "xl";
+    return null;
+  }
+  function localPorTipo(r, slot, t){
     try {
-      if (/Portugu/i.test(d) && ptTema(a)) return siPortugues(r, slot);
-      if (/Portugu/i.test(d) && CX_ASS.test(a)) return siConect(r, slot);
-      if (/Racioc/i.test(d) && AS_ASS.test(a)) return siAssoc(r, slot);
-      if (/Racioc/i.test(d) && QT_ASS.test(a)) return siQuant(r, slot);
-      if (/Racioc/i.test(d) && LG_ASS.test(a)) return siLogica(r, slot);
-      if (/Racioc/i.test(d) && CT_SEQ.test(a)) return siConta(r, slot, true);
-      if (/Matem/i.test(d) && CT_MAT.test(a)) return siConta(r, slot, false);
-      if (/Inform/i.test(d) && EM_ASS.test(a)) return siEmail(r, slot);
-      if (/Inform/i.test(d) && XL_ASS.test(a) && !/gr[áa]fico|classifica|impress|macro/i.test(a)) return siExcel(r, slot);
+      if (t === "pt") return siPortugues(r, slot);
+      if (t === "cx") return cxPron(r, slot);
+      if (t === "as") return siAssoc(r, slot);
+      if (t === "qt") return siQuant(r, slot);
+      if (t === "lg") return siLogica(r, slot);
+      if (t === "seq" || t === "mat") return siConta(r, slot, t === "seq");
+      if (t === "em") return siEmail(r, slot);
+      if (t === "xl") return siExcel(r, slot);
     } catch(e){}
     return null;
   }
+  // "Classes de palavras (conjunções, preposições, pronomes, advérbios)": 1 em 3 sai de pronomes; o resto, conectivos
+  const cxPron = (r, slot) => (/pronome/i.test(slot.assunto || "") && Math.random() < 0.35 && siPortugues(r, slot, "pt:pron")) || siConect(r, slot);
   // v245: Relâmpago · 10 — gira entre os geradores da disciplina (ordem sorteada no começo da bateria)
   async function relTirar(r, slot, i){
     const G = {pt:[s => siPortugues(r, s), s => siConect(r, s)], rl:[s => siLogica(r, s), s => siQuant(r, s), s => siAssoc(r, s), s => siConta(r, s, true)],

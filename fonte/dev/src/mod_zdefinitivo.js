@@ -475,6 +475,7 @@
       if (Array.isArray(b.skip)) for (const k of b.skip) if (!(a.skip || []).includes(k) && !(a.done && a.done[k])){ (a.skip = a.skip || []).push(k); n++; }
       if ((+b.foco || 0) > (+a.foco || 0)){ a.foco = b.foco; n++; }
     }
+    if (src.plano && typeof src.plano === "object"){ const pA = dst.plano || (dst.plano = {}); for (const d in src.plano) if (!pA[d] && typeof src.plano[d] === "string"){ pA[d] = src.plano[d]; n++; } }   // 16/12/2026: plano de cada dia
     const tpL = src.tp && typeof src.tp === "object" ? src.tp : {}, tpA = dst.tp || (dst.tp = {});
     for (const k in tpL){
       const a = tpA[k], b = tpL[k]; if (!a || !b || typeof b !== "object" || a === b) continue;
