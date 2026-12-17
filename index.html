@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 fd4cc7d7a7a2183c). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 05a3d617c41547fa). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
 (function(){
   var nativo = window.fetch ? window.fetch.bind(window) : null, mapa = null;
   var base = new URL(".", location.href).href;
@@ -369,7 +369,7 @@ html.travado{overflow:hidden}
 .fc{border:1.5px solid var(--line);background:var(--sunken);border-radius:10px;padding:22px 20px;min-height:230px;display:flex;flex-direction:column;gap:14px;text-align:left;width:100%}
 .fc.virado{background:var(--surface);border-color:var(--ink)}
 .fc-meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.fc-face{font-size:19px;font-weight:600;line-height:1.4}
+.fc-face{font-size:19px;font-weight:600;line-height:1.4;white-space:pre-wrap}
 .fc-back{font-size:16px;line-height:1.6;border-top:1px solid var(--line);padding-top:14px;white-space:pre-wrap}
 .fc-tap{margin-top:auto;font-size:13px;color:var(--muted)}
 .sessoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
@@ -2695,6 +2695,10 @@ body.v109-stealth .hl-top{display:none!important}
 }
 .hl-ln{display:inline-block;width:16px;border-top:2px dashed var(--ink-2,var(--ink));opacity:.8}
 .ns-auto{margin:6px 0 0;font-size:12.5px;line-height:1.4;white-space:normal}
+
+/* 17/12/2026: Áudios da revisão passiva (mod_audios.js) */
+.au{display:flex;flex-direction:column;gap:14px}.au-play{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line,#ccc);border-radius:12px}.au-tit{display:flex;flex-direction:column;gap:2px}.au audio{width:100%}.au-vel{gap:6px;flex-wrap:wrap}.au-it ol{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px}.au-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.au-item{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid var(--line,#ccc);border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.au-item.on{border-color:var(--accent,#3b82f6);box-shadow:0 0 0 1px var(--accent,#3b82f6)}.au-item .hint{margin-left:auto}
+.au-hoje{display:flex;justify-content:flex-end;margin:0 0 8px}
 </style>
 
 
@@ -2718,6 +2722,7 @@ body.v109-stealth .hl-top{display:none!important}
     <div class="actions" id="cad-actions">
       <button class="btn primary" id="btn-add" type="button">Registrar erro</button>
       <button class="btn" type="button" data-ent-abrir="qc">📥 Trazer do QConcursos</button>
+      <button class="btn" type="button" data-au-abrir>🎧 Áudios</button>
       <button class="btn" id="btn-import" type="button">Importar .md / Lote</button>
       <button class="btn" id="btn-export" type="button">Exportar para NotebookLM</button>
     </div>
@@ -2736,6 +2741,7 @@ body.v109-stealth .hl-top{display:none!important}
   <div class="view" id="view-hoje" hidden>
     <div class="vesp" id="h-vesp" hidden></div>
     <div class="inscs" id="h-insc" hidden aria-live="polite"></div>
+    <div class="au-hoje"><button type="button" class="btn sm" data-au-abrir>🎧 Ouvir a revisão dos erros</button></div>
     <div class="insc" id="h-semprova" hidden><div><b>Atualize suas provas</b><span id="h-semprova-t"></span></div><div class="row"><button type="button" class="btn sm primary" data-pv-ir>Ir para Provas</button></div></div>
     <section class="noite" id="h-noite" hidden aria-label="Briefing"></section>
     <section class="agora" id="h-checkin" hidden aria-label="Check-in"></section>
@@ -3016,7 +3022,7 @@ body.v109-stealth .hl-top{display:none!important}
   <div class="view" id="view-fichas" hidden>
     <section class="panel ent-cta" aria-label="Trazer material para a Central">
       <div class="ent-cta-h"><b>📥 Trazer para a Central</b><span class="hint">cole ou abra o arquivo: vira ficha, flashcard, questão ou erro no Caderno</span></div>
-      <div class="ent-src"><button type="button" class="ent-s" data-ent-abrir="qc">🎯 QConcursos</button><button type="button" class="ent-s" data-ent-abrir="nlm">📓 NotebookLM</button><button type="button" class="ent-s" data-ent-abrir="estr">📘 Estratégia</button><button type="button" class="ent-s" data-ent-abrir="drive">📁 Drive / arquivo</button></div>
+      <div class="ent-src"><button type="button" class="ent-s" data-ent-abrir="qc">🎯 QConcursos</button><button type="button" class="ent-s" data-ent-abrir="nlm">📓 NotebookLM</button><button type="button" class="ent-s" data-ent-abrir="estr">📘 Estratégia</button><button type="button" class="ent-s" data-ent-abrir="drive">📁 Drive / arquivo</button><button type="button" class="ent-s" data-au-abrir>🎧 Áudios dos erros</button></div>
     </section>
     <section class="panel" aria-label="Sessões prontas">
       <div class="panel-head"><h2>Sessões prontas</h2><span class="hint">montadas pelo que você errou e pelo que venceu</span></div>
@@ -6620,6 +6626,49 @@ Responda somente com JSON: {"disciplina":"uma das disciplinas acima, ou outra se
   }
   $("f-atual").addEventListener("click", e => { const b = e.target.closest("[data-atual]"); if (b && b.dataset.atual === "treinar") trainDisc("Atualidades"); });
 
+  // ---------- 17/12/2026: Áudios da revisão passiva (pedido dele: "um ambiente onde eu posso selecionar e ouvir os áudios") ----------
+  // A tarefa diária (5h47) grava audios/AAAA-MM-DD.mp3 e atualiza audios/index.json nos arquivos da Central:
+  // [{d:"AAAA-MM-DD", f:"audios/AAAA-MM-DD.mp3", min:11, n:15, disc:[...], it:[[disciplina, assunto, gatilho], ...]}]
+  // Aqui: lista do mais novo ao mais antigo, player com velocidade, retoma de onde parou e marca "ouvido".
+  const AU_K = "audios-pos", AU_OUV = "audios-ouvidos", AU_VEL = "audios-vel";
+  let auLista = null, auErr = false, auSel = null;
+  const auLer = k => { try { return JSON.parse(lsGet(k) || "{}"); } catch(_){ return {}; } };
+  const auGrava = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch(_){} };
+  const auData = d => String(d || "").split("-").reverse().join("/");
+  async function auCarregar(){
+    try { const r = await fetch("audios/index.json", {cache:"no-cache"}); if (!r.ok) throw 0; const j = await r.json(); auLista = (Array.isArray(j) ? j : []).slice().sort((a, b) => String(b.d).localeCompare(String(a.d))); auErr = false; }
+    catch(_){ auLista = []; auErr = true; }
+  }
+  async function auAbrir(){
+    $("sheet-t").textContent = "🎧 Áudios da revisão";
+    $("sheet-body").innerHTML = `<div class="gen-wait"><span class="dot" aria-hidden="true"></span><div class="hint">Buscando os áudios.</div></div>`;
+    if (typeof folhaAbrir === "function") folhaAbrir({tipo:"audios"}); else $("sheet").hidden = false;
+    await auCarregar(); if (!auSel && auLista.length) auSel = auLista[0].d; auRender();
+  }
+  function auRender(){
+    const b = $("sheet-body"); if (!b || $("sheet").hidden) return;
+    if (!auLista.length){ b.innerHTML = `<p class="hint">${auErr ? "Não consegui abrir a lista de áudios. Os áudios ficam na Central do claude.ai; confira a conexão e abra de novo." : "Ainda não há áudios. O primeiro chega amanhã cedo, junto com a revisão do dia."}</p>`; return; }
+    const ouv = auLer(AU_OUV), vel = +(lsGet(AU_VEL) || 1), A = auLista.find(a => a.d === auSel) || auLista[0];
+    b.innerHTML = `<div class="au">
+      <div class="au-play"><div class="au-tit"><b>Revisão de ${esc(auData(A.d))}</b><span class="hint">${A.n || (A.it || []).length} erros${A.min ? " · " + A.min + " min" : ""}${(A.disc || []).length ? " · " + esc(A.disc.join(", ")) : ""}</span></div>
+        <audio id="au-el" controls preload="metadata" src="${esc(A.f)}"></audio>
+        <div class="row au-vel" role="group" aria-label="Velocidade">${[1, 1.25, 1.5, 1.75, 2].map(v => `<button type="button" class="btn sm${v === vel ? " primary" : ""}" data-au-vel="${v}">${String(v).replace(".", ",")}x</button>`).join("")}</div>
+        ${(A.it || []).length ? `<details class="au-it"><summary>Acompanhar lendo (${A.it.length} gatilhos)</summary><ol>${A.it.map(x => `<li><span class="hint">${esc(x[0])} · ${esc(x[1])}</span><br>${esc(x[2])}</li>`).join("")}</ol></details>` : ""}</div>
+      <ul class="au-lista">${auLista.map(a => `<li><button type="button" class="au-item${a.d === A.d ? " on" : ""}" data-au="${esc(a.d)}" aria-pressed="${a.d === A.d}"><span>${ouv[a.d] ? "✓" : "🎧"}</span><b>${esc(auData(a.d))}</b><span class="hint">${a.n || (a.it || []).length} erros${a.min ? " · " + a.min + " min" : ""}</span></button></li>`).join("")}</ul></div>`;
+    const el = $("au-el"), pos = auLer(AU_K);
+    el.playbackRate = vel;
+    el.addEventListener("loadedmetadata", () => { const p = +pos[A.d] || 0; if (p > 5 && p < el.duration - 5) el.currentTime = p; el.playbackRate = vel; }, {once:true});
+    el.addEventListener("timeupdate", () => { if ((el._t || 0) + 4 > el.currentTime && el._t <= el.currentTime) return; el._t = el.currentTime; const o = auLer(AU_K); o[A.d] = Math.floor(el.currentTime); auGrava(AU_K, o); });
+    el.addEventListener("ended", () => { const o = auLer(AU_OUV); o[A.d] = 1; auGrava(AU_OUV, o); const p = auLer(AU_K); delete p[A.d]; auGrava(AU_K, p); toast("Áudio ouvido até o fim. ✓"); const i = auLista.findIndex(a => a.d === A.d); const li = $("sheet-body").querySelector(`[data-au="${A.d}"] span`); if (li) li.textContent = "✓"; });
+  }
+  document.addEventListener("click", e => {
+    const ab = e.target.closest("[data-au-abrir]"); if (ab){ e.preventDefault(); auAbrir(); return; }
+    const it = e.target.closest("[data-au]"); if (it){ auSel = it.dataset.au; auRender(); const el = $("au-el"); if (el) el.play().catch(() => {}); return; }
+    const v = e.target.closest("[data-au-vel]"); if (v){ try { localStorage.setItem(AU_VEL, v.dataset.auVel); } catch(_){} const el = $("au-el"); if (el) el.playbackRate = +v.dataset.auVel; $("sheet-body").querySelectorAll("[data-au-vel]").forEach(x => x.classList.toggle("primary", x === v)); }
+  });
+  // fechar a folha para o áudio
+  new MutationObserver(() => { if ($("sheet").hidden){ const el = $("au-el"); if (el) el.pause(); } }).observe($("sheet"), {attributes:true, attributeFilter:["hidden"]});
+
   // ---------- Aulas do Estratégia (07/11/2026): a aula certa de cada assunto do TJ-SP e da PM SC ----------
   // src/aulas.json (montado por src/montar_aulas_pmsc.ps1), injetado na marca AULAS. map: "Concurso||Disciplina||Assunto" (tr.c||tr.d||tr.a do bloco) → [[curso, nº da aula]].
   // cursos: c (concurso, igual ao tr.c), n (nome), g (Pós-edital, Passo Estratégico, Bizu Estratégico), s (endereço no site), p (pasta no PC, a partir de `raiz`),
@@ -7230,7 +7279,7 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
       if (!L || !L.id || !((L.l || []).length || (L.cards || []).length || (L.qs || []).length)) continue;
       const fi = "MEU-" + String(L.id).slice(0, 6).toUpperCase(), nq = (L.qs || []).length, nc = (L.cards || []).length;
       fd.fichas.push({id:fi, g:"MEU", d:L.d || "Meu material", t:L.t || "Material importado", l:(L.l || []).length ? L.l : [`**${nq ? nq + " questões" : ""}${nq && nc ? " e " : ""}${nc ? nc + " flashcards" : ""}** importados de ${ENT_FONTES[L.fonte] || L.fonte || "fora"}.`],
-        inc:`Importado em ${String(L.criado_em || "").split("-").reverse().join("/")} · ${ENT_FONTES[L.fonte] || L.fonte || ""}`});
+        inc:`Importado em ${String(L.criado_em || "").split("-").reverse().join("/")} · ${ENT_FONTES[L.fonte] || ENT_FONTES_EXTRA[L.fonte] || L.fonte || ""}`});
       (L.cards || []).forEach((c, i) => fd.cards.push({id:`mc-${L.id}-${i}`, g:"MEU", t:"imp", f:c.f, v:c.v, fi}));
       (L.qs || []).forEach((q, i) => fd.questoes.push({id:`mq-${L.id}-${i}`, g:"MEU", fi, e:q.e, a:q.a, gab:q.gab, c:q.c || ""}));
     }
@@ -7240,7 +7289,7 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
     lsSet(ENT_K, s.length < 2e6 ? s : JSON.stringify(lotes.map(L => (L.l || []).length > 20 ? Object.assign({}, L, {l:L.l.slice(0, 20)}) : L)));
     entMesclar();
   }
-  const ENT_FONTES = {qc:"QConcursos", nlm:"NotebookLM", estr:"Estratégia", drive:"Drive / arquivo"};
+  const ENT_FONTES = {qc:"QConcursos", nlm:"NotebookLM", estr:"Estratégia", drive:"Drive / arquivo"}, ENT_FONTES_EXTRA = {rp:"Revisão passiva"};   // 17/12/2026: rp = flashcards diários dos erros, gravados pela tarefa das 5h47
 
   // ---------- leitura (sem IA) ----------
   const ENT_ALT = /^\s*\(?([A-Ea-e])\s*[).\-–—:]\s*(.*)$/, ENT_GAB = /\b(?:gabarito|resposta(?: correta)?|alternativa correta|letra correta)\s*(?:oficial)?\s*[:\-–]?\s*(?:letra\s*)?["“(]?([A-E])\b/i;
