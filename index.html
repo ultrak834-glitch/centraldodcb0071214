@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 05a3d617c41547fa). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 640fba4d99b2dcff). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
 (function(){
   var nativo = window.fetch ? window.fetch.bind(window) : null, mapa = null;
   var base = new URL(".", location.href).href;
@@ -2699,6 +2699,154 @@ body.v109-stealth .hl-top{display:none!important}
 /* 17/12/2026: Áudios da revisão passiva (mod_audios.js) */
 .au{display:flex;flex-direction:column;gap:14px}.au-play{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line,#ccc);border-radius:12px}.au-tit{display:flex;flex-direction:column;gap:2px}.au audio{width:100%}.au-vel{gap:6px;flex-wrap:wrap}.au-it ol{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px}.au-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.au-item{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid var(--line,#ccc);border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.au-item.on{border-color:var(--accent,#3b82f6);box-shadow:0 0 0 1px var(--accent,#3b82f6)}.au-item .hint{margin-left:auto}
 .au-hoje{display:flex;justify-content:flex-end;margin:0 0 8px}
+
+/* ==========================================================================
+   17/12/2026 · DESIGN 3.0 (pedido dele: "quero um upgrade no frontend da central")
+   Mesma identidade Noite Tática, mais limpa e mais "app":
+   - escala de tipo única (títulos e botões menores e iguais em todas as telas; antes, 42 px de título e 19 px de botão);
+   - topo compacto: no celular, 3 linhas sem moldura (marca + contadores | prova da vez + Links | horas + Backup);
+   - abas com ícones de traço (SVG em markup.html) que pegam a cor do tema; aba ativa em dourado suave, sem bloco cheio;
+   - no celular, as seções deixam de ser cartão dentro de cartão: viram faixas planas com um fio entre elas (+34 px de largura útil);
+   - avisos de inscrição e check-in mais baixos, para o "Agora" da Sessão subir para a primeira tela;
+   - dourado cheio só no botão da ação principal; o resto em tons neutros.
+   Só CSS + ícones das abas. Tema claro: recebe o layout (topo, abas, ícones), não as cores.
+   ========================================================================== */
+
+/* ---------- ícones das abas (os dois temas) ---------- */
+.tab .t-ico{display:inline-grid;place-items:center;line-height:0}
+.tab .t-ico svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab .t-ico svg .fl{fill:currentColor;stroke:none}
+
+/* ---------- tokens do tema escuro ---------- */
+html:not([data-theme="light"]){--ground:#07080a;--surface:#111317;--surface-hover:#171a1f;--sunken:#0c0d10;--line:#22252c;--hair:rgba(255,255,255,.06);--d3-card:#0f1014;--muted:#a7a295}
+html:not([data-theme="light"]) body{background:radial-gradient(900px 360px at 50% -220px,rgba(255,194,26,.075) 0%,transparent 70%),var(--ground)!important}
+
+/* ---------- escala de tipo (escuro) ---------- */
+html:not([data-theme="light"]) .brand-row h1{font-size:34px!important;line-height:1;letter-spacing:.03em}
+html:not([data-theme="light"]) :is(.panel h2,.panel-head h2){font-size:31px!important;line-height:1;letter-spacing:.02em}
+html:not([data-theme="light"]) .nuc-hero .nuc-ht{font-size:30px!important;line-height:1.02}
+html:not([data-theme="light"]) h3{font-size:1.3em}
+html:not([data-theme="light"]) :is(.btn,.ce-b,.chipb,.multi-chip){font-size:16.5px!important;line-height:1.1;letter-spacing:.055em}
+html:not([data-theme="light"]) .btn.sm{font-size:14.5px!important}
+html:not([data-theme="light"]) .btn.big{font-size:19px!important}
+html:not([data-theme="light"]) #cad-actions .btn{font-size:15px!important}
+html:not([data-theme="light"]) .eyebrow{letter-spacing:.12em}
+
+/* ---------- superfícies (escuro): cartão plano, fio fino, sombra curta ---------- */
+html:not([data-theme="light"]) :is(.panel,.nuc,.agora,.pv,.noite){background:var(--d3-card)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:inset 0 1px 0 var(--hair),0 10px 30px rgba(0,0,0,.35)!important}
+html:not([data-theme="light"]) .nuc-hero{background:radial-gradient(420px 180px at 100% 0,rgba(255,194,26,.13),transparent 70%),linear-gradient(180deg,#15161b,#0f1014)!important;box-shadow:0 0 0 1px rgba(255,194,26,.06),0 14px 36px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,214,90,.1)!important}
+/* botões: dourado cheio só no primário; o resto neutro */
+html:not([data-theme="light"]) .btn.primary{box-shadow:0 6px 18px rgba(255,194,26,.18),inset 0 1px 0 rgba(255,255,255,.45)!important}
+html:not([data-theme="light"]) .btn:not(.primary):not(.ghost):not(.danger):not(.ok){background:rgba(255,255,255,.035)!important;border-color:var(--line)!important;color:var(--ink)!important}
+html:not([data-theme="light"]) .btn:not(.primary):not(.ghost):not(.danger):not(.ok):hover:not(:disabled){background:rgba(255,255,255,.07)!important;border-color:#33363e!important}
+
+/* ---------- cabeçalho (escuro): sem moldura, vira barra do app ---------- */
+html:not([data-theme="light"]) header.top{background:transparent!important;border:0!important;box-shadow:none!important}
+html:not([data-theme="light"]) .app-logo{box-shadow:0 0 14px rgba(255,194,26,.16)!important}
+html:not([data-theme="light"]) .hud-pill{background:rgba(255,255,255,.035)!important;border-color:var(--line)!important}
+html:not([data-theme="light"]) .hud-pill.streak{color:#ffb547}
+html:not([data-theme="light"]) .hud-pill.due{color:#7cb8ff}
+html:not([data-theme="light"]) .hud-pill.lv{background:var(--primary-soft)!important;border-color:var(--gold-line)!important}
+html:not([data-theme="light"]) .bk-pill{background:rgba(255,255,255,.035)!important}
+
+/* ---------- abas (escuro) ---------- */
+html:not([data-theme="light"]) nav.tabs{background:rgba(9,10,12,.86)!important;border-color:var(--line)!important;box-shadow:0 10px 30px rgba(0,0,0,.4)!important;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+html:not([data-theme="light"]) nav.tabs .tab{color:var(--muted)!important;font-variant-caps:all-small-caps;letter-spacing:.07em}
+html:not([data-theme="light"]) nav.tabs .tab:hover:not([aria-selected="true"]){color:var(--ink)!important;background:rgba(255,255,255,.04)!important}
+html:not([data-theme="light"]) nav.tabs .tab[aria-selected="true"]{color:var(--primary)!important;background:rgba(255,194,26,.12)!important;border-color:rgba(255,194,26,.36)!important;box-shadow:none!important}
+html:not([data-theme="light"]) nav.tabs.com-ind .tab[aria-selected="true"]{background:transparent!important;border-color:transparent!important}
+html:not([data-theme="light"]) .tab-ind{background:rgba(255,194,26,.12)!important;border:1px solid rgba(255,194,26,.38)!important;box-shadow:0 0 18px rgba(255,194,26,.10)!important}
+
+/* ---------- PC: cabeçalho e abas mais baixos ---------- */
+@media (min-width:641px){
+  header.top{padding:6px 2px 10px!important;gap:10px!important}
+  nav.tabs{padding:5px!important;gap:4px!important}
+  nav.tabs .tab{display:inline-flex;align-items:center;justify-content:center;gap:8px!important;min-height:42px;padding:8px 12px!important;font-size:17px!important}
+  nav.tabs .tab .t-ico svg{width:19px;height:19px}
+  html:not([data-theme="light"]) nav.tabs .tab{font-size:21px!important}
+  header.top .v108-pill{display:none}
+}
+
+/* ---------- celular ---------- */
+@media (max-width:640px){
+  body{padding-inline:12px!important;padding-top:8px!important}
+  /* topo em grade: [marca | contadores] [prova da vez | Links e ajustes] [horas | Backup] */
+  header.top{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:7px!important;align-items:center;padding:4px 2px 6px!important;border-radius:0!important;margin-bottom:6px}
+  header.top > div:first-child{display:contents!important}
+  header.top .brand-row{grid-column:1;grid-row:1;margin:0!important;min-width:0;gap:9px!important}
+  header.top .brand-row > div:last-child{min-width:0}
+  header.top .brand-row h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header.top .app-logo{width:30px!important;height:30px!important;font-size:16px!important;flex:none}
+  header.top .duo-hud{grid-column:2;grid-row:1;margin:0 38px 0 0!important;justify-self:end;gap:5px!important}
+  header.top #countdown{grid-column:1/-1;grid-row:2;margin:0!important;min-width:0;letter-spacing:.09em!important}
+  /* "Links e ajustes" vira o botão ☰ da ponta (o nome segue no botão para o leitor de tela) */
+  header.top .xl-tog{grid-column:2;grid-row:1;position:static!important;justify-self:end;margin:0!important;padding:0!important;width:32px;height:30px;border-radius:9px;border:1px solid var(--line)!important;background:rgba(127,127,127,.06)!important;font-size:0!important;color:var(--ink)!important;display:grid!important;place-items:center}
+  header.top .xl-tog::before{content:"";width:15px;height:11px;background:linear-gradient(currentColor 0 0) top/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) bottom/100% 2px no-repeat;border-radius:1px}
+  header.top.xl-on .xl-tog{border-color:var(--gold-line,var(--primary))!important;color:var(--primary)!important}
+  header.top.xl-on .xl-tog::before{width:13px;height:13px;background:linear-gradient(45deg,transparent 45%,currentColor 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,currentColor 45% 55%,transparent 55%)}
+  header.top .hl-top{grid-column:1;grid-row:3;justify-self:start;margin:0!important}
+  header.top .bk-top{grid-column:2;grid-row:3;justify-self:end;margin:0!important}
+  header.top > div:first-child > :is(.xlinks,.tz),header.top > :is(.actions,#cad-actions){grid-column:1/-1}
+  header.top .duo-hud .hud-pill{height:30px;padding:0 9px!important;font-size:13px!important;gap:5px}
+  header.top .hud-pill.theme-btn{width:30px;padding:0!important;justify-content:center}
+  /* o tema é ajuste: aparece ao lado do ☰ quando "Links e ajustes" está aberto */
+  header.top:not(.xl-on) .hud-pill.theme-btn{display:none!important}
+  header.top{background:transparent!important;border:0!important;box-shadow:none!important}
+  html[data-theme="light"] header.top .brand-row h1{font-size:18px!important;letter-spacing:-.01em}
+  header.top :is(.bk-top,.hl-top){height:30px;padding:0 12px!important;display:none;align-items:center;font-size:13px!important}
+  body:has(#view-hoje:not([hidden])) header.top :is(.bk-top,.hl-top){display:inline-flex}
+  body.v109-stealth header.top :is(.bk-top,.hl-top){display:none!important}
+  /* ações do Caderno: uma faixa que rola de lado */
+  header.top #cad-actions{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:2px -12px 0!important;padding:0 12px 2px;gap:6px!important}
+  header.top #cad-actions::-webkit-scrollbar{display:none}
+  header.top #cad-actions .btn{flex:none;white-space:nowrap}
+
+  /* abas embaixo: barra inteira, ícone + nome, destaque suave */
+  nav.tabs{border-radius:0!important;border-left:0!important;border-right:0!important;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px))!important;gap:4px!important}
+  nav.tabs .tab{min-height:52px;padding:5px 2px 4px!important;gap:3px!important;border-radius:14px!important}
+  nav.tabs .tab .t-ico svg{width:22px;height:22px}
+  html:not([data-theme="light"]) nav.tabs .tab{font-size:15px!important}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+
+  /* seções planas: sem cartão dentro de cartão */
+  html:not([data-theme="light"]) :is(.panel,#h-nuc.nuc):not(:is(.panel,.nuc,.agora,.pv,.noite,.sheet,.sheet-body) *){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 2px!important}
+  /* a questão do Treino sobe até o alto mesmo com a página mais curta (a tela da questão ocupa a altura toda) */
+  #gen-play{min-height:calc(100vh - 96px)}
+  html:not([data-theme="light"]) .cad-fbar{margin:-6px -14px 0!important;padding:8px 14px 10px!important}
+  .wrap{gap:12px!important}
+  .view{gap:26px!important}
+  html:not([data-theme="light"]) nav.tabs{border-radius:0!important;border-left:0!important;border-right:0!important;border-bottom:0!important}
+  html:not([data-theme="light"]) :is(.panel h2,.panel-head h2){font-size:27px!important}
+  html:not([data-theme="light"]) .nuc-hero .nuc-ht{font-size:26px!important}
+  html:not([data-theme="light"]) .brand-row h1{font-size:25px!important}
+  html:not([data-theme="light"]) .nuc-hero{padding:14px 14px!important}
+
+  /* avisos de inscrição: uma linha cada */
+  #h-insc .insc2{padding:5px 6px 5px 10px;align-items:center;gap:8px}
+  #h-insc .insc2 summary{min-height:30px}
+  #h-insc .i2-t{flex-direction:row;align-items:baseline;gap:7px;overflow:hidden;white-space:nowrap}
+  #h-insc .i2-t b{flex:none;font-size:14px}
+  #h-insc .i2-t span{overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:12.5px}
+  #h-insc .insc2 > .btn{padding:6px 10px!important;font-size:13px!important}
+  #h-insc .insc2 details[open] .i2-t{white-space:normal;flex-direction:column;gap:1px}
+  #view-hoje > .au-hoje{margin:-16px 0 -8px!important}
+  .au-hoje .btn{padding:6px 12px!important;font-size:13px!important}
+
+  /* check-in mais baixo */
+  #h-checkin.agora{padding:12px 14px!important;gap:8px!important}
+  #h-checkin .ag-note{font-size:14px;line-height:1.45;margin:2px 0 0}
+  #h-checkin .ck-intro{gap:8px 12px}
+  #h-checkin .ck-intro .row .btn{padding:8px 16px!important;font-size:15px!important}
+
+  /* Pomodoro: botão redondo menor, sem cobrir o texto */
+  .pomo-fab:not(.on){width:42px!important;height:42px!important}
+  html .pomo-fab:not(.on){border-radius:50%!important}
+  html:not([data-theme="light"]) .pomo-fab:not(.on){background:rgba(17,19,23,.92)!important;border-color:var(--gold-line)!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important}
+}
+@media (max-width:420px){
+  /* contadores do topo só com o número (o nome fica no title e no leitor de tela) */
+  header.top .duo-hud .hud-pill:is(.streak,.due) > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
 </style>
 
 
@@ -2731,11 +2879,11 @@ body.v109-stealth .hl-top{display:none!important}
   <div id="status-note" class="notice" hidden></div>
   <div id="ia-bar" class="ia-bar" role="status" hidden></div>
   <nav class="tabs" aria-label="Seções">
-    <button class="tab" id="tab-hoje" type="button" aria-selected="false"><span class="t-ico">🏠</span><span>Hoje</span></button>
-    <button class="tab" id="tab-caderno" type="button" aria-selected="true"><span class="t-ico">🎴</span><span>Caderno</span></button>
-    <button class="tab" id="tab-gerador" type="button" aria-selected="false"><span class="t-ico">⚔️</span><span>Treino</span></button>
-    <button class="tab" id="tab-fichas" type="button" aria-selected="false"><span class="t-ico">🗂️</span><span>Fichas</span></button>
-    <button class="tab" id="tab-provas" type="button" aria-selected="false"><span class="t-ico">🏆</span><span>Provas</span></button>
+    <button class="tab" id="tab-hoje" type="button" aria-selected="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M5.8 9v10.2c0 .5.4.8.8.8H10v-5.2h4V20h3.4c.4 0 .8-.3.8-.8V9"/></svg></span><span>Hoje</span></button>
+    <button class="tab" id="tab-caderno" type="button" aria-selected="true"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="3.5" width="12" height="17" rx="2"/><path d="M8 8h5M8 11.5h5M8 15h3"/><path d="M19.5 7v11.5a2 2 0 0 1-2 2"/></svg></span><span>Caderno</span></button>
+    <button class="tab" id="tab-gerador" type="button" aria-selected="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle class="fl" cx="12" cy="12" r="1.6"/></svg></span><span>Treino</span></button>
+    <button class="tab" id="tab-fichas" type="button" aria-selected="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3.8 8.5 4.6-8.5 4.6-8.5-4.6z"/><path d="m3.5 12.4 8.5 4.6 8.5-4.6"/><path d="m3.5 16.2 8.5 4.6 8.5-4.6"/></svg></span><span>Fichas</span></button>
+    <button class="tab" id="tab-provas" type="button" aria-selected="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5.2a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.6 2.6 0 0 0 2.9 4.2M16 6h2.5a2.6 2.6 0 0 1-2.9 4.2"/><path d="M12 13.2v3.3M8.8 20h6.4M9.8 16.5h4.4"/></svg></span><span>Provas</span></button>
   </nav>
 
   <div class="view" id="view-hoje" hidden>
