@@ -291,6 +291,7 @@
   function nucGravar(){
     nucSujo++; nucCache = null;
     const T = today(); for (const d in nuc.ses) if (nucDias(d, T) > 30) delete nuc.ses[d];
+    if (nuc.hd) for (const d in nuc.hd) if (nucDias(d, T) > 400) delete nuc.hd[d];   // v272: horas por fonte ficam 400 dias
     renderHoje(); nucSalvar();
   }
   function nucSalvar(){
@@ -312,11 +313,15 @@
   let nucFocoUlt = null;
   const nucFmtH = m => { m = Math.round(+m || 0); const h = Math.floor(m / 60), r = m % 60; return h ? `${h}h${r ? String(r).padStart(2, "0") : ""}` : `${r} min`; };
   function nucFocoTot(){ if (typeof nuc.focoTot === "number") return nuc.focoTot; let m = 0; for (const d in (nuc.ses || {})) m += +(nuc.ses[d] || {}).foco || 0; return m; }
-  function nucFocoAdd(min, manual){
-    if (!nucLoaded && (db || !manual)){ if (!manual && min > 0) lsSet("foco-pend", String((+lsGet("foco-pend") || 0) + min)); return false; }   // foco que terminou com o app fechado: entra quando a Sessão carregar
+  // 17/12/2026 (v272): fonte do tempo (qc, nlm, pdf, gem, cen, out = contados sozinhos em mod_horas.js; pomo; man) em nuc.hd[T][fonte],
+  // que não entra na limpeza de 30 dias (o Painel desenha 12 semanas). O total do dia segue em ses[T].foco.
+  function nucFocoAdd(min, manual, fonte){
+    fonte = fonte || (manual ? "man" : "pomo");
+    if (!nucLoaded && (db || !manual)){ if (!manual && min > 0){ lsSet("foco-pend", String((+lsGet("foco-pend") || 0) + min)); let pf = {}; try { pf = JSON.parse(lsGet("foco-pend-f") || "{}") || {}; } catch(_){} pf[fonte] = (+pf[fonte] || 0) + min; lsSet("foco-pend-f", JSON.stringify(pf)); } return false; }   // foco que terminou com o app fechado: entra quando a Sessão carregar
     const T = today(), tot = nucFocoTot(); if (!nuc.ses[T]) nucFixar(T);
     const s = nuc.ses[T], novo = Math.max(0, (+s.foco || 0) + min), dl = novo - (+s.foco || 0); s.foco = novo; nuc.focoTot = Math.max(0, tot + dl);
-    nucFocoUlt = manual && min > 0 ? {T, min} : null; nucGravar(); return true;
+    if (dl){ const hd = nuc.hd || (nuc.hd = {}), h = hd[T] || (hd[T] = {}); h[fonte] = Math.max(0, (+h[fonte] || 0) + dl); if (!h[fonte]) delete h[fonte]; if (!Object.keys(h).length) delete hd[T]; }
+    nucFocoUlt = manual && min > 0 ? {T, min, fonte} : null; nucGravar(); return true;
   }
   // 09/12/2026 (Questões do dia 2.0): cartão sempre à vista, disciplina em toques (o select escondido segue como fonte),
   // lançamentos de hoje em linhas com % e apagar, e o link para os cadernos do QConcursos.
@@ -452,7 +457,7 @@
   // avisa a insígnia nova; mais de 2 de uma vez = dados chegando do banco na abertura (guarda sem avisar)
   function nucInsChecar(){
     if (db && !nucLoaded) return;
-    { const p = +lsGet("foco-pend") || 0; if (p > 0){ lsSet("foco-pend", ""); nucFocoAdd(p); } }
+    { const p = +lsGet("foco-pend") || 0; if (p > 0){ let pf = {}; try { pf = JSON.parse(lsGet("foco-pend-f") || "{}") || {}; } catch(_){} lsSet("foco-pend", ""); lsSet("foco-pend-f", ""); let r = p; for (const f in pf){ const v = Math.min(r, +pf[f] || 0); if (v > 0){ nucFocoAdd(v, false, f); r -= v; } } if (r > 0) nucFocoAdd(r); } }
     const L = nucTry(nucInsignias, null); if (!L) return;
     const v = nucInsVistas(), ok = L.filter(x => x.ok).map(x => x.k), novas = v ? ok.filter(k => !v.includes(k)) : [];
     if (v && !novas.length) return;
@@ -581,7 +586,8 @@
     const ses = nuc.ses || {}; let sem = 0; for (let i = 6; i >= 0; i--) sem += +(ses[addDays(T, -i)] || {}).foco || 0;
     const hj = +(ses[T] || {}).foco || 0, u = nucFocoUlt && nucFocoUlt.T === T;
     return `<div class="ns-hl"><p>⏱ <b>${nucFmtH(sem)}</b> de foco na semana${hj ? ` · hoje ${nucFmtH(hj)}` : ""}</p>
-      <div class="ns-hb" role="group" aria-label="Lançar tempo de estudo"><span class="hint">Sem Pomodoro? Lance:</span>${[15, 30, 60].map(v => `<button type="button" class="chip" data-nuc-foco="${v}" aria-label="Lançar ${v} minutos de estudo">+${v}′</button>`).join("")}${u ? `<button type="button" class="lnk" data-nuc-foco="-">desfazer</button>` : ""}</div></div>`;
+      <div class="ns-hb" role="group" aria-label="Lançar tempo de estudo"><span class="hint">Longe da Central? Lance:</span>${[15, 30, 60].map(v => `<button type="button" class="chip" data-nuc-foco="${v}" aria-label="Lançar ${v} minutos de estudo">+${v}′</button>`).join("")}${u ? `<button type="button" class="lnk" data-nuc-foco="-">desfazer</button>` : ""}</div>
+      <p class="hint ns-auto">Conta sozinho: QConcursos, NotebookLM, PDF e o tempo ativo aqui. <button type="button" class="lnk" data-hl-painel>📊 Abrir o painel</button></p></div>`;
   }
   // mapa de calor das últimas 12 semanas (segunda a domingo): questões, revisões e erros registrados por dia
   function nucCalorHtml(m, T){
@@ -920,7 +926,7 @@
       if (b.dataset.nucAvx != null){ nucAvApagar(+b.dataset.nucAvx); return; }
       if (b.dataset.nucFoco){
         if (!nucPronto()) return;
-        if (b.dataset.nucFoco === "-"){ const u = nucFocoUlt; if (u && nucFocoAdd(-u.min)) toast(`Desfeito: −${u.min} min.`); return; }
+        if (b.dataset.nucFoco === "-"){ const u = nucFocoUlt; if (u && nucFocoAdd(-u.min, false, u.fonte)) toast(`Desfeito: −${u.min} min.`); return; }
         const v = +b.dataset.nucFoco; if (nucFocoAdd(v, true)) toast(`+${v} min de foco. Hoje: ${nucFmtH(+(nuc.ses[today()] || {}).foco || 0)}.`); return; }
       if (b.dataset.nucMin){
         nucMin = +b.dataset.nucMin;
