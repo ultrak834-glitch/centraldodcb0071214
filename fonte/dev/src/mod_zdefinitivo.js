@@ -365,7 +365,7 @@
   // v254 (10/12/2026): backup com TUDO. Além do que já ia, leva a Teoria dirigida que a tarefa diária grava no banco (teoria/meta e as
   // partes p0, p1…; lida quando a folha abre, para o Baixar e o Copiar não esperarem a rede) e os ajustes deste aparelho (localStorage),
   // menos as cópias de segurança do próprio aparelho e o que só vale aqui.
-  const BK_LOCAL_FORA = /^(cad_v108_db_|nuc-espelho$|est-espelho$|foco-pend$|ia-fora$|cad-bk-ult$|ponte-env-|__sync_)/;   // v255: + controle da troca e da nuvem, que são de cada aparelho
+  const BK_LOCAL_FORA = /^(cad_v108_db_|nuc-espelho$|est-espelho$|foco-pend$|foco-pend-f$|hl-ext$|hl-acc$|ia-fora$|cad-bk-ult$|ponte-env-|__sync_)/;   // v255: + controle da troca e da nuvem, que são de cada aparelho
   function bkLocal(){
     const o = {};
     try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (!k || BK_LOCAL_FORA.test(k)) continue; const v = localStorage.getItem(k); if (v != null && v.length <= 200000) o[k] = v; } } catch(_){}
@@ -475,6 +475,7 @@
       if (Array.isArray(b.skip)) for (const k of b.skip) if (!(a.skip || []).includes(k) && !(a.done && a.done[k])){ (a.skip = a.skip || []).push(k); n++; }
       if ((+b.foco || 0) > (+a.foco || 0)){ a.foco = b.foco; n++; }
     }
+    if (src.hd && typeof src.hd === "object"){ const hA = dst.hd || (dst.hd = {}); for (const d in src.hd){ const b = src.hd[d]; if (!b || typeof b !== "object") continue; const a = hA[d] || (hA[d] = {}); for (const f in b) if ((+b[f] || 0) > (+a[f] || 0)){ a[f] = +b[f]; n++; } } }   // v272: horas por fonte (o maior de cada fonte vence)
     if (src.plano && typeof src.plano === "object"){ const pA = dst.plano || (dst.plano = {}); for (const d in src.plano) if (!pA[d] && typeof src.plano[d] === "string"){ pA[d] = src.plano[d]; n++; } }   // 16/12/2026: plano de cada dia
     const tpL = src.tp && typeof src.tp === "object" ? src.tp : {}, tpA = dst.tp || (dst.tp = {});
     for (const k in tpL){
@@ -565,7 +566,7 @@
     }
     // 08/12/2026: histórico da Sessão (assuntos e dias) que falta; v254: + o resto do núcleo (horas, questões do QC) e o estado dos flashcards
     const bn = obj(obj(j.estado).nucleo), bf = obj(obj(j.estado).fichas);
-    if (Object.keys(bn).length && typeof nuc !== "undefined" && nucLoaded){ const n = bkMesclar(nuc, bn, ["tp", "ses", "teo"]) + (troca ? bkJuntaSessao(nuc, bn) : 0); if (n){ cont.sessao = n; nucGravar(); } }
+    if (Object.keys(bn).length && typeof nuc !== "undefined" && nucLoaded){ const n = bkMesclar(nuc, bn, ["tp", "ses", "teo", "hd"]) + (troca ? bkJuntaSessao(nuc, bn) : 0); if (n){ cont.sessao = n; nucGravar(); } }
     if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas"]) + (troca ? bkJuntaFichas(est, bf) : 0); if (n){ cont.fichas = n; estSalvar(); } }
     const lo = obj(j.local); let nl = 0;
     for (const k in lo){ if (BK_LOCAL_FORA.test(k) || typeof lo[k] !== "string") continue; try { if (localStorage.getItem(k) == null){ localStorage.setItem(k, lo[k]); nl++; } } catch(_){} }
