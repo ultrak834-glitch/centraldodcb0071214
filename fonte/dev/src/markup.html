@@ -20,6 +20,7 @@
     <div class="actions" id="cad-actions">
       <button class="btn primary" id="btn-add" type="button">Registrar erro</button>
       <button class="btn" type="button" data-ent-abrir="qc">📥 Trazer do QConcursos</button>
+      <button class="btn" type="button" data-au-abrir>🎧 Áudios</button>
       <button class="btn" id="btn-import" type="button">Importar .md / Lote</button>
       <button class="btn" id="btn-export" type="button">Exportar para NotebookLM</button>
     </div>
@@ -38,6 +39,7 @@
   <div class="view" id="view-hoje" hidden>
     <div class="vesp" id="h-vesp" hidden></div>
     <div class="inscs" id="h-insc" hidden aria-live="polite"></div>
+    <div class="au-hoje"><button type="button" class="btn sm" data-au-abrir>🎧 Ouvir a revisão dos erros</button></div>
     <div class="insc" id="h-semprova" hidden><div><b>Atualize suas provas</b><span id="h-semprova-t"></span></div><div class="row"><button type="button" class="btn sm primary" data-pv-ir>Ir para Provas</button></div></div>
     <section class="noite" id="h-noite" hidden aria-label="Briefing"></section>
     <section class="agora" id="h-checkin" hidden aria-label="Check-in"></section>
@@ -318,7 +320,7 @@
   <div class="view" id="view-fichas" hidden>
     <section class="panel ent-cta" aria-label="Trazer material para a Central">
       <div class="ent-cta-h"><b>📥 Trazer para a Central</b><span class="hint">cole ou abra o arquivo: vira ficha, flashcard, questão ou erro no Caderno</span></div>
-      <div class="ent-src"><button type="button" class="ent-s" data-ent-abrir="qc">🎯 QConcursos</button><button type="button" class="ent-s" data-ent-abrir="nlm">📓 NotebookLM</button><button type="button" class="ent-s" data-ent-abrir="estr">📘 Estratégia</button><button type="button" class="ent-s" data-ent-abrir="drive">📁 Drive / arquivo</button></div>
+      <div class="ent-src"><button type="button" class="ent-s" data-ent-abrir="qc">🎯 QConcursos</button><button type="button" class="ent-s" data-ent-abrir="nlm">📓 NotebookLM</button><button type="button" class="ent-s" data-ent-abrir="estr">📘 Estratégia</button><button type="button" class="ent-s" data-ent-abrir="drive">📁 Drive / arquivo</button><button type="button" class="ent-s" data-au-abrir>🎧 Áudios dos erros</button></div>
     </section>
     <section class="panel" aria-label="Sessões prontas">
       <div class="panel-head"><h2>Sessões prontas</h2><span class="hint">montadas pelo que você errou e pelo que venceu</span></div>

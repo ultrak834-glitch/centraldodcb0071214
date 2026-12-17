@@ -18,7 +18,7 @@
       if (!L || !L.id || !((L.l || []).length || (L.cards || []).length || (L.qs || []).length)) continue;
       const fi = "MEU-" + String(L.id).slice(0, 6).toUpperCase(), nq = (L.qs || []).length, nc = (L.cards || []).length;
       fd.fichas.push({id:fi, g:"MEU", d:L.d || "Meu material", t:L.t || "Material importado", l:(L.l || []).length ? L.l : [`**${nq ? nq + " questões" : ""}${nq && nc ? " e " : ""}${nc ? nc + " flashcards" : ""}** importados de ${ENT_FONTES[L.fonte] || L.fonte || "fora"}.`],
-        inc:`Importado em ${String(L.criado_em || "").split("-").reverse().join("/")} · ${ENT_FONTES[L.fonte] || L.fonte || ""}`});
+        inc:`Importado em ${String(L.criado_em || "").split("-").reverse().join("/")} · ${ENT_FONTES[L.fonte] || ENT_FONTES_EXTRA[L.fonte] || L.fonte || ""}`});
       (L.cards || []).forEach((c, i) => fd.cards.push({id:`mc-${L.id}-${i}`, g:"MEU", t:"imp", f:c.f, v:c.v, fi}));
       (L.qs || []).forEach((q, i) => fd.questoes.push({id:`mq-${L.id}-${i}`, g:"MEU", fi, e:q.e, a:q.a, gab:q.gab, c:q.c || ""}));
     }
@@ -28,7 +28,7 @@
     lsSet(ENT_K, s.length < 2e6 ? s : JSON.stringify(lotes.map(L => (L.l || []).length > 20 ? Object.assign({}, L, {l:L.l.slice(0, 20)}) : L)));
     entMesclar();
   }
-  const ENT_FONTES = {qc:"QConcursos", nlm:"NotebookLM", estr:"Estratégia", drive:"Drive / arquivo"};
+  const ENT_FONTES = {qc:"QConcursos", nlm:"NotebookLM", estr:"Estratégia", drive:"Drive / arquivo"}, ENT_FONTES_EXTRA = {rp:"Revisão passiva"};   // 17/12/2026: rp = flashcards diários dos erros, gravados pela tarefa das 5h47
 
   // ---------- leitura (sem IA) ----------
   const ENT_ALT = /^\s*\(?([A-Ea-e])\s*[).\-–—:]\s*(.*)$/, ENT_GAB = /\b(?:gabarito|resposta(?: correta)?|alternativa correta|letra correta)\s*(?:oficial)?\s*[:\-–]?\s*(?:letra\s*)?["“(]?([A-E])\b/i;
