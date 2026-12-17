@@ -1398,6 +1398,8 @@
       // 3. Due queue count
       const due = typeof queue === "function" ? queue().length : 0;
       if ($("hud-due-n")) $("hud-due-n").textContent = String(due);
+      // 17/12/2026 (Design 3.1): o número da fila também na aba Caderno (bolinha no ícone; some com zero)
+      const icCad = document.querySelector("#tab-caderno .t-ico"); if (icCad) icCad.dataset.n = due > 99 ? "99+" : String(due);
     } catch(_){}
   };
 
