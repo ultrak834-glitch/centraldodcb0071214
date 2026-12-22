@@ -342,7 +342,7 @@
     $("r-intro").textContent = redCfg(R.conc).intro;
     const sel = $("r-prop"), cur = sel.value;
     const reais = redReais(), abertas = redAbertas().slice(0, 5);
-    sel.innerHTML = reais.map(p => `<option value="${esc(p.id)}">Prova real: ${esc(clip(p.tema, 60))}</option>`).join("")
+    sel.innerHTML = reais.map(p => `<option value="${esc(p.id)}">Prova real: ${esc(clip(p.tema, 60))}</option>`).join("") + redBanco().map(p => `<option value="${p.id}">Inédita: ${esc(clip(p.tema, 62))}${redDocs.some(d => d.prop && d.prop.tema === p.tema) ? " ✓" : ""}</option>`).join("")
       + `<option value="nova">Gerar uma proposta inédita no padrão ${esc(redCfg(R.conc).nome)}</option><option value="livre">Digitar o tema</option>`
       + abertas.map(d => `<option value="doc:${esc(d.id)}">Retomar: ${esc(clip(d.prop.tema, 50))} (${br(d.criado_em)})</option>`).join("");
     if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
@@ -406,12 +406,12 @@
       if (t.length < 8){ toast("Escreva a frase temática."); $("r-tema").focus(); return; }
       R.prop = {id:"livre", tipo:"livre", tema:t, textos:[]}; R.id = null; R.fase = "proposta"; R.res = null; R.ver = null; redRender(); return;
     }
-    if (v !== "nova"){ const p = redReais().find(x => x.id === v); if (!p) return; R.prop = p; R.id = null; R.fase = "proposta"; R.res = null; R.ver = null; redRender(); return; }
-    if (semIa()){ toast("Modo sem IA: proposta inédita precisa do Claude. Escolha a prova real, uma proposta já guardada ou escreva o seu tema."); return; }
+    if (v !== "nova"){ const p = redProntas().find(x => x.id === v); if (!p) return; R.prop = p; R.id = null; R.fase = "proposta"; R.res = null; R.ver = null; redRender(); return; }
+    if (semIa()){ toast("Modo sem IA: escolha uma das propostas prontas da lista (prova real ou inédita) ou escreva o seu tema."); return; }
     if (!sample){ toast(sampleChecked ? GERR.sampling_disabled : "O Claude ainda está conectando. Tente de novo em alguns segundos."); return; }
     if (R.ctl) R.ctl.abort();
     R.fase = "gerando"; R.err = null; R.res = null; R.ver = null; R.ctl = new AbortController(); redRender();
-    const usados = [...new Set(redReais().map(p => p.tema).concat(redDocs.map(d => d.prop && d.prop.tema).filter(Boolean)))].slice(0, 25);
+    const usados = [...new Set(redProntas().map(p => p.tema).concat(redDocs.map(d => d.prop && d.prop.tema).filter(Boolean)))].slice(0, 25);
     const p = R.conc === RED_PM ? redPropPM(usados) : R.conc === RED_BPE ? redPropBPE(usados) : R.conc === RED_PCPE ? redPropPCPE(usados) : `Crie uma proposta de redação INÉDITA no padrão da banca Vunesp para o concurso ${R.conc === RED_TRF ? "do TRF3 (Técnico Judiciário – Apoio Especializado – Suporte Técnico)" : R.conc === RED_PMSP ? "da PM SP (Aluno-Soldado PM)" : "TJ-SP Escrevente Técnico Judiciário"} (prova discursiva: texto dissertativo-argumentativo em prosa).
 Formato da Vunesp: uma coletânea de 3 textos motivadores curtos (de 60 a 120 palavras cada) e uma frase temática no estilo "Assunto: entre A e B", "Assunto: desafios e caminhos" ou uma pergunta direta. Tema social, atual e brasileiro, que admita mais de uma tese (trabalho, tecnologia, saúde, educação, cidadania, convivência, informação, consumo, meio ambiente, segurança, envelhecimento, desigualdade...).
 Não repita estes temas: ${usados.map(t => "«" + t + "»").join("; ")}.
@@ -608,7 +608,7 @@ Responda somente com JSON: {"tema":"o tema, numa frase","textos":[{"titulo":"Tex
   function redPropSilenciosa(v){   // corrigir sem ter aberto a proposta: usa a escolhida no passo 1
     if (v === "livre"){ const t = $("r-tema").value.trim(); if (t.length < 8){ toast("Escreva a frase temática no passo 1."); $("r-tema").focus(); return; } R.prop = {id:"livre", tipo:"livre", tema:t, textos:[]}; return; }
     if (v.startsWith("doc:")){ const d = redDocs.find(x => x.id === v.slice(4)); if (d){ R.prop = d.prop; R.id = d.id; } return; }
-    R.prop = redReais().find(x => x.id === v) || null;
+    R.prop = redProntas().find(x => x.id === v) || null;
   }
   async function redLer(){
     if (R.ctl) R.ctl.abort();
@@ -1005,6 +1005,7 @@ Responda somente com JSON:
     else if (R.fase === "proposta" && R.prop){
       h += redPropHtml(R.prop) + redRegras();
       const tm = redTimer(), min = parseInt(cfg.tempo, 10) || 60, resta = tm ? redResta(tm) : 0;
+      h += pjHtml(R.prop);
       h += `<div class="box red-tempo"><b>Agora escreva</b><span class="hint">À mão, numa folha pautada, em até ${esc(cfg.tempo)}. ${cfg.mire || `Mire de ${cfg.linhas} linhas.`}</span>
         ${tm ? `<div class="rt-big${resta ? "" : " fim"}"><span>${resta ? "Faltam" : "Tempo esgotado"}</span><b data-red-tempo>${redMMSS(resta)}</b><small>${resta ? `até ${new Date(tm.ini + tm.min * 60000).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"})}` : "termine a frase e conte as linhas"}</small></div>` : ""}
         <div class="row">${tm ? `<button class="btn primary" type="button" data-red="irfoto">📷 Terminei: mandar a foto</button><button class="btn ghost" type="button" data-red="timerstop">${resta ? "Parar o cronômetro" : "Zerar"}</button>` : `<button class="btn primary big" type="button" data-red="timer" data-min="${min}">⏱ Começar os ${min} min</button><button class="btn ghost" type="button" data-red="irfoto">Já escrevi: mandar a foto</button>`}</div></div>`;
