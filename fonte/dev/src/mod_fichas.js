@@ -25,7 +25,7 @@
   }
   const CX_DIAS = [1, 2, 4, 7, 15];   // intervalo, em dias, depois de acertar em cada caixa
   let FD = null, fdP = null, fdErr = false;
-  let est = {cx:{}, qa:{}, lidas:{}, pm:{}, en:[]}, estLoaded = false, estSujo = 0, estT = null;
+  let est = {cx:{}, qa:{}, lidas:{}, pm:{}, ar:{}, en:[]}, estLoaded = false, estSujo = 0, estT = null;
   let memo = lsGet("cad-memo") === "1";
   function fdLoad(){
     return fdP ||= fetch("fichas.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error("http"); return r.json(); })
@@ -104,6 +104,8 @@
     // 19/11/2026 (revisão completa): a Busca (Ctrl+K) e o Backup montam o próprio conteúdo. Antes, abertos antes de o fichas.json
     // carregar, o painel virava "Carregando… Abrindo o material." para sempre (e a busca dava erro de JS).
     if (folha.tipo === "ouvido"){ ouvRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_ouvido.js
+    if (folha.tipo === "edital" || folha.tipo === "assunto"){ const b = $("sheet-body"), y = b.scrollTop; (folha.tipo === "edital" ? edRender : asRender)($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 22/12: mod_assunto.js
+    if (folha.tipo === "lacuna"){ const b = $("sheet-body"); lacRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_lacuna.js
     if (folha.tipo === "duelo"){ const b = $("sheet-body"); duRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_duelo.js
     if (folha.tipo === "pares"){ const b = $("sheet-body"); pmRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_pares.js, não depende do fichas.json
     if (!["ficha", "flash", "teste"].includes(folha.tipo)) return;
@@ -399,6 +401,7 @@
     const nRev = nErr + nVenc;
     $("f-sessoes").innerHTML = `<button class="sess sess-dia" type="button" data-sess="dia"><b>▶ Flashcards do dia</b><span>${nRev ? `<em>${nRev} para revisar</em> · ` : ""}${nNov} novos${gVez() ? ` (${esc(GN[gVez()])} primeiro)` : ""}</span></button>
       ${fxa ? `<button class="sess sess-agora" type="button" data-ficha="${esc(fxa.id)}"><b>📖 Ficha do assunto de agora</b><span>${esc(fxa.id)} · ${esc(clip(fxa.t, 70))}</span></button>` : ""}
+      <button class="sess" type="button" data-edital><b>☑ Edital na mão</b><span>todos os assuntos: o que falta, o fraco e o firme</span></button>
       <button class="sess" type="button" data-sess="qs" ${qNov ? "" : "disabled"}><b>🎯 10 questões-espelho</b><span>${qNov} ainda sem resposta</span></button>
       <button class="sess" type="button" data-sess="par"><b>⇄ Pares confundíveis</b><span>os conceitos que a banca troca</span></button>
       <button class="sess" type="button" data-sess="rev" ${nErr ? "" : "disabled"}><b>🔁 Pilha “Para revisar”</b><span>${nErr} ${nErr === 1 ? "cartão errado" : "cartões errados"}</span></button>

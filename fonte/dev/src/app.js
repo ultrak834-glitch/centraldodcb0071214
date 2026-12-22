@@ -792,7 +792,7 @@
         if (r.revealed){ if (l===mq.gabarito) cls="right"; else if (l===r.picked) cls="wrong"; } else if (l === r.pre) cls = "sel";
         const com = r.revealed && mq.comentarios[l] && (l===mq.gabarito || l===r.picked || r.showAll) ? `<span class="acom">${esc(mq.comentarios[l])}</span>` : "";
         const disBtn = r.revealed && !readOnly ? `<span class="dis-btn" role="button" tabindex="0" data-dissect-alt="${l}" title="Transformar a alternativa ${l} em um novo card de Regra + Gatilho">🧬 Dissecar ${l}</span>` : "";
-        return `<button class="alt ${cls}" data-pick="${l}" type="button" ${r.revealed||readOnly?"disabled":""}><span class="let">${l}</span><span class="abody"><span>${esc(mq.alternativas[l])}</span>${com}${disBtn}</span></button>`;
+        return `<button class="alt ${cls}" data-pick="${l}" type="button" ${r.revealed||readOnly?"disabled":""}><span class="let">${l}</span><span class="abody"><span>${dfAlt(mq.alternativas, l, r.picked, mq.gabarito, r.revealed)}</span>${com}${disBtn}</span></button>`;
       }).join("") + `</div>` + rvConfHtml(r);
       if (r.revealed){
         h += `<div class="row" style="justify-content:space-between;align-items:center"><div class="verdict ${r.acertou?"ok":"no"}">${r.acertou?"Acertou":r.pratica?"Errou":"Errou de novo"}</div>${paceBadgeHtml(r.tempoSeg, it.disciplina)}</div><div class="hint">${r.pratica ? `Treino da mesma regra${r.acertou ? "" : ": releia a regra abaixo antes de seguir"}. A revisão deste erro não muda: ele volta amanhã.` : r.acertou ? (r.nextDone ? (r.manut ? "Manutenção feita: segue dominado." : "Erro dominado. Sai da fila.") : `Próxima revisão em ${br(r.nextDate)}, com outra questão espelho.`) : "Volta para amanhã (D+1), com outra questão espelho."}</div>`;
@@ -800,7 +800,7 @@
         if (!r.showAll) h += `<div><button class="btn ghost sm" type="button" data-mall>Ver comentário de todas as alternativas</button></div>`;
         h += `<div class="rule">${esc(it.regra || mq.regra)}</div>${it.gatilho ? `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>` : ""}`;
         // 16/12/2026: erro trazido sem explicação que cai no espelho (sem IA, o espelho do assunto): o pedido ao Gemini continua à mão
-        h += artDoErro(it, r.acertou === false && !mq.base);
+        h += vpHtml(mq.ps, r.acertou === false) + artDoErro(it, r.acertou === false && !mq.base) + asLink(it);
         if (r.acertou === false) h += pmBotao(mq);
         if (!it.regra && it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>A original ainda está sem Regra e Gatilho</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;
         { const fl = artCitado(it) ? "" : fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
@@ -831,7 +831,7 @@
         let cls = "";
         if (r.revealed){ if (l===it.gabarito) cls="right"; else if (l===r.picked) cls="wrong"; } else if (l === r.pre) cls = "sel";
         const disBtn = r.revealed && !readOnly ? `<span class="dis-btn" role="button" tabindex="0" data-dissect-alt="${l}" title="Transformar a alternativa ${l} em um novo card de Regra + Gatilho (Dissecação de Distrator)">🧬 Dissecar ${l}</span>` : "";
-        return `<button class="alt ${cls}" data-pick="${l}" type="button" ${r.revealed||readOnly?"disabled":""}><span class="let">${l}</span><span class="abody"><span>${esc(it.alternativas[l])}</span>${disBtn}</span></button>`;
+        return `<button class="alt ${cls}" data-pick="${l}" type="button" ${r.revealed||readOnly?"disabled":""}><span class="let">${l}</span><span class="abody"><span>${dfAlt(it.alternativas, l, r.picked, it.gabarito, r.revealed)}</span>${disBtn}</span></button>`;
       }).join("") + `</div>` + rvConfHtml(r);
     } else if (!r.revealed){
       h += `<label class="field">Escreva a regra como você lembra, antes de ver (uma linha basta)<textarea id="rv-rec" rows="3" spellcheck="false">${esc(r.rec || "")}</textarea></label><div class="row"><button class="btn primary" type="button" data-show>Comparar com a resposta</button></div>`;
@@ -847,7 +847,7 @@
       if (it.regra) h += `<div class="rule">${esc(it.regra)}</div>`;
       else if (it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>Sem Regra e Gatilho ainda</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;   // 10/12/2026 (v228)
       if (it.gatilho) h += `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>`;
-      if (r.revealed) h += artDoErro(it, r.acertou === false);
+      if (r.revealed) h += artDoErro(it, r.acertou === false) + asLink(it);
       if (r.acertou === false) h += pmBotao(it);
       { const fl = artCitado(it) ? "" : fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
       if (typeof teoriaDoErroHtml === "function") h += rvTeoria(teoriaDoErroHtml(it, r.acertou === false), r.acertou === false);   // 19/11/2026: aula e páginas da teoria deste erro (mod_teoria.js)
@@ -1121,7 +1121,7 @@
   const LIST_PASSO = 60;
   let listMax = LIST_PASSO;
   function corpoItem(it){
-    const alts = hasAlts(it) ? `<div class="alts">` + LETTERS.filter(l => it.alternativas[l]).map(l => `<div class="alt ${l===it.gabarito?"right":l===it.marcada?"wrong":""}"><span class="let">${l}</span><span>${esc(it.alternativas[l])}</span></div>`).join("") + `</div>` : "";
+    const alts = hasAlts(it) ? `<div class="alts">` + LETTERS.filter(l => it.alternativas[l]).map(l => `<div class="alt ${l===it.gabarito?"right":l===it.marcada?"wrong":""}"><span class="let">${l}</span><span>${dfAlt(it.alternativas, l, it.marcada, it.gabarito, true)}</span></div>`).join("") + `</div>` : "";
     const hist = (it.historico||[]).map(h => `<span class="${h.acertou?"ok":"no"}">${br(h.data)} ${h.acertou?"✓":"✗"}${h.tipo==="espelho"?" espelho":""}</span>`).join("");
     const so = status(it);
     return `${so.k === "off" ? `<div class="hint it-off">${esc(so.text)}</div>` : ""}${it.enunciado?`<div class="stem">${esc(it.enunciado)}</div>`:""}
@@ -1547,9 +1547,11 @@
     if (x) at.push(`<button type="button" class="g-at" data-gat="ses"><b>🎯 Assunto de agora</b><span>${esc(x.a)}</span></button>`);
     if (certeiroDist(10).length) at.unshift(`<button type="button" class="g-at g-cert" data-gat="ms"><b>🏹 Treino certeiro · 10</b><span>o que mais vale ponto e você mais erra, já misturado</span></button>`);
     { const nv = pmVence().length; if (pmLista().length) at.push(`<button type="button" class="g-at" data-pares-abre=""><b>⇄ Pares que a banca troca${nv ? ` · ${nv} para rever` : ""}</b><span>concussão ou corrupção? 12 decisões, 2 minutos</span></button>`); }
+    { let nv = 0; try { nv = nucLoaded ? vrLista().length : 0; } catch(_){} if (nv) at.push(`<button type="button" class="g-at" data-gat="vr"><b>🔎 Varredura do edital · ${Math.min(12, nv)}</b><span>1 questão de cada assunto que falta ver (${nv})</span></button>`); }
     at.push(`<button type="button" class="g-at" data-gat="mix"><b>🔀 Misturadas · 10</b><span>só do que você já estudou</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="sim"><b>⏱ Simulado · 20</b><span>na proporção da prova, cronometrado</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="ce"><b>✅ Certo ou Errado · 10</b><span>${esc(G.disc || "da disciplina escolhida")}, rápido</span></button>`);
+    if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => DISC_LEGAL.test(d))) at.push(`<button type="button" class="g-at" data-lacuna><b>▢ Lei em lacunas</b><span>os artigos que você errou, sem as palavras que a banca troca</span></button>`);   // 22/12: mod_lacuna.js
     at.push(`<button type="button" class="g-at" data-ouvido><b>🎧 De ouvido · 20</b><span>perguntas em voz alta, mãos livres</span></button>`);   // 22/12: mod_ouvido.js
     // v245: Relâmpago · 10 — baterias montadas e conferidas na página, sem IA e sem custo (prazos da lei seca e os pontos cegos)
     const dsc = Object.keys((CONC[G.conc] || {}).disc || {}), rels = [["pz", "Prazos", dsc.some(d => DISC_LEGAL.test(d))], ["rpt", "Português", dsc.some(d => /Portugu/i.test(d))], ["rrl", "Lógica", dsc.some(d => /Racioc/i.test(d))], ["rif", "Informática", dsc.some(d => /Inform/i.test(d))], ["rmt", "Matemática", dsc.some(d => /Matem/i.test(d))]].filter(x => x[2]);
@@ -1567,6 +1569,7 @@
       toast(k === "mix" ? "Misturadas montadas: 10 questões só dos assuntos que você já estudou." : "Simulado montado: 20 questões na proporção da prova."); return;
     }
     if (k === "pz"){ G.prazos = true; setMode("assunto"); startRun(); return; }
+    if (k === "vr"){ G.conc = alvo(); G.sel.clear(); renderPicker(); G.rel = "vr"; setMode("assunto"); startRun(); return; }   // 22/12: mod_assunto.js
     if (k === "ms"){ if (G.conc !== alvo()){ G.conc = alvo(); G.sel.clear(); renderPicker(); } G.rel = "ms"; setMode("assunto"); startRun(); return; }
     if (/^r(pt|rl|if|mt)$/.test(k)){ G.rel = k.slice(1); setMode("assunto"); startRun(); return; }   // v245   // v238: prazos da lei em lacuna, das disciplinas de Direito do concurso
     if (k === "ce"){ setMode("ce"); $("g-ceqtd").value = "10"; renderSummary(); irGo(); }
@@ -1913,7 +1916,7 @@
         : Object.assign(base, {mode:"assunto", disc:G.disc, n:+$("g-qtd").value});
       // 04/11/2026: veio de um bloco do plano e nada mudou no formulário: as questões prontas das fichas do bloco saem primeiro
       if (G.prazos){ G.prazos = false; cfg = Object.assign(cfg, {mode:"assunto", prazos:true, disc:"Prazos da lei seca", n:10}); }
-      if (G.rel){ cfg = Object.assign(cfg, {mode:"assunto", rel:G.rel, disc:{pt:"Português relâmpago", rl:"Lógica relâmpago", if:"Informática relâmpago", mt:"Matemática relâmpago", ms:"Treino certeiro"}[G.rel], n:10}); G.rel = null; }
+      if (G.rel){ cfg = Object.assign(cfg, {mode:"assunto", rel:G.rel, disc:{pt:"Português relâmpago", rl:"Lógica relâmpago", if:"Informática relâmpago", mt:"Matemática relâmpago", ms:"Treino certeiro", vr:"Varredura do edital"}[G.rel], n:G.rel === "vr" ? Math.min(12, vrLista().length) : 10}); G.rel = null; }
       if (G.loc){ G.loc = false; if (cfg.mode === "assunto") cfg.loc = true; }   // 22/12 (13ª rodada): "Onde você mais erra": questão da página na hora; a IA só entra se faltar
       if (cfg.mode === "assunto" && !cfg.prazos && G.fx && G.fx.k === G.conc + "|" + G.disc + "|" + [...G.sel].join(",") && !$("g-custom").value.trim()) cfg.fx = G.fx.fx;
     }
@@ -1932,7 +1935,8 @@
     if (cfg.ens){ const mn = ensMin(cfg.conc); cfg.tempo = mn / cfg.n; plan = ensOrdem(plan, cfg.conc); }
     if (cfg.prazos){ const ds = Object.keys((CONC[cfg.conc] || {}).disc || {}).filter(d => DISC_LEGAL.test(d)).sort(() => Math.random() - 0.5);
       plan = Array.from({length:cfg.n}, (_, i) => { const d = ds[i % ds.length], a = sorteador(cfg.conc, d)(); return {disc:d, assunto:a, inc:!!a}; }); assuntos = []; }
-    if (cfg.rel === "ms"){ plan = certeiroPlano(cfg.n); assuntos = []; }
+    if (cfg.rel === "vr"){ plan = vrPlano(cfg.n); cfg.n = plan.length; assuntos = []; }
+    else if (cfg.rel === "ms"){ plan = certeiroPlano(cfg.n); assuntos = []; }
     else if (cfg.rel){ const rx = {pt:/Portugu/i, rl:/Racioc/i, if:/Inform/i, mt:/Matem/i}[cfg.rel], d = Object.keys((CONC[cfg.conc] || {}).disc || {}).find(x => rx.test(x)) || cfg.disc;
       plan = Array.from({length:cfg.n}, () => ({disc:d, assunto:"", inc:false})); assuntos = []; }
     run = {cfg, assuntos, plan, qs:[], idx:0, gen:false, ctl:null, err:null, elapsed:0, finished:false, confirmEnd:false};
@@ -2064,7 +2068,7 @@
       else if (sim && l === q.picked) cls = "sel";
       else if (!sim && l === q.pre) cls = "sel";
       const com = rev && q.comentarios[l] && (l===q.gabarito || l===q.picked || q.showAll) ? `<span class="acom">${esc(q.comentarios[l])}</span>` : "";
-      return `<button class="alt ${cls}" type="button" data-gpick="${l}" ${rev?"disabled":""} ${sim && !rev ? `aria-pressed="${l===q.picked}"` : ""}><span class="let">${l}</span><span class="abody"><span>${esc(q.alternativas[l])}</span>${com}</span></button>`;
+      return `<button class="alt ${cls}" type="button" data-gpick="${l}" ${rev?"disabled":""} ${sim && !rev ? `aria-pressed="${l===q.picked}"` : ""}><span class="let">${l}</span><span class="abody"><span>${dfAlt(q.alternativas, l, q.picked, q.gabarito, rev)}</span>${com}</span></button>`;
     }).join("") + `</div>`;
     // 09/12/2026 (benchmarking: hipercorreção e calibração; Butterfield & Metcalfe 2001, Butler, Karpicke & Roediger 2008):
     // no Treino, a certeza vem ANTES do gabarito. Erro com certeza ganha 1 revisão a mais; acerto no chute vai para o Caderno.
@@ -2081,6 +2085,7 @@
       const extra = sim ? `${ok && !q.saved && !q.wantSave ? `<button class="btn ghost sm" type="button" data-gchute>Acertei no chute</button>` : ""}${!q.check && !q.checking ? `<button class="btn ghost sm" type="button" data-gcheck>Conferir gabarito</button>` : ""}` : "";
       if (!q.showAll || extra) h += `<div class="row">${!q.showAll ? `<button class="btn ghost sm" type="button" data-gall>Ver comentário de todas as alternativas</button>` : ""}${extra}</div>`;
       if (q.regra) h += `<div class="rule">${esc(q.regra)}</div>`;
+      h += vpHtml(q.ps, !ok);
       if (!q.base) h += artDoErro({fonte:q.banco ? "" : q.fonte, regra:q.regra, assunto:q.assunto, disciplina:q.disc, concurso:r.cfg.conc}, !ok);
       if (!ok) h += pmBotao(q);
       h += baseHtml(q) || `<div class="hint">A questão veio sem base legal indicada. Confira antes de fixar a regra.</div>`;

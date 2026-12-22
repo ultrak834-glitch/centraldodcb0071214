@@ -340,6 +340,7 @@
   const cxPron = (r, slot) => (CL_ASS.test(slot.assunto || "") && (!CX_ASS.test(slot.assunto) || Math.random() < 0.65) && siClasse(r, slot)) || (/pronome/i.test(slot.assunto || "") && Math.random() < 0.35 && siPortugues(r, slot, "pt:pron")) || siConect(r, slot);
   // v245: Relâmpago · 10 — gira entre os geradores da disciplina (ordem sorteada no começo da bateria)
   async function relTirar(r, slot, i){
+    if (r.cfg.rel === "vr") return vrTirar(r, slot);
     if (r.cfg.rel === "ms"){ try { return await semIaTirar(r, slot); } catch(e){ if (e && e.code === "cancelled") throw e; return siPortugues(r, {disc:"Língua Portuguesa", assunto:"", inc:true}); } }
     const G = {pt:[s => siPortugues(r, s), s => siConect(r, s), s => siClasse(r, s), s => bancoTirar(r, Object.assign({}, s, {assunto:"Interpretação"}), true, true)], rl:[s => siLogica(r, s), s => siQuant(r, s), s => siAssoc(r, s), s => siConta(r, s, true), s => siVerdade(r, s, "vm"), s => siVerdade(r, s, "ar"), s => siVerdade(r, s, "or"), s => siVerdade(r, s, "sg"), s => siVerdade(r, s, "vl"), s => siVerdade(r, s, "mc"), s => siVerdade(r, s, "rf"), s => siVerdade(r, s, "a4")],
       if:[s => siExcel(r, s), s => siEmail(r, s), s => siAtalho(r, Object.assign({}, s, {inc:true})), s => bancoTirar(r, Object.assign({}, s, {assunto:"internet"}), true, true), s => bancoTirar(r, Object.assign({}, s, {assunto:Math.random() < 0.5 ? "Teams" : "OneDrive"}), true, true)], mt:[s => siConta(r, s, false)]}[r.cfg.rel] || [];

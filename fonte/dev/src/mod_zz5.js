@@ -16,6 +16,7 @@
   const v5Ico = (d, extra = "") => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" ${extra}>${d}</svg>`;
   const V5_IC = {
     busca: v5Ico('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'),
+    edital: v5Ico('<path d="M5 4h14v16H5z"/><path d="m8 9 1.200 1.200L11.500 8M14 9h2.500M8 15l1.200 1.200L11.500 14M14 15h2.500"/>'),
     trazer: v5Ico('<path d="M12 3.5v11M7.5 10l4.5 4.5L16.5 10"/><path d="M4 15.5v3A1.5 1.5 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500v-3"/>'),
     audio: v5Ico('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.500" y="13.500" width="4" height="6.500" rx="1.600"/><rect x="16.500" y="13.500" width="4" height="6.500" rx="1.600"/>'),
     painel: v5Ico('<path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/>'),
@@ -109,7 +110,7 @@
     const maior = Math.max(...o.bl.map(b => b.q)), ganho = [...o.c].filter(x => x.d !== "Atualidades").sort((a, b) => (b.q - b.v) - (a.q - a.v))[0];
     const sel = o.c.find(x => x.d === v5Disc) || (matchMedia("(min-width:900px)").matches ? ganho : null), abaixo = o.bl.filter(b => b.min && b.i < b.min);
     const frase = abaixo.length ? `Hoje você cairia em ${esc(abaixo.map(b => b.nome).join(" e "))}: o edital exige ${abaixo.map(b => b.min).join(" e ")}.`
-      : o.meta && o.est < o.meta ? `Faltam ${o.meta - o.est} para a sua meta de ${o.meta}.` : o.meta ? `Acima da sua meta de ${o.meta}.` : "";
+      : o.meta && o.est < o.meta ? `<button type="button" class="lnk" data-edital="meta">Faltam ${o.meta - o.est} para a sua meta de ${o.meta}</button>.` : o.meta ? `Acima da sua meta de ${o.meta}.` : "";
     const cd = v5Certeiro();
     return `<div class="v5m-top"><p class="v5m-n"><b>${o.est}</b><span>de ${o.tot}</span></p><div class="v5m-t"><h2>Se a prova fosse hoje</h2><p>${frase}${sel ? "" : " Toque numa matéria para treinar."}</p></div></div>
       <div class="v5m-bl">${o.bl.map(b => `<div class="v5m-b"><div class="v5m-h"><b>${esc(b.nome)}</b><span>${b.i} de ${b.q}${b.min ? ` · mínimo ${b.min}` : ""}${b.meta ? ` · meta ${b.meta}` : ""}</span></div>
@@ -125,7 +126,7 @@
     const d = ja || document.createElement("div"); if (!ja){ d.id = "v5-tempo"; d.setAttribute("role", "group"); d.setAttribute("aria-label", "Tempo livre agora"); }
     const np = pmVence().length, nd = np ? 0 : duLista().length, cd = v5Cel() && v5Certeiro(), B = (id, at, a, b) => `<button type="button" id="${id}" ${at}><b>${a}</b><span>${esc(b)}</span></button>`;
     const h = `<p>Tempo livre agora</p>` + (np ? B("v5-pares", 'data-pares-abre=""', "3 min", `${np} ${np > 1 ? "pares para rever" : "par para rever"}`) : nd >= 4 ? B("v5-duelo", "data-duelo", "3 min", `Duelo: ${Math.min(nd, DU_N)} erros vencidos`) : pmLista().length ? B("v5-pares", 'data-pares-abre=""', "3 min", "Pares que a banca troca") : "")
-      + (cd ? B("v5-cert", 'data-v5tempo="ms"', "10 min", "10 questões no que mais rende") : "") + B("v5-sim20", 'data-v5tempo="sim"', "40 min", "Simulado de 20 questões") + B("v5-ouvir", "data-ouvido", "Só ouvindo", "Perguntas em voz alta");
+      + (cd ? B("v5-cert", 'data-v5tempo="ms"', "10 min", "10 questões no que mais rende") : "") + B("v5-sim20", 'data-v5tempo="sim"', "40 min", "Simulado de 20 questões") + (pmLista().some(f => DISC_LEGAL.test(f[1])) ? B("v5-lac", "data-lacuna", "5 min", "Lei em lacunas: artigos que você errou") : "") + B("v5-ouvir", "data-ouvido", "Só ouvindo", "Perguntas em voz alta");
     if (d._h !== h) d.innerHTML = d._h = h;
     if (hero.nextElementSibling !== d) hero.after(d);
   }
@@ -157,6 +158,7 @@
     side.innerHTML = `<div class="v5-marca"><span class="v5-logo" aria-hidden="true">${v5Ico('<circle cx="6" cy="7" r="3.100" class="c"/><circle cx="14" cy="7" r="3.100"/><circle cx="6" cy="16" r="3.100"/><circle cx="14" cy="16" r="3.100" class="c"/>', 'class="lg"')}</span><b>Central</b></div>
       <div class="v5-tools" role="group" aria-label="Ferramentas">
         <button type="button" data-v5ir="busca">${V5_IC.busca}<span>Buscar</span><kbd>Ctrl K</kbd></button>
+        <button type="button" data-v5ir="edital">${V5_IC.edital}<span>Edital na mão</span></button>
         <button type="button" data-v5ir="trazer">${V5_IC.trazer}<span>Trazer questões</span></button>
         <button type="button" data-v5ir="audio">${V5_IC.audio}<span>Áudios dos erros</span></button>
         <button type="button" data-v5ir="painel">${V5_IC.painel}<span>Painel de horas</span></button>
@@ -171,7 +173,7 @@
     side.after(bar); bar.after(top);
     const ac = $("v5-ac"); ["hud-streak"].forEach(id => { const e = $(id); if (e) ac.insertBefore(e, ac.firstChild); });
     // menu do celular: as ferramentas que no PC ficam na lateral
-    const mm = document.createElement("div"); mm.className = "v5-mm"; mm.innerHTML = ["trazer", "audio", "painel", "pomo", "backup"].map(k => `<button type="button" data-v5ir="${k}">${V5_IC[k]}<span>${{trazer:"Trazer questões", audio:"Áudios dos erros", painel:"Painel de horas", pomo:"Pomodoro", backup:"Backup"}[k]}</span></button>`).join("");
+    const mm = document.createElement("div"); mm.className = "v5-mm"; mm.innerHTML = ["edital", "trazer", "audio", "painel", "pomo", "backup"].map(k => `<button type="button" data-v5ir="${k}">${V5_IC[k]}<span>${{edital:"Edital na mão", trazer:"Trazer questões", audio:"Áudios dos erros", painel:"Painel de horas", pomo:"Pomodoro", backup:"Backup"}[k]}</span></button>`).join("");
     top.appendChild(mm);   // no fim: o primeiro filho do cabeçalho é onde o extra.html põe o tamanho do texto
     const cad = $("view-caderno"), acts = $("cad-actions"); cad.insertBefore(acts, cad.firstChild);
     // onde cada painel mora
@@ -227,7 +229,7 @@
     const ir = k => {
       if (k === "foco"){ foco(true); return; }
       if (k === "busca") abrirBuscaGlobal();
-      else if (k === "trazer") entAbrir("qc");
+      else if (k === "trazer") entAbrir("qc"); else if (k === "edital") editalAbre();
       else if (k === "mais"){ const b = $("btn-add"); if (b) b.click(); }
       else if (k === "pomo"){ const b = $("pomo-fab"); if (b) b.click(); }
       else if (k === "backup") abrirModalBackup();
@@ -241,6 +243,15 @@
       if (document.body.classList.contains("v5-aj") && !e.target.closest("header.top")){ document.body.classList.remove("v5-aj"); $("v5-menu").setAttribute("aria-expanded", "false"); }
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("v5-aj")){ document.body.classList.remove("v5-aj"); $("v5-menu").focus(); } });
+    // 46ª rodada: atalhos do ícone do app (segurar o ícone) e link direto: #ir-revisao, #ir-certeiro, #ir-duelo, #ir-lacunas, #ir-edital, #ir-ouvir
+    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), ouvir:() => ouvidoAbre()};
+    const v5Hash = () => {
+      const f = v5Vai[(/^#ir-([a-z]+)$/.exec(location.hash) || [])[1]]; if (!f) return; try { history.replaceState(null, "", location.pathname + location.search); } catch(_){}
+      let n = 0; const vai = () => { if ((!estLoaded || !nucLoaded ? n < 40 : !items.length && n < 8) && ++n){ setTimeout(vai, 200); return; } try { f(); } catch(e){ console.error("[Central] atalho", e); } }; vai();
+    };
+    addEventListener("hashchange", v5Hash); setTimeout(v5Hash, 0);
+    // no app instalado, o ícone mostra quantos erros vencem hoje (onde o aparelho aceita)
+    if (navigator.setAppBadge && matchMedia("(display-mode: standalone)").matches){ let b0 = -1; const sela = () => { const n = estLoaded ? queue().length : -1; if (n < 0 || n === b0) return; b0 = n; (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); }; setInterval(sela, 20000); document.addEventListener("visibilitychange", sela); setTimeout(sela, 4000); }
     // busca: antes dos resultados, as ações da Central (sem digitar nada, as principais)
     const v5Acoes = [
       ["Abrir a revisão do Caderno", "erros vencidos lote revisar", () => { setTab("caderno"); window.scrollTo(0, 0); }],
@@ -248,6 +259,10 @@
       ["Regras de cabeça", "fecho recuperacao gatilho", () => regrasAbre()],
       ["Registrar um erro", "adicionar print questao", () => { setTab("caderno"); $("add-panel").hidden || $("btn-add").click(); $("btn-add").click(); }],
       ["Duelo: erros vencidos com duas alternativas", "fila atrasados vencidos rapido mutirao caderno", () => dueloAbre()],
+      ["Lei em lacunas: os artigos que você errou", "lei seca artigo lacuna completar palavra trocada pode deve prazo", () => lacunaAbre({})],
+      ["Edital na mão: todos os assuntos e o estado de cada um", "edital verticalizado assuntos disciplinas falta ver fraco firme progresso", () => editalAbre()],
+      ["Caminho até a meta: os assuntos que somam os pontos que faltam", "meta 60 pontos quanto falta prioridade rende projecao", () => editalAbre("meta")],
+      ["Varredura do edital: 1 questão de cada assunto que falta ver", "diagnostico assuntos novos nunca vistos edital", () => vrComeca()],
       ["Ensaio da prova: a prova inteira no tempo do edital", "simulado completo 70 questoes prova inteira ensaio geral treino final", () => ensComeca()],
       ["Treino de ouvido: perguntas em voz alta", "ouvir audio voz maos livres caminhar onibus falar", () => ouvidoAbre()],
       ["Pares que a banca troca", "contraste parecidos concussao corrupcao impedimento suspeicao crase", () => paresAbre()],
