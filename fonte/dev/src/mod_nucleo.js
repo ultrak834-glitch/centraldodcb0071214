@@ -952,7 +952,7 @@
       if (b.hasAttribute("data-nuc-mix")){
         // 22/12 (60ª rodada): 1 toque já abre as questões misturadas (antes só levava ao Treino)
         const n = nucPlano(today()).mixQ || 10; setTab("gerador"); window.scrollTo({top:0}); const g = document.querySelector('#g-atalhos [data-gat="mix"]');
-        if (g){ g.click(); setOpt($("g-sqtd"), n); startRun(); window.scrollTo({top:0}); }
+        if (g){ G.mixN = n; g.click(); }
         return;
       }
       if (b.dataset.nucAdderr){
@@ -978,7 +978,7 @@
       }
       if (b.hasAttribute("data-nuc-ess")){ lsSet("nuc-ess", nucEss() ? "0" : "1"); renderHoje(); return; }
       if (b.hasAttribute("data-nuc-cal")){ nucCal = !nucCal; lsSet("nuc-cal", nucCal ? "1" : "0"); renderHoje(); return; }
-      if (b.dataset.nucTr){ const x = NUC_POR_K.get(b.dataset.nucTr); if (x) trainTopic({concurso:x.c || alvo(), disciplina:x.disc, assunto:x.a}); return; }
+      if (b.dataset.nucTr){ const x = NUC_POR_K.get(b.dataset.nucTr); if (x) treinaBloco(x); return; }
       // 09/12/2026 (Ficha 2.0): a ficha abre por cima da aba Hoje (antes trocava para Fichas e, ao fechar, ele ficava perdido lá);
       // vinda do passo "ler só o erro" (data-nuc-k), ela traz o botão "Li: próximo passo"
       if (b.dataset.nucFx){ abrirFicha(b.dataset.nucFx, null, b.dataset.nucK ? {ses:b.dataset.nucK} : null); return; }

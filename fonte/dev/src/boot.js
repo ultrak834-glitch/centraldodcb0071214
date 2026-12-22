@@ -42,6 +42,8 @@
     }, {passive: true});
     document.addEventListener("touchcancel", () => { t0 = null; }, {passive: true});
   })();
+  // assunto da Sessão: 10 questões dele, já na primeira (60ª rodada)
+  function treinaBloco(x){ if (lsGet("g-monta") === "1" || (x.c && x.c !== alvo())){ trainTopic({concurso:x.c || alvo(), disciplina:x.disc, assunto:x.a}); return; } v5TreinaAss({dataset:{d:x.disc, v5ass:x.a}}); }
   function trainTopic(it){
     G.conc = CONC[it.concurso] && noPlano(it.concurso) ? it.concurso : alvo(); G.disc = it.disciplina; G.sel = new Set([it.assunto]); $("g-custom").value = ""; setMode("assunto");
     setTab("gerador");

@@ -1584,18 +1584,18 @@
     if (rels.length) at.push(`<div class="g-at g-rel"><b>⚡ Relâmpago · 10</b><span>montado e conferido na página: sem IA e sem custo</span><div class="g-rel-row">${rels.map(([k, n]) => `<button type="button" class="chip" data-gat="${k}">${n}</button>`).join("")}</div></div>`);
     // 22/12 (56ª rodada): questões em cima, com a explicação; ferramentas embaixo, só o nome e o que vence hoje
     const eFer = h => /data-(pares-abre|bancada|lacuna|roteiro|caca|ouvido)/.test(h), fer = at.filter(eFer), nq = at.filter(h => !eFer(h)); if (nq.filter(h => !/g-cert|g-rel/.test(h)).length % 2){ const i = nq.findIndex(h => h.includes('data-gat="ce"')); nq[i] = nq[i].replace("g-at", "g-at g-larg"); }
-    el.innerHTML = `<div class="g-at-h"><span class="nuc-lbl">Começar rápido</span><span class="hint">1 toque monta, depois é só gerar</span></div><div class="g-at-row">${nq.join("")}</div>${fer.length ? `<div class="g-at-h g-fer-h"><span class="nuc-lbl">Ferramentas</span></div><div class="g-at-row g-fer">${fer.join("")}</div>` : ""}`;
+    el.innerHTML = `<div class="g-at-h"><span class="nuc-lbl">Começar rápido</span><span class="hint">1 toque abre a 1ª questão</span></div><div class="g-at-row">${nq.join("")}</div>${fer.length ? `<div class="g-at-h g-fer-h"><span class="nuc-lbl">Ferramentas</span></div><div class="g-at-row g-fer">${fer.join("")}</div>` : ""}`;
     try { filaLista().forEach(([k, n]) => { const b = el.querySelector(k === "caca" ? "[data-caca] b" : k === "lacuna" ? "[data-lacuna] b" : "x"); if (b) b.insertAdjacentHTML("beforeend", ` <i class="g-vc">${n}</i>`); }); } catch(_){}
   }
   $("g-atalhos").addEventListener("click", e => {
     const b = e.target.closest("[data-gat]"); if (!b) return;
-    const k = b.dataset.gat, irGo = () => { const go = $("g-go"); if (go && go.offsetParent) go.scrollIntoView({block:"center"}); };
-    if (k === "ses"){ const x = gatAssuntoAgora(); if (x) trainTopic({concurso:x.c || alvo(), disciplina:x.disc, assunto:x.a}); return; }
+    const k = b.dataset.gat, irGo = () => { const go = $("g-go"); if (!go) return; if (lsGet("g-monta") !== "1"){ go.click(); window.scrollTo({top:0}); } else if (go.offsetParent) go.scrollIntoView({block:"center"}); };   // 22/12 (60ª): 1 toque já abre a 1ª questão; g-monta=1 só monta o formulário
+    if (k === "ses"){ const x = gatAssuntoAgora(); if (x) treinaBloco(x); return; }
     if (k === "mix" || k === "sim"){
       if (G.conc !== alvo()){ G.conc = alvo(); G.sel.clear(); renderPicker(); }
-      $("g-sqtd").value = k === "mix" ? "10" : "20"; $("g-cum").checked = k === "mix"; $("g-banco").checked = true;
+      setOpt($("g-sqtd"), k === "mix" ? G.mixN || 10 : 20); G.mixN = 0; $("g-cum").checked = k === "mix"; $("g-banco").checked = true;
       $("g-stempo").value = tempoProva(G.conc); setMode("sim"); irGo();
-      toast(k === "mix" ? "Misturadas montadas: 10 questões só dos assuntos que você já estudou." : "Simulado montado: 20 questões na proporção da prova."); return;
+      if (lsGet("g-monta") === "1") toast(k === "mix" ? "Misturadas montadas: 10 questões só dos assuntos que você já estudou." : "Simulado montado: 20 questões na proporção da prova."); return;
     }
     if (k === "pz"){ G.prazos = true; setMode("assunto"); startRun(); return; }
     if (k === "vr"){ G.conc = alvo(); G.sel.clear(); renderPicker(); G.rel = "vr"; setMode("assunto"); startRun(); return; }   // 22/12: mod_assunto.js
