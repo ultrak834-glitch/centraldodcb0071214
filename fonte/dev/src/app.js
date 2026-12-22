@@ -1604,7 +1604,10 @@
     if (k === "ce"){ setMode("ce"); $("g-ceqtd").value = "10"; renderSummary(); irGo(); }
   });
   const MODOS = ["assunto","sim","ce","soc","red"];
+  // 22/12 (64ª rodada): o formulário do Treino abre fechado, só com os 5 tipos à vista; tocar num tipo, ou chegar por um botão que escolhe assunto, abre
+  function gFecha(v){ $("g-form").classList.toggle("g-fecha", v); let h = $("g-meu"); if (!h){ h = document.createElement("div"); h.id = "g-meu"; h.className = "g-at-h"; h.innerHTML = '<span class="nuc-lbl">Montar do seu jeito</span>'; $("g-form").prepend(h); } h.hidden = !v; }
   function setMode(m){
+    G.abre = true; gFecha(false);
     G.mode = m; const sim = m === "sim", ce = m === "ce", soc = m === "soc";
     MODOS.forEach(k => $("g-mode-" + k).setAttribute("aria-pressed", String(k === m)));
     $("g-topic-fields").hidden = sim; $("g-sim-fields").hidden = !sim;
@@ -1934,6 +1937,7 @@
     return out;
   }
   function startRun(same){
+    G.abre = false;
     if (run && run.ctl) run.ctl.abort();
     if (run && !run.finished) estGuardar(run);
     let cfg, plan, assuntos = [];

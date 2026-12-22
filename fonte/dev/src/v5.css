@@ -493,3 +493,5 @@ V5 .g-vc{font-style:normal;font-size:12px;font-weight:600;background:var(--forte
 /* 59ª */
 V5 .tr-r{display:grid;gap:8px;justify-items:start}V5 .tr-r>strong{font-size:18px}V5 .tr-r>p{margin:0;color:var(--muted);font-size:14.5px}V5 .tr-r .cam{width:100%}
 V5 #v5-tempo:has(>#v5-fila)>button:last-child:nth-child(even){grid-column:auto;min-height:68px}V5 #v5-tempo:has(>#v5-fila)>button:last-child:nth-child(odd){grid-column:1/-1}@media (min-width:900px){V5 #v5-tempo:has(>#v5-fila)>button:last-child:nth-child(odd){grid-column:auto}}
+/* 64ª */
+V5 #g-form.g-fecha>:not(#g-meu,.seg4){display:none!important}V5 #g-form.g-fecha .seg4 button{background:transparent!important;color:var(--ink)!important}V5 #g-form.g-fecha .seg4 button::before{filter:none}

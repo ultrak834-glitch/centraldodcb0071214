@@ -8,7 +8,7 @@
     TABS.forEach(k => { $("view-" + k).hidden = k !== t; $("tab-" + k).setAttribute("aria-selected", String(k === t)); });
     $("cad-actions").hidden = t !== "caderno";
     try { localStorage.setItem("cad-tab2", t); } catch(e){}
-    if (t === "gerador"){ renderPicker(); renderVespera(); renderAtalhos(); if (!run && G.mode === "assunto") renderPlay(); }
+    if (t === "gerador"){ renderPicker(); renderVespera(); renderAtalhos(); if (!run && G.mode === "assunto") renderPlay(); gFecha(!G.abre && !run && G.mode === "assunto" && lsGet("v5-tudo") !== "1"); G.abre = false; }
     if (t !== "hoje" && $("nuc-ir")) $("nuc-ir").hidden = true;   // 08/12/2026: botão "Agora" só na aba Hoje
     if (t !== "caderno" && $("rev-prox")) $("rev-prox").hidden = true; else if (t === "caderno") revProxAtualiza();   // e o "Próxima" só no Caderno
     if (t === "hoje") renderHoje();
