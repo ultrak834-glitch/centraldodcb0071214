@@ -722,8 +722,25 @@
   // a resposta marcada pulsa (certa) ou treme (errada). Tudo desligado por "reduzir movimento" no sistema (só CSS).
   function anima(el, cls, ms){ if (!el) return; if (el.classList.contains(cls)){ el.classList.remove(cls); void el.offsetWidth; } el.classList.add(cls); clearTimeout(el["_a" + cls]); el["_a" + cls] = setTimeout(() => el.classList.remove(cls), ms || 520); }
   let revKey = "", revResp = "";
+  // 22/12/2026 (51ª rodada): a questão da revisão (mesmo a espelho montada na hora) e a correção aberta voltam iguais se a página recarregar
+  const REV_K = "v5-rev"; let revLido = false;
+  function revGuarda(){
+    const r = reviewing; if (!r || readOnly) return;
+    try { const {it, ...x} = r; localStorage.setItem(REV_K, JSON.stringify(Object.assign(x, {t:Date.now(), dia:today(), gasto:r.startedAt ? Date.now() - r.startedAt : 0}))); } catch(_){}
+  }
+  function revVolta(){
+    if (revLido || reviewing || !items.length) return; revLido = true;
+    try {
+      const o = JSON.parse(localStorage.getItem(REV_K) || "null"); if (!o || o.dia !== today() || Date.now() - o.t > 3 * 3600e3) return;
+      const it = items.find(i => i.id === o.id); if (!it) return; const feita = (it.historico || []).some(h => h.data === o.dia);
+      if (o.revealed ? !feita && !o.pratica : !o.pratica && status(it).k !== "due") return;
+      if (!o.revealed && !o.pratica && !batch().some(i => i.id === o.id)) return;
+      if (o.mode === "espelho" && !o.mq) return;
+      const {t, dia, gasto, ...x} = o; reviewing = Object.assign(x, {it, startedAt:Date.now() - Math.min(gasto || 0, 600e3)});
+    } catch(_){}
+  }
   function renderReview(){
-    renderReview0();
+    revVolta(); renderReview0(); revGuarda();
     const r = reviewing, k = r ? r.id + "|" + (r.mode || "") : "-", pr = r ? String(r.picked || "") + (r.revealed ? "!" : "") : "";
     if (k !== revKey){ revKey = k; revResp = pr; anima($("review"), "q-entra"); return; }
     if (pr !== revResp){ revResp = pr; if (r && r.revealed) anima($("review"), "resp-anima", 650); }
