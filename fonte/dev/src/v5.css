@@ -405,3 +405,4 @@ V5 .v5-rxf i{flex:none;width:28px;height:28px;border-radius:9px;display:grid;pla
 @media (min-width:900px){V5 .v5-rxf{grid-template-columns:1fr 1fr}V5 .v5-rxf button{flex-direction:row!important;align-items:center!important}V5 .v5-rxf>span{grid-column:1/-1}}
 V5 .g-at.g-cert{grid-column:1/-1;background:var(--forte)!important;border:0!important;padding:14px 16px}V5 .g-at.g-cert b,V5 .g-at.g-cert span{color:#fff!important}V5 .g-at.g-cert span{font-size:13.5px;opacity:.9}
 @media (max-width:899px){V5 .v5-rxf button:nth-of-type(6){display:none}}
+V5 .v5-passo{flex:1 1 100%;min-height:50px;font-size:15.5px!important;white-space:normal;line-height:1.25}V5 .fl-acts .v5-passo{width:100%}

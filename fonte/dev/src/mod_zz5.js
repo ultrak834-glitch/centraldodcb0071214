@@ -304,7 +304,7 @@
     const sr0 = startRun; startRun = function(){ v5Play(true); runDono = true; const r = sr0.apply(this, arguments); retPinta(); return r; };
     const sm0 = setMode; setMode = function(){ v5Play(false); return sm0.apply(this, arguments); };
     $("g-form").addEventListener("submit", () => setTimeout(() => { if (altAtivo()) v5Play(true); }, 0));
-    const rp0 = renderPlay; renderPlay = function(){ const r = rp0.apply(this, arguments); if (!run && !altAtivo()) v5Play(false); runGuarda(); segTreino(); return r; };
+    const rp0 = renderPlay; renderPlay = function(){ const r = rp0.apply(this, arguments); if (!run && !altAtivo()) v5Play(false); runGuarda(); segTreino(); try { passoTreino(); } catch(_){} return r; };
     addEventListener("pagehide", runGuarda); document.addEventListener("visibilitychange", () => { if (document.hidden) runGuarda(); });
     setInterval(() => { if (run && run.cfg.mode === "sim" && !run.finished && !document.hidden) runGuarda(); }, 5000);
     window.addEventListener("load", () => setTimeout(() => {
@@ -360,9 +360,25 @@
       const f = document.querySelector('#view-hoje [data-nuc-feito="__fecho:0"]'); if (f) regrasBotao(f.parentElement, true);
       const nb = document.querySelector('#view-hoje [data-nb="__fecho"]:not(.done)'); if (nb) regrasBotao(nb, false);
     } catch(_){} };
-    const rv0 = renderReview; renderReview = function(){ const r = rv0.apply(this, arguments); segRevisao(); const v = document.querySelector("#review>.empty"); if (v && !reviewing && feitasHoje() && !$("review").querySelector("[data-v5regras]")){ const d = document.createElement("div"); d.className = "v5r-cta"; d.innerHTML = `<div><b>Antes de sair</b><span>Puxe de cabeça as regras que você errou hoje. Leva 2 minutos.</span></div><button type="button" class="btn primary" data-v5regras>Começar</button>`; $("review").appendChild(d); } return r; };
+    const rv0 = renderReview; renderReview = function(){ const r = rv0.apply(this, arguments); segRevisao(); if (!reviewing && feitasHoje() && document.querySelector("#review>.empty")){ let l = document.querySelector("#review [data-volta-ses]"); l = l ? l.parentElement : document.createElement("div"); if (!l.isConnected){ l.className = "row"; document.querySelector("#review>.empty").after(l); } passoBotao(l); } const v = document.querySelector("#review>.empty"); if (v && !reviewing && feitasHoje() && !$("review").querySelector("[data-v5regras]")){ const d = document.createElement("div"); d.className = "v5r-cta"; d.innerHTML = `<div><b>Antes de sair</b><span>Puxe de cabeça as regras que você errou hoje. Leva 2 minutos.</span></div><button type="button" class="btn primary" data-v5regras>Começar</button>`; $("review").appendChild(d); } return r; };
     const irPara = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function(...a){ try { v5Revela(this); } catch(_){} return irPara.apply(this, a); };
+    // ---------- 19ª rodada (22/12/2026): um passo puxa o outro. No fim do lote, do treino e dos flashcards, um toque abre o próximo passo do dia, sem parar em Hoje ----------
+    const passoAgora = () => { try { renderNucleo(); } catch(_){} const h = document.querySelector("#view-hoje .nuc-hero"); if (!h || h.classList.contains("fim")) return null;
+      const t = h.querySelector(".nuc-ht"), b = h.querySelector(".nuc-hb .btn.primary"); return t ? {t:t.textContent.trim(), b, qc:!!(b && b.matches("a[data-qc-launch]"))} : null; };
+    const passoTxt = p => `${p.qc ? "Seguir no QConcursos" : "Seguir"}: ${v5AssCurto(p.t)}`;
+    const passoBotao = (onde, reg, leve) => { if (!onde || onde.querySelector("[data-v5passo]")) return; const p = passoAgora(); if (!p && !reg) return;
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn v5-passo" + (leve ? "" : " primary"); b.dataset.v5passo = reg ? reg.k : ""; if (reg){ b.dataset.n = reg.n; b.dataset.ok = reg.ok; }
+      b.textContent = reg ? `Registrar ${reg.ok} de ${reg.n} e seguir` : passoTxt(p); if (!leve) onde.querySelectorAll(".btn.primary").forEach(x => x.classList.remove("primary")); leve ? onde.append(b) : onde.prepend(b); };
+    document.addEventListener("click", e => { const b = e.target.closest("[data-v5passo]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+      if (b.dataset.v5passo){ if (!nucPronto()) return; nucRegistrar(b.dataset.v5passo, +b.dataset.n, +b.dataset.ok, today()); }
+      if (folha && b.closest(".fl-fim")){ const s = b.closest(".fl-fim").querySelector('[data-fl="sessao"]'); if (s) s.click(); }
+      setTab("hoje"); const p = passoAgora(), h = document.querySelector("#view-hoje .nuc-hero"); try { regrasBotoes(); } catch(_){}
+      if (p && p.b && p.b.isConnected && !(b.dataset.v5passo && p.qc)) p.b.click(); else if (h) h.scrollIntoView({block:"start"}); }, true);   // depois de registrar, o QConcursos do assunto seguinte só abre com outro toque
+    const passoTreino = () => { const res = document.querySelector("#g-play>.result"); if (!res || !run || res.querySelector("[data-v5passo]")) return; if (document.querySelector("#g-play [data-gcor],#g-play .sim-cta")) return;
+      const vs = run.qs.filter(q => q.picked && !anulada(q)), ok = vs.filter(q => q.picked === q.gabarito).length, ses = res.querySelector(".tr-ses [data-volta-ses]"), k = ses && ses.dataset.voltaSes;
+      const ls = res.querySelectorAll(":scope>.row"), l = ls[ls.length - 1]; if (l && vs.length) passoBotao(l, k && ok / vs.length >= 0.8 ? {k, n:vs.length, ok} : null, run.cfg.mode === "sim" && !run.cal); };
+    const fr0 = folhaRender; folhaRender = function(){ const r = fr0.apply(this, arguments); try { passoBotao(document.querySelector(".fl-fim .fl-acts")); } catch(_){} return r; };
     const rb0 = renderBars; renderBars = function(){ const r = rb0.apply(this, arguments); v5RxFracos(); return r; };
     const rh0 = renderHoje; renderHoje = function(){ return comMemo(() => { const r = rh0.apply(this, arguments); if (!$("view-hoje").hidden) v5Mapa(); v5Topo(); regrasBotoes(); return r; }); };
     const st0 = setTab; setTab = function(t){
