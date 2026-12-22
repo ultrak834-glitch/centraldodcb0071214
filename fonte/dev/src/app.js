@@ -1164,7 +1164,7 @@
   // concurso/disciplina/causa recolhidos em "Filtros". Os selects continuam sendo a fonte do filtro (outros módulos mexem neles).
   const semAc = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const LST_CHIPS = [["", "Todos"], ["due", "Hoje"], ["reinc", "🔥 Reincidentes"], ["open", "Em revisão"], ["done", "Dominados"]];
-  let listQ = "", listQT = 0;
+  let listQ = "", listQT = 0, listRef = [];
   function stCurto(s){
     if (s.k === "due") return /véspera/i.test(s.text) ? "Véspera" : "Hoje";
     if (s.k === "done") return "Dominado";
@@ -1198,7 +1198,8 @@
     const avisoArq = nOc ? `<p class="hint arq-aviso">${nOc} ${nOc === 1 ? "erro guardado" : "erros guardados"} de prova arquivada (${esc(Object.keys(ocultos).join(", "))}), fora da revisão. Para ver, escolha a prova no filtro de concurso.</p>` : "";
     if (!rows.length){ list.innerHTML = avisoArq + `<div class="empty">${!items.length ? "Nenhum erro registrado ainda." : termos.length ? `Nada com “${esc(listQ.trim())}”${fs || fc || fd || fk ? " nesses filtros" : ""}.` : "Nenhum erro com esses filtros."}</div>`; return; }
     const resto = rows.length - listMax, av = alvo();
-    list.innerHTML = avisoArq + rows.slice(0, listMax).map(it => {
+    listRef = filtrado && fs !== "due" ? rows.filter(rpDa).map(i => i.id) : [];   // 67ª rodada: refazer o que o filtro mostra; o que vence hoje já tem a revisão
+    list.innerHTML = avisoArq + (listRef.length ? `<div class="row rp-lista"><button class="btn primary" type="button" data-rp-lista>Refazer ${listRef.length > RP_LOTE ? `${RP_LOTE} destes ${listRef.length}` : listRef.length > 1 ? `estes ${listRef.length}` : "este"}</button><span class="hint">Até acertar uma vez, sem mudar as datas.</span></div>` : "") + rows.slice(0, listMax).map(it => {
       const s = status(it), rc = isReincidente(it);
       const sub = [it.disciplina, br(it.criado_em), (CAUSES[it.causa]||{label:it.causa}).label, it.concurso !== av ? it.concurso : "", s.k === "off" ? s.text : ""].filter(Boolean).map(esc).join(" · ");
       return `<details class="item it2 st-${s.k}${rc ? " rc" : ""}" data-disc="${esc(it.disciplina)}" data-id="${esc(it.id)}" ${openIds.has(it.id)?"open":""}>
@@ -1225,6 +1226,7 @@
   }, true);
   $("list").addEventListener("click", async e => {
     const b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-rp-lista")){ repasseAbre(listRef); return; }
     if (b.hasAttribute("data-mais")){ listMax += LIST_PASSO; renderList(); return; }
     const row = b.closest("[data-del-row]"), id = b.closest("details").dataset.id;
     if (b.hasAttribute("data-train")){ const it = items.find(i => i.id===id); if (it) trainTopic(it); return; }

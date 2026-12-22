@@ -499,3 +499,5 @@ V5 #g-form.g-fecha>:not(#g-meu,.seg4){display:none!important}V5 #g-form.g-fecha 
 V5 .it-m>b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.3}
 /* 66ª: o selo de reincidente vem primeiro na linha, sem corte no celular */
 V5 #review>.meta>.reinc-badge{order:-1}
+/* 67ª: refazer o que o filtro mostra */
+V5 .rp-lista{align-items:center;gap:12px;margin:2px 0 6px}V5 .rp-lista .hint{flex:1 1 150px}
