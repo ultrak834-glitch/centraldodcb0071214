@@ -176,7 +176,7 @@
     let vis;
     if (m){
       const er = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), alvo = "art. " + m[2] + (m[3] ? "-" + m[3] : ""), re = new RegExp((m[1] ? "^" + er(m[1]) + ", " : "(^|, )") + er(alvo) + "(?![0-9])");
-      vis = secs.filter(s => re.test(semAcento((s.querySelector("h4") || {}).textContent || "")));
+      vis = secs.filter(s => re.test(semAcento((s.querySelector("h4") || {}).textContent || "").replace(/(\d)\.(?=\d{3})/g, "$1")));   // "Art. 1.189" = art. 1189
     } else vis = secs.filter(s => semAcento(s.textContent).includes(n));
     secs.forEach(s => { s.hidden = !vis.includes(s); });
     if (res) res.textContent = vis.length ? `${vis.length} trecho${vis.length > 1 ? "s" : ""}` : "nada encontrado";

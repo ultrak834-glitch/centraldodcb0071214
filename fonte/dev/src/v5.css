@@ -411,3 +411,7 @@ V5 .v5-passo{flex:1 1 100%;min-height:50px;font-size:15.5px!important;white-spac
 .rv2 ul,.rv2 ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rv2-e li{display:grid;grid-template-columns:20px 1fr;font-size:14.5px;line-height:1.4}.rv2-e li::before{content:"✓";color:var(--ok,#2e9e5b);font-weight:700}.rv2-e li.no::before{content:"!";color:var(--warn,#c77700)}
 .rv2-l li{display:grid;gap:3px;padding:10px 0;border-top:1px solid var(--line,rgba(128,128,128,.25))}.rv2-l q{quotes:none;font-size:15px;line-height:1.45}.rv2-l mark{background:color-mix(in srgb,var(--warn,#c77700) 28%,transparent);color:inherit;border-radius:4px;padding:0 3px}.rv2-l span{font-size:13.5px;color:var(--muted)}.rv2-l span b{color:var(--ink);margin-right:6px}
 .rv2 .btn{min-height:44px}
+/* 22ª rodada (22/12/2026): busca única */
+.bu-g{display:grid;gap:6px;margin-bottom:10px}.bu-g h4{margin:6px 2px 0;font-size:13px;font-weight:600;color:var(--muted)}.bu-g .cmdk-item{min-height:52px;font:inherit;font-size:15px}.bu-g .cmdk-item>div{min-width:0}.bu-g .cmdk-item b{font-weight:600}.bu-g .cmdk-item .chip{flex:none}
+.bu-mais{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--forte-t,var(--primary))}.bu-mais:focus-visible{outline:2px solid var(--primary);border-radius:10px}.bu-esp{padding:8px 4px}
+V5 .cmdk-list{max-height:none}V5 .bu-g .cmdk-item{margin-bottom:0}
