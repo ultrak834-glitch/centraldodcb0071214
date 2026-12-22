@@ -36,7 +36,7 @@
     try { if (typeof G !== "undefined" && G.disc && typeof renderSummary === "function") renderSummary(); } catch(_){}   // o resumo do Montar treino diz de onde vêm as questões
     if (!on) return;
     const v = lsGet(IA_K), volta = !iaManual() && +v ? new Date(+v + IA_H * 3600e3) : null;
-    b.innerHTML = `<b>📴 Modo sem IA</b><span>Funciona tudo o que não precisa escrever texto novo: revisão do Caderno, Treino e Certo/Errado com questões prontas e de lei seca literal, fichas, flashcards, simulados e autocorreção da redação pelo edital. Texto novo (questões de hoje, explicação de erro, correção da redação) sai do Gemini: a Central copia o pedido e lê a resposta colada.${volta ? ` A IA volta a ser tentada às ${String(volta.getHours()).padStart(2, "0")}h${String(volta.getMinutes()).padStart(2, "0")}.` : sampleChecked && !sample ? " O Claude não está disponível nesta conta agora." : ""}</span><button type="button" class="btn sm" data-gemhoje>Pedir as questões de hoje ao Gemini</button><button type="button" class="btn sm" data-ia-volta>${iaManual() ? "Desligar o Modo sem IA" : "Tentar a IA agora"}</button>`;
+    b.innerHTML = `<details class="ia-d"><summary><b>📴 Modo sem IA</b> <span class="hint">${volta ? `IA volta às ${String(volta.getHours()).padStart(2, "0")}h${String(volta.getMinutes()).padStart(2, "0")}` : "o que muda"}</span></summary><span>Funciona tudo o que não precisa escrever texto novo: revisão do Caderno, Treino e Certo/Errado com questões prontas e de lei seca literal, fichas, flashcards, simulados e autocorreção da redação pelo edital. Texto novo (questões de hoje, explicação de erro, correção da redação) sai do Gemini: a Central copia o pedido e lê a resposta colada.${volta ? ` A IA volta a ser tentada às ${String(volta.getHours()).padStart(2, "0")}h${String(volta.getMinutes()).padStart(2, "0")}.` : sampleChecked && !sample ? " O Claude não está disponível nesta conta agora." : ""}</span></details><button type="button" class="btn sm" data-gemhoje>Pedir questões ao Gemini</button><button type="button" class="btn sm" data-ia-volta>${iaManual() ? "Desligar" : "Tentar a IA agora"}</button>`;
   }
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-ia-volta]")){ iaVoltar(); toast("A Central volta a usar o Claude. Se o limite ainda estiver ativo, ela volta sozinha ao Modo sem IA."); } });
   document.addEventListener("change", e => { if (e.target && e.target.id === "ia-manual"){ if (e.target.checked){ lsSet(IA_K, "manual"); toast("Modo sem IA ligado: nada chama o Claude até você desligar."); } else iaVoltar(); iaBarra(); } });
@@ -181,7 +181,9 @@
       if (/Portugu/i.test(a.disc || "") && !a.tema) out.push(...siConectCE(o, a, 2));
       if (/Portugu/i.test(a.disc || "") && (!a.tema || ptTema(a.tema))){ out.push(...siPortuguesCE(o, a, (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)))); continue; }   // v234
       if ((/Matem/i.test(a.disc || "") && (!a.tema || CT_MAT.test(a.tema))) || (/Racioc/i.test(a.disc || "") && a.tema && CT_SEQ.test(a.tema))){ out.push(...siContaCE(o, a, /Racioc/i.test(a.disc || ""), (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)))); continue; }   // v241
-      if (/Racioc/i.test(a.disc || "") && a.tema && AS_ASS.test(a.tema)){ out.push(...siAssocCE(o, a, (o.ancs || []).length > 1 ? 2 : Math.min(8, Math.max(4, o.n || 4)))); continue; }   // v247
+      if (/Racioc/i.test(a.disc || "") && a.tema && VM_ASS.test(a.tema)){ out.push(...siVerdadeCE(o, a, (o.ancs || []).length > 1 ? 2 : Math.min(8, Math.max(4, o.n || 4)), ["vm"])); continue; }   // 22/12
+      if (/Racioc/i.test(a.disc || "") && a.tema && SG_ASS.test(a.tema)){ out.push(...siVerdadeCE(o, a, (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)), ["ar", "sg"])); continue; }
+      if (/Racioc/i.test(a.disc || "") && a.tema && AS_ASS.test(a.tema)){ const nq = (o.ancs || []).length > 1 ? 2 : Math.min(8, Math.max(4, o.n || 4)); out.push(...siAssocCE(o, a, Math.ceil(nq / 2)), ...siVerdadeCE(o, a, Math.floor(nq / 2), ["or", "vm", "a4", "mc", "rf"])); continue; }   // v247
       if (/Racioc/i.test(a.disc || "") && a.tema && QT_ASS.test(a.tema) && !LG_ASS.test(a.tema)){ out.push(...siQuantCE(o, a, (o.ancs || []).length > 1 ? 3 : Math.min(12, Math.max(4, o.n || 4)))); continue; }   // v247
       if (/Racioc/i.test(a.disc || "") && !a.tema) out.push(...siQuantCE(o, a, 2), ...siAssocCE(o, a, 1));
       if (/Racioc/i.test(a.disc || "") && (!a.tema || LG_ASS.test(a.tema))){ out.push(...siLogicaCE(o, a)); continue; }   // v231: negação/equivalência por tabela-verdade
@@ -264,29 +266,36 @@
     const legal = DISC_LEGAL.test(slot.disc || "") || /\b(Lei|Decreto|Estatuto|C[óo]digo)\b.*\d/.test(slot.assunto || ""), banco = () => bancoTirar(r, slot, true);
     const lei = async s => { try { return await semIaQuestao(r, s || slot); } catch(e){ if (e && e.code === "cancelled") throw e; return null; } };
     let q = null;
-    if (legal && Math.random() < (/prazo/i.test(slot.assunto || "") ? 0.6 : 0.3)){ try { q = await siPrazo(r, slot); } catch(e){ if (e && e.code === "cancelled") throw e; q = null; } }   // v238: prazo da lei em lacuna
+    if (legal && Math.random() < (/prazo/i.test(slot.assunto || "") ? 0.6 : 0.2)){ try { q = await siPrazo(r, slot); } catch(e){ if (e && e.code === "cancelled") throw e; q = null; } }   // v238: prazo da lei em lacuna
     if (q) {}
-    else if (legal) q = slot.assunto && !slot.inc ? (await lei()) || banco() : Math.random() < 0.5 ? banco() || await lei() : (await lei()) || banco();
+    else if (legal) q = slot.assunto && !slot.inc ? (Math.random() < 0.8 && bancoDoAssunto(slot.assunto) ? bancoTirar(r, slot, true, true) : null) || (await lei()) || banco() :   // 22/12: caso prático do mesmo recorte de artigos, na maioria das vezes (23ª rodada: o banco cresceu)
+      Math.random() < 0.5 ? banco() || await lei() : (await lei()) || banco();
     else if (/Inform/i.test(slot.disc || "")){ const at = async () => { try { return await siAtalho(r, slot); } catch(e){ if (e && e.code === "cancelled") throw e; return null; } }, xl = () => siExcel(r, slot);
       if (slot.assunto && !slot.inc && EM_ASS.test(slot.assunto)) q = Math.random() < 0.5 ? siEmail(r, slot) || banco() : banco() || siEmail(r, slot);   // v244
       else if (slot.assunto && !slot.inc && XL_ASS.test(slot.assunto) && !/gr[áa]fico|classifica|impress|macro/i.test(slot.assunto)) q = Math.random() < 0.6 ? xl() || banco() : banco() || xl();   // v232: fórmula do Excel calculada pela Central
       else { const x = Math.random(); q = !slot.assunto || slot.inc ? (x < 0.25 ? xl() : x < 0.45 ? siEmail(r, slot) : x < 0.7 ? (await at()) || banco() : banco() || await at()) : x < 0.5 ? (await at()) || banco() : banco() || await at(); } }
-    else if (/Portugu/i.test(slot.disc || "") && slot.assunto && !slot.inc && CX_ASS.test(slot.assunto) && !ptTema(slot.assunto)){ const cx = () => cxPron(r, slot); q = Math.random() < 0.6 ? cx() || banco() : banco() || cx(); }   // v245: conectivos (16/12: + pronomes)
-    else if (/Portugu/i.test(slot.disc || "") && ((slot.assunto && !slot.inc && ptTema(slot.assunto)) || ((!slot.assunto || slot.inc) && Math.random() < 0.35))) q = slot.assunto && !slot.inc ? (Math.random() < 0.6 ? siPortugues(r, slot) || banco() : banco() || siPortugues(r, slot)) : (Math.random() < 0.4 ? siConect(r, slot) : siPortugues(r, slot)) || banco();   // v234 (+ v245 conectivos)
-    else if (/Racioc/i.test(slot.disc || "") && slot.assunto && !slot.inc && AS_ASS.test(slot.assunto)) q = Math.random() < 0.7 ? siAssoc(r, slot) || banco() : banco() || siAssoc(r, slot);   // v246
-    else if (/Racioc/i.test(slot.disc || "") && slot.assunto && !slot.inc && QT_ASS.test(slot.assunto)) q = Math.random() < 0.7 ? siQuant(r, slot) || banco() : banco() || siQuant(r, slot);   // v246
-    else if (/Racioc/i.test(slot.disc || "") && (!slot.assunto || slot.inc) && Math.random() < 0.35) q = (Math.random() < 0.55 ? siAssoc(r, slot) : siQuant(r, slot)) || banco();
+    else if (/Portugu/i.test(slot.disc || "") && slot.assunto && !slot.inc && (CX_ASS.test(slot.assunto) || CL_ASS.test(slot.assunto)) && !ptTema(slot.assunto)){ const cx = () => cxPron(r, slot); q = Math.random() < (CL_ASS.test(slot.assunto) ? 0.8 : 0.6) ? cx() || banco() : banco() || cx(); }   // v245: conectivos (16/12: + pronomes)
+    else if (/Portugu/i.test(slot.disc || "") && ((slot.assunto && !slot.inc && ptTema(slot.assunto)) || ((!slot.assunto || slot.inc) && Math.random() < 0.35))) q = slot.assunto && !slot.inc ? (Math.random() < 0.6 ? siPortugues(r, slot) || banco() : banco() || siPortugues(r, slot)) : (Math.random() < 0.25 ? siClasse(r, slot) : Math.random() < 0.4 ? siConect(r, slot) : siPortugues(r, slot)) || banco();   // v234 (+ v245 conectivos)
+    else if (/Racioc/i.test(slot.disc || "") && slot.assunto && !slot.inc && VM_ASS.test(slot.assunto)) q = Math.random() < 0.85 ? siVerdade(r, slot, "vm") || banco() : banco() || siVerdade(r, slot, "vm");   // 22/12
+    else if (/Racioc/i.test(slot.disc || "") && slot.assunto && !slot.inc && AS_ASS.test(slot.assunto)) q = Math.random() < 0.8 ? siArbit(r, slot) || banco() : banco() || siArbit(r, slot);   // v246
+    else if (/Racioc/i.test(slot.disc || "") && slot.assunto && !slot.inc && QT_ASS.test(slot.assunto)) q = Math.random() < 0.8 ? siArgum(r, slot) || banco() : banco() || siArgum(r, slot);   // v246
+    else if (/Racioc/i.test(slot.disc || "") && (!slot.assunto || slot.inc) && Math.random() < 0.35) q = (Math.random() < 0.5 ? siArbit(r, slot) : siArgum(r, Object.assign({}, slot, {assunto:slot.assunto || (Math.random() < 0.5 ? "argumentação" : "")}))) || banco();
     else if (/Racioc/i.test(slot.disc || "") && slot.assunto && !slot.inc && CT_SEQ.test(slot.assunto)) q = Math.random() < 0.6 ? siConta(r, slot, true) || banco() : banco() || siConta(r, slot, true);   // v233
     else if (/Matem/i.test(slot.disc || "") && (!slot.assunto || slot.inc || CT_MAT.test(slot.assunto))) q = Math.random() < 0.5 ? siConta(r, slot, false) || banco() : banco() || siConta(r, slot, false);   // v233
     else if (/Racioc/i.test(slot.disc || "") && (!slot.assunto || slot.inc) && Math.random() < 0.35) q = siConta(r, slot, true) || banco();
-    else if (/Racioc/i.test(slot.disc || "") && (!slot.assunto || slot.inc || LG_ASS.test(slot.assunto))){ const lg = () => siLogica(r, slot); q = !slot.assunto || slot.inc ? (Math.random() < 0.5 ? lg() || banco() : banco() || lg()) : lg() || banco(); }   // v231
+    else if (/Racioc/i.test(slot.disc || "") && (!slot.assunto || slot.inc || LG_ASS.test(slot.assunto))){ const lg = () => siEstrut(r, slot); q = !slot.assunto || slot.inc ? (Math.random() < 0.5 ? lg() || banco() : banco() || lg()) : lg() || banco(); }   // v231
     else q = banco();
+    if (!q && r.cfg.loc && !semIa()) return null;   // 22/12: "Onde você mais erra" pede o assunto exato; sem ele aqui, a IA escreve
     if (!q && legal){   // assunto sem texto de lei na Central (ex.: Lei 12.153): tenta os outros assuntos da disciplina que têm a lei conferida
       const lista = incDe(r.cfg.conc, slot.disc).map(x => x[0]).concat(((CONC[r.cfg.conc] || {}).disc || {})[slot.disc] || [])
         .filter((a, i, l) => a && a !== slot.assunto && l.indexOf(a) === i).sort(() => Math.random() - 0.5);
       for (const a of lista.slice(0, 8)){ q = await lei(Object.assign({}, slot, {assunto:a, inc:true})); if (q) break; }
     }
     if (!q) q = bancoTirar(r, slot, "repete");
+    if (!q && r.cfg.mode === "sim" && !slot._troca){   // 22/12: disciplina sem questão pronta (Atualidades) não para mais o simulado; entra outra, pela ordem dos pontos em risco
+      for (const x of (r.cfg.ens ? ensIrmas(r.cfg.conc, slot.disc) : certeiroDist(10)).sort(() => Math.random() - 0.5)){ if (x.d === slot.disc) continue; slot._troca = true;
+        try { q = await semIaTirar(r, Object.assign({}, slot, {disc:x.d, assunto:"", inc:true})); } catch(e){ if (e && e.code === "cancelled") throw e; }
+        if (q){ slot.disc = x.d; slot.assunto = q.assunto; break; } } }
     if (!q) throw {code:"sem_ia_vazio"};
     return q;
   }
@@ -294,13 +303,15 @@
   // por conta/tabela-verdade): 40% quando o assunto foi escolhido, 35% quando foi sorteado
   function localTirar(r, slot){
     const a = slot.assunto || "";
+    if (a && /Portugu/i.test(slot.disc || "") && !ptTema(a) && Math.random() < 0.5){ const q = bancoTirar(r, slot, true, true); if (q && q.tx) return q; }   // 22/12: texto pronto e conferido, sem esperar a IA
     if (!a || Math.random() >= (slot.inc ? 0.35 : 0.4)) return null;
     return localPorTipo(r, slot, localTipo(slot.disc || "", a));
   }
   // 16/12/2026: qual gerador da página cobre o assunto (o mesmo serve ao espelho sem IA dos erros do QConcursos, em app.js)
   function localTipo(d, a){
     if (/Portugu/i.test(d) && ptTema(a)) return "pt";
-    if (/Portugu/i.test(d) && CX_ASS.test(a)) return "cx";
+    if (/Portugu/i.test(d) && (CX_ASS.test(a) || CL_ASS.test(a))) return "cx";
+    if (/Racioc/i.test(d) && VM_ASS.test(a)) return "vm";
     if (/Racioc/i.test(d) && AS_ASS.test(a)) return "as";
     if (/Racioc/i.test(d) && QT_ASS.test(a)) return "qt";
     if (/Racioc/i.test(d) && LG_ASS.test(a)) return "lg";
@@ -314,9 +325,11 @@
     try {
       if (t === "pt") return siPortugues(r, slot);
       if (t === "cx") return cxPron(r, slot);
-      if (t === "as") return siAssoc(r, slot);
-      if (t === "qt") return siQuant(r, slot);
-      if (t === "lg") return siLogica(r, slot);
+      if (t === "tx") return bancoTirar(r, slot, true, true) || bancoTirar(r, slot, "repete", true);
+      if (t === "vm") return siVerdade(r, slot, Math.random() < 0.3 ? "rf" : "vm");
+      if (t === "as") return siArbit(r, slot);
+      if (t === "qt") return siArgum(r, slot);
+      if (t === "lg") return siEstrut(r, slot);
       if (t === "seq" || t === "mat") return siConta(r, slot, t === "seq");
       if (t === "em") return siEmail(r, slot);
       if (t === "xl") return siExcel(r, slot);
@@ -324,11 +337,12 @@
     return null;
   }
   // "Classes de palavras (conjunções, preposições, pronomes, advérbios)": 1 em 3 sai de pronomes; o resto, conectivos
-  const cxPron = (r, slot) => (/pronome/i.test(slot.assunto || "") && Math.random() < 0.35 && siPortugues(r, slot, "pt:pron")) || siConect(r, slot);
+  const cxPron = (r, slot) => (CL_ASS.test(slot.assunto || "") && (!CX_ASS.test(slot.assunto) || Math.random() < 0.65) && siClasse(r, slot)) || (/pronome/i.test(slot.assunto || "") && Math.random() < 0.35 && siPortugues(r, slot, "pt:pron")) || siConect(r, slot);
   // v245: Relâmpago · 10 — gira entre os geradores da disciplina (ordem sorteada no começo da bateria)
   async function relTirar(r, slot, i){
-    const G = {pt:[s => siPortugues(r, s), s => siConect(r, s)], rl:[s => siLogica(r, s), s => siQuant(r, s), s => siAssoc(r, s), s => siConta(r, s, true)],
-      if:[s => siExcel(r, s), s => siEmail(r, s), s => siAtalho(r, Object.assign({}, s, {inc:true}))], mt:[s => siConta(r, s, false)]}[r.cfg.rel] || [];
+    if (r.cfg.rel === "ms"){ try { return await semIaTirar(r, slot); } catch(e){ if (e && e.code === "cancelled") throw e; return siPortugues(r, {disc:"Língua Portuguesa", assunto:"", inc:true}); } }
+    const G = {pt:[s => siPortugues(r, s), s => siConect(r, s), s => siClasse(r, s), s => bancoTirar(r, Object.assign({}, s, {assunto:"Interpretação"}), true, true)], rl:[s => siLogica(r, s), s => siQuant(r, s), s => siAssoc(r, s), s => siConta(r, s, true), s => siVerdade(r, s, "vm"), s => siVerdade(r, s, "ar"), s => siVerdade(r, s, "or"), s => siVerdade(r, s, "sg"), s => siVerdade(r, s, "vl"), s => siVerdade(r, s, "mc"), s => siVerdade(r, s, "rf"), s => siVerdade(r, s, "a4")],
+      if:[s => siExcel(r, s), s => siEmail(r, s), s => siAtalho(r, Object.assign({}, s, {inc:true})), s => bancoTirar(r, Object.assign({}, s, {assunto:"internet"}), true, true), s => bancoTirar(r, Object.assign({}, s, {assunto:Math.random() < 0.5 ? "Teams" : "OneDrive"}), true, true)], mt:[s => siConta(r, s, false)]}[r.cfg.rel] || [];
     const ord = r.relOrd ||= G.map((_, j) => j).sort(() => Math.random() - 0.5);
     for (let t = 0; t < G.length; t++){ try { const q = await G[ord[(i + t) % G.length]](slot); if (q) return q; } catch(e){ if (e && e.code === "cancelled") throw e; } }
     return null;

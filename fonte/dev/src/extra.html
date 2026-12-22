@@ -159,3 +159,15 @@
     document.addEventListener("focusin", function(){ kbLogo(350); }); document.addEventListener("focusout", function(){ kbLogo(150); });
   } catch(e){} })();
 </script>
+
+<script>
+/* 21/12/2026: três visuais em Ajustes: Central 5 (padrão), Grafite (4.0) e Clássico. A Central 5 muda a montagem da tela, por isso a troca recarrega. */
+(function(){
+  "use strict";
+  var b=document.getElementById("btn-visual"), c=document.documentElement.classList, N=["","grafite","classico"], R=["Central 5","Grafite","Clássico"];
+  if(!b) return;
+  var i=c.contains("v5")?0:c.contains("v4")?1:2, p=(i+1)%3;
+  b.textContent="🎨 Visual: "+R[i]+" · trocar para "+R[p];
+  b.addEventListener("click",function(){ try{ if(N[p]) localStorage.setItem("cad-visual",N[p]); else localStorage.removeItem("cad-visual"); }catch(x){} location.reload(); });
+})();
+</script>

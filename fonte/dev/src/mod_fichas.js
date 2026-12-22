@@ -25,7 +25,7 @@
   }
   const CX_DIAS = [1, 2, 4, 7, 15];   // intervalo, em dias, depois de acertar em cada caixa
   let FD = null, fdP = null, fdErr = false;
-  let est = {cx:{}, qa:{}, lidas:{}}, estLoaded = false, estSujo = 0, estT = null;
+  let est = {cx:{}, qa:{}, lidas:{}, pm:{}, en:[]}, estLoaded = false, estSujo = 0, estT = null;
   let memo = lsGet("cad-memo") === "1";
   function fdLoad(){
     return fdP ||= fetch("fichas.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error("http"); return r.json(); })
@@ -86,7 +86,7 @@
   let folhaSeq = 0;
   const folhaDepois = () => { const s = folhaSeq; return () => { if (s === folhaSeq) folhaRender(); }; };
   function folhaAbrir(f){ folhaSeq++; folha = f; $("sheet").hidden = false; document.documentElement.classList.add("travado"); folhaRender(); $("sheet-x").focus(); }
-  function folhaFechar(){ folhaSeq++; folha = null; $("sheet").hidden = true; document.documentElement.classList.remove("travado"); render(); }
+  function folhaFechar(){ if (folha && folha.tipo === "ouvido") ouvPara(); folhaSeq++; folha = null; $("sheet").hidden = true; document.documentElement.classList.remove("travado"); render(); }
   $("sheet-x").addEventListener("click", folhaFechar);
   $("sheet-body").addEventListener("scroll", () => { const b = $("sheet-body"), p = b.firstElementChild; if (!p || !p.classList.contains("fx-prog")) return; const m = b.scrollHeight - b.clientHeight; p.style.setProperty("--p", m > 0 ? Math.min(100, b.scrollTop / m * 100).toFixed(1) + "%" : "100%"); }, {passive:true});
   $("sheet").addEventListener("click", e => { if (e.target === $("sheet")) folhaFechar(); });
@@ -103,6 +103,9 @@
     if (!folha) return;
     // 19/11/2026 (revisão completa): a Busca (Ctrl+K) e o Backup montam o próprio conteúdo. Antes, abertos antes de o fichas.json
     // carregar, o painel virava "Carregando… Abrindo o material." para sempre (e a busca dava erro de JS).
+    if (folha.tipo === "ouvido"){ ouvRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_ouvido.js
+    if (folha.tipo === "duelo"){ const b = $("sheet-body"); duRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_duelo.js
+    if (folha.tipo === "pares"){ const b = $("sheet-body"); pmRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_pares.js, não depende do fichas.json
     if (!["ficha", "flash", "teste"].includes(folha.tipo)) return;
     const t = $("sheet-t"), b = $("sheet-body");
     if (!FD && !fdErr){ t.textContent = "Carregando…"; b.innerHTML = `<div class="gen-wait"><span class="dot" aria-hidden="true"></span><div class="hint">Abrindo o material.</div></div>`; return; }
@@ -176,7 +179,7 @@
     let vis;
     if (m){
       const er = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), alvo = "art. " + m[2] + (m[3] ? "-" + m[3] : ""), re = new RegExp((m[1] ? "^" + er(m[1]) + ", " : "(^|, )") + er(alvo) + "(?![0-9])");
-      vis = secs.filter(s => re.test(semAcento((s.querySelector("h4") || {}).textContent || "")));
+      vis = secs.filter(s => re.test(semAcento((s.querySelector("h4") || {}).textContent || "").replace(/(\d)\.(?=\d{3})/g, "$1")));   // "Art. 1.189" = art. 1189
     } else vis = secs.filter(s => semAcento(s.textContent).includes(n));
     secs.forEach(s => { s.hidden = !vis.includes(s); });
     if (res) res.textContent = vis.length ? `${vis.length} trecho${vis.length > 1 ? "s" : ""}` : "nada encontrado";

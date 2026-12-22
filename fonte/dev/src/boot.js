@@ -4,6 +4,7 @@
   function setTab(t){
     if (!TABS.includes(t)) t = "hoje";
     const de = abaAtual; abaAtual = t;
+    document.body.dataset.tela = t;   // 22/12/2026: o CSS pergunta a tela aqui; com body:has() a página inteira era recalculada a cada mudança
     TABS.forEach(k => { $("view-" + k).hidden = k !== t; $("tab-" + k).setAttribute("aria-selected", String(k === t)); });
     $("cad-actions").hidden = t !== "caderno";
     try { localStorage.setItem("cad-tab2", t); } catch(e){}
@@ -11,6 +12,7 @@
     if (t !== "hoje" && $("nuc-ir")) $("nuc-ir").hidden = true;   // 08/12/2026: botão "Agora" só na aba Hoje
     if (t !== "caderno" && $("rev-prox")) $("rev-prox").hidden = true; else if (t === "caderno") revProxAtualiza();   // e o "Próxima" só no Caderno
     if (t === "hoje") renderHoje();
+    if (t === "caderno" && cadAg) renderCad();
     if (t === "caderno" && abaSuja.caderno){ abaSuja.caderno = false; renderList(); }   // 31/10/2026: a lista só se desenha com a aba aberta
     if (t === "fichas") renderFichas();
     if (t === "provas") renderProvas();
@@ -180,9 +182,9 @@
       // 08/12/2026: como na Sessão: documento vazio ou sumido não zera as caixas dos flashcards; volta a cópia deste aparelho (est-espelho)
       if (!d || !d.cx || !Object.keys(d.cx).length){
         let e = null; try { e = JSON.parse(lsGet("est-espelho") || "null"); } catch(_){}
-        if (e && e.cx && Object.keys(e.cx).length && !(d && +d.at >= +e.at)){ est = {cx:e.cx, qa:e.qa || {}, lidas:e.lidas || {}}; estLoaded = true; toast("Recuperei o progresso dos flashcards guardado neste aparelho."); estSalvar(); if (!folha) renderFichas(); return; }
+        if (e && e.cx && Object.keys(e.cx).length && !(d && +d.at >= +e.at)){ est = {cx:e.cx, qa:e.qa || {}, lidas:e.lidas || {}, pm:e.pm || {}, en:e.en || []}; estLoaded = true; toast("Recuperei o progresso dos flashcards guardado neste aparelho."); estSalvar(); if (!folha) renderFichas(); return; }
       }
-      est = {cx:Object.assign({}, d && d.cx), qa:Object.assign({}, d && d.qa), lidas:Object.assign({}, d && d.lidas)}; estLoaded = true;
+      est = {cx:Object.assign({}, d && d.cx), qa:Object.assign({}, d && d.qa), lidas:Object.assign({}, d && d.lidas), pm:Object.assign({}, d && d.pm), en:(d && Array.isArray(d.en) ? d.en : []).slice()}; estLoaded = true; try { v5Tempo(); } catch(_){}
       try { if (d) lsSet("est-espelho", JSON.stringify(Object.assign({at:+d.at || 0}, est))); } catch(_){}
       if (!folha) renderFichas();
     }, () => {});

@@ -1,0 +1,74 @@
+  // ===== 22/12/2026 (Central 5, 22ª rodada): busca única =====
+  // Um campo para tudo: assunto do edital (treina 10 na hora), artigo da lei dentro do recorte da prova (abre no artigo), erro, ficha,
+  // caderno do QConcursos e NotebookLM. Várias palavras em qualquer ordem, sem acento; "317 cp", "art. 317" e "cf 37" vão direto ao artigo.
+  const BU_FORA = new Set("a o e as os de da do das dos em no na nos nas um uma para por com que se art arts artigo lei n".split(" "));
+  const buPal = q => normTxt(q).split(/[^\p{L}\p{N}.-]+/u).map(p => p.replace(/^[.-]+|[.-]+$/g, "")).filter(p => p.length > 1 && !BU_FORA.has(p) || /^\d+$/.test(p));
+  // 0 = não bate; quanto maior, melhor. Título vale mais que o corpo; começo de palavra vale mais que o meio
+  function buNota(ps, tit, corpo){
+    let s = 0; const tem = (h, p) => { const i = h.indexOf(p); return i < 0 ? 0 : new RegExp("(?:^|[^\\p{L}\\p{N}])" + p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "u").test(h) ? 2 : 1; };
+    for (const p0 of ps){ const p = p0.length > 5 ? p0.replace(/(?:oes|aos|ais|s)$/, "") : p0, a = tem(tit, p), b = a ? 0 : tem(corpo, p); if (!a && !b) return 0; s += a * 5 + b; }
+    return s;
+  }
+  let buLeis = null, buLeisConc = "", buCarga = null, buFalhou = false;
+  // artigos das leis do edital (só as faixas que caem), lidos uma vez, quando a pessoa começa a digitar
+  async function buCarrega(conc){
+    await fdLoad(); const faixas = new Map();
+    for (const [d, l] of Object.entries((CONC[conc] || {}).disc || {})) for (const a of [...new Set(l.concat(incDe(conc, d).map(x => x[0])))]){
+      const ex = ancExplicita(conc, d, a); for (const r of Array.isArray(ex) ? faixasDe(ex) : refsDe(a)) if (r.lei && leiFicha(r.lei)){ if (!faixas.has(r.lei)) faixas.set(r.lei, []); faixas.get(r.lei).push([r.faixas, d, a]); } }
+    const out = [];
+    await Promise.all([...faixas].map(async ([id, fs]) => { let f; try { f = await leiDados(id); } catch(_){ buFalhou = true; return; } if (!f) return;
+      const sg = leiSigla(f); let tit = "";
+      f.arts.forEach(([rot, ls], i) => { const k = rotKey(rot), meu = tit, ult = ls.length ? ls[ls.length - 1][0] : "";
+        tit = ult && ls.length > 1 && ult.length < 90 && !/[.;:]$/.test(ult) && !/^(?:§|Art|Pena|[IVXL]+ |[a-z]\))/.test(ult) ? ult : "";   // no Planalto, o nome do crime vem na última linha do artigo anterior
+        if (!k) return; const x = fs.find(([fx]) => !fx || fx.some(([a, b]) => k.n >= a.n && k.n <= b.n)); if (!x) return;
+        const tx = (tit ? ls.slice(0, -1) : ls).map(y => y[0]).join(" "); out.push({id, sg, art:keyArt(k), n:k.n, rot:artRot(rot), tit:meu, tx, d:x[1], nt:normTxt(`${sg} ${meu}`), nc:normTxt(tx)}); }); }));
+    return out;
+  }
+  const buPronto = () => { const c = alvo(); if (buLeis && buLeisConc === c) return true; if (!buCarga || buLeisConc !== c){ buLeisConc = c; buLeis = null; buFalhou = false; buCarga = buCarrega(c).then(l => { if (buLeisConc === c) buLeis = l; }, () => { buFalhou = true; buLeis = []; }); } return false; };
+  // "317 cp", "cp 317", "art. 317", "art 5 da cf"
+  function buArtigo(q){
+    const n = normTxt(q).replace(/\b(?:artigo|arts?)\b\.?/g, " art ").replace(/º|°/g, ""), m = /(?:^|\s)(\d{1,4}(?:\.\d{3})?)(-[a-z])?(?=\s|$)/.exec(n); if (!m) return null;
+    const resto = n.replace(m[0], " ").replace(/\b(?:art|do|da|de|n)\b/g, " ").trim(), temArt = /\bart\b/.test(n), sg = /^(cpc|cpp|cp|cf|constituicao(?: federal)?|codigo penal|estatuto|improbidade|regimento(?: interno)?|normas)$/.exec(resto);
+    if (!sg && !(temArt && !resto) && !(!resto && +m[1].replace(".", "") > 0 && n.trim() === m[0].trim())) return null;
+    const S = {constituicao:"LEI-CF", "constituicao federal":"LEI-CF", cf:"LEI-CF", cp:"LEI-CP", cpc:"LEI-CPC", cpp:"LEI-CPP", "codigo penal":"LEI-CP", estatuto:"LEI-SP10261", improbidade:"LEI-8429", regimento:"LEI-RI", "regimento interno":"LEI-RI", normas:"LEI-NS"};
+    return {n:+m[1].replace(".", ""), s:(m[2] || "").toUpperCase(), lei:sg ? S[resto] : ""};
+  }
+  const buTrecho = (tx, ps) => { const n = normTxt(tx), i = Math.max(0, Math.min(...ps.map(p => n.indexOf(p.length > 5 ? p.replace(/(?:oes|aos|ais|s)$/, "") : p)).filter(i => i >= 0).concat(n.length)) - 40); return (i && i < n.length ? "…" : "") + clip(tx.slice(i < n.length ? i : 0), 120); };
+  function buGrupos(q){
+    const ps = buPal(q), a = buArtigo(q), g = [], top = (l, n) => l.filter(x => x.s > 0).sort((x, y) => y.s - x.s).slice(0, n), c = alvo(), leis = buPronto() ? buLeis : [];
+    if (!ps.length && !a) return g;
+    let lei = [];
+    if (a) lei = leis.filter(x => x.n === a.n && (!a.s || x.art.endsWith(a.s)) && (!a.lei || x.id.startsWith(a.lei))).map(x => ({x, s:/-/.test(x.art) && !a.s ? 1 : 2}));
+    else if (ps.length && q.trim().length > 2) lei = leis.map(x => { const t = buNota(ps, x.nt, x.nc); if (!t) return {x, s:0}; const vz = ps.reduce((n, p) => n + Math.min(3, x.nc.split(p).length - 1), 0) / ps.length;   // artigo curto que repete a palavra vem antes de artigo longo que só a cita
+      return {x, t, s:Math.max(.1, (t + vz - Math.log10(x.nc.length + 10)) * (x.id === "LEI-RI" ? .5 : 1))}; });
+    const leiT = top(lei, 12);
+    // assuntos do edital: pelo nome e pelo artigo achado
+    const ass = []; for (const d of Object.keys((CONC[c] || {}).disc || {})) if (d !== "Atualidades") incDe(c, d).forEach(([n, p]) => ass.push({d, a:n, s:a ? 0 : buNota(ps, normTxt(n), normTxt(d + " " + v5Curto(d))) * 10 + p / 100}));
+    ass.forEach(x => { if (x.s < 10) x.s = 0; });
+    if (!a || leiT.length) leiT.slice(0, a ? 6 : 3).filter(y => a || y.t >= ps.length * 10).forEach(({x}) => { const y = ass.find(z => z.d === x.d && refsDe(z.a).some(r => r.lei === x.id && (!r.faixas || r.faixas.some(([i, j]) => x.n >= i.n && x.n <= j.n)))); if (y && !y.s) y.s = 6; });
+    const assT = top(ass, 3); if (assT.length) g.push(["Treinar agora", assT.map(({d, a}) => ({t:v5AssCurto(a), sub:v5Curto(d), k:"10 questões", attr:`data-bu-ass="${esc(a)}" data-d="${esc(d)}"`}))]);
+    if (leiT.length) g.push(["Lei (no recorte do edital)", leiT.map(({x}) => ({t:`${x.sg}, ${x.rot.replace(/^Art\./, "art.")}${x.tit ? " · " + x.tit : ""}`, sub:a || ps.every(p => x.nt.includes(p)) ? clip(x.tx, 120) : buTrecho(x.tx, ps), k:"abrir", attr:`data-bu-lei="${esc(x.id)}" data-art="${esc(x.art)}"`}))]);
+    const err = a && !a.lei ? [] : top(items.filter(i => !errArq(i)).map(i => ({i, s:a ? (new RegExp(`\\bart\\. ?${a.n}\\b`).test(i.regra || "") && normTxt(i.regra + " " + i.disciplina).includes(normTxt(({"LEI-CP":"CP", "LEI-CPC":"CPC", "LEI-CPP":"CPP", "LEI-CF":"CF"})[a.lei] || "#"))) ? 1 : 0 : buNota(ps, normTxt(`${i.disciplina} ${i.assunto}`), normTxt(`${i.regra || ""} ${i.gatilho || ""} ${i.qid || ""}`)) + (i.dominada ? 0 : .5) })).map(x => { if (x.s === .5) x.s = 0; return x; }), 12);
+    if (err.length) g.push(["Seus erros", err.map(({i}) => ({t:i.assunto || i.disciplina, sub:clip(i.gatilho || i.regra || i.enunciado || "", 100), k:i.dominada ? "dominado" : isReincidente(i) ? "reincidente" : "aberto", attr:`data-cmdk-act="erro:${esc(i.id)}"`}))]);
+    if (!a){
+      const ds = new Set(Object.keys((CONC[c] || {}).disc || {})), sg = c === "TJ-SP Escrevente" ? /TJ-?SP/i : new RegExp((c || "").split(" ")[0], "i");
+      const fi = top(FICHAS.map(f => ({f, s:buNota(ps, normTxt(f[0] + " " + f[1]), normTxt(f[2])) * (/^(TJ|LP|RLM)/.test(f[0]) && c === "TJ-SP Escrevente" ? 1.5 : 1)})), 10);
+      if (fi.length) g.push(["Fichas", fi.map(({f}) => ({t:f[1], sub:clip(f[2] || "", 100), k:"ler", attr:`data-cmdk-act="ficha:${esc(f[0])}"`}))]);
+      const ex = QC_CADERNOS.map(x => ({t:x.n, sub:`${x.cod} · ${x.q} questões`, k:"QConcursos ↗", url:x.u, s:buNota(ps, normTxt(`${x.n} ${x.cod}`), normTxt(x.c)) * (sg.test(x.c + " " + x.n) ? 2 : 1)})), nl = NLM_CADERNOS.map(x => ({t:x.n, sub:`${x.fontes} fontes`, k:"NotebookLM ↗", url:x.u, s:buNota(ps, normTxt(x.n), normTxt(x.c + " " + x.d)) * (sg.test(x.c + " " + x.n) ? 2 : 1)}));
+      const e2 = top(ex.concat(nl), 12); if (e2.length) g.push(["Cadernos", e2]);
+    }
+    return g;
+  }
+  const buMais = new Set();
+  function buPinta(res, q, denovo){
+    if (!denovo) buMais.clear(); const g = buGrupos(q), linha = x => { const m = `<div><b>${esc(x.t)}</b><div class="hint">${esc(x.sub)}</div></div><span class="chip">${esc(x.k)}</span>`; return x.url ? `<a class="cmdk-item" href="${esc(x.url)}" target="_blank" rel="noopener">${m}</a>` : `<button type="button" class="cmdk-item" ${x.attr}>${m}</button>`; };
+    const esp = !buLeis && !buFalhou && q.trim().length > 1;
+    res.innerHTML = g.map(([n, l]) => { const v = buMais.has(n) ? l.length : 3; return `<section class="bu-g"><h4>${esc(n)}</h4>${l.slice(0, v).map(linha).join("")}${l.length > v ? `<button type="button" class="bu-mais" data-bu-mais="${esc(n)}">Mais ${l.length - v}</button>` : ""}</section>`; }).join("") + (esp ? `<div class="hint bu-esp">Procurando nas leis…</div>` : !g.length ? `<div class="empty">Nada para “${esc(q)}”. Tente uma palavra só, ou o artigo: 317 cp.</div>` : "");
+    if (esp && buCarga) buCarga.then(() => { const i = $("cmdk-in"); if (i && res.isConnected && i.value === q) buPinta(res, q, true); });
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-bu-mais],[data-bu-ass],[data-bu-lei]"); if (!b) return;
+    if (b.dataset.buMais){ buMais.add(b.dataset.buMais); buPinta($("cmdk-res"), $("cmdk-in").value, true); return; }
+    folhaFechar();
+    if (b.dataset.buAss) v5TreinaAss({dataset:{d:b.dataset.d, v5ass:b.dataset.buAss}}); else abrirLeiArt(b.dataset.buLei, b.dataset.art);
+  });

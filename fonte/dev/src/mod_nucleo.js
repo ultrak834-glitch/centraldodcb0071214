@@ -396,7 +396,7 @@
     const vistos = NUC_S.length - (tot.nv || 0);
     return `<details class="nuc-ret"${lsGet("nuc-ret") === "0" ? "" : " open"} data-lk="nuc-ret"><summary><span class="nuc-kl">Retenção por matéria</span><span class="ns-c"><b>${vistos} de ${NUC_S.length}</b> assuntos em revisão</span></summary>
       <div class="nr-leg">${NUC_RET.slice(1).map(([k, n]) => `<span class="${k}"><i></i>${n}${tot[k] ? ` ${tot[k]}` : ""}</span>`).join("")}</div>
-      <ul>${[...by.entries()].map(([d, o]) => `<li><span class="nr-d" title="${esc(d)}">${esc(nucCurto(d))}</span><span class="nr-b">${NUC_RET.map(([k]) => o.c[k] ? `<i class="${k}" style="flex:${o.c[k]}" title="${esc(NUC_RET.find(x => x[0] === k)[1])}: ${o.c[k]}"></i>` : "").join("")}</span><span class="nr-n">${o.t - (o.c.nv || 0)}/${o.t}</span></li>`).join("")}</ul>
+      <ul>${[...by.entries()].map(([d, o]) => `<li data-disc="${esc(d)}"><span class="nr-d" title="${esc(d)}">${esc(nucCurto(d))}</span><span class="nr-b">${NUC_RET.map(([k]) => o.c[k] ? `<i class="${k}" style="flex:${o.c[k]}" title="${esc(NUC_RET.find(x => x[0] === k)[1])}: ${o.c[k]}"></i>` : "").join("")}</span><span class="nr-n">${o.t - (o.c.nv || 0)}/${o.t}</span></li>`).join("")}</ul>
       <p class="hint">Cada assunto sobe de nível quando você acerta na data certa e o intervalo da revisão cresce: Visto (1 dia), Fixando (até 6), Firme (até 20), Sólido (até 59), Blindado (60 ou mais).</p></details>`;
   }
   const NIVEL_T = ["Candidato","Aspirante","Leitor de lei seca","Caçador de pegadinhas","Especialista Vunesp","Escrevente em formação","Pronto para a prova","Elite do TJ-SP"];
@@ -682,7 +682,7 @@
     }
     const cur = !d && nucKAg(ag)[0] === k, fech = !d && !cur && s.keys.find(q => !s.done[q]) !== k && !nucAbre.has(k);
     const feitos = d ? 0 : nucPsGet(T, k).filter(Boolean).length;
-    return `<li class="nuc-b${d ? " done" : ""}${cur ? " cur" : ""}${fech ? " fech" : ""}" data-nb="${esc(k)}"><div class="nuc-bh">${chip}<span class="nuc-t">${esc(x.disc)}</span>${interProvasDe(x.disc).length > 1 ? `<span class="inter-badge" title="Aproveitamento cruzado em: ${esc(interProvasDe(x.disc).join(", "))}">🔗 ${interProvasDe(x.disc).length} Editais</span>` : ""}<span class="hint">≈ ${min} min</span></div><div class="nuc-a">${esc(x.a)}</div>${fech ? `<button type="button" class="nuc-abre" data-nuc-abre="${esc(k)}" aria-expanded="false">Ver os 4 passos${feitos ? ` · ${feitos} feito${feitos > 1 ? "s" : ""}` : ""}<span class="nuc-abre-min"> · ≈ ${min} min</span></button>` : ""}${corpo}</li>`;
+    return `<li class="nuc-b${d ? " done" : ""}${cur ? " cur" : ""}${fech ? " fech" : ""}" data-nb="${esc(k)}" data-disc="${esc(x.disc)}"><div class="nuc-bh">${chip}<span class="nuc-t">${esc(x.disc)}</span>${interProvasDe(x.disc).length > 1 ? `<span class="inter-badge" title="Aproveitamento cruzado em: ${esc(interProvasDe(x.disc).join(", "))}">🔗 ${interProvasDe(x.disc).length} Editais</span>` : ""}<span class="hint">≈ ${min} min</span></div><div class="nuc-a">${esc(x.a)}</div>${fech ? `<button type="button" class="nuc-abre" data-nuc-abre="${esc(k)}" aria-expanded="false">Ver os 4 passos${feitos ? ` · ${feitos} feito${feitos > 1 ? "s" : ""}` : ""}<span class="nuc-abre-min"> · ≈ ${min} min</span></button>` : ""}${corpo}</li>`;
   }
   // 09/12/2026 (Hoje 2.0, pedido dele: "quero revisão e melhoria real, quero ver a diferença"): a Sessão abre com o painel do dia.
   // Em cima, o passo de agora com o botão que já faz a ação e, quando é bloco de assunto, o registro ali mesmo (ele se perdia

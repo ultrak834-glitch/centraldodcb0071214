@@ -119,6 +119,7 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
       h += `<div class="verdict ${ok ? "ok" : "no"}">${ok ? "Acertou" : "Errou"}</div>`;
       if (x.just) h += `<div class="explain">${esc(x.just)}</div>`;
       if (x.regra) h += `<div class="rule">${esc(x.regra)}</div>`;
+      if (!x.base) h += artDoErro({fonte:x.fonte, regra:x.regra, assunto:x.tema, disciplina:x.disc, concurso:r.o.conc}, !ok);
       h += baseHtml(x) || `<div class="hint">Veio sem base legal indicada: confira antes de fixar.</div>`;
       if (ceDuv(x)) h += `<div class="box"><b>O segundo julgamento marcou ${x.check.gab === "C" ? "Certo" : "Errado"}</b><span class="hint">Confiança ${esc(x.check.conf || "—")}. ${esc(x.check.motivo)} Este item fica fora da nota: confira na lei antes de fixar.</span></div>`;
       h += `<div class="row"><button class="btn primary" type="button" data-ce="prox">${r.idx + 1 < tot ? "Próxima" : "Ver resultado"}</button>${x.saved ? `<span class="chip done">No caderno · revisão amanhã</span>` : `<button class="btn ${ok ? "ghost" : ""}" type="button" data-ce="salvar">${ok ? "Acertei no chute: mandar para o caderno" : "Mandar para o caderno"}</button>`}</div>`;

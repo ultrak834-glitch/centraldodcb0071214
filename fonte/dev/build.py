@@ -8,6 +8,7 @@ if os.path.exists('src/plan_gcm.json'): plan += json.load(open('src/plan_gcm.jso
 if os.path.exists('src/plan_tjsp.json'): plan += json.load(open('src/plan_tjsp.json', encoding='utf8'))   # 19/10/2026: TJ-SP Escrevente (com Guarulhos até 29/11)
 mods = ['src/app.js'] + sorted(f'src/{f}' for f in os.listdir('src') if f.startswith('mod_') and f.endswith('.js')) + ['src/boot.js']
 js = '(function(){\n' + '\n'.join(rd(m) for m in mods) + '\n})();\n'
+js = js.replace('\ufe0f', '')   # 21/12/2026: sem o seletor de emoji colorido; a fonte Noto Emoji embutida desenha todos no mesmo traço
 inj = {
   'FICHAS': rd('src/fichas_idx.json'),
   'INCID': json.dumps(json.load(open('src/incid.json', encoding='utf8')), ensure_ascii=False, separators=(',', ':')),
@@ -24,7 +25,11 @@ r = subprocess.run(['node', '--check', '/tmp/_caderno_check.js'], capture_output
 if r.returncode: print(r.stderr[:3000]); sys.exit(1)
 assert '</script' not in js.lower(), 'fecha-script dentro do JS'
 pj = json.dumps(plan, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-html = rd('src/head.html') + '<style>' + rd('src/style.css') + '</style>\n' + rd('src/markup.html') + \
+# 21/12/2026 (Central 5): src/v5.css é a camada do visual atual. "V5L" e "V5" viram o prefixo com peso de três ids (ganha das camadas antigas).
+v5 = ''
+if os.path.exists('src/v5.css'):
+    v5 = rd('src/v5_fontes.css') + rd('src/v5.css').replace('V5L', 'html.v5[data-theme="light"]:not(#v4):not(#v5):not(#c5)').replace('V5', 'html.v5:not(#v4):not(#v5):not(#c5)')
+html = rd('src/head.html') + '<style>' + rd('src/style.css') + v5 + '</style>\n' + rd('src/markup.html') + \
     '<script type="application/json" id="plan">' + pj + '</script>\n<script>\n' + js + '</script>\n' + rd('src/extra.html')   # extra.html: bloco de estilo e script acrescentado em 07/10 (abas fixas, tamanho do texto, teclado, tela ligada)
 # 31/10/2026: a página publicada por arquivo precisa do próprio esqueleto (doctype + charset utf-8); sem ele o navegador
 # lê como windows-1252, o JS quebra (regex com acento) e a Central não abre. Era o que o servidor punha nas publicações antigas.

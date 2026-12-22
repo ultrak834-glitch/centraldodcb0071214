@@ -326,28 +326,10 @@
     if (typeof folhaAbrir === "function") folhaAbrir({tipo:"cmdk"}); else sh.hidden = false;
     const inp = $("cmdk-in"), res = $("cmdk-res");
     const draw = () => {
-      const q = normTxt(inp.value.trim());
-      const out = [];
-      FICHAS.forEach(f => {
-        if (!q || normTxt(f[0] + " " + f[1] + " " + f[2]).includes(q)) out.push({k:"Ficha", t:`${f[0]} · ${f[1]}`, sub:clip(f[2], 90), act:`ficha:${f[0]}`});
-      });
-      NLM_CADERNOS.forEach(n => {
-        if (!q || normTxt(n.n + " " + n.c + " " + n.d).includes(q)) out.push({k:"NotebookLM", t:n.n, sub:`${n.c} · ${n.foco ? n.foco + " foco 80%" : n.fontes + " fontes"}`, url:n.u});
-      });
-      QC_CADERNOS.forEach(c => {
-        if (!q || normTxt(c.n + " " + c.cod + " " + c.c).includes(q)) out.push({k:"QConcursos", t:`[${c.cod}] ${c.n}`, sub:`${c.c} · ${c.q} questões`, url:c.u});
-      });
-      items.forEach(i => {
-        if (!q || normTxt((i.disciplina||"") + " " + (i.assunto||"") + " " + (i.regra||"") + " " + (i.gatilho||"") + " " + (i.qid||"")).includes(q))
-          out.push({k:isReincidente(i) ? "🔥 Erro" : "Erro", t:`${i.disciplina} · ${i.assunto} ${i.qid ? "(" + i.qid + ")" : ""}`, sub:clip(i.gatilho || i.regra || i.enunciado || "", 90), act:`erro:${i.id}`});
-      });
-      res.innerHTML = out.slice(0, 35).map(x => x.url
-        ? `<a class="cmdk-item" href="${esc(x.url)}" target="_blank" rel="noopener"><div><b>${esc(x.t)}</b><div class="hint">${esc(x.sub)}</div></div><span class="chip">${esc(x.k)} ↗</span></a>`
-        : `<button type="button" class="cmdk-item" data-cmdk-act="${esc(x.act)}"><div><b>${esc(x.t)}</b><div class="hint">${esc(x.sub)}</div></div><span class="chip">${esc(x.k)}</span></button>`
-      ).join("") || `<div class="empty">Nenhum resultado para "${esc(inp.value)}".</div>`;
+      buPinta(res, inp.value);
     };
-    inp.addEventListener("input", draw);
-    draw();
+    let bt = 0; inp.addEventListener("input", () => { clearTimeout(bt); bt = setTimeout(draw, 120); });
+    buPronto();   // as leis do edital já vão carregando enquanto a pessoa digita
     setTimeout(() => inp.focus(), 30);
   }
 
@@ -365,7 +347,7 @@
   // v254 (10/12/2026): backup com TUDO. Além do que já ia, leva a Teoria dirigida que a tarefa diária grava no banco (teoria/meta e as
   // partes p0, p1…; lida quando a folha abre, para o Baixar e o Copiar não esperarem a rede) e os ajustes deste aparelho (localStorage),
   // menos as cópias de segurança do próprio aparelho e o que só vale aqui.
-  const BK_LOCAL_FORA = /^(cad_v108_db_|nuc-espelho$|est-espelho$|foco-pend$|foco-pend-f$|hl-ext$|hl-acc$|ia-fora$|cad-bk-ult$|ponte-env-|__sync_)/;   // v255: + controle da troca e da nuvem, que são de cada aparelho
+  const BK_LOCAL_FORA = /^(cad_v108_db_|nuc-espelho$|est-espelho$|foco-pend$|foco-pend-f$|hl-ext$|hl-acc$|ia-fora$|cad-bk-ult$|v5-run$|ponte-env-|__sync_)/;   // v255: + controle da troca e da nuvem, que são de cada aparelho
   function bkLocal(){
     const o = {};
     try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (!k || BK_LOCAL_FORA.test(k)) continue; const v = localStorage.getItem(k); if (v != null && v.length <= 200000) o[k] = v; } } catch(_){}
@@ -567,7 +549,7 @@
     // 08/12/2026: histórico da Sessão (assuntos e dias) que falta; v254: + o resto do núcleo (horas, questões do QC) e o estado dos flashcards
     const bn = obj(obj(j.estado).nucleo), bf = obj(obj(j.estado).fichas);
     if (Object.keys(bn).length && typeof nuc !== "undefined" && nucLoaded){ const n = bkMesclar(nuc, bn, ["tp", "ses", "teo", "hd"]) + (troca ? bkJuntaSessao(nuc, bn) : 0); if (n){ cont.sessao = n; nucGravar(); } }
-    if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas"]) + (troca ? bkJuntaFichas(est, bf) : 0); if (n){ cont.fichas = n; estSalvar(); } }
+    if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas", "pm"]) + (troca ? bkJuntaFichas(est, bf) : 0); if (n){ cont.fichas = n; estSalvar(); } }
     const lo = obj(j.local); let nl = 0;
     for (const k in lo){ if (BK_LOCAL_FORA.test(k) || typeof lo[k] !== "string") continue; try { if (localStorage.getItem(k) == null){ localStorage.setItem(k, lo[k]); nl++; } } catch(_){} }
     if (nl) cont.local = nl;
