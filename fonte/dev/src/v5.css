@@ -345,3 +345,24 @@ V5L{--green:#08693f!important;--amber:#7d4f00!important}V5L .chip.done{color:#08
 V5 body:has(#view-hoje:is([data-seg="desemp"],[data-seg="agenda"]):not([hidden])) #nuc-ir{display:none!important}
 V5 a:is(.btn,.nuc-qca,.nuc-qc){text-decoration:none!important}
 V5 .nuc-res>a.btn{display:inline-flex;align-items:center}V5 .nuc-res{flex-wrap:wrap!important;overflow:visible!important}
+/* 4ª rodada: painel, entrada, biblioteca e retenção */
+V5 :is(.hl-k,.hl-c){background:var(--s2)!important;border:0!important;border-radius:16px!important;padding:14px 16px!important}
+V5 .hl-k>span{text-transform:none!important;letter-spacing:0!important;font-size:13.5px!important}V5 .hl-k>b{font-size:30px!important;font-weight:750;letter-spacing:-.02em}
+V5 :is(.hl-kbar,.hl-pbar){height:8px!important;border-radius:8px!important;background:var(--s3)!important}V5 :is(.hl-kbar,.hl-pbar)>i{border-radius:8px!important;background:var(--forte)!important}
+V5 .hl-ch h3{font-size:17px!important}V5 .hl-hb{gap:12px!important}V5 .hl-hr{grid-template-columns:minmax(0,1fr) auto!important;font-size:14.5px!important;gap:5px 8px!important}
+V5 .hl-hr .hl-ht{grid-column:1/-1;grid-row:2;height:8px!important;border-radius:8px!important;background:var(--s3)!important}V5 .hl-hr .hl-ht>i{border-radius:8px!important}
+V5 .hl-hr small{grid-column:1/-1!important;margin:0!important;font-size:13px!important}
+V5 .hl-svg .hl-grid{stroke:var(--line)!important}
+V5 #ent-txt{padding:13px 15px!important;font:16px/1.5 var(--body)!important;border-radius:14px!important}
+V5 .ent-s{border:0!important;background:var(--s2)!important;font-weight:600!important;padding:12px 15px!important}V5 .ent-s.on{background:var(--ink)!important;color:var(--surface)!important}
+V5 .fx-bar .btn{font-size:14.5px!important}
+V5 #f-grid .fcard{border:0!important;background:var(--s2)!important;border-radius:14px!important;box-shadow:none!important;padding:14px 16px!important}V5 #f-grid .fcard .fid{font-family:var(--body)!important;text-transform:none!important;letter-spacing:0!important}
+@media (hover:hover){V5 #f-grid .fcard:hover{background:var(--s3)!important}}
+V5 :is(.nuc-ret,.nr-leg) :is(.r1,.r1 i){--rt:.28}V5 :is(.nuc-ret,.nr-leg) :is(.r2,.r2 i){--rt:.46}V5 :is(.nuc-ret,.nr-leg) :is(.r3,.r3 i){--rt:.64}V5 :is(.nuc-ret,.nr-leg) :is(.r4,.r4 i){--rt:.82}V5 :is(.nuc-ret,.nr-leg) :is(.r5,.r5 i){--rt:1}
+V5 .nuc-ret :is(.r1,.r2,.r3,.r4,.r5):not(span:has(i)){background:color-mix(in srgb,var(--dc,var(--forte)) calc(var(--rt)*100%),var(--s3))!important}
+V5 .nr-leg :is(.r1,.r2,.r3,.r4,.r5) i{background:color-mix(in srgb,var(--ink) calc(var(--rt)*100%),var(--s3))!important}V5 .nr-leg :is(.r1,.r2,.r3,.r4,.r5){background:none!important}
+V5 .nuc-ret .nv{order:9}V5 .v5m-sa{flex-wrap:wrap}V5 .v5m-rel{background:var(--forte)!important;color:#fff!important}
+V5 #f-grid details{border:0!important;box-shadow:none!important;background:transparent!important;padding-inline:0!important}
+V5 .const{border:0!important;border-radius:16px!important;background:var(--s2)!important}
+V5 #view-hoje li:has(>.what),V5 #view-hoje label:has(>.what),V5 #view-hoje :is(div,li,label):has(>input+.what){border:0!important;border-radius:16px!important;background:var(--s2)!important}
+V5 .pitem .what small{line-height:1.9}V5 .pitem .what small .lnk{padding:0!important;margin:0!important}

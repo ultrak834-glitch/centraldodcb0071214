@@ -56,6 +56,8 @@
 
   // ---------- Mapa da prova: as questões da prova, uma a uma, com o que você já acertaria hoje ----------
   let v5Disc = null, v5Toque = false;
+  // treino que começa com um toque, montado na página (Relâmpago): vale para as matérias com gerador próprio
+  const v5Rel = d => /Portugu/i.test(d) ? "rpt" : /Racioc/i.test(d) ? "rrl" : /Inform/i.test(d) ? "rif" : /Matem/i.test(d) ? "rmt" : /^Direito/i.test(d) ? "pz" : "";
   function v5MapaDados(){
     let r = []; try { r = perf(); } catch(_){ return null; }
     const pa = provaDe(alvo()); if (!r.length || !pa) return null;
@@ -79,7 +81,7 @@
       <div class="v5m-bl">${o.bl.map(b => `<div class="v5m-b"><div class="v5m-h"><b>${esc(b.nome)}</b><span>${b.i} de ${b.q}${b.min ? ` · mínimo ${b.min}` : ""}${b.meta ? ` · meta ${b.meta}` : ""}</span></div>
         <div class="v5m-c" style="--w:${(b.q / maior * 100).toFixed(2)}%;--n:${b.q}">${b.ds.map(x => `<button type="button" class="v5m-d" data-v5disc="${esc(x.d)}" data-disc="${esc(x.d)}" aria-pressed="${x === sel}" style="flex:${x.q}" aria-label="${esc(x.d)}: ${x.i} de ${x.q}">${'<i class="on"></i>'.repeat(x.i)}${"<i></i>".repeat(x.q - x.i)}</button>`).join("")}${b.min ? `<em style="left:${(b.min / b.q * 100).toFixed(2)}%" title="Mínimo do edital: ${b.min}"></em>` : ""}</div></div>`).join("")}</div>
       ${!sel ? "" : `<div class="v5m-s" data-disc="${esc(sel.d)}"><div class="v5m-st"><b>${esc(sel.d)}</b><span>${sel.i} de ${sel.q} · ${sel.n >= 1 ? `${Math.round(sel.ok / sel.n * 100)}% em ${Math.round(sel.n)} questões` : "sem questões lançadas"}${sel.ab ? ` · ${sel.ab} ${sel.ab > 1 ? "erros abertos" : "erro aberto"}` : ""}</span></div>
-        <div class="v5m-sa"><button type="button" class="btn sm" data-v5treinar="${esc(sel.d)}">Treinar</button>${sel.ab ? `<button type="button" class="btn sm" data-v5erros="${esc(sel.d)}">Ver erros</button>` : ""}</div></div>`}`;
+        <div class="v5m-sa">${v5Rel(sel.d) ? `<button type="button" class="btn sm v5m-rel" data-v5rel="${v5Rel(sel.d)}">${v5Rel(sel.d) === "pz" ? "10 de prazos" : "10 rápidas"}</button>` : ""}<button type="button" class="btn sm" data-v5treinar="${esc(sel.d)}">Treinar</button>${sel.ab ? `<button type="button" class="btn sm" data-v5erros="${esc(sel.d)}">Ver erros</button>` : ""}</div></div>`}`;
   }
   function v5Mapa(){
     const el = $("v5-mapa"); if (!el) return;
@@ -143,6 +145,7 @@
     $("view-hoje").querySelector(".v5-segs").after(mp);
     mp.addEventListener("click", e => {
       const d = e.target.closest("[data-v5disc]"); if (d){ v5Disc = v5Disc === d.dataset.v5disc ? null : d.dataset.v5disc; v5Mapa(); const f = mp.querySelector(`[data-v5disc="${CSS.escape(d.dataset.v5disc)}"]`); if (f) f.focus({preventScroll:true}); return; }
+      const rl = e.target.closest("[data-v5rel]"); if (rl){ v5Gat(rl.dataset.v5rel); return; }
       const t = e.target.closest("[data-v5treinar]"); if (t){ G.conc = alvo(); G.disc = t.dataset.v5treinar; G.sel = new Set(); setMode("assunto"); setTab("gerador"); window.scrollTo(0, 0); return; }
       const x = e.target.closest("[data-v5erros]"); if (x) v5Erros(x.dataset.v5erros);
     });

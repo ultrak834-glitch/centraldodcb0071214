@@ -151,7 +151,7 @@
   }
   function hlBarrasH(linhas, fmt, max){   // barras horizontais: [rótulo, valor, cor, extra]
     max = max || Math.max(1, ...linhas.map(l => l[1]));
-    return `<div class="hl-hb">${linhas.map(l => `<div class="hl-hr" data-tip="${esc(l[0] + ": " + fmt(l[1]) + (l[3] ? " · " + l[3] : ""))}"><span class="hl-hl">${l[4] ? `<i class="hl-sw" style="background:${l[2]}"></i>` : ""}${esc(l[0])}</span><span class="hl-ht"><i style="width:${Math.max(1.5, l[1] / max * 100)}%;background:${l[2]}"></i></span><b>${fmt(l[1])}</b>${l[3] ? `<small>${esc(l[3])}</small>` : ""}</div>`).join("")}</div>`;
+    return `<div class="hl-hb">${linhas.map(l => `<div class="hl-hr"${l[4] ? "" : ` data-disc="${esc(l[0])}"`} data-tip="${esc(l[0] + ": " + fmt(l[1]) + (l[3] ? " · " + l[3] : ""))}"><span class="hl-hl">${l[4] ? `<i class="hl-sw" style="background:${l[2]}"></i>` : ""}${esc(l[0])}</span><span class="hl-ht"><i style="width:${Math.max(1.5, l[1] / max * 100)}%;background:${l[4] ? l[2] : `var(--dc, ${l[2]})`}"></i></span><b>${fmt(l[1])}</b>${l[3] ? `<small>${esc(l[3])}</small>` : ""}</div>`).join("")}</div>`;
   }
 
   // ---- Painel ----
