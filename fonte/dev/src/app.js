@@ -1548,6 +1548,7 @@
     at.push(`<button type="button" class="g-at" data-gat="mix"><b>🔀 Misturadas · 10</b><span>só do que você já estudou</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="sim"><b>⏱ Simulado · 20</b><span>na proporção da prova, cronometrado</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="ce"><b>✅ Certo ou Errado · 10</b><span>${esc(G.disc || "da disciplina escolhida")}, rápido</span></button>`);
+    at.push(`<button type="button" class="g-at" data-ouvido><b>🎧 De ouvido · 20</b><span>perguntas em voz alta, mãos livres</span></button>`);   // 22/12: mod_ouvido.js
     // v245: Relâmpago · 10 — baterias montadas e conferidas na página, sem IA e sem custo (prazos da lei seca e os pontos cegos)
     const dsc = Object.keys((CONC[G.conc] || {}).disc || {}), rels = [["pz", "Prazos", dsc.some(d => DISC_LEGAL.test(d))], ["rpt", "Português", dsc.some(d => /Portugu/i.test(d))], ["rrl", "Lógica", dsc.some(d => /Racioc/i.test(d))], ["rif", "Informática", dsc.some(d => /Inform/i.test(d))], ["rmt", "Matemática", dsc.some(d => /Matem/i.test(d))]].filter(x => x[2]);
     if (rels.length) at.push(`<div class="g-at g-rel"><b>⚡ Relâmpago · 10</b><span>montado e conferido na página: sem IA e sem custo</span><div class="g-rel-row">${rels.map(([k, n]) => `<button type="button" class="chip" data-gat="${k}">${n}</button>`).join("")}</div></div>`);

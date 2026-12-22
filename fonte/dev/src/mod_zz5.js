@@ -272,6 +272,8 @@
       cx.addEventListener("click", e => { const b = e.target.closest("[data-v5cmd]"); if (!b) return; const f = v5Acoes[+b.dataset.v5cmd][2]; if (typeof folhaFechar === "function") folhaFechar(); else $("sheet").hidden = true; setTimeout(f, 60); });
       return r;
     };
+    // 22/12/2026: com só os atalhos à vista, "Gerar questões" não flutua por cima deles; volta a acompanhar quando o formulário aparece
+    { const sg = document.querySelector("#g-form .seg4"), gf = $("g-form"); if (sg && typeof IntersectionObserver === "function") new IntersectionObserver(es => { const e = es[es.length - 1]; gf.classList.toggle("so-atalhos", !e.isIntersecting && e.boundingClientRect.top > 0); }, {rootMargin:"0px 0px -220px 0px"}).observe(sg); }
     // ---------- treino em tela própria e retomada (21/12/2026): com questão na tela, o formulário sai; se a página recarregar, o treino volta ----------
     const RUN_K = "v5-run", gp = $("gen-play"), novoB = document.createElement("button");
     novoB.type = "button"; novoB.id = "v5-novo"; novoB.className = "btn ghost sm"; novoB.textContent = "Montar outro";

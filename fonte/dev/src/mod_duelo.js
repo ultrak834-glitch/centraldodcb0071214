@@ -43,5 +43,6 @@
     if (!n){ if (b) b.remove(); return; }
     if (!b){ b = document.createElement("button"); b.id = "du-abre"; b.type = "button"; b.className = "du-abre"; b.dataset.duelo = ""; }
     const h = `<b>Duelo · ${n} ${n > 1 ? "erros vencidos" : "erro vencido"} fora do lote</b><span>Duas alternativas: a certa e a que você marcou. ${Math.min(n, DU_N)} em ${Math.max(1, Math.ceil(Math.min(n, DU_N) / 3))} min.</span>`; if (b._h !== h) b.innerHTML = b._h = h;
-    if (box.nextElementSibling !== b) box.after(b);
+    // com lote para fazer, ele vem antes; o Duelo fica depois da questão e sobe quando o lote acaba
+    const antes = batch().length ? $("review") : box; if (antes.nextElementSibling !== b) antes.after(b);
   }

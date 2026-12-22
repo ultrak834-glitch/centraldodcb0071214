@@ -176,6 +176,7 @@ V5 .alt:hover:not(:disabled){background:var(--s3)!important;border-color:transpa
 V5 .alt.sel{border-color:var(--forte-2)!important;background:var(--primary-soft)!important;box-shadow:none!important}
 V5 .alt .let{background:transparent!important;border:1.8px solid var(--faint)!important}
 V5 .alt.sel .let{background:var(--forte)!important;border-color:var(--forte)!important;color:#fff!important}
+V5 .alt.right{background:var(--green-soft)!important;border-color:var(--green)!important}V5 .alt.wrong{background:var(--red-soft)!important;border-color:var(--red)!important}
 V5 .alt.right .let{background:var(--green)!important;border-color:var(--green)!important}
 V5 .rule{border:0!important;border-radius:13px!important;background:var(--primary-soft)!important}
 V5 #f-sessoes .sess{padding:16px!important;box-shadow:none!important;color:var(--ink)!important}
@@ -301,7 +302,7 @@ V5 #rx [data-rx]{min-height:38px!important}
 V5 #g-form :is(.field,label){min-width:0}V5 #g-form select{width:100%;min-width:0}
 V5 #g-form .seg:has(#g-mode-ce){display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
 V5 #g-form .seg:has(#g-mode-ce) button{padding:9px 2px!important;min-width:0}
-V5 #g-form .seg:has(#g-mode-ce) button>span{display:none}V5 #g-form .seg:has(#g-mode-ce) button>b{font-size:13px!important}
+V5 #g-form .seg:has(#g-mode-ce) button>:is(span,b){display:none!important}V5 #g-form .seg.seg4 button{flex-direction:column!important;justify-content:center;gap:3px;min-height:56px}V5 #g-form.so-atalhos #g-go{position:static;box-shadow:none}V5 #g-form .seg.seg4 button::before{margin:0!important}V5 #g-form .seg.seg4 button::after{content:attr(data-s);font-size:12px;line-height:1.15;font-weight:600;white-space:nowrap}
 V5 body.v5-aj header.top :is(.duo-hud,#btn-theme-toggle){position:static!important;width:auto!important;grid-area:auto!important}
 @media (max-width:899px){V5 #h-checkin .ck-intro>div:first-child{flex:1 1 auto!important;width:auto!important;min-width:0!important}V5 #h-checkin .ck-intro .row{flex:0 0 auto!important}V5 #h-checkin .ck-intro .row .btn{padding:0 11px!important;min-width:0!important;width:auto!important;flex:none!important}}
 V5 body.v5-aj header.top{flex-wrap:nowrap!important;align-items:stretch!important}V5 body.v5-aj header.top>*{flex:none!important;max-width:none!important}
@@ -434,3 +435,5 @@ V5 .nuc-head .nuc-seg [data-nuc-min]{padding-inline:4px;white-space:nowrap;flex:
 .pj{display:grid;gap:12px;padding:16px;border-radius:16px;background:var(--sf2,var(--surface));margin:12px 0}.pj-t{display:grid;gap:3px}.pj-t b{font-size:16.5px}.pj-t span{font-size:13.5px;color:var(--muted)}.pj textarea{min-height:60px;resize:vertical;font-size:16px;line-height:1.4}
 .pj-ck{list-style:none;margin:0;padding:0;display:grid;gap:5px}.pj-ck li{display:grid;grid-template-columns:20px 1fr;font-size:14.5px;line-height:1.4}.pj-ck li::before{content:"✓";color:var(--ok,#2e9e5b);font-weight:700}.pj-ck li.no::before{content:"!";color:var(--warn,#c77700)}
 .pj-cam b{font-size:15px}.pj-cam ol{list-style:none;margin:6px 0 0;padding:0}.pj-cam li{padding:8px 0;border-top:1px solid var(--line,rgba(128,128,128,.3));font-size:15px;line-height:1.45}.pj-cam li span{display:block;font-size:13px;color:var(--muted)}.pj .btn{min-height:44px}
+
+#ia-bar .ia-d{flex:1 1 200px;min-width:0}#ia-bar .ia-d>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:8px;list-style:none}#ia-bar .ia-d>summary::-webkit-details-marker{display:none}#ia-bar .ia-d>summary>b{white-space:nowrap}#ia-bar .ia-d>summary .hint{text-decoration:underline;text-underline-offset:3px}#ia-bar .ia-d[open]{flex-basis:100%}
