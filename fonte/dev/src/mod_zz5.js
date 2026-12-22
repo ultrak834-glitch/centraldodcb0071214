@@ -89,6 +89,12 @@
     bl.forEach(b => { b.q = b.ds.reduce((s, x) => s + x.q, 0); b.i = b.ds.reduce((s, x) => s + x.i, 0); b.ds.sort((x, y) => y.q - x.q); });
     return {pa, tot, est, c, bl:bl.filter(b => b.q), meta:m ? bl.reduce((s, b) => s + b.meta, 0) || metaQ(tot, m.pct) : 0, dias:nucDias(today(), pa.data)};
   }
+  // 22/12/2026 (13ª rodada): os assuntos em que mais há erro aberto, já no nome do edital; um toque começa 10 questões só dele
+  const v5AssCurto = a => { const s = a.replace(/^Lei ([\d.]+)\/\d+ \([^)]*\)/, "Lei $1").replace(/^(CF|CP|CPC|CPP), arts?\. [^—]*— /, "").split(/[:;(]/)[0].trim(); return s.length > 44 ? s.slice(0, 42).replace(/\s+\S*$/, "") + "…" : s; };
+  function v5Fracos(d){
+    let l = []; try { l = certeiroPeso(d).filter(x => x.e).sort((a, b) => b.w * b.e - a.w * a.e).slice(0, 3); } catch(_){ return ""; }
+    return l.length ? `<div class="v5m-fr"><span>Onde você mais erra em ${esc(v5Curto(d))} · toque para 10 questões</span>${l.map(x => `<button type="button" data-v5ass="${esc(x.a)}" data-d="${esc(d)}"><b>${esc(v5AssCurto(x.a))}</b><small>${x.e} erro${x.e > 1 ? "s" : ""}</small></button>`).join("")}</div>` : "";
+  }
   function v5MapaHtml(){
     const o = v5MapaDados(); if (!o) return "";
     const maior = Math.max(...o.bl.map(b => b.q)), ganho = [...o.c].filter(x => x.d !== "Atualidades").sort((a, b) => (b.q - b.v) - (a.q - a.v))[0];
@@ -100,7 +106,7 @@
       <div class="v5m-bl">${o.bl.map(b => `<div class="v5m-b"><div class="v5m-h"><b>${esc(b.nome)}</b><span>${b.i} de ${b.q}${b.min ? ` · mínimo ${b.min}` : ""}${b.meta ? ` · meta ${b.meta}` : ""}</span></div>
         <div class="v5m-c" style="--w:${(b.q / maior * 100).toFixed(2)}%;--n:${b.q}">${b.ds.map(x => `<button type="button" class="v5m-d" data-v5disc="${esc(x.d)}" data-disc="${esc(x.d)}" aria-pressed="${x === sel}" style="flex:${x.q}" aria-label="${esc(x.d)}: ${x.i} de ${x.q}">${'<i class="on"></i>'.repeat(x.i)}${"<i></i>".repeat(x.q - x.i)}</button>`).join("")}${b.min ? `<em style="left:${(b.min / b.q * 100).toFixed(2)}%" title="Mínimo do edital: ${b.min}"></em>` : ""}</div></div>`).join("")}</div>
       ${!sel ? "" : `<div class="v5m-s" data-disc="${esc(sel.d)}"><div class="v5m-st"><b>${esc(sel.d)}</b><span>${sel.i} de ${sel.q} · ${sel.n >= 1 ? `${Math.round(sel.ok / sel.n * 100)}% em ${Math.round(sel.n)} questões` : "sem questões lançadas"}${sel.ab ? ` · ${sel.ab} ${sel.ab > 1 ? "erros abertos" : "erro aberto"}` : ""}</span></div>
-        <div class="v5m-sa">${v5Rel(sel.d) ? `<button type="button" class="btn sm v5m-rel" data-v5rel="${v5Rel(sel.d)}">${v5Rel(sel.d) === "pz" ? "10 de prazos" : "10 rápidas"}</button>` : ""}<button type="button" class="btn sm" data-v5treinar="${esc(sel.d)}">Treinar</button>${sel.ab ? `<button type="button" class="btn sm" data-v5erros="${esc(sel.d)}">Ver erros</button>` : ""}</div></div>`}${cd && !v5Cel() ? `<button type="button" class="v5m-cert" data-v5rel="ms"><b>Treino certeiro · 10 questões</b><span>${esc(cd)}</span></button>` : ""}`;
+        <div class="v5m-sa">${v5Rel(sel.d) ? `<button type="button" class="btn sm v5m-rel" data-v5rel="${v5Rel(sel.d)}">${v5Rel(sel.d) === "pz" ? "10 de prazos" : "10 rápidas"}</button>` : ""}<button type="button" class="btn sm" data-v5treinar="${esc(sel.d)}">Treinar</button>${sel.ab ? `<button type="button" class="btn sm" data-v5erros="${esc(sel.d)}">Ver erros</button>` : ""}</div></div>${v5Fracos(sel.d)}`}${cd && !v5Cel() ? `<button type="button" class="v5m-cert" data-v5rel="ms"><b>Treino certeiro · 10 questões</b><span>${esc(cd)}</span></button>` : ""}`;
   }
   // no celular, o Treino certeiro fica logo abaixo da ação de agora: dentro do mapa, ele empurrava a revisão para fora da 1ª tela
   const v5Cel = () => !matchMedia("(min-width:900px)").matches;
@@ -177,6 +183,7 @@
     mp.addEventListener("click", e => {
       const d = e.target.closest("[data-v5disc]"); if (d){ v5Disc = v5Disc === d.dataset.v5disc ? null : d.dataset.v5disc; v5Mapa(); const f = mp.querySelector(`[data-v5disc="${CSS.escape(d.dataset.v5disc)}"]`); if (f) f.focus({preventScroll:true}); return; }
       const rl = e.target.closest("[data-v5rel]"); if (rl){ v5Gat(rl.dataset.v5rel); return; }
+      const fr = e.target.closest("[data-v5ass]"); if (fr){ G.conc = alvo(); G.disc = fr.dataset.d; G.sel = new Set([fr.dataset.v5ass]); G.loc = true; $("g-custom").value = ""; setOpt($("g-qtd"), 10); setMode("assunto"); setTab("gerador"); renderPicker(); window.scrollTo(0, 0); startRun(); return; }
       const t = e.target.closest("[data-v5treinar]"); if (t){ G.conc = alvo(); G.disc = t.dataset.v5treinar; G.sel = new Set(); setMode("assunto"); setTab("gerador"); window.scrollTo(0, 0); return; }
       const x = e.target.closest("[data-v5erros]"); if (x) v5Erros(x.dataset.v5erros);
     });

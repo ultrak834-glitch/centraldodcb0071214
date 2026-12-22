@@ -114,6 +114,9 @@ V5 .v5m-d i.on{background:var(--dc);opacity:1}
 V5 .v5m-d[aria-pressed="true"]{background:var(--line-2)}
 V5 .v5m-c em{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);border-radius:2px;pointer-events:none}
 V5 .v5m-s{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;border-radius:13px;background:var(--s2);padding:11px 12px 11px 15px}
+V5 .v5m-fr{display:grid;gap:6px;min-width:0}V5 .v5m-fr>span{font-size:13px;color:var(--muted)}
+V5 .v5m-fr button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:11px;background:var(--s2);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+V5 .v5m-fr b{font-size:14.5px;font-weight:600}V5 .v5m-fr small{font-size:13px;color:var(--muted);white-space:nowrap}V5 .v5m-fr button:active{transform:scale(.985)}
 V5 .v5m-st{display:grid;min-width:0;flex:1 1 200px}V5 .v5m-st b{font-size:15.5px}V5 .v5m-st b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:9px;background:var(--dc);margin-right:8px}
 V5 .v5m-st span{font-size:13.5px;color:var(--muted)}V5 .v5m-sa{display:flex;gap:7px}
 
@@ -236,6 +239,7 @@ V5 body.v5-foco .v5-sair{display:flex;align-items:center;gap:8px;position:fixed;
   V5 .v5m-n b{font-size:104px}V5 .v5m-n span{font-size:22px}
   V5 .v5m-t h2{font-size:23px!important}V5 .v5m-t p{font-size:16px}
   V5 .v5m-bl{grid-row:1/span 2;grid-column:2;gap:20px}
+  V5 .v5m-fr{grid-row:3;grid-column:2;grid-template-columns:repeat(3,minmax(0,1fr));align-self:stretch;grid-template-rows:auto 1fr}V5 .v5m-fr>span{grid-column:1/-1}V5 .v5m-fr button{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
   V5 .v5m-c,V5 .v5m-d{height:40px}
   V5 #view-hoje[data-seg="estudo"] .nuc2{display:grid!important;grid-template-columns:minmax(0,1fr) 340px!important;gap:16px!important}
   V5 #view-hoje[data-seg="estudo"] .nuc2-side>:not(.nuc-sem):not(.nuc-datas):not(.nuc-bk){display:none!important}
@@ -388,3 +392,10 @@ V5 .g-nocad{gap:8px 12px;align-items:center}V5 .g-mot{display:flex;align-items:c
 V5 .v5-segue{position:relative;overflow:hidden}
 V5 .v5-segue::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.26);transform-origin:0 50%;animation:v5seg var(--seg,4s) linear var(--ja,0ms) both;pointer-events:none}
 @keyframes v5seg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* 15ª rodada (22/12/2026): revisão com menos coisa antes da questão; só "Próxima" fica presa embaixo */
+V5 #review .rv-mais{gap:4px 8px}V5 #review .rv-mais .btn{color:var(--ink-2)}
+@media (max-width:899px){
+  V5 .panel:has(>#review .duo-prog-lbl)>.panel-head{display:none!important}
+  V5 #review:not(:has(.verdict))>.meta+.rv-etapa{display:none}
+  V5 #review .flash-strip{padding:8px 10px 8px 14px!important}V5 #review .flash-strip>span>.hint{display:none}
+}

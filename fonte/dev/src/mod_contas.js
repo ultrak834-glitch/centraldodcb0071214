@@ -1,7 +1,7 @@
   // 10/12/2026 (v233): Matemática e sequências (RLM) sem IA — números sorteados e conta feita pela Central. A certa é o resultado; as
   // erradas são os atalhos errados que a banca espera (aumento e desconto somados, regra de três invertida, média simples no lugar da
   // ponderada, posição n±1 na sequência), cada um com a conta que dá aquele número.
-  const CT_MAT = /porcent|juros|propor|raz[ãa]o|regra de tr|m[ée]dia|situa[çc]|geometr|medida|per[íi]metro|[áa]rea|volume|pit[áa]goras|equa[çc]|sistema|mmc|mdc|n[úu]meros reais|tabela|gr[áa]fico/i, CT_SEQ = /sequ[êe]nc/i;
+  const CT_MAT = /porcent|juros|propor|raz[ãa]o|regra de tr|m[ée]dia|situa[çc]|geometr|medida|per[íi]metro|[áa]rea|volume|pit[áa]goras|equa[çc]|sistema|mmc|mdc|n[úu]meros reais|aritm[ée]tica|tabela|gr[áa]fico/i, CT_SEQ = /sequ[êe]nc/i;
   const ctI = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), ctP = l => l[Math.floor(Math.random() * l.length)];
   const ctN = v => (Number.isInteger(v) ? v.toLocaleString("pt-BR") : (Math.round(v * 100) / 100).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2}));
   function ctMat(t0){ const t = t0 || ctP(["suc", "suc", "r3i", "r3d", "pond", "pct", "jur", "pit", "ret", "vol", "sis", "rc", "rc", "raz", "div", "mmc", "mdc", "eq1", "eq2", "med", "tab", "tri"]); let g = null; for (let k = 0; k < 20 && !g; k++) g = ctMat1(t); if (g) g.tp = t; return g; }

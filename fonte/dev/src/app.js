@@ -628,6 +628,7 @@
     if (!it || it.ger || typeof localTipo !== "function") return null;
     const a = String(it.assunto || "");
     if (/Portugu/i.test(it.disciplina || "") && TX_ASS.test(a)){ if (typeof FD === "undefined" || !FD){ if (typeof fdLoad === "function") Promise.resolve(fdLoad()).catch(() => {}); return null; } return "tx"; }   // 22/12: texto pronto do mesmo assunto
+    if (/Inform/i.test(it.disciplina || "") && !EM_ASS.test(a) && !XL_ASS.test(a) && bancoDoAssunto(a)) return typeof FD === "undefined" || !FD ? (typeof fdLoad === "function" && Promise.resolve(fdLoad()).catch(() => {}), null) : "tx";
     if (!a || /interpreta/i.test(a) || (/verdade|mentira/i.test(a) && !LG_ASS.test(a) && !VM_ASS.test(a))) return null;
     const t = localTipo(String(it.disciplina || ""), a);
     return t === "cx" && !/conjun|conect|rela[çc][õo]es entre|classes de palavras/i.test(a) ? null : t;
@@ -734,7 +735,7 @@
       <span class="duo-prog-lbl">⚡ ${_fh}/${_totLote} · +15 XP</span>
     </div>
     <div class="meta">${it.concurso !== alvo() ? `<span class="chip">${esc(it.concurso)} · ${esc(BANCA[it.concurso]||it.banca||"")}</span>` : ""}<span>${esc(it.disciplina)}</span><span>·</span><span>${esc(it.assunto)}</span>${isReincidente(it)?'<span class="reinc-badge">🔥 REINCIDENTE</span>':""}${emTrava48h(it)?'<span class="trava-badge">⏳ Trava 48h</span>':""}${esp?`<span class="chip today">questão espelho${arqv(it) && bancaEsp(it) !== (BANCA[it.concurso]||it.banca) ? ` no padrão ${esc(bancaEsp(it))}` : ""}</span>`:""}${it.exemplo?'<span class="chip ex">exemplo</span>':""}</div>`;
-    h += `<div class="hint">${it.dominada ? "Manutenção, 30 dias depois do domínio: acertou, fica dominado de vez" : `Revisão ${Math.min(st+1, nIv(it))} de ${nIv(it)}${it.certeza ? " (errou com certeza: uma revisão a mais)" : ""}`} · errou em ${brA(it.criado_em)}${it.marcada ? ` marcando ${esc(it.marcada)}` : ""}${esp ? ` · mesma regra, outra questão: você já passou ${passes(it)} vezes pela original` : ""}</div>`;
+    h += `<div class="hint${it.dominada ? "" : " rv-etapa"}">${it.dominada ? "Manutenção, 30 dias depois do domínio: acertou, fica dominado de vez" : `Revisão ${Math.min(st+1, nIv(it))} de ${nIv(it)}${it.certeza ? " (errou com certeza: uma revisão a mais)" : ""}`} · errou em ${brA(it.criado_em)}${it.marcada ? ` marcando ${esc(it.marcada)}` : ""}${esp ? ` · mesma regra, outra questão: você já passou ${passes(it)} vezes pela original` : ""}</div>`;
     // 11/12/2026 (pedido dele: "As duas"): 3 erros seguidos na mesma regra → regra, gatilho e o contraste da última escolha errada
     // ANTES da questão; ela só aparece depois de "Li a regra". Errar de novo sem rever a regra só repetia o erro.
     if (!r.revealed && !r.preOk && !r.pratica && errosSeguidos(it) >= 3 && (it.regra || it.gatilho)){
@@ -748,6 +749,9 @@
     }
 
     if (esp){
+      // 22/12/2026 (12ª rodada): sem espera. Se o espelho escrito pela IA ainda não está pronto e a página sabe montar um do mesmo assunto,
+      // ele entra na hora; o da IA que já estava sendo escrito fica guardado para a próxima revisão.
+      if (!r.mq && !it.ger && espLoaded && sample && !semIa() && !(mirrors[it.id] && mirrors[it.id].q)){ const st = pickStored(it); if (!(st && conferida(st))){ const lq = espPorAssunto(it); if (lq) r.mq = lq; } }
       const m = r.mq ? {q:r.mq} : ensureMirror(it), mq = m.q;
       if (!mq){
         if (m.err){
@@ -790,10 +794,10 @@
         if (r.showOrig){
           h += `<div class="box"><b>Questão original</b>${it.enunciado ? `<div class="stem" style="font-size:14px">${esc(it.enunciado)}</div>` : ""}${hasAlts(it) ? `<div class="hint">${LETTERS.filter(l => it.alternativas[l]).map(l => `${l}) ${esc(it.alternativas[l])}`).join("<br>")}</div>` : ""}<span class="hint">Gabarito original: <b>${esc(it.gabarito)}</b></span>${it.explicacao ? `<div class="explain">${esc(it.explicacao)}</div>` : ""}</div>`;
         }
-        h += `<div class="row rv-acts"><button class="btn primary" type="button" data-next>Próxima</button>`;
+        h += `<div class="row rv-mais">`;   // 22/12/2026: só "Próxima" fica presa embaixo; o resto vem antes dela, na página
         if (!r.showOrig) h += `<button class="btn ghost" type="button" data-showorig>Ver a questão original</button>`;
         if (!r.acertou && !mq.check && !mq.checking) h += `<button class="btn ghost" type="button" data-mcheck>Conferir gabarito</button>`;
-        h += `<button class="btn ghost" type="button" data-train-rev>Gerar questões deste assunto</button></div>`;
+        h += `<button class="btn ghost" type="button" data-train-rev>Gerar questões deste assunto</button></div><div class="row rv-acts"><button class="btn primary" type="button" data-next>Próxima</button></div>`;
       }
       box.innerHTML = h;
       prefetchNext(it.id);
@@ -840,7 +844,7 @@
       } else if (r.acertou === undefined){
         h += `<div class="row"><button class="btn primary" type="button" data-self="1">Bateu com a regra (<kbd>1</kbd>)</button><button class="btn" type="button" data-self="0">Não bateu (<kbd>2</kbd>)</button></div>`;
       } else {
-        h += `<div class="row rv-acts"><button class="btn primary" type="button" data-next>Próxima <span class="kb-h">(<kbd>1</kbd> / <kbd>Enter</kbd>)</span></button><button class="btn ghost" type="button" data-train-rev>Gerar questões deste assunto</button></div>`;
+        h += `<div class="row rv-mais"><button class="btn ghost" type="button" data-train-rev>Gerar questões deste assunto</button></div><div class="row rv-acts"><button class="btn primary" type="button" data-next>Próxima <span class="kb-h">(<kbd>1</kbd> / <kbd>Enter</kbd>)</span></button></div>`;
       }
     }
     box.innerHTML = h;
@@ -1773,30 +1777,38 @@
   // Não chama o modelo: nem para escrever nem para conferir (o botão "Conferir gabarito" continua lá, se ele quiser).
   const BANCO_K = "cad-banco-vistas", BANCO_G = new Set(["PM", "DIR", "LP", "LS", "TJ", "RLM", "MEU"]);   // MEU: questões com gabarito trazidas pela Entrada (mod_entrada.js); // LS: 26 questões de lei seca conferidas no texto (dev/gen_questoes_le.py)
   // fichas de outro grupo que servem a uma disciplina com outro nome (a TI e a LGPD da PC-PR no nível da PM SC; leis do edital da PM SC)
-  const BANCO_EXTRA = {"Informática": new Set(["TI-4", "TI-7", "TI-9", "LEG-6", "TJ-6", "TJ-7", "TJ-8"]), "Noções de Informática": new Set(["TI-4", "TI-7", "TI-9", "TJ-6", "TJ-7", "TJ-8"]), "Legislação Especial": new Set(["PEN-7", "LEG-9"]), "Matemática": new Set(["RLM-1", "RLM-2", "RLM-3", "RLM-4", "EST-1", "EST-4"]), "Matemática e Raciocínio Lógico": new Set(["RLM-1", "RLM-2", "RLM-3", "RLM-4"]), "Raciocínio Lógico": new Set(["RLM-1", "RLM-2", "RLM-3", "RLM-4"]), "Conhecimentos Específicos": new Set(["PEN-1", "PEN-2", "PEN-4", "PEN-5", "PEN-7", "PP-1", "PP-2", "CF-1", "CF-2", "DH-1", "LEI-13022"])};
+  const BANCO_EXTRA = {"Informática": new Set(["TI-4", "TI-7", "TI-9", "LEG-6", "TJ-6", "TJ-7", "TJ-8"]), "Noções de Informática": new Set(["TI-4", "TI-7", "TI-9", "TJ-6", "TJ-7", "TJ-8"]), "Legislação Especial": new Set(["PEN-7", "LEG-9"]), "Matemática": new Set(["RLM-2", "RLM-4", "RLMV-3", "EST-1", "EST-4"]), "Matemática e Raciocínio Lógico": new Set(["RLM-1", "RLM-2", "RLM-3", "RLM-4"]), "Raciocínio Lógico": new Set(["RLM-1", "RLM-3", "RLMV-1", "RLMV-2"]), "Conhecimentos Específicos": new Set(["PEN-1", "PEN-2", "PEN-4", "PEN-5", "PEN-7", "PP-1", "PP-2", "CF-1", "CF-2", "DH-1", "LEI-13022"])};
   const bancoVistas = () => { try { return new Set(JSON.parse(lsGet(BANCO_K) || "[]")); } catch(e){ return new Set(); } };
   // 22/12/2026: questão pronta do assunto pedido. Antes, quem escolhia "Interpretação" no modo sem IA podia receber crase.
   // "as" vem na própria questão (int, pv, sig, fig, sin, coe); sem ele, vale a ficha de que ela faz parte.
   const BANCO_ASS = [[/interpreta|compreens|infer[êe]nc/i, ["int", "pv"], ["LP-1"]], [/ponto de vista|opini[ãa]o|tese/i, ["pv"], ["LP-1"]], [/significa[çc]|vocabul/i, ["sig", "sin"], ["LP-4"]], [/figurado|figuras? de/i, ["fig"], []], [/sin[ôo]nim|ant[ôo]nim/i, ["sin", "sig"], []],
-    [/coes[ãa]o|rela[çc][õo]es entre ideias|conjun|conect/i, ["coe"], ["LP-7", "LPV-3", "LP-5"]], [/crase/i, [], ["LPV-2"]], [/pontua|v[íi]rgula/i, [], ["LPV-1"]], [/concord/i, [], ["LPV-4", "LP-10"]], [/reg[êe]ncia|coloca[çc][ãa]o pronominal/i, [], ["LPV-5"]], [/verdade.*mentira/i, [], ["RLMV-2"]],
-    [/^windows|pastas.*arquivos/i, ["win"], []], [/^excel|planilha/i, ["xl"], []], [/^word|editor de texto/i, ["word"], []], [/teams/i, ["teams"], []], [/onedrive|nuvem/i, ["od"], []], [/correio|e-?mail|internet|navegador|busca/i, ["net"], []]];
+    [/coes[ãa]o|rela[çc][õo]es entre ideias|conjun|conect/i, ["coe"], ["LP-7", "LPV-3", "LP-5"]], [/crase/i, [], ["LPV-2"]], [/pontua|v[íi]rgula/i, [], ["LPV-1"]], [/concord/i, [], ["LPV-4", "LP-10"]], [/reg[êe]ncia|coloca[çc][ãa]o pronominal/i, [], ["LPV-5"]], [/verdade.*mentira|relacionament|arbitr/i, [], ["RLMV-2"]], [/estruturas l[óo]gicas|equival|nega[çc]/i, [], ["RLM-1", "RLMV-1"]], [/argumenta/i, [], ["RLMV-1"]], [/porcent|juros/i, [], ["RLM-4", "RLMV-3"]],
+    [/windows|pastas.*arquivos|explorador de arquivos/i, ["win"], []], [/excel|planilha|calc\b/i, ["xl"], []], [/\bword\b|editor(es)? de texto|writer/i, ["word"], []], [/teams/i, ["teams"], []], [/onedrive|nuvem/i, ["od"], []], [/correio|e-?mail|internet|navegador|busca|chrome|firefox|\bedge\b|google/i, ["net"], []]];
   const BANCO_INFO = new Set(["net", "win", "word", "xl", "teams", "od"]);
   const BANCO_AS = {int:"Interpretação: informações literais e inferências", pv:"Ponto de vista do autor", sig:"Significação contextual de palavras e expressões", fig:"Sentido próprio e figurado", sin:"Sinônimos e antônimos", coe:"Relações entre ideias e recursos de coesão", net:"Correio eletrônico e internet (URL, links, busca e impressão)", win:"Windows 10 ou superior: pastas, arquivos, atalhos, área de transferência", xl:"Excel: células, fórmulas e funções", word:"Word: formatação, parágrafos, colunas, marcadores e numeração", teams:"Teams: chats, chamadas, grupos, reuniões e gravação", od:"OneDrive: armazenamento e compartilhamento"};
-  const bancoDoAssunto = a => { const m = BANCO_ASS.find(x => x[0].test(a || "")); return m ? q => q.as ? m[1].includes(q.as) : m[2].includes(q.fi) : null; };
+  // Direito: "CF, arts. 12 e 13 — nacionalidade" → só questão cujo artigo está nessa faixa
+  const bancoDoAssunto = a => { const m = BANCO_ASS.find(x => x[0].test(a || "")), F = !m && faixaAss(a); return F && F.length ? q => { const ns = artsDaQ(q); return ns.length > 0 && ns.every(n => F.some(([x, y]) => n >= x && n <= y)); } : m ? q => q.as ? m[1].includes(q.as) : m[2].includes(q.fi) : null; };
   // 22/12/2026: questão pronta de Direito só entra no treino do TJ-SP se o artigo estiver no recorte do edital. Antes, o simulado podia
   // trazer inquérito, flagrante ou crimes hediondos, que são de outra prova.
   const _faixas = new Map();
   function editalFaixas(conc, disc){
     const k = conc + "|" + disc; if (_faixas.has(k)) return _faixas.get(k);
-    const l = []; incDe(conc, disc).forEach(([a]) => { if (!/^(CP|CPP|CPC|CF), arts?\./.test(a)) return; const t = a.split(" — ")[0].replace(/\./g, "");
-      for (const m of t.matchAll(/(\d+)[ºo]?(-[A-Z])?(?: a (\d+))?/g)) l.push([+m[1], +(m[3] || m[1])]); });
-    _faixas.set(k, l); return l;
+    const l = incDe(conc, disc).flatMap(([a]) => faixaAss(a)); _faixas.set(k, l); return l;
   }
+  function faixaAss(a){
+    const l = []; if (!/^(CP|CPP|CPC|CF), arts?\./.test(a || "")) return l; const t = a.split(" — ")[0].replace(/\./g, "");
+    for (const m of t.matchAll(/(\d+)[ºo]?(-[A-Z])?(?: a (\d+))?/g)) l.push([+m[1], +(m[3] || m[1])]);
+    return l;
+  }
+  function artsDaQ(q){ const arts = t => [...String(t || "").matchAll(/\barts?\. ?(\d[\d.]*)/g)].map(m => +m[1].replace(/\./g, "")); return arts(q.e).length ? arts(q.e) : arts(q.c).slice(0, 1); }
+  // Matemática e Lógica do TJ-SP: contagem, juros compostos e desvio padrão são de outras provas
+  const FORA_MAT = /desvio padr|dispers[ãa]o|juros compost|anagrama|algarismos distintos|equipes diferentes|comiss[õo]es|a vari[áa]vel|por 100 mil/i;
   function noEdital(q, disc, conc, titulo){
     if (conc === "TJ-SP Escrevente" && /Inform/i.test(disc) && q.g !== "MEU") return BANCO_INFO.has(q.as);   // redes, firewall e nuvem IaaS/PaaS não caem no TJ-SP
+    if (conc === "TJ-SP Escrevente" && /Matem|Racioc/i.test(disc) && q.g !== "MEU") return !FORA_MAT.test(q.e) && !FORA_MAT.test(q.c);
     if (conc !== "TJ-SP Escrevente" || !/^Direito (Penal|Processual Penal|Processual Civil|Constitucional|Administrativo)$/.test(disc) || q.g === "MEU") return true;
     if (/Lei \d/.test(String(titulo || "").replace(/\([^)]*\)/g, ""))) return false;
-    const F = editalFaixas(conc, disc), arts = t => [...String(t || "").matchAll(/\barts?\. ?(\d[\d.]*)/g)].map(m => +m[1].replace(/\./g, "")), ns = arts(q.e).length ? arts(q.e) : arts(q.c).slice(0, 1);
+    const F = editalFaixas(conc, disc), ns = artsDaQ(q);
     return ns.length > 0 && ns.every(n => F.some(([a, b]) => n >= a && n <= b));
   }
   function bancoTirar(r, slot, livre, soAssunto){
@@ -1809,7 +1821,8 @@
     const serve = q => fx ? fx.has(q.fi) : (BANCO_G.has(q.g) && fdisc(q.fi) === slot.disc) || (extra && extra.has(q.fi)) || (BANCO_INFO.has(q.as) && /Inform/i.test(slot.disc || ""));
     let pool = FD.questoes.filter(q => !q.arq && q.a.length === L.length && serve(q) && noEdital(q, slot.disc, r.cfg.conc, (FD.fichas.find(x => x.id === q.fi) || {}).t) && !vistas.has(q.id) && !usadas.includes(q.id) && (livre === "repete" || !(est.qa && est.qa[q.id])));
     const doAss = !doBloco && slot.assunto && (!slot.inc || soAssunto) ? bancoDoAssunto(slot.assunto) : null;
-    if (doAss){ const p = pool.filter(doAss); if (p.length || soAssunto) pool = p; }
+    if (doAss){ const p = pool.filter(doAss); if (p.length || soAssunto || (r.cfg.loc && !semIa())) pool = p; }
+    else if (r.cfg.loc && !semIa() && slot.assunto) return null;
     if (!pool.length) return null;
     // questões do mesmo texto saem em sequência (até 3), como na prova: lê uma vez, responde várias
     const fim = qs0[qs0.length - 1], mesmo = fim && fim.tx && qs0.slice(-3).filter(q => q.tx === fim.tx).length < 3 ? pool.filter(q => q.tx === fim.tx) : [];
@@ -1823,9 +1836,21 @@
   }
   // 22/12/2026 (Central 5, 7ª rodada): Treino certeiro. Um toque monta 10 questões: a disciplina entra pelos pontos em risco na prova
   // (peso × chance de erro medida, no máximo 3 por disciplina) e o assunto, pela incidência na banca × os seus erros ainda abertos.
+  // 22/12/2026 (13ª rodada): o assunto do erro (nome do QC, do NotebookLM ou digitado) → o assunto do edital. O primeiro par que bate decide; sem par, vale a coincidência de palavras.
+  const ERRO_ASS = {
+    "Língua Portuguesa":[[/crase/i, /^crase/i], [/coloca[çc][ãa]o pronominal|pr[óo]clise|[êe]nclise|pronomes? (pessoa\w+ )?obl[íi]qu/i, /^coloca/i], [/reg[êe]ncia/i, /^reg[êe]ncia/i], [/concord[âa]ncia/i, /^concord/i], [/v[íi]rgula|pontua/i, /^pontua/i], [/coes[ãa]o|conectiv|rela[çc][õo]es entre/i, /coes[ãa]o/i], [/figurado|denota|conota|met[áa]for/i, /figurado/i], [/sin[ôo]nim|ant[ôo]nim/i, /^sin[ôo]nim/i], [/posicionamento|ponto de vista|opini[ãa]o do autor/i, /ponto de vista/i],
+      [/significa[çc]|vocabul[áa]rio|sentido de/i, /^significa/i], [/interpreta|compreens|infer[êe]ncia|ideia central/i, /^interpreta/i], [/morfo|pronome|adv[ée]rbi|preposi|conjun|verb|classe|palavra/i, /^classes/i]],
+    "Direito Constitucional":[[/rem[ée]dio|garantias? processua|habeas|mandado de/i, /garantias processuais/i], [/nacionalidade/i, /nacionalidade/i], [/direitos sociais/i, /direitos sociais/i], [/servidor/i, /servidores/i], [/administra[çc][ãa]o p[úu]blica/i, /administra[çc][ãa]o p/i], [/direitos individuais|fundamenta|art\. ?5|aplicabilidade/i, /individuais/i], [/judici[áa]rio/i, /judici/i]],
+    "Direito Administrativo":[[/10\.?261.*(proibi|penalidade|suspens|pad\b|sindic|processo|dever|responsab)/i, /10\.261.*239/i], [/10\.?261/i, /10\.261.*86/i], [/improbidade.*(san[çc]|processo|prescri|indisponib)/i, /improbidade.*san/i], [/improbidade/i, /improbidade.*atos/i]],
+    "Matemática":[[/porcent|percentua|juros/i, /porcent/i], [/geometr|[áa]rea|volume|per[íi]metro|pit[áa]g/i, /geometr/i], [/m[ée]dia/i, /m[ée]dia/i], [/raz[ãa]o|propor|regra de tr/i, /raz[ãa]o/i], [/equa[çc]|sistema/i, /equa/i], [/tabela|gr[áa]fico/i, /tabela/i], [/fra[çc]|decima|mmc|mdc|aritm|n[úu]meros/i, /n[úu]meros reais/i]],
+    "Informática":[[/planilha|excel|calc\b/i, /excel: c/i], [/teams/i, /teams/i], [/nuvem|drive/i, /onedrive/i], [/windows|pastas/i, /windows/i], [/\bword\b|writer|texto/i, /word: form/i], [/correio|e-?mail|internet|chrome|navegador|busca|browser/i, /correio/i]],
+    "Raciocínio Lógico":[[/verdades? e mentira|relacionament|associa|mesa|ordena/i, /arbitr/i], [/contrapositiva|equival|nega[çc]|morgan|proposi/i, /^estruturas/i], [/sequ[êe]nc/i, /^sequ/i], [/argumenta/i, /argumenta/i], [/diagrama|quantific/i, /^diagramas/i]]
+  };
+  const erroAss = (disc, as, inc) => { const p = (ERRO_ASS[disc] || []).find(([re]) => re.test(as)), a = p && inc.find(([a]) => p[1].test(a)); return a ? a[0] : ""; };
   function certeiroPeso(disc){
-    const abertos = items.filter(i => !errArq(i) && !i.dominada && discNoAlvo(i.concurso, i.disciplina, i.assunto) === disc).map(i => new Set(toks(i.assunto || "")));
-    return incDe(alvo(), disc).map(([a, p]) => { const t = new Set(toks(a)); const e = abertos.filter(x => { let n = 0; x.forEach(w => { if (t.has(w)) n++; }); return n && n >= Math.min(2, x.size); }).length; return {a, e, w:(p || 3) * (1 + Math.min(4, e) * 0.5)}; });
+    const inc = incDe(alvo(), disc), cont = {}, soltos = [];
+    items.filter(i => !errArq(i) && !i.dominada && discNoAlvo(i.concurso, i.disciplina, i.assunto) === disc).forEach(i => { const a = erroAss(disc, i.assunto || "", inc); if (a) cont[a] = (cont[a] || 0) + 1; else soltos.push(new Set(toks(i.assunto || ""))); });
+    return inc.map(([a, p]) => { const t = new Set(toks(a)); const e = (cont[a] || 0) + soltos.filter(x => { let n = 0; x.forEach(w => { if (t.has(w)) n++; }); return n && n >= Math.min(2, x.size); }).length; return {a, e, w:(p || 3) * (1 + Math.min(4, e) * 0.5)}; });
   }
   function certeiroDist(n){
     const ps = perf().filter(x => x.d !== "Atualidades" && x.risco > 0 && ((CONC[alvo()] || {}).disc || {})[x.d]), c = ps.map(x => ({d:x.d, v:0, r:x.risco}));
@@ -1854,6 +1879,7 @@
       // 04/11/2026: veio de um bloco do plano e nada mudou no formulário: as questões prontas das fichas do bloco saem primeiro
       if (G.prazos){ G.prazos = false; cfg = Object.assign(cfg, {mode:"assunto", prazos:true, disc:"Prazos da lei seca", n:10}); }
       if (G.rel){ cfg = Object.assign(cfg, {mode:"assunto", rel:G.rel, disc:{pt:"Português relâmpago", rl:"Lógica relâmpago", if:"Informática relâmpago", mt:"Matemática relâmpago", ms:"Treino certeiro"}[G.rel], n:10}); G.rel = null; }
+      if (G.loc){ G.loc = false; if (cfg.mode === "assunto") cfg.loc = true; }   // 22/12 (13ª rodada): "Onde você mais erra": questão da página na hora; a IA só entra se faltar
       if (cfg.mode === "assunto" && !cfg.prazos && G.fx && G.fx.k === G.conc + "|" + G.disc + "|" + [...G.sel].join(",") && !$("g-custom").value.trim()) cfg.fx = G.fx.fx;
     }
     if (cfg.mode === "sim"){
@@ -1890,7 +1916,7 @@
       if (pre) delete r.pre[i];
       // 21/11/2026: depois da 1ª questão (que sai sozinha, para começar logo), as vagas sem questão pronta saem em lote
       // 09/12/2026 (Modo sem IA): banco de questões prontas e lei seca literal; nada é escrito por modelo
-      const q = pre || (r.cfg.prazos ? await prazoTirar(r, slot) : null) || (r.cfg.rel ? await relTirar(r, slot, i) : null) || estTirar(r, slot) || (si ? await semIaTirar(r, slot) : bancoTirar(r, slot) || localTirar(r, slot) || (i > 0 && await genLote(r, i, r.ctl.signal)) || await genOne(r, slot, r.ctl.signal));
+      const q = pre || (r.cfg.prazos ? await prazoTirar(r, slot) : null) || (r.cfg.rel ? await relTirar(r, slot, i) : null) || estTirar(r, slot) || (r.cfg.loc && !si ? await semIaTirar(r, slot).catch(e => { if (e && e.code === "cancelled") throw e; return null; }) : null) || (si ? await semIaTirar(r, slot) : bancoTirar(r, slot) || localTirar(r, slot) || (i > 0 && await genLote(r, i, r.ctl.signal)) || await genOne(r, slot, r.ctl.signal));
       if (run === r && !r.finished){ r.qs.push(q); if (!q.banco && !q.semIa && !semIa()) checkGabarito(q, true); }
     }
     catch(e){ if (run===r && !r.finished && e && e.code !== "cancelled" && !(!si && semIa() && !r.semIaAuto && (r.semIaAuto = true))) r.err = e; }   // o limite estourou agora: segue sem IA, sem parar o treino

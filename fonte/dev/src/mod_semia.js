@@ -284,6 +284,7 @@
     else if (/Racioc/i.test(slot.disc || "") && (!slot.assunto || slot.inc) && Math.random() < 0.35) q = siConta(r, slot, true) || banco();
     else if (/Racioc/i.test(slot.disc || "") && (!slot.assunto || slot.inc || LG_ASS.test(slot.assunto))){ const lg = () => siLogica(r, slot); q = !slot.assunto || slot.inc ? (Math.random() < 0.5 ? lg() || banco() : banco() || lg()) : lg() || banco(); }   // v231
     else q = banco();
+    if (!q && r.cfg.loc && !semIa()) return null;   // 22/12: "Onde você mais erra" pede o assunto exato; sem ele aqui, a IA escreve
     if (!q && legal){   // assunto sem texto de lei na Central (ex.: Lei 12.153): tenta os outros assuntos da disciplina que têm a lei conferida
       const lista = incDe(r.cfg.conc, slot.disc).map(x => x[0]).concat(((CONC[r.cfg.conc] || {}).disc || {})[slot.disc] || [])
         .filter((a, i, l) => a && a !== slot.assunto && l.indexOf(a) === i).sort(() => Math.random() - 0.5);
