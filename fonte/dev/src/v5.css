@@ -490,3 +490,5 @@ V5 #v5-tempo>#v5-fila{grid-column:1/-1;min-height:60px;background:color-mix(in s
 /* 56ª: Treino em dois grupos; ferramenta em uma linha */
 V5 .g-fer-h{margin-top:14px}V5 .g-fer .g-at{min-height:48px;padding:8px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;grid-column:auto}V5 .g-fer .g-at>span{display:none}V5 .g-fer .g-at b{font-size:14px;line-height:1.25}
 V5 .g-vc{font-style:normal;font-size:12px;font-weight:600;background:var(--forte);color:#fff;border-radius:99px;padding:1px 7px;white-space:nowrap}
+/* 59ª */
+V5 .tr-r{display:grid;gap:8px;justify-items:start}V5 .tr-r>strong{font-size:18px}V5 .tr-r>p{margin:0;color:var(--muted);font-size:14.5px}V5 .tr-r .cam{width:100%}

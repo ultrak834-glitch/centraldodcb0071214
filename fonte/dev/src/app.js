@@ -2056,7 +2056,7 @@
         : G.mode === "soc" ? `<div class="empty"><strong>Travou num assunto?</strong>Escreva o assunto ao lado e toque em Explicar. Vem primeiro uma analogia simples, depois a linguagem técnica que a prova usa, as pegadinhas da banca e uma questão aplicada.</div>`
         : G.mode === "sim"
         ? `<div class="empty"><strong>Monte o simulado</strong>Escolha o número de questões e o tempo por questão, e toque em Começar simulado. As questões saem na proporção da prova, uma de cada vez; o cronômetro só corre enquanto há questão na tela.</div>`
-        : `<div class="empty"><strong>Escolha os assuntos</strong>Marque um ou mais assuntos, ou escreva o assunto exato, e toque em Gerar questões. Cada questão sai no formato da banca do concurso escolhido e, se você errar, vai para o caderno com um toque.</div>`;
+        : trRende() || `<div class="empty"><strong>Escolha os assuntos</strong>Marque um ou mais assuntos, ou escreva o assunto exato, e toque em Gerar questões. Cada questão sai no formato da banca do concurso escolhido e, se você errar, vai para o caderno com um toque.</div>`;
       return;
     }
     const total = r.plan.length, sim = r.cfg.mode === "sim";

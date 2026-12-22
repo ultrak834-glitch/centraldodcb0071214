@@ -34,6 +34,12 @@
     return `<p class="cam-t"><b>${c.de} → ${c.chega < 0 ? c.max : c.meta}</b><span>${c.chega < 0 ? `Todos os assuntos a ${c.pc}% dão ${c.max}. Do que mais rende para o que menos rende:` : `${ate} assuntos a ${c.pc}% fecham os ${c.meta - c.de} pontos que faltam. Do que mais rende para o que menos rende:`}</span></p>
       <ol class="cam">${c.l.slice(0, v).map(x => `<li><button type="button" class="ed-a" data-as-k="${esc(x.a.k)}" data-disc="${esc(x.a.d)}"><i class="as-${x.a.st}"></i><span><b>${esc(x.a.a)}</b><small>${esc(v5Curto(x.a.d))} · ${x.a.n ? `${Math.round(x.a.p * 100)}% em ${x.a.n}` : x.a.st === "novo" ? "falta ver" : "poucas questões"} · chega a ${Math.round(x.s)}</small></span><em>+${x.g.toFixed(1).replace(".", ",")}</em></button></li>`).join("")}</ol>${ate > v ? `<button type="button" class="btn ghost sm" data-as-tudo>Mais ${ate - v}</button>` : ""}`;
   }
+  // 59ª rodada: Treino sem questão aberta mostra o que mais rende agora; assunto já treinado hoje sai da lista
+  function trRende(){
+    let c = null; try { c = nucLoaded && G.conc === alvo() ? camDados() : null; } catch(_){} if (!c) return "";
+    const T = today(), l = c.l.filter(x => !(x.a.h || []).some(h => h[0] === T && h[1] > 0)).slice(0, 6); if (l.length < 3) return "";
+    return `<div class="tr-r"><strong>O que mais rende agora</strong><p>Pontos a ganhar levando cada assunto a ${c.pc}%. Um toque abre 10 questões.</p><ol class="cam">${l.map(x => `<li><button type="button" class="ed-a" data-as-tr="${esc(x.a.k)}" data-disc="${esc(x.a.d)}"><i class="as-${x.a.st}"></i><span><b>${esc(x.a.a)}</b><small>${esc(v5Curto(x.a.d))} · ${x.a.n ? `${Math.round(x.a.p * 100)}% em ${x.a.n}` : x.a.st === "novo" ? "falta ver" : "poucas questões"}</small></span><em>+${x.g.toFixed(1).replace(".", ",")}</em></button></li>`).join("")}</ol><button type="button" class="btn ghost sm" data-edital="meta">Ver o caminho até a meta</button></div>`;
+  }
   function edRender(t, b){
     const p = folha, L = [...asTabela().values()], c = {}; L.forEach(o => { c[o.st] = (c[o.st] || 0) + 1; }); t.textContent = "Edital na mão";
     const by = new Map(); L.filter(o => !p.f || o.st === p.f).forEach(o => { if (!by.has(o.d)) by.set(o.d, []); by.get(o.d).push(o); });
