@@ -8,14 +8,14 @@
     const x = [], y = [], viz = []; let i = 0, j = 0; while (i < n || j < m){ if (i < n && j < m && a[i] === b[j]){ i++; j++; } else if (j >= m || i < n && D[i + 1][j] >= D[i][j + 1]) x.push(i++); else { y.push(j++); viz.push(Math.max(0, i - 1), Math.min(n - 1, i)); } }
     return {a, b, x:x.length ? x : [...new Set(viz)], y};
   }
-  function caMonta(tema){
+  function caMonta(tema, so){
     const T = today(), er = {}; items.forEach(i => { if (i.dominada || !/portug/i.test(i.disciplina || "") || !naVez(i)) return; ptTemas(i.assunto).forEach(k => er[k] = (er[k] || 0) + 1); });
-    const L = []; Object.keys(PT_PARES).forEach(k => { if (tema && k !== tema) return; PT_PARES[k].it.forEach((p, i) => { if (p[0].length > 150) return; const id = k + "." + i, s = (est.ca || {})[id]; if (s && s[1] > T && !tema) return; L.push({id, k, p, s, v:(s && s[0] < 9 && s[1] <= T ? 100 : 0) + (s && s[1] > T ? -50 : 0) + Math.min(er[k] || 0, 6) + Math.random() * 6}); }); });
-    const out = [], por = {}; L.sort((x, y) => y.v - x.v).forEach(x => { if (out.length < CA_N && (tema || (por[x.k] || 0) < 3)){ por[x.k] = (por[x.k] || 0) + 1; out.push(x); } });
+    const L = []; Object.keys(PT_PARES).forEach(k => { if (tema && k !== tema) return; PT_PARES[k].it.forEach((p, i) => { if (p[0].length > 150) return; const id = k + "." + i, s = (est.ca || {})[id]; if (so ? !(s && s[0] < 9 && s[1] <= T) : s && s[1] > T && !tema) return; L.push({id, k, p, s, v:(s && s[0] < 9 && s[1] <= T ? 100 : 0) + (s && s[1] > T ? -50 : 0) + Math.min(er[k] || 0, 6) + Math.random() * 6}); }); });
+    const out = [], por = {}; L.sort((x, y) => y.v - x.v).forEach(x => { if (out.length < CA_N && (tema || so || (por[x.k] || 0) < 3)){ por[x.k] = (por[x.k] || 0) + 1; out.push(x); } });
     return shuffle(out).map((x, i) => { const boa = !(x.s && x.s[0] < 9) && i % 3 === 2, d = caDif(x.p[1], x.p[0]); return {id:x.id, k:x.k, p:x.p, boa, w:boa ? d.b : d.a, alvo:boa ? [] : d.x, d}; });
   }
   const caTemas = () => Object.keys(PT_PARES).filter(k => CA_NOME[k]);
-  function cacaAbre(tema){ const t = tema && PT_PARES[tema] ? tema : "", f = caMonta(t); folhaAbrir({tipo:"caca", tema:t, fila:f, total:f.length, pos:0, esc:null, ok:0, no:[], t0:Date.now()}); }
+  function cacaAbre(tema, so){ const t = tema && PT_PARES[tema] ? tema : "", f = caMonta(t, so); folhaAbrir({tipo:"caca", tema:t, fila:f, total:f.length, pos:0, esc:null, ok:0, no:[], t0:Date.now()}); }
   function caResp(i){   // -1 = "está certa"
     const p = folha, x = p.fila[p.pos]; if (!x || p.esc != null) return; p.esc = i; const c = i < 0 ? x.boa : x.alvo.includes(i); x.certo = c;
     if (!x.volta){ if (c) p.ok++; else { p.no.push(x); p.fila.push(Object.assign({}, x, {volta:true})); }

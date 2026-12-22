@@ -2291,7 +2291,7 @@
     if (n && n.enunciado + JSON.stringify(n.alternativas) === q.enunciado + JSON.stringify(q.alternativas)) n = null;
     if (n) n = Object.assign({base:null, prova:"", textoProva:"", ctxLei:"", texto_base:"", comentarios:{}, fonte:"", aviso:""}, n, {disc:q.disc, banca:q.banca, assunto:q.assunto, novo:true});
     else {
-      const L = Object.keys(q.alternativas), fixo = L.length < 3 || L.some(l => /\balternativas?\b|\b[A-E] e [A-E]\b|anteriores/.test(q.alternativas[l])), m = fixo ? L.slice() : shuffle(L.slice());
+      const L = Object.keys(q.alternativas), fixo = L.length < 3 || L.some(l => /\balternativas?\b|\b[A-E] e [A-E]\b|anteriores/.test(q.alternativas[l])), m = fixo ? L.slice() : shuffle(L.slice()); if (!fixo && m.every((l, i) => l === L[i])) m.push(m.shift());   // nunca a mesma ordem
       n = Object.assign({}, q, {alternativas:Object.fromEntries(L.map((l, i) => [l, q.alternativas[m[i]]])), comentarios:Object.fromEntries(L.map((l, i) => [l, (q.comentarios || {})[m[i]] || ""])), gabarito:L[m.indexOf(q.gabarito)]});
       if (!fixo && n.regra && /\b(alternativa|letra) [A-E]\b/i.test(n.regra)) n.regra = q.regra.replace(/\b(alternativa|letra) ([A-E])\b/gi, (t, a, l) => a + " " + (L[m.indexOf(l)] || l));
       if (q.check) n.check = Object.assign({}, q.check, {gabarito:n.gabarito, justificativa:""});

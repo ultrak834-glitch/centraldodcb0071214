@@ -51,7 +51,8 @@
       ((D && D.ds) || []).forEach(d => { const k = rotKey(d.rot); if (!k) return; const id = `${d.lei}|${k.p ? k.p + "|" : ""}${k.n}${k.s || ""}`, u = por.get(id) || {id, d, l:[]}; u.l.push({t:`${d.rot.replace(/^[^,]*?art\.\s*[\d.]+\s*[º°o]?(?:-[A-Z])?,?\s*/i, "")}${/,/.test(d.rot) ? " · " : ""}${d.t}`, hit:true}); por.set(id, u); });
       return shuffle([...por.values()]).map(u => lacUnidade(u.id, u.d.sig, u.d.rot.replace(/,.*$/, ""), u.l.map(x => ({t:x.t, hit:x.hit, n:lacBuracos(x.t).length})).filter(x => x.n).slice(0, 4), 0)).filter(Boolean).sort((a, b) => b.bs.length - a.bs.length).slice(0, LAC_N);
     }
-    const out = []; for (const a of lacArtigos(o.disc)){ const u = await lacDoArtigo(a.c, a.r.join(" "), a.n); if (u) out.push(u); if (out.length >= 8 || lacQt(out) >= LAC_META) break; }
+    const out = []; for (const a of lacArtigos(o.disc)){ if (o.venc && !((est.ar || {})[a.k] && est.ar[a.k][1] <= today())) continue; const u = await lacDoArtigo(a.c, a.r.join(" "), a.n); if (u) out.push(u); if (out.length >= 8 || lacQt(out) >= LAC_META) break; }
+    if (o.venc) return out;
     // poucos brancos nos artigos errados: completa com artigos dos assuntos de Direito que mais caem
     const ds = o.disc ? [o.disc] : Object.keys((CONC[alvo()] || {}).disc || {}).filter(d => DISC_LEGAL.test(d)), as = shuffle(ds.flatMap(d => incDe(alvo(), d).slice(0, 5).map(x => ({disc:d, assunto:x[0]})))).slice(0, 5);
     for (const a of as){ if (lacQt(out) >= LAC_META) break; const u = (await lacMonta(a)).find(u => !out.some(x => x.k === u.k)); if (u) out.push(u); }

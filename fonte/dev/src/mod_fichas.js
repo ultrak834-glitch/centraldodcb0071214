@@ -29,7 +29,7 @@
   let memo = lsGet("cad-memo") === "1";
   function fdLoad(){
     return fdP ||= fetch("fichas.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error("http"); return r.json(); })
-      .then(d => { FD = d; fdErr = false; if (typeof entMesclar === "function") entMesclar(d); return d; })   // 09/12/2026: + o que ele trouxe pela Entrada (mod_entrada.js)
+      .then(d => { FD = d; fdErr = false; if (typeof entMesclar === "function") entMesclar(d); setTimeout(() => { try { v5Tempo(); } catch(_){} }, 0); return d; })   // 09/12/2026: + o que ele trouxe pela Entrada (mod_entrada.js)
       .catch(e => { fdP = null; fdErr = true; throw e; });
   }
   // 11/12/2026: sem internet, o aviso oferece tentar de novo aqui mesmo (antes mandava para o Raio-X, que também precisa de internet)
@@ -86,7 +86,7 @@
   let folhaSeq = 0;
   const folhaDepois = () => { const s = folhaSeq; return () => { if (s === folhaSeq) folhaRender(); }; };
   function folhaAbrir(f){ folhaSeq++; folha = f; $("sheet").hidden = false; document.documentElement.classList.add("travado"); folhaRender(); $("sheet-x").focus(); }
-  function folhaFechar(){ if (folha && folha.tipo === "ouvido") ouvPara(); folhaSeq++; folha = null; $("sheet").hidden = true; document.documentElement.classList.remove("travado"); render(); }
+  function folhaFechar(){ fila = false; if (folha && folha.tipo === "ouvido") ouvPara(); folhaSeq++; folha = null; $("sheet").hidden = true; document.documentElement.classList.remove("travado"); render(); }
   $("sheet-x").addEventListener("click", folhaFechar);
   $("sheet-body").addEventListener("scroll", () => { const b = $("sheet-body"), p = b.firstElementChild; if (!p || !p.classList.contains("fx-prog")) return; const m = b.scrollHeight - b.clientHeight; p.style.setProperty("--p", m > 0 ? Math.min(100, b.scrollTop / m * 100).toFixed(1) + "%" : "100%"); }, {passive:true});
   $("sheet").addEventListener("click", e => { if (e.target === $("sheet")) folhaFechar(); });
@@ -228,6 +228,7 @@
     let pool;
     if (o.ficha) pool = all.filter(c => c.fi === o.ficha);
     else if (o.modo === "rev") pool = all.filter(c => cxDe(c.id) && cxDe(c.id)[0] === 0);
+    else if (o.modo === "venc") pool = all.filter(c => cxVence(c.id));   // Fila rápida (mod_fila.js)
     else if (o.modo === "est"){ const fs = fichasEstudadas(); pool = all.filter(c => fs.has(c.fi)); }   // 04/11/2026: o que ele já estudou no plano
     else if (o.modo === "par") pool = all.filter(c => c.t === "par" && c.lx !== "baixa");
     else if (o.modo === "lac") pool = all.filter(c => c.lx && c.lx !== "baixa" || (o.grupos || []).includes(c.g));
@@ -235,7 +236,7 @@
     else pool = all.filter(c => c.lx !== "baixa");
     let erradas = pool.filter(c => cxDe(c.id) && cxDe(c.id)[0] === 0);
     // sessão do plano: os cartões errados de qualquer disciplina abrem a sessão (até 8), para a pilha não ficar parada
-    if (!o.ficha && o.modo !== "par" && o.modo !== "rev"){ const fora = shuffle(all.filter(c => cxDe(c.id) && cxDe(c.id)[0] === 0 && !pool.includes(c))).slice(0, Math.max(0, 8 - erradas.length)); erradas = erradas.concat(fora); }
+    if (!o.ficha && o.modo !== "par" && o.modo !== "rev" && o.modo !== "venc"){ const fora = shuffle(all.filter(c => cxDe(c.id) && cxDe(c.id)[0] === 0 && !pool.includes(c))).slice(0, Math.max(0, 8 - erradas.length)); erradas = erradas.concat(fora); }
     const vencidas = pool.filter(c => cxDe(c.id) && cxDe(c.id)[0] > 0 && cxDe(c.id)[1] <= t);
     const novas = pool.filter(c => !cxDe(c.id));
     const resto = o.ficha ? pool.filter(c => cxDe(c.id) && cxDe(c.id)[0] > 0 && cxDe(c.id)[1] > t) : [];

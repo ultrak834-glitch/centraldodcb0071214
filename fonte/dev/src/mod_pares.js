@@ -186,7 +186,7 @@
     while (out.length){ const u = r.length ? r[r.length - 1].split(".")[0] : "", i = Math.max(0, out.findIndex(k => k.split(".")[0] !== u)); r.push(out.splice(i, 1)[0]); }
     return r;
   }
-  function paresAbre(id){ const f = id && pmFam(id); folhaAbrir({tipo:"pares", fam:f ? f[0] : "", fila:pmMonta(f), pos:0, esc:null, ok:0, no:[], volta:new Set(), t0:Date.now(), tt:[]}); }
+  function paresAbre(id, so){ const f = id && pmFam(id); folhaAbrir({tipo:"pares", fam:f ? f[0] : "", fila:so ? shuffle(pmVence()).slice(0, PM_N) : pmMonta(f), pos:0, esc:null, ok:0, no:[], volta:new Set(), t0:Date.now(), tt:[]}); }
   function pmResp(i){
     const p = folha, k = p.fila[p.pos], [id, n] = k.split("."), it = pmFam(id)[4][+n], certo = i === it[1], m = est.pm ||= {}, repe = p.volta.has(k); if (p.esc != null) return;
     p.esc = i; if (!repe) p.tt.push((Date.now() - p.t0) / 1000);

@@ -124,8 +124,8 @@
   function v5Tempo(){
     const hero = document.querySelector("#h-nuc .nuc-hero"), ja = $("v5-tempo"); if (!hero || !estLoaded){ if (ja) ja.remove(); return; }
     const d = ja || document.createElement("div"); if (!ja){ d.id = "v5-tempo"; d.setAttribute("role", "group"); d.setAttribute("aria-label", "Tempo livre agora"); }
-    const np = pmVence().length, nr = rpLista().length, nd = np || nr >= 3 ? 0 : duLista().length, cd = v5Cel() && v5Certeiro(), B = (id, at, a, b) => `<button type="button" id="${id}" ${at}><b>${a}</b><span>${esc(b)}</span></button>`;
-    const h = `<p>Tempo livre agora</p>` + (nr >= 3 ? B("v5-repasse", "data-repasse", `${Math.max(3, Math.ceil(Math.min(nr, RP_LOTE) * .7))} min`, `Repasse: ${nr} erros de hoje, até acertar`) : np ? B("v5-pares", 'data-pares-abre=""', "3 min", `${np} ${np > 1 ? "pares para rever" : "par para rever"}`) : nd >= 4 ? B("v5-duelo", "data-duelo", "3 min", `Duelo: ${Math.min(nd, DU_N)} erros vencidos`) : pmLista().length ? B("v5-pares", 'data-pares-abre=""', "3 min", "Pares que a banca troca") : "")
+    const fz = filaHtml(), np = pmVence().length, nr = rpLista().length, nd = np || nr >= 3 ? 0 : duLista().length, cd = v5Cel() && v5Certeiro(), B = (id, at, a, b) => `<button type="button" id="${id}" ${at}><b>${a}</b><span>${esc(b)}</span></button>`;
+    const h = `<p>Tempo livre agora</p>` + fz + (fz ? "" : nr >= 3 ? B("v5-repasse", "data-repasse", `${Math.max(3, Math.ceil(Math.min(nr, RP_LOTE) * .7))} min`, `Repasse: ${nr} erros de hoje, até acertar`) : np ? B("v5-pares", 'data-pares-abre=""', "3 min", `${np} ${np > 1 ? "pares para rever" : "par para rever"}`) : nd >= 4 ? B("v5-duelo", "data-duelo", "3 min", `Duelo: ${Math.min(nd, DU_N)} erros vencidos`) : pmLista().length ? B("v5-pares", 'data-pares-abre=""', "3 min", "Pares que a banca troca") : "")
       + (cd ? B("v5-cert", 'data-v5tempo="ms"', "10 min", "10 questões no que mais rende") : "") + B("v5-sim20", 'data-v5tempo="sim"', "40 min", "Simulado de 20 questões") + (pmLista().some(f => DISC_LEGAL.test(f[1])) ? B("v5-lac", "data-lacuna", "5 min", "Lei em lacunas: artigos que você errou") : "") + B("v5-ouvir", "data-ouvido", "Só ouvindo", "Perguntas em voz alta");
     if (d._h !== h) d.innerHTML = d._h = h;
     if (hero.nextElementSibling !== d) hero.after(d);
@@ -244,7 +244,7 @@
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("v5-aj")){ document.body.classList.remove("v5-aj"); $("v5-menu").focus(); } });
     // 46ª rodada: atalhos do ícone do app (segurar o ícone) e link direto: #ir-revisao, #ir-certeiro, #ir-duelo, #ir-lacunas, #ir-edital, #ir-ouvir
-    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), ouvir:() => ouvidoAbre()};
+    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), fila:() => filaAbre(), ouvir:() => ouvidoAbre()};
     const v5Hash = () => {
       const f = v5Vai[(/^#ir-([a-z]+)$/.exec(location.hash) || [])[1]]; if (!f) return; try { history.replaceState(null, "", location.pathname + location.search); } catch(_){}
       let n = 0; const vai = () => { if ((!estLoaded || !nucLoaded ? n < 40 : !items.length && n < 8) && ++n){ setTimeout(vai, 200); return; } try { f(); } catch(e){ console.error("[Central] atalho", e); } }; vai();
@@ -258,6 +258,7 @@
       ["Treino certeiro", "10 questoes o que mais vale ponto fraco erro", () => v5Gat("ms")],
       ["Regras de cabeça", "fecho recuperacao gatilho", () => regrasAbre()],
       ["Registrar um erro", "adicionar print questao", () => { setTab("caderno"); $("add-panel").hidden || $("btn-add").click(); $("btn-add").click(); }],
+      ["Fila rápida: tudo o que vence hoje fora do Caderno", "vencidos pendente pares frases artigos cartoes flashcards sequencia", () => filaAbre()],
       ["Repasse do dia: refazer os erros da revisão de hoje", "repassar errei hoje de novo reaprender caderno", () => repasseAbre()],
       ["Duelo: erros vencidos com duas alternativas", "fila atrasados vencidos rapido mutirao caderno", () => dueloAbre()],
       ["Lei em lacunas: os artigos que você errou", "lei seca artigo lacuna completar palavra trocada pode deve prazo", () => lacunaAbre({})],
@@ -410,7 +411,7 @@
     const passoTreino = () => { const res = document.querySelector("#g-play>.result"); if (!res || !run || res.querySelector("[data-v5passo]")) return; if (document.querySelector("#g-play [data-gcor],#g-play .sim-cta")) return;
       const vs = run.qs.filter(q => q.picked && !q.rep && !anulada(q)), ok = vs.filter(q => q.picked === q.gabarito).length, ses = res.querySelector(".tr-ses [data-volta-ses]"), k = ses && ses.dataset.voltaSes;
       const ls = res.querySelectorAll(":scope>.row"), l = ls[ls.length - 1]; if (l && vs.length) passoBotao(l, k && ok / vs.length >= 0.8 ? {k, n:vs.length, ok} : null, run.cfg.mode === "sim" && !run.cal); };
-    const fr0 = folhaRender; folhaRender = function(){ const r = fr0.apply(this, arguments); try { passoBotao(document.querySelector(".fl-fim .fl-acts")); passoBotao(document.querySelector(".pm-fim>.row"), null, true); } catch(_){} return r; };
+    const fr0 = folhaRender; folhaRender = function(){ const r = fr0.apply(this, arguments); try { passoBotao(document.querySelector(".fl-fim .fl-acts")); passoBotao(document.querySelector(".pm-fim>.row"), null, true); filaFim(); } catch(_){} return r; };
     const rb0 = renderBars; renderBars = function(){ const r = rb0.apply(this, arguments); v5RxFracos(); return r; };
     const rh0 = renderHoje; renderHoje = function(){ return comMemo(() => { const r = rh0.apply(this, arguments); if (!$("view-hoje").hidden) v5Mapa(); v5Topo(); regrasBotoes(); return r; }); };
     const st0 = setTab; setTab = function(t){

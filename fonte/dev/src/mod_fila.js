@@ -1,0 +1,27 @@
+  // ---------- 22/12/2026 (55ª rodada): Fila rápida. Tudo o que vence hoje fora do Caderno, numa sequência só ----------
+  // Pares, frases da Caça, artigos em lacunas, cartões e o repasse têm datas próprias. Um botão no Hoje abre o primeiro; no fim de cada um,
+  // o próximo aparece como ação principal. Fechar a folha encerra a sequência.
+  let fila = false;
+  function filaLista(){
+    if (!estLoaded) return []; const t = today(), vence = (o, f) => Object.entries(o || {}).filter(([k, v]) => v && v[1] <= t && f(k, v)).length, L = [];
+    const rp = rpLista().length, resta = batch().length; if (rp && (rp >= 3 || !resta)) L.push({k:"repasse", n:rp, t:n => n > 1 ? `${n} erros de hoje` : "1 erro de hoje", m:.7, max:RP_LOTE, f:repasseAbre});
+    const pm = pmVence().length; if (pm) L.push({k:"pares", n:pm, t:n => n > 1 ? `${n} pares` : "1 par", m:.2, max:12, f:() => paresAbre("", true)});
+    const ca = vence(est.ca, (k, v) => { const [a, i] = k.split("."); return v[0] < 9 && PT_PARES[a] && PT_PARES[a].it[+i]; }); if (ca) L.push({k:"caca", n:ca, t:n => n > 1 ? `${n} frases` : "1 frase", m:.25, max:12, f:() => cacaAbre("", true)});
+    const ar = vence(est.ar, k => { const x = /^(.+)\|(\d+)(.*)$/.exec(k); return x && leiFicha(x[1]); }); if (ar) L.push({k:"lacuna", n:ar, t:n => n > 1 ? `${n} artigos` : "1 artigo", m:.8, max:5, f:() => lacunaAbre({venc:true})});
+    const fc = FD ? FD.cards.filter(c => vivo(c) && cxVence(c.id)).length : 0; if (fc) L.push({k:"flash", n:fc, t:n => n > 1 ? `${n} cartões` : "1 cartão", m:.2, max:20, f:() => abrirFlash({modo:"venc", n:20})});
+    return L;
+  }
+  const filaMin = L => Math.max(1, Math.round(L.reduce((s, x) => s + Math.min(x.n, x.max) * x.m, 0)));
+  function filaAbre(){ const L = filaLista(); if (!L.length){ fila = false; toast("Nada vencido na Fila rápida."); return; } fila = {feitos:new Set([L[0].k])}; L[0].f(); }
+  function filaSegue(){ const p = fila && filaLista().find(x => !fila.feitos.has(x.k)); if (!p){ fila = false; folhaFechar(); return; } fila.feitos.add(p.k); p.f(); }
+  // botão no "Tempo livre agora"
+  let filaFd = false;   // cartões e artigos vencidos precisam do material: abre com a página parada, e o fdLoad refaz o botão
+  function filaHtml(){ if (!FD && !filaFd && estLoaded){ const t = today(); if ([est.cx, est.ar].some(o => Object.values(o || {}).some(v => v[1] <= t))){ filaFd = true; setTimeout(() => (window.requestIdleCallback || setTimeout)(() => fdLoad().catch(() => {})), 1500); } }
+    const L = filaLista(); if (!L.length || L.length === 1 && /repasse|pares/.test(L[0].k)) return ""; return `<button type="button" id="v5-fila" data-fila><b>Fila rápida · ${filaMin(L)} min</b><span>${esc(L.map(x => x.t(x.n)).join(", "))}. Tudo em sequência.</span></button>`; }
+  function filaFim(){
+    if (!fila || !folha) return; const r = document.querySelector("#sheet-body .pm-fim>.row, #sheet-body .fl-fim .fl-acts"); if (!r || r.querySelector("[data-fila-prox]")) return;
+    const p = filaLista().find(x => !fila.feitos.has(x.k)), b = document.createElement("button"); r.querySelectorAll(".btn.primary").forEach(x => x.classList.remove("primary"));
+    b.type = "button"; b.className = "btn primary"; b.dataset.filaProx = ""; b.textContent = p ? `Próximo: ${p.t(p.n)}` : "Fila zerada: fechar"; r.insertBefore(b, r.firstChild);
+  }
+  document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-fila],[data-fila-prox]"); if (!x) return; e.preventDefault(); if (x.dataset.fila != null) filaAbre(); else filaSegue(); });
+  if (window.__SEED) window.__fi = {lista:() => filaLista().map(x => [x.k, x.n])};
