@@ -25,7 +25,7 @@
   }
   const CX_DIAS = [1, 2, 4, 7, 15];   // intervalo, em dias, depois de acertar em cada caixa
   let FD = null, fdP = null, fdErr = false;
-  let est = {cx:{}, qa:{}, lidas:{}, pm:{}}, estLoaded = false, estSujo = 0, estT = null;
+  let est = {cx:{}, qa:{}, lidas:{}, pm:{}, en:[]}, estLoaded = false, estSujo = 0, estT = null;
   let memo = lsGet("cad-memo") === "1";
   function fdLoad(){
     return fdP ||= fetch("fichas.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error("http"); return r.json(); })

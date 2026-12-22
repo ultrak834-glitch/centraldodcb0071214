@@ -437,3 +437,23 @@ V5 .nuc-head .nuc-seg [data-nuc-min]{padding-inline:4px;white-space:nowrap;flex:
 .pj-cam b{font-size:15px}.pj-cam ol{list-style:none;margin:6px 0 0;padding:0}.pj-cam li{padding:8px 0;border-top:1px solid var(--line,rgba(128,128,128,.3));font-size:15px;line-height:1.45}.pj-cam li span{display:block;font-size:13px;color:var(--muted)}.pj .btn{min-height:44px}
 
 #ia-bar .ia-d{flex:1 1 200px;min-width:0}#ia-bar .ia-d>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:8px;list-style:none}#ia-bar .ia-d>summary::-webkit-details-marker{display:none}#ia-bar .ia-d>summary>b{white-space:nowrap}#ia-bar .ia-d>summary .hint{text-decoration:underline;text-underline-offset:3px}#ia-bar .ia-d[open]{flex-basis:100%}
+V5 .rep-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--amber-soft)!important}V5 .rep-top b{color:var(--amber)}V5 .rep-top span{font-size:14px;color:var(--muted)}V5 .tr-rep{display:grid;gap:4px;padding:14px 16px;border-radius:14px;background:var(--s2);margin:0 0 12px}
+#ens-bar{display:grid;gap:8px;margin:0 0 10px}
+#ens-bar .ens-bl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#ens-bar .ens-bl button{flex:1 1 0;min-width:84px;min-height:44px;display:grid;justify-items:center;align-content:center;gap:1px;padding:4px 8px;border:0;border-radius:12px;background:var(--s2);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+#ens-bar .ens-bl button b{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis}#ens-bar .ens-bl button span{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+#ens-bar .ens-bl button.on{background:var(--forte);color:#fff}#ens-bar .ens-bl button.on span{color:#fff}#ens-bar .ens-bl button:disabled{opacity:.55;cursor:default}
+#ens-bar .ens-rt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;font-size:13px;color:var(--muted)}#ens-bar .ens-rt:empty{display:none}#ens-bar .ens-rt .at{color:var(--amber)}
+#ens-bar .ens-rt .chip{border:0;cursor:pointer;min-height:36px;padding:0 12px}
+#g-nav button.mk{box-shadow:inset 0 0 0 2px var(--amber)!important}
+.ens-fim{display:grid;gap:6px;justify-items:start;padding:14px 16px;border-radius:14px;background:var(--s2);margin:0 0 12px}
+#ens-pn .ens-h{display:grid;margin-top:14px}#ens-pn .ens-l{display:grid;grid-template-columns:auto auto 1fr;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}#ens-pn .ens-l>span{color:var(--muted);font-size:13px}#ens-pn .ens-l>b{font-variant-numeric:tabular-nums}
+#ens-pn .ens-bs{display:flex;flex-wrap:wrap;gap:6px}#ens-pn .ens-bs span{font-size:12px;padding:3px 8px;border-radius:99px;background:var(--amber-soft);color:var(--amber)}#ens-pn .ens-bs .meta{background:var(--green-soft);color:var(--green)}#ens-pn .ens-bs .elim{background:var(--red-soft);color:var(--red)}
+@media(max-width:640px){#ens-pn .ens-l{grid-template-columns:auto 1fr}#ens-pn .ens-bs{grid-column:1/-1}}
+
+V5 .art-v{border-radius:14px;background:var(--s2);margin:10px 0;overflow:hidden}V5 .art-v>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;cursor:pointer;list-style:none}V5 .art-v>summary::-webkit-details-marker{display:none}V5 .art-v>summary span{color:var(--muted);font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}V5 .art-v>summary::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px)}V5 .art-v[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+V5 .art-c{padding:0 14px 12px;display:grid;gap:8px}V5 .art-c p{margin:0;font-size:15px;line-height:1.55;max-width:68ch}V5 .art-c .art-hit{background:var(--amber-soft);border-radius:8px;padding:8px 10px;font-weight:600}V5 .art-c .art-p{color:var(--muted)}
+V5 :is(#review,#g-play) .lnk{white-space:normal;text-align:left;overflow-wrap:anywhere}
+V5 .hiper-box>div:nth-child(2):not(.row){display:none}
+V5 #sheet .art-c [data-leiver]{display:none}
+.ens-mk{margin-left:auto;position:sticky;right:0;border:0;cursor:pointer;min-height:36px;padding:0 12px;flex:none}.ens-mk[aria-pressed="true"]{background:var(--amber-soft)!important;color:var(--amber)!important}

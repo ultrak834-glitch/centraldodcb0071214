@@ -248,6 +248,7 @@
       ["Regras de cabeça", "fecho recuperacao gatilho", () => regrasAbre()],
       ["Registrar um erro", "adicionar print questao", () => { setTab("caderno"); $("add-panel").hidden || $("btn-add").click(); $("btn-add").click(); }],
       ["Duelo: erros vencidos com duas alternativas", "fila atrasados vencidos rapido mutirao caderno", () => dueloAbre()],
+      ["Ensaio da prova: a prova inteira no tempo do edital", "simulado completo 70 questoes prova inteira ensaio geral treino final", () => ensComeca()],
       ["Treino de ouvido: perguntas em voz alta", "ouvir audio voz maos livres caminhar onibus falar", () => ouvidoAbre()],
       ["Pares que a banca troca", "contraste parecidos concussao corrupcao impedimento suspeicao crase", () => paresAbre()],
       ["Relâmpago de Português", "10 questoes rapidas", () => v5Gat("rpt")], ["Relâmpago de Lógica", "rlm raciocinio 10 questoes", () => v5Gat("rrl")],
@@ -387,7 +388,7 @@
       setTab("hoje"); const p = passoAgora(), h = document.querySelector("#view-hoje .nuc-hero"); try { regrasBotoes(); } catch(_){}
       if (p && p.b && p.b.isConnected && !(b.dataset.v5passo && p.qc)) p.b.click(); else if (h) h.scrollIntoView({block:"start"}); }, true);   // depois de registrar, o QConcursos do assunto seguinte só abre com outro toque
     const passoTreino = () => { const res = document.querySelector("#g-play>.result"); if (!res || !run || res.querySelector("[data-v5passo]")) return; if (document.querySelector("#g-play [data-gcor],#g-play .sim-cta")) return;
-      const vs = run.qs.filter(q => q.picked && !anulada(q)), ok = vs.filter(q => q.picked === q.gabarito).length, ses = res.querySelector(".tr-ses [data-volta-ses]"), k = ses && ses.dataset.voltaSes;
+      const vs = run.qs.filter(q => q.picked && !q.rep && !anulada(q)), ok = vs.filter(q => q.picked === q.gabarito).length, ses = res.querySelector(".tr-ses [data-volta-ses]"), k = ses && ses.dataset.voltaSes;
       const ls = res.querySelectorAll(":scope>.row"), l = ls[ls.length - 1]; if (l && vs.length) passoBotao(l, k && ok / vs.length >= 0.8 ? {k, n:vs.length, ok} : null, run.cfg.mode === "sim" && !run.cal); };
     const fr0 = folhaRender; folhaRender = function(){ const r = fr0.apply(this, arguments); try { passoBotao(document.querySelector(".fl-fim .fl-acts")); passoBotao(document.querySelector(".pm-fim>.row"), null, true); } catch(_){} return r; };
     const rb0 = renderBars; renderBars = function(){ const r = rb0.apply(this, arguments); v5RxFracos(); return r; };

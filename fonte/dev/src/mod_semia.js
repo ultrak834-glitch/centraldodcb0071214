@@ -293,7 +293,7 @@
     }
     if (!q) q = bancoTirar(r, slot, "repete");
     if (!q && r.cfg.mode === "sim" && !slot._troca){   // 22/12: disciplina sem questão pronta (Atualidades) não para mais o simulado; entra outra, pela ordem dos pontos em risco
-      for (const x of certeiroDist(10).sort(() => Math.random() - 0.5)){ if (x.d === slot.disc) continue; slot._troca = true;
+      for (const x of (r.cfg.ens ? ensIrmas(r.cfg.conc, slot.disc) : certeiroDist(10)).sort(() => Math.random() - 0.5)){ if (x.d === slot.disc) continue; slot._troca = true;
         try { q = await semIaTirar(r, Object.assign({}, slot, {disc:x.d, assunto:"", inc:true})); } catch(e){ if (e && e.code === "cancelled") throw e; }
         if (q){ slot.disc = x.d; slot.assunto = q.assunto; break; } } }
     if (!q) throw {code:"sem_ia_vazio"};
