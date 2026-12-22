@@ -193,6 +193,7 @@
     // busca: antes dos resultados, as ações da Central (sem digitar nada, as principais)
     const v5Acoes = [
       ["Abrir a revisão do Caderno", "erros vencidos lote revisar", () => { setTab("caderno"); window.scrollTo(0, 0); }],
+      ["Regras de cabeça", "fecho recuperacao gatilho", () => regrasAbre()],
       ["Registrar um erro", "adicionar print questao", () => { setTab("caderno"); $("add-panel").hidden || $("btn-add").click(); $("btn-add").click(); }],
       ["Relâmpago de Português", "10 questoes rapidas", () => v5Gat("rpt")], ["Relâmpago de Lógica", "rlm raciocinio 10 questoes", () => v5Gat("rrl")],
       ["Relâmpago de Informática", "10 questoes excel word", () => v5Gat("rif")], ["Relâmpago de prazos da lei", "direito 10 questoes", () => v5Gat("pz")], ["Relâmpago de Matemática", "10 questoes conta", () => v5Gat("rmt")],
@@ -269,9 +270,53 @@
     // o formulário (HTML) com os emojis no mesmo traço da fonte da página
     { const w = document.createTreeWalker(wrap, NodeFilter.SHOW_TEXT); while (w.nextNode()){ const n = w.currentNode; if (n.data.includes("\ufe0f") && !n.parentElement.closest("script,style,textarea")) n.data = n.data.replace(/\ufe0f/g, ""); }
       wrap.querySelectorAll("[data-i]").forEach(e => { e.dataset.i = e.dataset.i.replace(/\ufe0f/g, ""); }); }
+    // ---------- regras de cabeça (21/12/2026): o fecho do dia e o fim do lote puxam, uma a uma, as regras erradas hoje ----------
+    // Escreve ou diz antes, confere depois. O que não veio volta uma vez no fim. Não mexe nas datas da revisão.
+    const regrasDoDia = () => {
+      const T = today(), ult = i => (i.historico || []).slice(-1)[0], vale = i => i.regra && !errArq(i), l = [], ja = new Set();
+      const poe = xs => xs.forEach(i => { const k = i.regra.trim(); if (l.length < 5 && !ja.has(k)){ ja.add(k); l.push(i); } });
+      poe(items.filter(i => vale(i) && ((i.historico || []).some(h => h.data === T && falhou(h)) || i.criado_em === T)));
+      const hoje = l.length;
+      if (l.length < 3){ const d = i => { const h = (i.historico || []).filter(falhou).slice(-1)[0]; return h ? h.data : i.criado_em || ""; };
+        const n = 3 - l.length, antes = l.length; items.filter(i => vale(i) && !i.dominada && d(i) < T).sort((a, b) => d(b).localeCompare(d(a)) || String(a.id).localeCompare(String(b.id))).some(i => { poe([i]); return l.length >= antes + n; }); }
+      return {l, hoje};
+    };
+    let rg = null;
+    const regrasPinta = () => {
+      const b = $("sheet-body"), t = $("sheet-t"); if (!b || !rg) return; t.textContent = "Regras de cabeça";
+      if (rg.i >= rg.fila.length){
+        const n = rg.l.length, ok = rg.ok.size;
+        b.innerHTML = `<div class="v5r-fim"><b class="v5r-n">${ok}<i> de ${n}</i></b><h3>${ok === n ? "Todas vieram de cabeça" : "Vieram de cabeça na primeira"}</h3><ul>${rg.l.map(i => `<li class="${rg.ok.has(i.id) ? "ok" : "no"}"><b>${esc(i.disciplina)} · ${esc(i.assunto)}</b><span>${esc(i.gatilho || clip(i.regra, 110))}</span></li>`).join("")}</ul><button type="button" class="btn primary big" data-v5r="fim">Concluir</button></div>`; return;
+      }
+      const it = rg.l.find(i => i.id === rg.fila[rg.i]), de = rg.fila.length;
+      b.innerHTML = `<div class="v5r" data-disc="${esc(it.disciplina)}"><div class="v5r-p" role="img" aria-label="${rg.i + 1} de ${de}">${rg.fila.map((_, k) => `<i class="${k < rg.i ? "f" : k === rg.i ? "a" : ""}"></i>`).join("")}</div>
+        <p class="v5r-d">${esc(it.disciplina)}${rg.volta.has(it.id) ? " · de novo" : ""}</p><h3>${esc(it.assunto)}</h3>
+        ${rg.ver ? `${rg.txt ? `<div class="v5r-seu"><span>Você escreveu</span>${esc(rg.txt)}</div>` : ""}<div class="rule">${esc(it.regra)}</div>${it.gatilho ? `<div class="gat-pill"><b>Gatilho:</b> ${esc(it.gatilho)}</div>` : ""}<div class="v5r-b"><button type="button" class="btn big" data-v5r="no">Não veio</button><button type="button" class="btn primary big" data-v5r="ok">Lembrei</button></div>`
+          : `<label class="field">Qual é a regra?<textarea id="v5r-t" rows="4" placeholder="Escreva, ou diga em voz alta, antes de ver"></textarea></label><button type="button" class="btn primary big" data-v5r="ver">Ver a regra</button>`}</div>`;
+      const f = b.querySelector("textarea,.btn.primary"); if (f && matchMedia("(hover:hover)").matches) f.focus();
+    };
+    const regrasAbre = () => {
+      const {l} = regrasDoDia(); if (!l.length){ toast("Nenhuma regra registrada no Caderno ainda."); return; }
+      rg = {l, fila:l.map(i => i.id), i:0, ver:false, txt:"", ok:new Set(), volta:new Set()}; folhaAbrir({tipo:"regras"}); regrasPinta();
+    };
+    document.addEventListener("click", e => {
+      if (e.target.closest("[data-v5regras]")){ regrasAbre(); return; }
+      const b = e.target.closest("[data-v5r]"); if (!b || !rg) return; const a = b.dataset.v5r, id = rg.fila[rg.i];
+      if (a === "ver"){ rg.txt = $("v5r-t").value.trim(); rg.ver = true; }
+      else if (a === "fim"){ rg = null; folhaFechar(); const f = document.querySelector('[data-nuc-feito="__fecho:0"]') || document.querySelector('input[data-nuc-ps="__fecho"]:not(:checked)'); if (f) f.click(); return; }
+      else { if (a === "ok"){ if (!rg.volta.has(id)) rg.ok.add(id); } else if (!rg.volta.has(id)){ rg.volta.add(id); rg.fila.push(id); } rg.i++; rg.ver = false; rg.txt = ""; }
+      regrasPinta(); $("sheet-body").scrollTop = 0;
+    });
+    // onde o botão aparece: no fim do lote do Caderno, no passo do fecho e no bloco dele no plano
+    const regrasBotao = (dentro, primario) => { if (!dentro || dentro.querySelector("[data-v5regras]")) return; const b = document.createElement("button"); b.type = "button"; b.className = "btn" + (primario ? " big primary" : " sm"); b.dataset.v5regras = ""; b.textContent = "Puxar as regras de cabeça"; dentro.insertBefore(b, primario ? dentro.firstChild : dentro.querySelector(".nuc-rk")); };
+    const regrasBotoes = () => { try {
+      const f = document.querySelector('#view-hoje [data-nuc-feito="__fecho:0"]'); if (f) regrasBotao(f.parentElement, true);
+      const nb = document.querySelector('#view-hoje [data-nb="__fecho"]:not(.done)'); if (nb) regrasBotao(nb, false);
+    } catch(_){} };
+    const rv0 = renderReview; renderReview = function(){ const r = rv0.apply(this, arguments); const v = document.querySelector("#review>.empty"); if (v && !reviewing && feitasHoje() && !$("review").querySelector("[data-v5regras]")){ const d = document.createElement("div"); d.className = "v5r-cta"; d.innerHTML = `<div><b>Antes de sair</b><span>Puxe de cabeça as regras que você errou hoje. Leva 2 minutos.</span></div><button type="button" class="btn primary" data-v5regras>Começar</button>`; $("review").appendChild(d); } return r; };
     const irPara = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function(...a){ try { v5Revela(this); } catch(_){} return irPara.apply(this, a); };
-    const rh0 = renderHoje; renderHoje = function(){ return comMemo(() => { const r = rh0.apply(this, arguments); if (!$("view-hoje").hidden) v5Mapa(); v5Topo(); return r; }); };
+    const rh0 = renderHoje; renderHoje = function(){ return comMemo(() => { const r = rh0.apply(this, arguments); if (!$("view-hoje").hidden) v5Mapa(); v5Topo(); regrasBotoes(); return r; }); };
     const st0 = setTab; setTab = function(t){
       if (t !== abaAtual) document.body.classList.remove("v5-foco");
       if (!v5Toque) document.body.classList.remove("v5-play");

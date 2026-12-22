@@ -366,3 +366,14 @@ V5 #f-grid details{border:0!important;box-shadow:none!important;background:trans
 V5 .const{border:0!important;border-radius:16px!important;background:var(--s2)!important}
 V5 #view-hoje li:has(>.what),V5 #view-hoje label:has(>.what),V5 #view-hoje :is(div,li,label):has(>input+.what){border:0!important;border-radius:16px!important;background:var(--s2)!important}
 V5 .pitem .what small{line-height:1.9}V5 .pitem .what small .lnk{padding:0!important;margin:0!important}
+/* 5ª rodada: regras de cabeça */
+V5 :is(.v5r,.v5r-fim){display:grid;gap:16px;max-width:640px;margin-inline:auto;padding-block:6px 12px}
+V5 .v5r-p{display:flex;gap:5px}V5 .v5r-p i{flex:1;height:7px;border-radius:7px;background:var(--s3)}V5 .v5r-p .f{background:var(--dc,var(--forte));opacity:.55}V5 .v5r-p .a{background:var(--dc,var(--forte))}
+V5 .v5r-d{margin:8px 0 -12px;color:var(--dc,var(--muted));font-weight:650}V5 .v5r h3{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+V5 .v5r textarea{font:17px/1.5 var(--body)!important;padding:14px 16px!important;border-radius:14px!important;width:100%}
+V5 .v5r-seu{background:var(--s2);border-radius:14px;padding:12px 16px;color:var(--ink-2);white-space:pre-wrap}V5 .v5r-seu span{display:block;font-size:13px;color:var(--muted)}
+V5 .v5r-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}V5 .v5r-b .btn{justify-content:center}
+V5 .v5r-fim h3{margin:-10px 0 0;font-size:22px}V5 .v5r-n{font-size:72px;line-height:1;letter-spacing:-.04em;font-weight:800}V5 .v5r-n i{font-size:24px;font-style:normal;color:var(--muted);letter-spacing:0;font-weight:600}
+V5 .v5r-fim ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}V5 .v5r-fim li{background:var(--s2);border-radius:14px;padding:12px 16px;display:grid;gap:2px}V5 .v5r-fim li span{color:var(--ink-2);font-size:14.5px}V5 .v5r-fim li.no b{color:var(--red)}V5 .v5r-fim li.ok b{color:var(--green)}
+V5 .v5r-cta{display:flex;align-items:center;gap:12px;background:var(--s2);border-radius:16px;padding:14px 16px;margin-top:4px}V5 .v5r-cta>div{flex:1;display:grid;gap:2px}V5 .v5r-cta span{font-size:14.5px;color:var(--ink-2)}
+V5 :is(.v5r,.v5r-fim){width:100%}V5 .v5r h3{font-size:27px!important}V5 .v5r-fim h3{font-size:22px!important}
