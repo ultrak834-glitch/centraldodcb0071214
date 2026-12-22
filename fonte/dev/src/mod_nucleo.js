@@ -787,8 +787,8 @@
       acts = P.mixQ ? `<button type="button" class="btn" data-nuc-mix>Mais ${P.mixQ} questões misturadas</button>` : "";
     } else {
       rot = "Hoje"; tit = "A fila acabou por hoje";
-      sub = "Nenhum assunto novo e nada para reaprender. Faça um simulado no Treino.";
-      acts = `<button type="button" class="btn big primary" data-nuc-mix>▶ Abrir o Treino</button>`;
+      sub = "Nenhum assunto novo e nada para reaprender. Treine com questões misturadas do que você já viu.";
+      acts = `<button type="button" class="btn big primary" data-nuc-mix>▶ Questões misturadas</button>`;
     }
     const tri = st.length > 1 ? `<ol class="nuc-tri" aria-label="Passos de hoje">${st.map((e, i) => `<li class="${e.ok ? "ok" : e.ag ? "ag" : ""}"><button type="button" data-nuc-vai="${esc(e.k)}" title="${esc(e.t || e.n)}"><i>${e.ok ? "✓" : i + 1}</i><span>${esc(e.n)}</span></button></li>`).join("")}</ol>` : "";
     return `<div class="nuc-hero${fim ? " fim" : ""}${o.sh && sim && k !== "__rev" ? " sd" : ""}" aria-live="polite" data-pomo-meta="${esc(meta)}">
@@ -832,7 +832,7 @@
         const nm = [...new Set(hk.map(k => nucCurto(NUC_POR_K.get(k).disc)))], lista = nm.length > 1 ? nm.slice(0, -1).join(", ") + " e " + nm[nm.length - 1] : nm[0], fora = hz.ks.length - dentro.length;
         resto = `<li class="nuc-herda" role="note">↻ ${q} ficou por fazer: <b>${esc(lista)}</b>. ${hk.length > 1 ? "Abrem" : "Abre"} a Sessão de hoje, sem pular nada.${fora > 0 ? ` ${fora > 1 ? `Os outros ${fora} assuntos entram` : "O outro assunto entra"} na próxima Sessão.` : ""}</li>` + resto; } }
     if (!s.keys.length) resto += `<li class="nuc-b vazio"><p class="hint">A fila acabou por hoje: nenhum assunto novo e nada para reaprender. Faça um simulado no Treino.</p></li>`;
-    if (P.mixQ && vistos.length >= 2) resto += `<li class="nuc-b"><div class="nuc-bh"><span class="chip">Misturadas</span><span class="nuc-t">${P.mixQ} questões de assuntos já vistos</span><span class="hint">≈ ${P.mixMin} min</span></div><p class="hint">No Treino, marque assuntos já estudados de disciplinas diferentes: misturar treina reconhecer a regra, como na prova.</p><div class="row"><button type="button" class="btn sm" data-nuc-mix>Abrir o Treino</button></div></li>`;
+    if (P.mixQ && vistos.length >= 2) resto += `<li class="nuc-b"><div class="nuc-bh"><span class="chip">Misturadas</span><span class="nuc-t">${P.mixQ} questões de assuntos já vistos</span><span class="hint">≈ ${P.mixMin} min</span></div><p class="hint">Disciplinas diferentes, só do que você já estudou: misturar treina reconhecer a regra, como na prova.</p><div class="row"><button type="button" class="btn sm" data-nuc-mix>Começar as ${P.mixQ}</button></div></li>`;
     const rh = !especial && typeof redHoje === "function" ? redHoje(T) : null;
     if (rh) resto += nucRedLi(rh, !ag && !rh.feito && (!s.keys.length || s.keys.every(k => s.done[k])));
     if (P.fecho){ const fok = !!nucPsGet(T, "__fecho")[0];
@@ -950,8 +950,9 @@
       if (b.hasAttribute("data-nuc-autopilot")){ if (typeof acionarPilotoAutomatico === "function") acionarPilotoAutomatico(); return; }
       if (b.hasAttribute("data-nuc-rev")){ setTab("caderno"); window.scrollTo({top:0}); return; }
       if (b.hasAttribute("data-nuc-mix")){
-        if (typeof dispararMisturadas1Clique === "function") dispararMisturadas1Clique(nucPlano(today()).mixQ || 10);
-        else { setTab("gerador"); window.scrollTo({top:0}); }
+        // 22/12 (60ª rodada): 1 toque já abre as questões misturadas (antes só levava ao Treino)
+        const n = nucPlano(today()).mixQ || 10; setTab("gerador"); window.scrollTo({top:0}); const g = document.querySelector('#g-atalhos [data-gat="mix"]');
+        if (g){ g.click(); setOpt($("g-sqtd"), n); startRun(); window.scrollTo({top:0}); }
         return;
       }
       if (b.dataset.nucAdderr){
