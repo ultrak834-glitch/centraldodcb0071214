@@ -331,3 +331,17 @@ V5 .textbase{border:0!important;border-radius:14px!important;background:var(--s2
 V5 .flash-strip{border:0!important;border-radius:13px!important;background:var(--s2)!important}
 V5 #g-play :is(.res-hero,.result,.sim-res,.score){border:0!important}
 @media (max-width:899px){V5 #f-sessoes>.sess[data-sess="qerr"]{grid-column:1/-1}V5 #f-sessoes>.sess[data-sess="rev"]:not(:disabled)~.sess[data-sess="qerr"]{grid-column:auto}}
+/* 3ª rodada: letra mínima, contraste e área de toque */
+V5 :is(.hprog>span,.pd,.pm,.pp,.q>span,.dist span,.fid,.fmeta,.it-st,.stat .l,.nd-n,.nmp-leg,.nr-n,.ns-d,.ns-n,.nuc-ag,.nuc-kv,.nuc-mn,.nr-leg span,.h-full>span,.h-min>span,.h-plt>span){font-size:12.5px!important}
+V5 .nmp-w{font-size:11px!important}
+V5 :is(.fid,.pd,.nr-d,.it-st){color:var(--muted)!important}V5 li.nao{color:var(--muted)!important;opacity:1!important}
+V5L{--green:#08693f!important;--amber:#7d4f00!important}V5L .chip.done{color:#08693f!important}V5L :is(.chip.today,.trava-badge){color:#7a4c00!important}V5L .it-st{color:var(--ink-2)!important}V5L .nuc-bh .nuc-t{color:var(--ink)!important}
+@media (pointer:coarse),(max-width:899px){
+  V5 .v5m-d{position:relative}V5 .v5m-d::after{content:"";position:absolute;inset:-9px 0}
+  V5 .wrap :is(button.lnk,a.lnk,button.nuc-abre){padding-block:8px!important;margin-block:-8px!important}V5 .wrap .nuc-qca{min-height:36px}
+  V5 .view summary{min-height:36px;align-content:center}V5 #h-nuc .chip:is(button){min-height:34px}V5 #eco-conc{min-height:40px}
+}
+@media (max-width:899px){V5 .cad-fbar{margin-inline:0!important;padding-inline:0!important}}
+V5 body:has(#view-hoje:is([data-seg="desemp"],[data-seg="agenda"]):not([hidden])) #nuc-ir{display:none!important}
+V5 a:is(.btn,.nuc-qca,.nuc-qc){text-decoration:none!important}
+V5 .nuc-res>a.btn{display:inline-flex;align-items:center}V5 .nuc-res{flex-wrap:wrap!important;overflow:visible!important}

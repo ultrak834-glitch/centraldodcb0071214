@@ -317,7 +317,10 @@
   const abaSuja = {caderno:false};
   function renderListSe(){ if (abaVisivel("caderno")){ abaSuja.caderno = false; renderList(); } else abaSuja.caderno = true; }
   // 21/11/2026 (auditoria v118): cada parte da tela é montada isolada; um dado antigo que quebre uma delas não derruba as outras
-  function isola(nome, fn){ try { fn(); } catch(e){ console.error("[Central] falhou ao montar " + nome, e); note(`Uma parte da tela (${nome}) não abriu por causa de um dado inesperado. O resto funciona; recarregue a página.`); } }
+  // 21/12/2026 (Central 5): durante a montagem de uma parte da tela os dados não mudam; a fila e o desempenho saem uma vez só e são reaproveitados
+  let memoTela = null;
+  function comMemo(fn){ if (memoTela) return fn(); memoTela = {}; try { return fn(); } finally { memoTela = null; } }
+  function isola(nome, fn){ try { comMemo(fn); } catch(e){ console.error("[Central] falhou ao montar " + nome, e); note(`Uma parte da tela (${nome}) não abriu por causa de um dado inesperado. O resto funciona; recarregue a página.`); } }
   function render(){ isola("resumo", renderStats); isola("revisão", renderReview); isola("barras", renderBars); isola("filtros", renderFilters); isola("lista", renderListSe); if (typeof renderHoje === "function") renderHojeLogo(); if (typeof renderFichas === "function") isola("Fichas", renderFichas); if (typeof atualizarHudGamificado === "function") isola("painel", atualizarHudGamificado); }
 
   function renderStats(){
@@ -411,8 +414,10 @@
   // 19/11/2026: treino e bloco de disciplina exclusiva de prova arquivada (a mesma regra do errArq) não contam no desempenho da prova da vez.
   // Antes, 51 treinos de Direito Penal Militar da PM SC entravam como Direito Penal do TJ-SP e 35 de Legislação Institucional como Legislação Interna.
   const foraArq = (c, d) => { const p = provaDe(c); return !!p && p.status === "arquivada" && (!Array.isArray(p.arq_fora) || p.arq_fora.includes(d)); };
-  function perf(){
-    const a = alvo(), ed = EDITAL[a], bl = blocosLancados();
+  function perf(){ return (memoTela ? memoTela.perf ||= perf0() : perf0()).map(r => ({...r})); }
+  function perf0(){
+    const a = alvo(), ed = EDITAL[a], bl = blocosLancados(), dn = new Map();
+    const discNoAlvo = (c, d, s) => { const k = c + "|" + d + "|" + s; let v = dn.get(k); if (v === undefined){ v = discPara(a, c, d, s); dn.set(k, v); } return v; };   // mesma conta da função de fora, uma vez por matéria e assunto
     return Object.entries(ed).map(([d, q]) => {
       const pts = q * pesoQ(a, d);
       const t = treinos.filter(x => !x.via_nucleo && !foraArq(x.concurso, x.disciplina) && discNoAlvo(x.concurso, x.disciplina, x.assunto) === d);
@@ -490,8 +495,9 @@
     }
     return out;
   }
-  function queue(){
-    const P = perfMap(), by = {};
+  function queue(){ return (memoTela ? memoTela.fila ||= queue0() : queue0()).slice(); }
+  function queue0(){
+    const P = perfMap(), by = {}, rc = new Map(), reincDe = i => { let v = rc.get(i); if (v === undefined) rc.set(i, v = reinc(i)); return v; };
     items.filter(i => status(i).k === "due").forEach(i => (by[grupoFila(i)] ||= []).push(i));
     // o que já foi revisado hoje em cada disciplina empurra a vez dela para a frente: o revezamento continua de onde parou
     const t = today(), ja = {};
@@ -499,7 +505,7 @@
     const out = [];
     for (const d in by){
       const r = Math.max(0.3, (P[d] && P[d].risco) || (d.includes(" · ") ? riscoSec(d) : 0.5));
-      intercalaNovos(by[d].sort((a,b) => (reinc(b) - reinc(a)) || (a.proxima_revisao||"").localeCompare(b.proxima_revisao||"") || (a.criado_em||"").localeCompare(b.criado_em||"") || String(a.id).localeCompare(String(b.id))))
+      intercalaNovos(by[d].sort((a,b) => (reincDe(b) - reincDe(a)) || (a.proxima_revisao||"").localeCompare(b.proxima_revisao||"") || (a.criado_em||"").localeCompare(b.criado_em||"") || String(a.id).localeCompare(String(b.id))))
         .forEach((it, k) => out.push({it, key:(k + (ja[d] || 0) + 0.5) / r + (it.dominada ? 1000 : 0)}));   // manutenção depois das revisões do ciclo
     }
     return out.sort((a,b) => a.key - b.key || String(a.it.id).localeCompare(String(b.it.id))).map(o => o.it);

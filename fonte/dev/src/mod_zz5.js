@@ -268,7 +268,7 @@
       wrap.querySelectorAll("[data-i]").forEach(e => { e.dataset.i = e.dataset.i.replace(/\ufe0f/g, ""); }); }
     const irPara = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function(...a){ try { v5Revela(this); } catch(_){} return irPara.apply(this, a); };
-    const rh0 = renderHoje; renderHoje = function(){ const r = rh0.apply(this, arguments); if (!$("view-hoje").hidden) v5Mapa(); v5Topo(); return r; };
+    const rh0 = renderHoje; renderHoje = function(){ return comMemo(() => { const r = rh0.apply(this, arguments); if (!$("view-hoje").hidden) v5Mapa(); v5Topo(); return r; }); };
     const st0 = setTab; setTab = function(t){
       if (t !== abaAtual) document.body.classList.remove("v5-foco");
       if (!v5Toque) document.body.classList.remove("v5-play");
