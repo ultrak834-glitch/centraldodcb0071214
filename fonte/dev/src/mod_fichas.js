@@ -25,7 +25,7 @@
   }
   const CX_DIAS = [1, 2, 4, 7, 15];   // intervalo, em dias, depois de acertar em cada caixa
   let FD = null, fdP = null, fdErr = false;
-  let est = {cx:{}, qa:{}, lidas:{}, pm:{}, ar:{}, en:[]}, estLoaded = false, estSujo = 0, estT = null;
+  let est = {cx:{}, qa:{}, lidas:{}, pm:{}, ar:{}, ca:{}, en:[]}, estLoaded = false, estSujo = 0, estT = null;
   let memo = lsGet("cad-memo") === "1";
   function fdLoad(){
     return fdP ||= fetch("fichas.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error("http"); return r.json(); })
@@ -107,6 +107,7 @@
     if (folha.tipo === "edital" || folha.tipo === "assunto"){ const b = $("sheet-body"), y = b.scrollTop; (folha.tipo === "edital" ? edRender : asRender)($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 22/12: mod_assunto.js
     if (folha.tipo === "lacuna"){ const b = $("sheet-body"); lacRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_lacuna.js
     if (folha.tipo === "roteiro"){ rtRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_roteiro.js
+    if (folha.tipo === "caca"){ caRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_caca.js
     if (folha.tipo === "bancada"){ blRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_bancada.js
     if (folha.tipo === "repasse"){ const b = $("sheet-body"); rpRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_repasse.js
     if (folha.tipo === "duelo"){ const b = $("sheet-body"); duRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_duelo.js

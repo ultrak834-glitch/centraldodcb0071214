@@ -244,7 +244,7 @@
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("v5-aj")){ document.body.classList.remove("v5-aj"); $("v5-menu").focus(); } });
     // 46ª rodada: atalhos do ícone do app (segurar o ícone) e link direto: #ir-revisao, #ir-certeiro, #ir-duelo, #ir-lacunas, #ir-edital, #ir-ouvir
-    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), roteiros:() => roteiroAbre(), ouvir:() => ouvidoAbre()};
+    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), ouvir:() => ouvidoAbre()};
     const v5Hash = () => {
       const f = v5Vai[(/^#ir-([a-z]+)$/.exec(location.hash) || [])[1]]; if (!f) return; try { history.replaceState(null, "", location.pathname + location.search); } catch(_){}
       let n = 0; const vai = () => { if ((!estLoaded || !nucLoaded ? n < 40 : !items.length && n < 8) && ++n){ setTimeout(vai, 200); return; } try { f(); } catch(e){ console.error("[Central] atalho", e); } }; vai();
@@ -263,6 +263,7 @@
       ["Lei em lacunas: os artigos que você errou", "lei seca artigo lacuna completar palavra trocada pode deve prazo", () => lacunaAbre({})],
       ["Roteiros de decisão: poucas perguntas até a resposta", "arvore fluxograma passo a passo qual crime qual recurso duvida", () => roteiroAbre()],
       ...ROT.map(r => ["Roteiro: " + r[2], r[1] + " " + r[0] + " " + r[4][1].map(o => o[0]).join(" "), () => roteiroAbre(r[0])]),
+      ["Caça ao erro: toque na palavra errada da frase", "portugues crase virgula concordancia regencia colocacao gramatica frase", () => cacaAbre()],
       ["Bancada de lógica: negação, equivalência, tabela-verdade e argumento", "rlm raciocinio logico negar proposicao condicional contrapositiva de morgan silogismo todo algum nenhum calculadora", () => bancadaAbre()],
       ["Edital na mão: todos os assuntos e o estado de cada um", "edital verticalizado assuntos disciplinas falta ver fraco firme progresso", () => editalAbre()],
       ["Caminho até a meta: os assuntos que somam os pontos que faltam", "meta 60 pontos quanto falta prioridade rende projecao", () => editalAbre("meta")],

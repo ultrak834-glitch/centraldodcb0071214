@@ -435,9 +435,12 @@
   function perf0(){
     const a = alvo(), ed = EDITAL[a], bl = blocosLancados(), dn = new Map();
     const discNoAlvo = (c, d, s) => { const k = c + "|" + d + "|" + s; let v = dn.get(k); if (v === undefined){ v = discPara(a, c, d, s); dn.set(k, v); } return v; };   // mesma conta da função de fora, uma vez por matéria e assunto
+    // 22/12/2026 (53ª rodada): cada treino e cada erro é classificado uma vez, não uma vez por disciplina da prova
+    const por = (l, serve) => { const m = {}; l.forEach(x => { if (!serve(x)) return; const k = discNoAlvo(x.concurso, x.disciplina, x.assunto); (m[k] ||= []).push(x); }); return m; };
+    const trD = por(treinos, x => !x.via_nucleo && !foraArq(x.concurso, x.disciplina)), erD = por(items, i => !errArq(i));
     return Object.entries(ed).map(([d, q]) => {
       const pts = q * pesoQ(a, d);
-      const t = treinos.filter(x => !x.via_nucleo && !foraArq(x.concurso, x.disciplina) && discNoAlvo(x.concurso, x.disciplina, x.assunto) === d);
+      const t = trD[d] || [];
       const gn = t.reduce((s, x) => s + (+x.feitas > 0 ? +x.feitas : 1), 0);
       const gok = t.reduce((s, x) => s + (+x.feitas > 0 ? (+x.acertos || 0) : (x.acertou ? 1 : 0)), 0);
       let bn = 0, bok = 0;
@@ -462,7 +465,7 @@
         if (m && sim2 && num(sim2.acertos[cod]) != null) sims.push({nome:"Sim. 2", ok:num(sim2.acertos[cod]), tot:m[2]});
       }
       const n = gn + bn + sims.reduce((s,x) => s + x.tot/share, 0), ok = gok + bok + sims.reduce((s,x) => s + x.ok/share, 0);
-      const mine = items.filter(i => !errArq(i) && discNoAlvo(i.concurso, i.disciplina, i.assunto) === d);
+      const mine = erD[d] || [];
       const rev = mine.flatMap(i => i.historico || []);
       const est = (ok + 1) / (n + 2);
       return {d, q, pts, n, ok, gn, gok, bn, bok, sims, grupo: share > 1, rn: rev.length, rok: rev.filter(h => h.acertou).length, abertos: mine.filter(i => !i.dominada).length, est, risco: pts * (1 - est)};
@@ -480,13 +483,15 @@
   // primeiro o que você errou de novo na última revisão, depois o mais atrasado.
   // 11/12/2026: a cada três vagas da disciplina, uma é da primeira revisão mais atrasada (erro novo, nunca revisado).
   // Antes os reincidentes ocupavam o lote inteiro todo dia e os erros novos passavam semanas sem o D+1.
+  let assVez = null;
   function isReincidente(it){
     if (!it || it.dominada) return false;
     if (it.reincidente) return true;
     const h = it.historico || [];
     if (h.some(x => !x.acertou)) return true;
     const k = (it.disciplina || "") + "|" + (it.assunto || "");
-    const conta = memoTela && memoTela.ass || new Map();   // dentro de uma montagem de tela, conta os assuntos uma vez só
+    const conta = memoTela && memoTela.ass || assVez || new Map();   // dentro de uma montagem de tela, conta os assuntos uma vez só
+    if (!memoTela && !assVez){ assVez = conta; Promise.resolve().then(() => { assVez = null; }); }   // 53ª rodada: fora dela, uma vez por toque
     if (!conta.size) for (const x of items) if (!x.dominada){ const c = (x.disciplina || "") + "|" + (x.assunto || ""); conta.set(c, (conta.get(c) || 0) + 1); }
     if (memoTela) memoTela.ass = conta;
     return (conta.get(k) || 0) >= 2;
@@ -1572,7 +1577,8 @@
     if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => /Racioc|L[óo]gic/i.test(d))) at.push(`<button type="button" class="g-at" data-bancada><b>⇄ Bancada de lógica</b><span>cole a frase da questão: negação, equivalentes e cada alternativa conferida</span></button>`);
     if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => DISC_LEGAL.test(d))) at.push(`<button type="button" class="g-at" data-lacuna><b>▢ Lei em lacunas</b><span>os artigos que você errou, sem as palavras que a banca troca</span></button>`);   // 22/12: mod_lacuna.js
     at.push(`<button type="button" class="g-at" data-roteiro><b>⑂ Roteiros de decisão</b><span>poucas perguntas até a resposta: crase, “que”, qual crime, qual recurso</span></button>`);
-    at.push(`<button type="button" class="g-at" data-ouvido><b>🎧 De ouvido · 20</b><span>perguntas em voz alta, mãos livres</span></button>`);   // 22/12: mod_ouvido.js
+    if ((CONC[G.conc] || {}).disc && Object.keys(CONC[G.conc].disc).some(d => /portug/i.test(d))) at.push(`<button type="button" class="g-at" data-caca><b>⌖ Caça ao erro · 12</b><span>toque na palavra errada da frase: crase, vírgula, concordância</span></button>`);
+    at.push(`<button type="button" class="g-at g-larg" data-ouvido><b>🎧 De ouvido · 20</b><span>perguntas em voz alta, mãos livres</span></button>`);   // 22/12: mod_ouvido.js
     // v245: Relâmpago · 10 — baterias montadas e conferidas na página, sem IA e sem custo (prazos da lei seca e os pontos cegos)
     const dsc = Object.keys((CONC[G.conc] || {}).disc || {}), rels = [["pz", "Prazos", dsc.some(d => DISC_LEGAL.test(d))], ["rpt", "Português", dsc.some(d => /Portugu/i.test(d))], ["rrl", "Lógica", dsc.some(d => /Racioc/i.test(d))], ["rif", "Informática", dsc.some(d => /Inform/i.test(d))], ["rmt", "Matemática", dsc.some(d => /Matem/i.test(d))]].filter(x => x[2]);
     if (rels.length) at.push(`<div class="g-at g-rel"><b>⚡ Relâmpago · 10</b><span>montado e conferido na página: sem IA e sem custo</span><div class="g-rel-row">${rels.map(([k, n]) => `<button type="button" class="chip" data-gat="${k}">${n}</button>`).join("")}</div></div>`);
