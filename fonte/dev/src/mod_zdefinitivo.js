@@ -549,7 +549,7 @@
     // 08/12/2026: histórico da Sessão (assuntos e dias) que falta; v254: + o resto do núcleo (horas, questões do QC) e o estado dos flashcards
     const bn = obj(obj(j.estado).nucleo), bf = obj(obj(j.estado).fichas);
     if (Object.keys(bn).length && typeof nuc !== "undefined" && nucLoaded){ const n = bkMesclar(nuc, bn, ["tp", "ses", "teo", "hd"]) + (troca ? bkJuntaSessao(nuc, bn) : 0); if (n){ cont.sessao = n; nucGravar(); } }
-    if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas"]) + (troca ? bkJuntaFichas(est, bf) : 0); if (n){ cont.fichas = n; estSalvar(); } }
+    if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas", "pm"]) + (troca ? bkJuntaFichas(est, bf) : 0); if (n){ cont.fichas = n; estSalvar(); } }
     const lo = obj(j.local); let nl = 0;
     for (const k in lo){ if (BK_LOCAL_FORA.test(k) || typeof lo[k] !== "string") continue; try { if (localStorage.getItem(k) == null){ localStorage.setItem(k, lo[k]); nl++; } } catch(_){} }
     if (nl) cont.local = nl;

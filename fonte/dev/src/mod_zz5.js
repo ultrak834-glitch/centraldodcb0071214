@@ -242,6 +242,7 @@
       ["Treino certeiro", "10 questoes o que mais vale ponto fraco erro", () => v5Gat("ms")],
       ["Regras de cabeça", "fecho recuperacao gatilho", () => regrasAbre()],
       ["Registrar um erro", "adicionar print questao", () => { setTab("caderno"); $("add-panel").hidden || $("btn-add").click(); $("btn-add").click(); }],
+      ["Pares que a banca troca", "contraste parecidos concussao corrupcao impedimento suspeicao crase", () => paresAbre()],
       ["Relâmpago de Português", "10 questoes rapidas", () => v5Gat("rpt")], ["Relâmpago de Lógica", "rlm raciocinio 10 questoes", () => v5Gat("rrl")],
       ["Relâmpago de Informática", "10 questoes excel word", () => v5Gat("rif")], ["Relâmpago de prazos da lei", "direito 10 questoes", () => v5Gat("pz")], ["Relâmpago de Matemática", "10 questoes conta", () => v5Gat("rmt")],
       ["Simulado de 20 questões", "prova cronometrado", () => v5Gat("sim")], ["Certo ou Errado", "bate pronto rapido", () => v5Gat("ce")],

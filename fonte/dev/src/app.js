@@ -617,10 +617,10 @@
   let espDuro = false;   // v243: erro reincidente → espelho mais difícil (lógica com partes negadas; Português "em desacordo")
   function espLocal(it, so){
     const g = String(it.ger || ""), k = g.split(":")[0];
-    if (!/^(lg|xl|mat|seq|pt|lei|at|prz|em|cx|qt|as|vm|or|sg|ar)$/.test(k)) return null; if (so) return true; if (k === "lei" || k === "at" || k === "prz") return null;
+    if (!/^(lg|xl|mat|seq|pt|lei|at|prz|em|cx|cl|qt|as|vm|or|sg|ar)$/.test(k)) return null; if (so) return true; if (k === "lei" || k === "at" || k === "prz") return null;
     const r = {cfg:{alts:Math.max(2, Object.keys(it.alternativas || {}).length || 5), banca:arqv(it) ? bancaEsp(it) : it.banca || BANCA[it.concurso] || "", conc:it.concurso}}, slot = {disc:it.disciplina, assunto:it.assunto, inc:false};
     espDuro = isReincidente(it);
-    try { const q = /^(vm|or|sg|ar)$/.test(k) ? siVerdade(r, slot, g) : k === "qt" ? siQuant(r, slot) : k === "as" ? siAssoc(r, slot) : k === "cx" ? siConect(r, slot, g) : k === "em" ? siEmail(r, slot) : k === "lg" ? siLogica(r, slot, g) : k === "xl" ? siExcel(r, slot, g) : k === "pt" ? siPortugues(r, slot, g) : siConta(r, slot, k === "seq", g);
+    try { const q = /^(vm|or|sg|ar)$/.test(k) ? siVerdade(r, slot, g) : k === "qt" ? siQuant(r, slot) : k === "as" ? siAssoc(r, slot) : k === "cx" ? siConect(r, slot, g) : k === "cl" ? siClasse(r, slot, g) : k === "em" ? siEmail(r, slot) : k === "lg" ? siLogica(r, slot, g) : k === "xl" ? siExcel(r, slot, g) : k === "pt" ? siPortugues(r, slot, g) : siConta(r, slot, k === "seq", g);
       if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; } catch(e){ return null; } finally { espDuro = false; }
   }
   // 16/12/2026: erro sem gerador (QConcursos, prova antiga) no modo sem IA (o app no celular não tem IA): espelho do mesmo assunto,
@@ -634,7 +634,7 @@
     if (/Inform/i.test(it.disciplina || "") && !EM_ASS.test(a) && !XL_ASS.test(a) && bancoDoAssunto(a)) return typeof FD === "undefined" || !FD ? (typeof fdLoad === "function" && Promise.resolve(fdLoad()).catch(() => {}), null) : "tx";
     if (!a || /interpreta/i.test(a) || (/verdade|mentira/i.test(a) && !LG_ASS.test(a) && !VM_ASS.test(a))) return null;
     const t = localTipo(String(it.disciplina || ""), a);
-    return t === "cx" && !/conjun|conect|rela[çc][õo]es entre|classes de palavras/i.test(a) ? null : t;
+    return t === "cx" && !/conjun|conect|rela[çc][õo]es entre|classes de palavras|adv[ée]rbi|preposi/i.test(a) ? null : t;
   }
   function espPorAssunto(it){
     const t = espAssTipo(it); if (!t) return null;
@@ -785,6 +785,7 @@
         if (!r.showAll) h += `<div><button class="btn ghost sm" type="button" data-mall>Ver comentário de todas as alternativas</button></div>`;
         h += `<div class="rule">${esc(it.regra || mq.regra)}</div>${it.gatilho ? `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>` : ""}`;
         // 16/12/2026: erro trazido sem explicação que cai no espelho (sem IA, o espelho do assunto): o pedido ao Gemini continua à mão
+        if (r.acertou === false) h += pmBotao(mq);
         if (!it.regra && it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>A original ainda está sem Regra e Gatilho</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;
         { const fl = fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
         if (typeof teoriaDoErroHtml === "function") h += rvTeoria(teoriaDoErroHtml(it, r.acertou === false), r.acertou === false);   // 19/11/2026: teoria deste erro (mod_teoria.js)
@@ -830,6 +831,7 @@
       if (it.regra) h += `<div class="rule">${esc(it.regra)}</div>`;
       else if (it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>Sem Regra e Gatilho ainda</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;   // 10/12/2026 (v228)
       if (it.gatilho) h += `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>`;
+      if (r.acertou === false) h += pmBotao(it);
       { const fl = fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
       if (typeof teoriaDoErroHtml === "function") h += rvTeoria(teoriaDoErroHtml(it, r.acertou === false), r.acertou === false);   // 19/11/2026: aula e páginas da teoria deste erro (mod_teoria.js)
       if (it.explicacao) h += `<div class="explain">${esc(it.explicacao)}</div>`;
@@ -1526,6 +1528,7 @@
     const x = gatAssuntoAgora(), at = [];
     if (x) at.push(`<button type="button" class="g-at" data-gat="ses"><b>🎯 Assunto de agora</b><span>${esc(x.a)}</span></button>`);
     if (certeiroDist(10).length) at.unshift(`<button type="button" class="g-at g-cert" data-gat="ms"><b>🏹 Treino certeiro · 10</b><span>o que mais vale ponto e você mais erra, já misturado</span></button>`);
+    { const nv = pmVence().length; if (pmLista().length) at.push(`<button type="button" class="g-at" data-pares-abre=""><b>⇄ Pares que a banca troca${nv ? ` · ${nv} para rever` : ""}</b><span>concussão ou corrupção? 12 decisões, 2 minutos</span></button>`); }
     at.push(`<button type="button" class="g-at" data-gat="mix"><b>🔀 Misturadas · 10</b><span>só do que você já estudou</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="sim"><b>⏱ Simulado · 20</b><span>na proporção da prova, cronometrado</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="ce"><b>✅ Certo ou Errado · 10</b><span>${esc(G.disc || "da disciplina escolhida")}, rápido</span></button>`);
@@ -1784,15 +1787,15 @@
   const bancoVistas = () => { try { return new Set(JSON.parse(lsGet(BANCO_K) || "[]")); } catch(e){ return new Set(); } };
   // 22/12/2026: questão pronta do assunto pedido. Antes, quem escolhia "Interpretação" no modo sem IA podia receber crase.
   // "as" vem na própria questão (int, pv, sig, fig, sin, coe); sem ele, vale a ficha de que ela faz parte.
-  const BANCO_ASS = [[/interpreta|compreens|infer[êe]nc/i, ["int", "pv"], ["LP-1"]], [/ponto de vista|opini[ãa]o|tese/i, ["pv"], ["LP-1"]], [/significa[çc]|vocabul/i, ["sig", "sin"], ["LP-4"]], [/figurado|figuras? de/i, ["fig"], []], [/sin[ôo]nim|ant[ôo]nim/i, ["sin", "sig"], []],
+  const BANCO_ASS = [[/9\.099.*3º a 19/, ["j1"], []], [/9\.099.*60 a 83/, ["j2"], []], [/12\.153/, ["j3"], []], [/interpreta|compreens|infer[êe]nc/i, ["int", "pv"], ["LP-1"]], [/ponto de vista|opini[ãa]o|tese/i, ["pv"], ["LP-1"]], [/significa[çc]|vocabul/i, ["sig", "sin"], ["LP-4"]], [/figurado|figuras? de/i, ["fig"], []], [/sin[ôo]nim|ant[ôo]nim/i, ["sin", "sig"], []],
     [/coes[ãa]o|rela[çc][õo]es entre ideias|conjun|conect/i, ["coe"], ["LP-7", "LPV-3", "LP-5"]], [/crase/i, [], ["LPV-2"]], [/pontua|v[íi]rgula/i, [], ["LPV-1"]], [/concord/i, [], ["LPV-4", "LP-10"]], [/reg[êe]ncia|coloca[çc][ãa]o pronominal/i, [], ["LPV-5"]], [/verdade.*mentira|relacionament|arbitr/i, [], ["RLMV-2"]], [/estruturas l[óo]gicas|equival|nega[çc]/i, [], ["RLM-1", "RLMV-1"]], [/argumenta/i, [], ["RLMV-1"]], [/porcent|juros/i, [], ["RLM-4", "RLMV-3"]],
     [/windows|pastas.*arquivos|explorador de arquivos/i, ["win"], []], [/excel|planilha|calc\b/i, ["xl"], []], [/\bword\b|editor(es)? de texto|writer/i, ["word"], []], [/teams/i, ["teams"], []], [/onedrive|nuvem/i, ["od"], []], [/correio|e-?mail|internet|navegador|busca|chrome|firefox|\bedge\b|google/i, ["net"], []],
     // 22/12/2026 (20ª rodada): Estatuto, Improbidade, garantias processuais e as regras internas do TJ-SP também têm questão pronta por assunto
     [/10\.261.*239/, ["e2"], []], [/10\.261.*86/, ["e1"], []], [/8\.429.*san[çc]/i, ["i2"], []], [/8\.429.*atos/i, ["i1"], []], [/^CF.*garantias processuais/i, ["c5g"], []],
     [/850\/2021/, [], ["TJ-2"]], [/963\/2025/, [], ["TJ-1"]], [/LC 1\.111/, [], ["TJ-4"]], [/^Regimento Interno/, [], ["TJ-6"]], [/Cap\. II, Se/, [], ["TJ-3"]], [/Cap\. III, Se[çc][õo]es VIII/, [], ["TJ-7"]], [/Cap\. III, Se[çc][õo]es I,/, [], ["TJ-5"]], [/Cap\. XI/, [], ["TJ-8"]]];
-  const BANCO_ADM = new Set(["e1", "e2", "i1", "i2"]);
+  const BANCO_ADM = new Map([["e1", "Direito Administrativo"], ["e2", "Direito Administrativo"], ["i1", "Direito Administrativo"], ["i2", "Direito Administrativo"], ["j1", "Direito Processual Civil"], ["j3", "Direito Processual Civil"], ["j2", "Direito Processual Penal"]]);
   const BANCO_INFO = new Set(["net", "win", "word", "xl", "teams", "od"]);
-  const BANCO_AS = {int:"Interpretação: informações literais e inferências", pv:"Ponto de vista do autor", sig:"Significação contextual de palavras e expressões", fig:"Sentido próprio e figurado", sin:"Sinônimos e antônimos", coe:"Relações entre ideias e recursos de coesão", net:"Correio eletrônico e internet (URL, links, busca e impressão)", win:"Windows 10 ou superior: pastas, arquivos, atalhos, área de transferência", xl:"Excel: células, fórmulas e funções", word:"Word: formatação, parágrafos, colunas, marcadores e numeração", teams:"Teams: chats, chamadas, grupos, reuniões e gravação", od:"OneDrive: armazenamento e compartilhamento",
+  const BANCO_AS = {j1:"Lei 9.099/1995, arts. 3º a 19 — Juizado Especial Cível", j2:"Lei 9.099/1995, arts. 60 a 83, 88 e 89 — Juizado Especial Criminal", j3:"Lei 12.153/2009 — Juizados Especiais da Fazenda Pública", int:"Interpretação: informações literais e inferências", pv:"Ponto de vista do autor", sig:"Significação contextual de palavras e expressões", fig:"Sentido próprio e figurado", sin:"Sinônimos e antônimos", coe:"Relações entre ideias e recursos de coesão", net:"Correio eletrônico e internet (URL, links, busca e impressão)", win:"Windows 10 ou superior: pastas, arquivos, atalhos, área de transferência", xl:"Excel: células, fórmulas e funções", word:"Word: formatação, parágrafos, colunas, marcadores e numeração", teams:"Teams: chats, chamadas, grupos, reuniões e gravação", od:"OneDrive: armazenamento e compartilhamento",
     e1:"Lei 10.261/1968 (Estatuto dos Funcionários Públicos Civis de SP), arts. 1º a 86", e2:"Lei 10.261/1968, arts. 171 a 175 e 239 a 323", i1:"Lei 8.429/1992 (Improbidade) — atos de improbidade", i2:"Lei 8.429/1992 (Improbidade) — sanções, processo e prescrição", c5g:"CF, art. 5º — garantias processuais e remédios constitucionais"};
   // ficha de regra interna → o nome do assunto no edital (é o que vai para o Caderno)
   const BANCO_FI = f => { const x = BANCO_ASS.find(b => !b[1].length && b[2].length === 1 && /^TJ-/.test(b[2][0]) && b[2][0] === f); if (!x) return ""; const y = incDe("TJ-SP Escrevente", "Legislação Interna do TJSP").find(([a]) => x[0].test(a)); return y ? y[0] : ""; };
@@ -1819,7 +1822,7 @@
     if (conc === "TJ-SP Escrevente" && /Inform/i.test(disc) && q.g !== "MEU") return BANCO_INFO.has(q.as);   // redes, firewall e nuvem IaaS/PaaS não caem no TJ-SP
     if (conc === "TJ-SP Escrevente" && /Matem|Racioc/i.test(disc) && q.g !== "MEU") return !FORA_MAT.test(q.e) && !FORA_MAT.test(q.c);
     if (conc !== "TJ-SP Escrevente" || !/^Direito (Penal|Processual Penal|Processual Civil|Constitucional|Administrativo)$/.test(disc) || q.g === "MEU") return true;
-    if (BANCO_ADM.has(q.as)) return true;
+    if (BANCO_ADM.has(q.as)) return BANCO_ADM.get(q.as) === disc;
     if (/Lei \d/.test(String(titulo || "").replace(/\([^)]*\)/g, ""))) return false;
     const F = editalFaixas(conc, disc), ns = artsDaQ(q);
     return ns.length > 0 && ns.every(n => F.some(([a, b]) => n >= a && n <= b));
@@ -1831,7 +1834,7 @@
     const vistas = livre === "repete" ? new Set() : bancoVistas(), qs0 = r.qs || [], usadas = qs0.map(q => q.banco).filter(Boolean), L = LETTERS.slice(0, r.cfg.alts);
     const fdisc = id => { const f = FD.fichas.find(x => x.id === id); return f ? f.d : ""; };
     const extra = BANCO_EXTRA[slot.disc], fx = doBloco ? new Set(r.cfg.fx) : null;
-    const serve = q => fx ? fx.has(q.fi) : (BANCO_G.has(q.g) && fdisc(q.fi) === slot.disc) || (extra && extra.has(q.fi)) || (BANCO_INFO.has(q.as) && /Inform/i.test(slot.disc || ""));
+    const serve = q => fx ? fx.has(q.fi) : BANCO_ADM.has(q.as) ? BANCO_ADM.get(q.as) === slot.disc : (BANCO_G.has(q.g) && fdisc(q.fi) === slot.disc) || (extra && extra.has(q.fi)) || (BANCO_INFO.has(q.as) && /Inform/i.test(slot.disc || ""));
     let pool = FD.questoes.filter(q => !q.arq && q.a.length === L.length && serve(q) && noEdital(q, slot.disc, r.cfg.conc, (FD.fichas.find(x => x.id === q.fi) || {}).t) && !vistas.has(q.id) && !usadas.includes(q.id) && (livre === "repete" || !(est.qa && est.qa[q.id])));
     const doAss = !doBloco && slot.assunto && (!slot.inc || soAssunto) ? bancoDoAssunto(slot.assunto) : null;
     if (doAss){ const p = pool.filter(doAss); if (p.length || soAssunto || (r.cfg.loc && !semIa())) pool = p; }
@@ -2056,6 +2059,7 @@
       const extra = sim ? `${ok && !q.saved && !q.wantSave ? `<button class="btn ghost sm" type="button" data-gchute>Acertei no chute</button>` : ""}${!q.check && !q.checking ? `<button class="btn ghost sm" type="button" data-gcheck>Conferir gabarito</button>` : ""}` : "";
       if (!q.showAll || extra) h += `<div class="row">${!q.showAll ? `<button class="btn ghost sm" type="button" data-gall>Ver comentário de todas as alternativas</button>` : ""}${extra}</div>`;
       if (q.regra) h += `<div class="rule">${esc(q.regra)}</div>`;
+      if (!ok) h += pmBotao(q);
       h += baseHtml(q) || `<div class="hint">A questão veio sem base legal indicada. Confira antes de fixar a regra.</div>`;
       if (q.check){
         h += `<div class="box">${checkBox(q)}${nul && q.check.gabarito ? `<div class="row"><button class="btn sm" type="button" data-gfix="${esc(q.check.gabarito)}">Usar ${esc(q.check.gabarito)} como gabarito</button><span class="hint">Confira na lei antes de fixar.</span></div>` : ""}</div>`;
