@@ -1569,7 +1569,7 @@
     const x = gatAssuntoAgora(), at = [];
     if (x) at.push(`<button type="button" class="g-at" data-gat="ses"><b>🎯 Assunto de agora</b><span>${esc(x.a)}</span></button>`);
     if (certeiroDist(10).length) at.unshift(`<button type="button" class="g-at g-cert" data-gat="ms"><b>🏹 Treino certeiro · 10</b><span>o que mais vale ponto e você mais erra, já misturado</span></button>`);
-    { const nv = pmVence().length; if (pmLista().length) at.push(`<button type="button" class="g-at" data-pares-abre=""><b>⇄ Pares que a banca troca${nv ? ` · ${nv} para rever` : ""}</b><span>concussão ou corrupção? 12 decisões, 2 minutos</span></button>`); }
+    { const nv = pmVence().length; if (pmLista().length) at.push(`<button type="button" class="g-at" data-pares-abre=""><b>⇄ Pares que a banca troca${nv ? ` <i class="g-vc">${nv} para rever</i>` : ""}</b><span>concussão ou corrupção? 12 decisões, 2 minutos</span></button>`); }
     { let nv = 0; try { nv = nucLoaded ? vrLista().length : 0; } catch(_){} if (nv) at.push(`<button type="button" class="g-at" data-gat="vr"><b>🔎 Varredura do edital · ${Math.min(12, nv)}</b><span>1 questão de cada assunto que falta ver (${nv})</span></button>`); }
     at.push(`<button type="button" class="g-at" data-gat="mix"><b>🔀 Misturadas · 10</b><span>só do que você já estudou</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="sim"><b>⏱ Simulado · 20</b><span>na proporção da prova, cronometrado</span></button>`);
@@ -1577,12 +1577,15 @@
     if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => /Racioc|L[óo]gic/i.test(d))) at.push(`<button type="button" class="g-at" data-bancada><b>⇄ Bancada de lógica</b><span>cole a frase da questão: negação, equivalentes e cada alternativa conferida</span></button>`);
     if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => DISC_LEGAL.test(d))) at.push(`<button type="button" class="g-at" data-lacuna><b>▢ Lei em lacunas</b><span>os artigos que você errou, sem as palavras que a banca troca</span></button>`);   // 22/12: mod_lacuna.js
     at.push(`<button type="button" class="g-at" data-roteiro><b>⑂ Roteiros de decisão</b><span>poucas perguntas até a resposta: crase, “que”, qual crime, qual recurso</span></button>`);
-    if ((CONC[G.conc] || {}).disc && Object.keys(CONC[G.conc].disc).some(d => /portug/i.test(d))) at.push(`<button type="button" class="g-at" data-caca><b>⌖ Caça ao erro · 12</b><span>toque na palavra errada da frase: crase, vírgula, concordância</span></button>`);
-    at.push(`<button type="button" class="g-at g-larg" data-ouvido><b>🎧 De ouvido · 20</b><span>perguntas em voz alta, mãos livres</span></button>`);   // 22/12: mod_ouvido.js
+    if ((CONC[G.conc] || {}).disc && Object.keys(CONC[G.conc].disc).some(d => /portug/i.test(d))) at.push(`<button type="button" class="g-at" data-caca><b>⌖ Caça ao erro</b><span>toque na palavra errada da frase: crase, vírgula, concordância</span></button>`);
+    at.push(`<button type="button" class="g-at g-larg" data-ouvido><b>🎧 De ouvido</b><span>perguntas em voz alta, mãos livres</span></button>`);   // 22/12: mod_ouvido.js
     // v245: Relâmpago · 10 — baterias montadas e conferidas na página, sem IA e sem custo (prazos da lei seca e os pontos cegos)
     const dsc = Object.keys((CONC[G.conc] || {}).disc || {}), rels = [["pz", "Prazos", dsc.some(d => DISC_LEGAL.test(d))], ["rpt", "Português", dsc.some(d => /Portugu/i.test(d))], ["rrl", "Lógica", dsc.some(d => /Racioc/i.test(d))], ["rif", "Informática", dsc.some(d => /Inform/i.test(d))], ["rmt", "Matemática", dsc.some(d => /Matem/i.test(d))]].filter(x => x[2]);
     if (rels.length) at.push(`<div class="g-at g-rel"><b>⚡ Relâmpago · 10</b><span>montado e conferido na página: sem IA e sem custo</span><div class="g-rel-row">${rels.map(([k, n]) => `<button type="button" class="chip" data-gat="${k}">${n}</button>`).join("")}</div></div>`);
-    el.innerHTML = `<div class="g-at-h"><span class="nuc-lbl">Começar rápido</span><span class="hint">1 toque monta, depois é só gerar</span></div><div class="g-at-row">${at.join("")}</div>`;
+    // 22/12 (56ª rodada): questões em cima, com a explicação; ferramentas embaixo, só o nome e o que vence hoje
+    const eFer = h => /data-(pares-abre|bancada|lacuna|roteiro|caca|ouvido)/.test(h), fer = at.filter(eFer), nq = at.filter(h => !eFer(h)); if (nq.filter(h => !/g-cert|g-rel/.test(h)).length % 2){ const i = nq.findIndex(h => h.includes('data-gat="ce"')); nq[i] = nq[i].replace("g-at", "g-at g-larg"); }
+    el.innerHTML = `<div class="g-at-h"><span class="nuc-lbl">Começar rápido</span><span class="hint">1 toque monta, depois é só gerar</span></div><div class="g-at-row">${nq.join("")}</div>${fer.length ? `<div class="g-at-h g-fer-h"><span class="nuc-lbl">Ferramentas</span></div><div class="g-at-row g-fer">${fer.join("")}</div>` : ""}`;
+    try { filaLista().forEach(([k, n]) => { const b = el.querySelector(k === "caca" ? "[data-caca] b" : k === "lacuna" ? "[data-lacuna] b" : "x"); if (b) b.insertAdjacentHTML("beforeend", ` <i class="g-vc">${n}</i>`); }); } catch(_){}
   }
   $("g-atalhos").addEventListener("click", e => {
     const b = e.target.closest("[data-gat]"); if (!b) return;
