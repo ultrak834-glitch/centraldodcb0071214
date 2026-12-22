@@ -38,7 +38,7 @@
   async function ouvToca(){
     const p = folha, s = ++p.seq, vale = () => folha === p && p.seq === s && p.anda, dorme = ms => new Promise(r => setTimeout(r, ms));
     while (vale() && p.pos < p.fila.length){
-      const x = p.fila[p.pos];
+      const x = p.fila[p.pos]; hlAtv = Date.now();   // ouvir conta nas horas líquidas, mesmo sem tocar na tela
       if (p.fase === "p"){ folhaRender(); await ouvFala((x.tit || "") + x.p + (/[.?!]$/.test(x.p) ? " " : ". ") + x.op, vale); if (!vale()) return; p.fase = "s"; folhaRender(); await dorme(p.pausa * 1000); if (!vale()) return; p.fase = "r"; }
       folhaRender(); await ouvFala((x.r ? x.r + " " : "") + x.c, vale); if (!vale()) return;
       await dorme(1600); if (!vale()) return; p.pos++; p.fase = "p";

@@ -31,7 +31,7 @@
     const el = $("au-el"), pos = auLer(AU_K);
     el.playbackRate = vel;
     el.addEventListener("loadedmetadata", () => { const p = +pos[A.d] || 0; if (p > 5 && p < el.duration - 5) el.currentTime = p; el.playbackRate = vel; }, {once:true});
-    el.addEventListener("timeupdate", () => { if ((el._t || 0) + 4 > el.currentTime && el._t <= el.currentTime) return; el._t = el.currentTime; const o = auLer(AU_K); o[A.d] = Math.floor(el.currentTime); auGrava(AU_K, o); });
+    el.addEventListener("timeupdate", () => { if ((el._t || 0) + 4 > el.currentTime && el._t <= el.currentTime) return; el._t = el.currentTime; try { hlAtv = Date.now(); } catch(_){} const o = auLer(AU_K); o[A.d] = Math.floor(el.currentTime); auGrava(AU_K, o); });
     el.addEventListener("ended", () => { const o = auLer(AU_OUV); o[A.d] = 1; auGrava(AU_OUV, o); const p = auLer(AU_K); delete p[A.d]; auGrava(AU_K, p); toast("Áudio ouvido até o fim. ✓"); const i = auLista.findIndex(a => a.d === A.d); const li = $("sheet-body").querySelector(`[data-au="${A.d}"] span`); if (li) li.textContent = "✓"; });
   }
   document.addEventListener("click", e => {

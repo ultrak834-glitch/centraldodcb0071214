@@ -119,26 +119,22 @@
   }
   // no celular, o Treino certeiro fica logo abaixo da ação de agora: dentro do mapa, ele empurrava a revisão para fora da 1ª tela
   const v5Cel = () => !matchMedia("(min-width:900px)").matches;
-  function v5CertCel(){
-    const hero = document.querySelector("#h-nuc .nuc-hero"), ja = $("v5-cert"), cd = v5Cel() && hero ? v5Certeiro() : "";
-    if (!cd){ if (ja) ja.remove(); return; }
-    const b = ja || document.createElement("button"); b.id = "v5-cert"; b.type = "button"; b.className = "v5m-cert"; b.onclick = () => { setTab("gerador"); window.scrollTo(0, 0); const x = document.querySelector('#g-atalhos [data-gat="ms"]'); if (x) x.click(); };
-    const h = `<b>Treino certeiro · 10 questões</b><span>${esc(cd)}</span>`; if (b._h !== h) b.innerHTML = b._h = h;
-    if (hero.nextElementSibling !== b && !(hero.nextElementSibling && hero.nextElementSibling.id === "v5-pares" && hero.nextElementSibling.nextElementSibling === b)) hero.after(b);
+  // 34ª rodada: "Tempo livre agora": o que cabe em 3, 10 ou 40 minutos e o que dá para fazer só ouvindo, num lugar só. Cada botão já abre pronto.
+  function v5Tempo(){
+    const hero = document.querySelector("#h-nuc .nuc-hero"), ja = $("v5-tempo"); if (!hero || !estLoaded){ if (ja) ja.remove(); return; }
+    const d = ja || document.createElement("div"); if (!ja){ d.id = "v5-tempo"; d.setAttribute("role", "group"); d.setAttribute("aria-label", "Tempo livre agora"); }
+    const np = pmVence().length, nd = np ? 0 : duLista().length, cd = v5Cel() && v5Certeiro(), B = (id, at, a, b) => `<button type="button" id="${id}" ${at}><b>${a}</b><span>${esc(b)}</span></button>`;
+    const h = `<p>Tempo livre agora</p>` + (np ? B("v5-pares", 'data-pares-abre=""', "3 min", `${np} ${np > 1 ? "pares para rever" : "par para rever"}`) : nd >= 4 ? B("v5-duelo", "data-duelo", "3 min", `Duelo: ${Math.min(nd, DU_N)} erros vencidos`) : pmLista().length ? B("v5-pares", 'data-pares-abre=""', "3 min", "Pares que a banca troca") : "")
+      + (cd ? B("v5-cert", 'data-v5tempo="ms"', "10 min", "10 questões no que mais rende") : "") + B("v5-sim20", 'data-v5tempo="sim"', "40 min", "Simulado de 20 questões") + B("v5-ouvir", "data-ouvido", "Só ouvindo", "Perguntas em voz alta");
+    if (d._h !== h) d.innerHTML = d._h = h;
+    if (hero.nextElementSibling !== d) hero.after(d);
   }
-  // 27ª rodada: o par que venceu (D+1, D+3…) chega em Hoje; ninguém precisa lembrar de procurar
-  function v5ParesHoje(){
-    const hero = document.querySelector("#h-nuc .nuc-hero"), ja = $("v5-pares"), n = hero && estLoaded ? pmVence().length : 0;
-    if (!n){ if (ja) ja.remove(); return; }
-    const b = ja || document.createElement("button"); b.id = "v5-pares"; b.type = "button"; b.className = "v5m-cert"; b.dataset.paresAbre = "";
-    const h = `<b>${n} ${n > 1 ? "pares para rever" : "par para rever"} · ${n > 7 ? "2 min" : "1 min"}</b><span>${esc([...new Set(pmVence().map(k => pmFam(k.split(".")[0])[2]))].slice(0, 2).join(", "))}</span>`; if (b._h !== h) b.innerHTML = b._h = h;
-    if (hero.nextElementSibling !== b) hero.after(b);
-  }
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-v5tempo]"); if (!b) return; setTab("gerador"); window.scrollTo(0, 0); const x = document.querySelector(`#g-atalhos [data-gat="${b.dataset.v5tempo}"]`); if (x) x.click(); });
   function v5Mapa(){
     const el = $("v5-mapa"); if (!el) return;
     let h = ""; try { h = v5MapaHtml(); } catch(_){}
     el.hidden = !h; if (h) setH(el, h);
-    v5CertCel(); v5ParesHoje();
+    v5Tempo();
   }
   function v5Topo(){
     const t = $("v5-tit"), s = $("v5-sub"); if (!t || !s) return;
@@ -193,7 +189,7 @@
       v.insertBefore(n, v.firstChild); v5Abre(aba, aba === "hoje" ? "estudo" : v5Seg(aba), true);
     }
     // o painel do dia se redesenha sozinho; o botão do Treino certeiro volta para o lugar
-    new MutationObserver(() => { if (!$("v5-pares") && document.querySelector("#h-nuc .nuc-hero")) v5ParesHoje(); if (!$("v5-cert") && v5Cel() && document.querySelector("#h-nuc .nuc-hero")) v5CertCel(); }).observe($("h-nuc"), {childList:true, subtree:true});
+    new MutationObserver(() => { if (!$("v5-tempo") && document.querySelector("#h-nuc .nuc-hero")) v5Tempo(); }).observe($("h-nuc"), {childList:true, subtree:true});
     // Mapa da prova
     const mp = document.createElement("section"); mp.id = "v5-mapa"; mp.className = "v5-mapa"; mp.hidden = true; mp.setAttribute("aria-label", "Mapa da prova");
     $("view-hoje").querySelector(".v5-segs").after(mp);
