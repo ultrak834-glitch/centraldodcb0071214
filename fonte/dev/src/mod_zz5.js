@@ -33,6 +33,7 @@
     const v = $("view-" + aba), ss = V5_SEG[aba]; if (!v || !ss) return;
     if (!ss.some(s => s[0] === seg)) seg = ss[0][0];
     if (v5Tudo()) delete v.dataset.seg; else v.dataset.seg = seg;
+    if (aba === "hoje"){ if (v5Tudo()) delete document.body.dataset.segHoje; else document.body.dataset.segHoje = seg; }
     const nav = v.querySelector(":scope > .v5-segs"); if (nav){ nav.hidden = v5Tudo(); nav.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v5seg === seg))); }
     const o = v5Seg(); o[aba] = seg; lsSet("v5-seg", JSON.stringify(o));
     if (!semTopo) window.scrollTo(0, 0);
@@ -147,7 +148,7 @@
     if (aba === "hoje" && window.innerWidth < 900) tit = new Date(T + "T12:00:00").toLocaleDateString("pt-BR", {weekday:"long"}).replace("-feira", "").replace(/^./, c => c.toUpperCase()) + ", " + br(T);
     else if (aba === "hoje") tit = new Date(T + "T12:00:00").toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"}).replace("-feira", "").replace(/^./, c => c.toUpperCase());
     if (aba === "caderno"){ const n = queue().length; sub = n ? `${n} ${n > 1 ? "erros vencidos" : "erro vencido"}` : "Nada vencido hoje"; }
-    { const mb = $("v5-mais"); if (mb) mb.hidden = aba !== "caderno"; document.body.dataset.v5aba = aba; }
+    { const mb = $("v5-mais"); if (mb && mb.hidden !== (aba !== "caderno")) mb.hidden = aba !== "caderno"; if (document.body.dataset.v5aba !== aba) document.body.dataset.v5aba = aba; }
     const fb = $("v5-foco"); if (fb) fb.hidden = !(aba === "caderno" || aba === "gerador" && !$("gen-play").hidden);
     if (t.textContent !== tit) t.textContent = tit; if (s.textContent !== sub) s.textContent = sub;
     const c = $("v5-dias"); if (c && pa) setH(c, d == null ? "" : `<b>${d}</b><span>${d === 1 ? "dia" : "dias"} para a prova</span><small>${esc(pa.id)} · ${br(pa.data)}</small>`);
@@ -251,6 +252,7 @@
       ["Regras de cabeça", "fecho recuperacao gatilho", () => regrasAbre()],
       ["Registrar um erro", "adicionar print questao", () => { setTab("caderno"); $("add-panel").hidden || $("btn-add").click(); $("btn-add").click(); }],
       ["Duelo: erros vencidos com duas alternativas", "fila atrasados vencidos rapido mutirao caderno", () => dueloAbre()],
+      ["Treino de ouvido: perguntas em voz alta", "ouvir audio voz maos livres caminhar onibus falar", () => ouvidoAbre()],
       ["Pares que a banca troca", "contraste parecidos concussao corrupcao impedimento suspeicao crase", () => paresAbre()],
       ["Relâmpago de Português", "10 questoes rapidas", () => v5Gat("rpt")], ["Relâmpago de Lógica", "rlm raciocinio 10 questoes", () => v5Gat("rrl")],
       ["Relâmpago de Informática", "10 questoes excel word", () => v5Gat("rif")], ["Relâmpago de prazos da lei", "direito 10 questoes", () => v5Gat("pz")], ["Relâmpago de Matemática", "10 questoes conta", () => v5Gat("rmt")],

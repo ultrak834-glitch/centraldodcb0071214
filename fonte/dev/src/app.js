@@ -58,7 +58,9 @@
     provasV++;
   }
   montarProvas();
-  const provaDe = id => PROVS.find(p => p.id === id) || null;
+  // 22/12/2026: chamada milhares de vezes por tela; o mapa só é refeito quando o cadastro muda
+  let provaMapa = null, provaMapaDe = null;
+  const provaDe = id => { if (provaMapaDe !== PROVS){ provaMapa = new Map(); PROVS.forEach(p => { if (!provaMapa.has(p.id)) provaMapa.set(p.id, p); }); provaMapaDe = PROVS; } return provaMapa.get(id) || null; };
   const ativas = () => PROVS.filter(p => p.status === "ativa");
   // 19/11/2026: a tag "Ciclo TJ-SP · A + PM SP B" mostrava a prova arquivada; o bloco dela já sumia do dia, a tag não
   const tagVis = t => { let s = String(t || ""); PROVS.forEach(p => { if (p.status !== "arquivada") return; const c = p.id.replace(/ (Soldado|Técnico Suporte|Escrevente|Policial)$/, ""); s = s.split(" + ").filter((x, i) => !i || !(x.startsWith(c + " ") || x.startsWith("2ª " + c + " "))).join(" + "); }); return s; };
@@ -281,7 +283,11 @@
     const h = it.historico || [], u = h.length ? h[h.length - 1].data : null; if (!u) return null;
     const d = addDays(u, MANUT_D), p = provaAlvo(); return p && d > p ? null : d;
   }
-  function status(it){
+  function status(it){   // 22/12/2026: uma conta por erro em cada montagem de tela
+    if (!memoTela) return status0(it);
+    const m = memoTela.st ||= new Map(); let v = m.get(it); if (!v) m.set(it, v = status0(it)); return v;
+  }
+  function status0(it){
     if (it.dominada){ const m = manutDia(it); if (m && m <= today() && !errArq(it) && naVez(it)) return {k:"due", text:"Manutenção: 30 dias depois do domínio"}; return {k:"done", text:"Dominado"}; }
     // 28/11/2026: o Estatuto da Pessoa com Deficiência fica dentro de Atualidades no edital, mas é lei seca: a orientação certa é o grupo
     // de flashcards PCD (aba Fichas, desde 22/11), não "acompanhe pelas notícias"
@@ -344,7 +350,15 @@
   // "Específicos" que absorvem aquela família (Penal, Processo Penal e Constitucional nas GCMs).
   function discNoAlvo(conc, disc, assunto){ return discPara(alvo(), conc, disc, assunto); }
   // 22/10/2026: a mesma regra para qualquer prova (usada para saber se um erro de prova arquivada ainda serve a alguma prova em estudo)
+  // 22/12/2026: conta pura (só depende do cadastro das provas), guardada até o cadastro mudar
+  let discMemo = new Map(), discMemoV = -1;
   function discPara(a, conc, disc, assunto){
+    if (!EDITAL[a]) return null; if (!conc || conc === a) return disc;
+    if (discMemoV !== provasV || discMemo.size > 4000){ discMemo = new Map(); discMemoV = provasV; }
+    const k = a + "|" + conc + "|" + disc + "|" + assunto; let v = discMemo.get(k);
+    if (v === undefined) discMemo.set(k, v = discPara0(a, conc, disc, assunto)); return v;
+  }
+  function discPara0(a, conc, disc, assunto){
     const ed = EDITAL[a];
     if (!ed) return null;
     if (!conc || conc === a) return disc;
@@ -472,9 +486,10 @@
     const h = it.historico || [];
     if (h.some(x => !x.acertou)) return true;
     const k = (it.disciplina || "") + "|" + (it.assunto || "");
-    let cnt = 0;
-    for (const x of items){ if (!x.dominada && ((x.disciplina || "") + "|" + (x.assunto || "")) === k){ if (++cnt >= 2) return true; } }
-    return false;
+    const conta = memoTela && memoTela.ass || new Map();   // dentro de uma montagem de tela, conta os assuntos uma vez só
+    if (!conta.size) for (const x of items) if (!x.dominada){ const c = (x.disciplina || "") + "|" + (x.assunto || ""); conta.set(c, (conta.get(c) || 0) + 1); }
+    if (memoTela) memoTela.ass = conta;
+    return (conta.get(k) || 0) >= 2;
   }
   function emTrava48h(it){
     if (!it || it.dominada) return false;
@@ -498,7 +513,7 @@
     }
     return out;
   }
-  function queue(){ return (memoTela ? memoTela.fila ||= queue0() : queue0()).slice(); }
+  function queue(){ return (memoTela ? memoTela.fila ||= queue0() : comMemo(queue0)).slice(); }
   function queue0(){
     const P = perfMap(), by = {}, rc = new Map(), reincDe = i => { let v = rc.get(i); if (v === undefined) rc.set(i, v = reinc(i)); return v; };
     items.filter(i => status(i).k === "due").forEach(i => (by[grupoFila(i)] ||= []).push(i));
@@ -705,7 +720,7 @@
   }
   // v249: movimento — a carta da revisão e a questão do Treino entram com animação só quando mudam (não a cada redesenho);
   // a resposta marcada pulsa (certa) ou treme (errada). Tudo desligado por "reduzir movimento" no sistema (só CSS).
-  function anima(el, cls, ms){ if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el["_a" + cls]); el["_a" + cls] = setTimeout(() => el.classList.remove(cls), ms || 520); }
+  function anima(el, cls, ms){ if (!el) return; if (el.classList.contains(cls)){ el.classList.remove(cls); void el.offsetWidth; } el.classList.add(cls); clearTimeout(el["_a" + cls]); el["_a" + cls] = setTimeout(() => el.classList.remove(cls), ms || 520); }
   let revKey = "", revResp = "";
   function renderReview(){
     renderReview0();

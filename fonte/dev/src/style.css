@@ -1567,7 +1567,7 @@ h2 {
 @media (max-width:640px){
   .g-at-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   #g-go{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-  body:has(#view-gerador:not([hidden])) .pomo{bottom:calc(166px + env(safe-area-inset-bottom,0px))!important}
+  body:is([data-tela="gerador"],#_._) .pomo{bottom:calc(166px + env(safe-area-inset-bottom,0px))!important}
   #gen-play .kbd-hint{display:none}
 }
 
@@ -2501,7 +2501,7 @@ body{overflow-x:clip}
 }
 @media (max-width:640px){   /* no celular, só na aba Hoje: nas outras a linha a mais empurraria a questão da Revisão para baixo das abas (t61) */
   .bk-top{display:none;margin:8px 0 0;font-size:12.5px}
-  body:has(#view-hoje:not([hidden])) .bk-top{display:inline-block}
+  body:is(:not([data-tela]),[data-tela="hoje"],#_._) .bk-top{display:inline-block}
 }
 body.v109-stealth .bk-top{display:none!important}
 
@@ -2598,7 +2598,7 @@ body.essencial #h-nuc .nuc-mis, body.essencial #h-nuc .nuc-ins, body.essencial #
 }
 @media (max-width:640px){   /* como o Backup: só na aba Hoje no celular (t61) */
   .hl-top{display:none;margin:8px 0 0 6px;font-size:12.5px}
-  body:has(#view-hoje:not([hidden])) .hl-top{display:inline-flex}
+  body:is(:not([data-tela]),[data-tela="hoje"],#_._) .hl-top{display:inline-flex}
 }
 body.v109-stealth .hl-top{display:none!important}
 .hl-pill b{font-variant-numeric:tabular-nums}
@@ -2754,7 +2754,7 @@ html:not([data-theme="light"]) .tab-ind{background:rgba(255,194,26,.12)!importan
   header.top{background:transparent!important;border:0!important;box-shadow:none!important}
   html[data-theme="light"] header.top .brand-row h1{font-size:18px!important;letter-spacing:-.01em}
   header.top :is(.bk-top,.hl-top){height:30px;padding:0 12px!important;display:none;align-items:center;font-size:13px!important}
-  body:has(#view-hoje:not([hidden])) header.top :is(.bk-top,.hl-top){display:inline-flex}
+  body:is(:not([data-tela]),[data-tela="hoje"],#_._) header.top :is(.bk-top,.hl-top){display:inline-flex}
   body.v109-stealth header.top :is(.bk-top,.hl-top){display:none!important}
   /* ações do Caderno: uma faixa que rola de lado */
   header.top #cad-actions{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:2px -12px 0!important;padding:0 12px 2px;gap:6px!important}

@@ -14,11 +14,17 @@
   const TI_TJ = "TJ-SP Escrevente", TI_MIN = 8, TI_DIAS = 7;
   let TI = null, tiP = null, tiFalhou = false, tiCache = null;
   const tiMemo = new Map(), tiRecMemo = new Map(), tiDiscMemo = new Map();
+  // 22/12/2026: erro → assunto é a conta mais cara da abertura e não muda enquanto o índice for o mesmo: fica guardada no aparelho
+  let tiMemoT = 0;
+  const tiMemoK = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++){ const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
+  const tiMemoV = () => TI.j.h + "|" + (TI.j.ts || "") + "|" + NUC_POR_K.size;
+  function tiMemoLe(){ try { const g = JSON.parse(lsGet("ti-memo") || "null"); if (g && g.v === tiMemoV()) for (const k in g.m){ const v = g.m[k]; if (!v || v.startsWith("aula:") || NUC_POR_K.has(v)) tiMemo.set(k, v); } } catch(_){} }
+  function tiMemoGrava(){ if (tiMemoT) return; tiMemoT = setTimeout(() => { tiMemoT = 0; try { if (TI) lsSet("ti-memo", JSON.stringify({v:tiMemoV(), m:Object.fromEntries([...tiMemo].slice(-600))})); } catch(_){} }, 3000); }
   // usa o índice mais novo entre o publicado (teoria_idx.json) e o do banco (campo ts): nunca troca um mais novo por um mais velho
   function tiUsar(j){
     if (!j || !j.tr || (TI && (+TI.j.ts || 0) >= (+j.ts || 0) && TI.j.h === j.h)) return;
     if (TI && (+TI.j.ts || 0) > (+j.ts || 0)) return;
-    TI = tiPreparar(j); tiCache = null; tiFalhou = false; tiMemo.clear(); tiRecMemo.clear(); tiDiscMemo.clear();
+    TI = tiPreparar(j); tiCache = null; tiFalhou = false; tiMemo.clear(); tiMemoLe(); tiRecMemo.clear(); tiDiscMemo.clear();
     try { renderHojeLogo(); if (reviewing && reviewing.revealed) renderReview(); } catch(e){ try { console.warn("Teoria dirigida", e); } catch(_){} }
   }
   function tiCarregar(){
@@ -85,7 +91,7 @@
   }
   // erro (ou treino) → assunto do edital: exato pelo nome; senão, a aula em que o texto dele mais aparece e o assunto dessa aula
   function tiAssuntoDe(it, d){
-    const mk = d + "|" + (it.assunto || "") + "|" + (it.regra || "").slice(0, 80) + "|" + (it.gatilho || "").slice(0, 40);
+    const mk = tiMemoK(d + "|" + (it.assunto || "") + "|" + (it.regra || "").slice(0, 80) + "|" + (it.gatilho || "").slice(0, 40));
     if (tiMemo.has(mk)) return tiMemo.get(mk);
     let k = "";
     if (NUC_POR_K.has(d + "|" + (it.assunto || ""))) k = d + "|" + it.assunto;
@@ -100,7 +106,7 @@
         } else k = "aula:" + d + "|" + a[0] + "|" + a[1];     // aula sem assunto no mapa: o ponto é a própria aula
       }
     }
-    tiMemo.set(mk, k); return k;
+    tiMemo.set(mk, k); tiMemoGrava(); return k;
   }
   function tiPontos(){
     if (!TI) return [];

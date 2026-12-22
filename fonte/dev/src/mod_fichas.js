@@ -86,7 +86,7 @@
   let folhaSeq = 0;
   const folhaDepois = () => { const s = folhaSeq; return () => { if (s === folhaSeq) folhaRender(); }; };
   function folhaAbrir(f){ folhaSeq++; folha = f; $("sheet").hidden = false; document.documentElement.classList.add("travado"); folhaRender(); $("sheet-x").focus(); }
-  function folhaFechar(){ folhaSeq++; folha = null; $("sheet").hidden = true; document.documentElement.classList.remove("travado"); render(); }
+  function folhaFechar(){ if (folha && folha.tipo === "ouvido") ouvPara(); folhaSeq++; folha = null; $("sheet").hidden = true; document.documentElement.classList.remove("travado"); render(); }
   $("sheet-x").addEventListener("click", folhaFechar);
   $("sheet-body").addEventListener("scroll", () => { const b = $("sheet-body"), p = b.firstElementChild; if (!p || !p.classList.contains("fx-prog")) return; const m = b.scrollHeight - b.clientHeight; p.style.setProperty("--p", m > 0 ? Math.min(100, b.scrollTop / m * 100).toFixed(1) + "%" : "100%"); }, {passive:true});
   $("sheet").addEventListener("click", e => { if (e.target === $("sheet")) folhaFechar(); });
@@ -103,6 +103,7 @@
     if (!folha) return;
     // 19/11/2026 (revisão completa): a Busca (Ctrl+K) e o Backup montam o próprio conteúdo. Antes, abertos antes de o fichas.json
     // carregar, o painel virava "Carregando… Abrindo o material." para sempre (e a busca dava erro de JS).
+    if (folha.tipo === "ouvido"){ ouvRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_ouvido.js
     if (folha.tipo === "duelo"){ const b = $("sheet-body"); duRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_duelo.js
     if (folha.tipo === "pares"){ const b = $("sheet-body"); pmRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_pares.js, não depende do fichas.json
     if (!["ficha", "flash", "teste"].includes(folha.tipo)) return;

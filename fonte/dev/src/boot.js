@@ -4,6 +4,7 @@
   function setTab(t){
     if (!TABS.includes(t)) t = "hoje";
     const de = abaAtual; abaAtual = t;
+    document.body.dataset.tela = t;   // 22/12/2026: o CSS pergunta a tela aqui; com body:has() a página inteira era recalculada a cada mudança
     TABS.forEach(k => { $("view-" + k).hidden = k !== t; $("tab-" + k).setAttribute("aria-selected", String(k === t)); });
     $("cad-actions").hidden = t !== "caderno";
     try { localStorage.setItem("cad-tab2", t); } catch(e){}

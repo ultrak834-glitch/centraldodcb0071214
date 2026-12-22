@@ -346,7 +346,7 @@ V5L{--green:#08693f!important;--amber:#7d4f00!important}V5L .chip.done{color:#08
   V5 .view summary{min-height:36px;align-content:center}V5 #h-nuc .chip:is(button){min-height:34px}V5 #eco-conc{min-height:40px}
 }
 @media (max-width:899px){V5 .cad-fbar{margin-inline:0!important;padding-inline:0!important}}
-V5 body:has(#view-hoje:is([data-seg="desemp"],[data-seg="agenda"]):not([hidden])) #nuc-ir{display:none!important}
+V5 body:is([data-tela="hoje"],:not([data-tela])):is([data-seg-hoje="desemp"],[data-seg-hoje="agenda"],#_) #nuc-ir{display:none!important}
 V5 a:is(.btn,.nuc-qca,.nuc-qc){text-decoration:none!important}
 V5 .nuc-res>a.btn{display:inline-flex;align-items:center}V5 .nuc-res{flex-wrap:wrap!important;overflow:visible!important}
 /* 4ª rodada: painel, entrada, biblioteca e retenção */
@@ -425,6 +425,8 @@ V5 .cmdk-list{max-height:none}V5 .bu-g .cmdk-item{margin-bottom:0}
 @media (min-width:700px){.pm-op{grid-template-columns:1fr 1fr}}
 .du .pm-sit{font-size:17px;font-weight:500;white-space:pre-line;min-height:0}.du .pm-op button{font-weight:500}
 .du-abre{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;width:100%;min-height:56px;padding:12px 16px;margin:10px 0;border-radius:14px;border:1px solid var(--line,rgba(128,128,128,.3))}.du-abre b{font-size:15.5px}.du-abre span{font-size:13.5px;color:var(--muted)}.du-abre:hover{border-color:var(--primary)}.du-abre:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.ouv .pm-sit{min-height:0}.ouv-op{margin:0;font-size:16.5px;color:var(--muted)}.ouv-r{min-height:7.5em;font-size:17px;line-height:1.5;display:grid;align-content:start;gap:8px}.ouv-r b{font-size:20px}.ouv-esp{display:block;height:6px;border-radius:3px;overflow:hidden;background:rgba(128,128,128,.22)}.ouv-esp i{display:block;height:100%;background:var(--primary);transform:scaleX(0);transform-origin:left}.ouv-esp.anda i{animation:ouv-t var(--s) linear forwards}@keyframes ouv-t{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.ouv-esp.anda i{animation-timing-function:steps(4)}}
 V5 .nuc-head .nuc-seg [data-nuc-min]{padding-inline:4px;white-space:nowrap;flex:1 1 auto;min-width:0}V5 .nuc-head .nuc-seg [data-nuc-min="30"]{flex-grow:1.35}
 /* 26ª rodada (22/12/2026): projeto de texto da redação */
 .pj{display:grid;gap:12px;padding:16px;border-radius:16px;background:var(--sf2,var(--surface));margin:12px 0}.pj-t{display:grid;gap:3px}.pj-t b{font-size:16.5px}.pj-t span{font-size:13.5px;color:var(--muted)}.pj textarea{min-height:60px;resize:vertical;font-size:16px;line-height:1.4}
