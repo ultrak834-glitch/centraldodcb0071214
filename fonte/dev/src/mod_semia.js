@@ -268,7 +268,8 @@
     let q = null;
     if (legal && Math.random() < (/prazo/i.test(slot.assunto || "") ? 0.6 : 0.3)){ try { q = await siPrazo(r, slot); } catch(e){ if (e && e.code === "cancelled") throw e; q = null; } }   // v238: prazo da lei em lacuna
     if (q) {}
-    else if (legal) q = slot.assunto && !slot.inc ? (await lei()) || banco() : Math.random() < 0.5 ? banco() || await lei() : (await lei()) || banco();
+    else if (legal) q = slot.assunto && !slot.inc ? (Math.random() < 0.5 && bancoDoAssunto(slot.assunto) ? bancoTirar(r, slot, true, true) : null) || (await lei()) || banco() :   // 22/12: caso prático do mesmo recorte de artigos, metade das vezes
+      Math.random() < 0.5 ? banco() || await lei() : (await lei()) || banco();
     else if (/Inform/i.test(slot.disc || "")){ const at = async () => { try { return await siAtalho(r, slot); } catch(e){ if (e && e.code === "cancelled") throw e; return null; } }, xl = () => siExcel(r, slot);
       if (slot.assunto && !slot.inc && EM_ASS.test(slot.assunto)) q = Math.random() < 0.5 ? siEmail(r, slot) || banco() : banco() || siEmail(r, slot);   // v244
       else if (slot.assunto && !slot.inc && XL_ASS.test(slot.assunto) && !/gr[áa]fico|classifica|impress|macro/i.test(slot.assunto)) q = Math.random() < 0.6 ? xl() || banco() : banco() || xl();   // v232: fórmula do Excel calculada pela Central

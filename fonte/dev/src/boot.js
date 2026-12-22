@@ -11,6 +11,7 @@
     if (t !== "hoje" && $("nuc-ir")) $("nuc-ir").hidden = true;   // 08/12/2026: botão "Agora" só na aba Hoje
     if (t !== "caderno" && $("rev-prox")) $("rev-prox").hidden = true; else if (t === "caderno") revProxAtualiza();   // e o "Próxima" só no Caderno
     if (t === "hoje") renderHoje();
+    if (t === "caderno" && cadAg) renderCad();
     if (t === "caderno" && abaSuja.caderno){ abaSuja.caderno = false; renderList(); }   // 31/10/2026: a lista só se desenha com a aba aberta
     if (t === "fichas") renderFichas();
     if (t === "provas") renderProvas();

@@ -321,7 +321,10 @@
   let memoTela = null;
   function comMemo(fn){ if (memoTela) return fn(); memoTela = {}; try { return fn(); } finally { memoTela = null; } }
   function isola(nome, fn){ try { comMemo(fn); } catch(e){ console.error("[Central] falhou ao montar " + nome, e); note(`Uma parte da tela (${nome}) não abriu por causa de um dado inesperado. O resto funciona; recarregue a página.`); } }
-  function render(){ isola("resumo", renderStats); isola("revisão", renderReview); isola("barras", renderBars); isola("filtros", renderFilters); isola("lista", renderListSe); if (typeof renderHoje === "function") renderHojeLogo(); if (typeof renderFichas === "function") isola("Fichas", renderFichas); if (typeof atualizarHudGamificado === "function") isola("painel", atualizarHudGamificado); }
+  // 22/12/2026: na abertura, com o Caderno fechado, a revisão (e as barras, filtros e lista) espera os dados pararem de chegar; abrir a aba desenha na hora.
+  let cadAg = 0;
+  function renderCad(){ if (cadAg){ clearTimeout(cadAg); cadAg = 0; } isola("revisão", renderReview); isola("barras", renderBars); isola("filtros", renderFilters); isola("lista", renderListSe); }
+  function render(){ isola("resumo", renderStats); if (performance.now() < 9000 && $("view-caderno").hidden){ clearTimeout(cadAg); cadAg = setTimeout(renderCad, 900); } else renderCad(); if (typeof renderHoje === "function") renderHojeLogo(); if (typeof renderFichas === "function") isola("Fichas", renderFichas); if (typeof atualizarHudGamificado === "function") isola("painel", atualizarHudGamificado); }
 
   function renderStats(){
     const due = items.filter(i => status(i).k==="due").length;
@@ -2863,7 +2866,13 @@
   // 08/12/2026: na abertura chegavam 9 pinturas seguidas da aba Hoje (uma por coleção do banco); as que vêm do banco e do render()
   // geral agora se juntam numa só por quadro. Cliques continuam chamando renderHoje() direto.
   let rhAg = 0;
-  function renderHojeLogo(){ if (rhAg) return; rhAg = requestAnimationFrame(() => { rhAg = 0; isola("Hoje", renderHoje); }); }
+  // 22/12/2026: nos primeiros segundos, no máximo uma pintura a cada 400 ms (a primeira sai na hora); os dados chegam em rajada.
+  let rhUlt = -1e4;
+  function renderHojeLogo(){
+    if (rhAg) return;
+    const pinta = () => { rhAg = 0; isola("Hoje", renderHoje); rhUlt = performance.now(); }, falta = performance.now() < 9000 ? 400 - (performance.now() - rhUlt) : 0;
+    rhAg = falta > 16 ? setTimeout(pinta, falta) : requestAnimationFrame(pinta);
+  }
   function renderHoje(){
     if ($("view-hoje").hidden) return;
     $("h-full").setAttribute("aria-pressed", String(pmode === "full")); $("h-min").setAttribute("aria-pressed", String(pmode === "min")); $("h-plt").setAttribute("aria-pressed", String(pmode === "plt"));
