@@ -377,3 +377,14 @@ V5 .v5r-fim h3{margin:-10px 0 0;font-size:22px}V5 .v5r-n{font-size:72px;line-hei
 V5 .v5r-fim ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}V5 .v5r-fim li{background:var(--s2);border-radius:14px;padding:12px 16px;display:grid;gap:2px}V5 .v5r-fim li span{color:var(--ink-2);font-size:14.5px}V5 .v5r-fim li.no b{color:var(--red)}V5 .v5r-fim li.ok b{color:var(--green)}
 V5 .v5r-cta{display:flex;align-items:center;gap:12px;background:var(--s2);border-radius:16px;padding:14px 16px;margin-top:4px}V5 .v5r-cta>div{flex:1;display:grid;gap:2px}V5 .v5r-cta span{font-size:14.5px;color:var(--ink-2)}
 V5 :is(.v5r,.v5r-fim){width:100%}V5 .v5r h3{font-size:27px!important}V5 .v5r-fim h3{font-size:22px!important}
+/* 22/12/2026, 7ª rodada: Treino certeiro */
+V5 .v5m-cert{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;width:100%;margin-top:12px;padding:13px 16px;border-radius:13px;background:var(--forte);color:#fff;min-height:56px}
+V5 .v5m-cert b{font-size:16px;font-weight:650}V5 .v5m-cert span{font-size:13.5px;opacity:.88}
+V5 .v5m-cert:focus-visible{outline:3px solid var(--forte);outline-offset:3px}V5 .v5m-cert:active{transform:scale(.99)}
+V5 .v5m-rel{background:var(--s3,var(--s2))!important;color:inherit!important}
+V5 .g-nocad{gap:8px 12px;align-items:center}V5 .g-mot{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}V5 .g-mot select{width:auto;max-width:190px;min-height:44px}
+@media (max-width:899px){V5 #v5-cert{margin:12px 0 0;background:var(--surface);color:var(--ink)}V5 #v5-cert span{color:var(--muted);opacity:1}}
+/* 11ª rodada: a próxima vem sozinha */
+V5 .v5-segue{position:relative;overflow:hidden}
+V5 .v5-segue::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.26);transform-origin:0 50%;animation:v5seg var(--seg,4s) linear var(--ja,0ms) both;pointer-events:none}
+@keyframes v5seg{from{transform:scaleX(0)}to{transform:scaleX(1)}}

@@ -614,19 +614,21 @@
   let espDuro = false;   // v243: erro reincidente → espelho mais difícil (lógica com partes negadas; Português "em desacordo")
   function espLocal(it, so){
     const g = String(it.ger || ""), k = g.split(":")[0];
-    if (!/^(lg|xl|mat|seq|pt|lei|at|prz|em|cx|qt|as)$/.test(k)) return null; if (so) return true; if (k === "lei" || k === "at" || k === "prz") return null;
+    if (!/^(lg|xl|mat|seq|pt|lei|at|prz|em|cx|qt|as|vm|or|sg|ar)$/.test(k)) return null; if (so) return true; if (k === "lei" || k === "at" || k === "prz") return null;
     const r = {cfg:{alts:Math.max(2, Object.keys(it.alternativas || {}).length || 5), banca:arqv(it) ? bancaEsp(it) : it.banca || BANCA[it.concurso] || "", conc:it.concurso}}, slot = {disc:it.disciplina, assunto:it.assunto, inc:false};
     espDuro = isReincidente(it);
-    try { const q = k === "qt" ? siQuant(r, slot) : k === "as" ? siAssoc(r, slot) : k === "cx" ? siConect(r, slot, g) : k === "em" ? siEmail(r, slot) : k === "lg" ? siLogica(r, slot, g) : k === "xl" ? siExcel(r, slot, g) : k === "pt" ? siPortugues(r, slot, g) : siConta(r, slot, k === "seq", g);
+    try { const q = /^(vm|or|sg|ar)$/.test(k) ? siVerdade(r, slot, g) : k === "qt" ? siQuant(r, slot) : k === "as" ? siAssoc(r, slot) : k === "cx" ? siConect(r, slot, g) : k === "em" ? siEmail(r, slot) : k === "lg" ? siLogica(r, slot, g) : k === "xl" ? siExcel(r, slot, g) : k === "pt" ? siPortugues(r, slot, g) : siConta(r, slot, k === "seq", g);
       if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; } catch(e){ return null; } finally { espDuro = false; }
   }
   // 16/12/2026: erro sem gerador (QConcursos, prova antiga) no modo sem IA (o app no celular não tem IA): espelho do mesmo assunto,
   // montado na página, quando um gerador local cobre o assunto. Fica de fora o que o gerador não cobre de verdade (interpretação,
   // verdades e mentiras, coesão que não é de conectivos) e a lei seca: o assunto do QC nem sempre aponta o artigo do erro.
+  const TX_ASS = /interpreta|compreens[ãa]o de texto|ponto de vista|significa[çc]|figurado|sin[ôo]nim|ant[ôo]nim/i;
   function espAssTipo(it){
     if (!it || it.ger || typeof localTipo !== "function") return null;
     const a = String(it.assunto || "");
-    if (!a || /interpreta/i.test(a) || (/verdade|mentira/i.test(a) && !LG_ASS.test(a))) return null;
+    if (/Portugu/i.test(it.disciplina || "") && TX_ASS.test(a)){ if (typeof FD === "undefined" || !FD){ if (typeof fdLoad === "function") Promise.resolve(fdLoad()).catch(() => {}); return null; } return "tx"; }   // 22/12: texto pronto do mesmo assunto
+    if (!a || /interpreta/i.test(a) || (/verdade|mentira/i.test(a) && !LG_ASS.test(a) && !VM_ASS.test(a))) return null;
     const t = localTipo(String(it.disciplina || ""), a);
     return t === "cx" && !/conjun|conect|rela[çc][õo]es entre|classes de palavras/i.test(a) ? null : t;
   }
@@ -673,10 +675,10 @@
   }
   function checkBox(q){
     const c = q.check, same = !anulada(q);
-    const head = same ? `Revisão independente confirmou o gabarito ${esc(q.gabarito)}`
+    const head = same ? `${c.semIa ? "Gabarito conferido pela Central:" : "Revisão independente confirmou o gabarito"} ${esc(q.gabarito)}`
       : c.gabarito ? `Revisão independente chegou à letra ${esc(c.gabarito)}, não à ${esc(q.gabarito)}`
       : `Revisão independente concluiu que nenhuma ou mais de uma alternativa está correta`;
-    return `<b>${head}</b><span class="hint">Confiança ${esc(c.confianca||"—")}. ${esc(c.justificativa||"")}</span>`;
+    return `<b>${head}</b><span class="hint">${c.confianca ? `Confiança ${esc(c.confianca)}. ` : ""}${esc(c.justificativa || (c.semIa ? "Questão montada e conferida na própria página." : ""))}</span>`;
   }
   async function checkMirror(mq, it, silent){
     if (!sample || mq.checking || mq.check) return;
@@ -1516,6 +1518,7 @@
     const el = $("g-atalhos"); if (!el) return;
     const x = gatAssuntoAgora(), at = [];
     if (x) at.push(`<button type="button" class="g-at" data-gat="ses"><b>🎯 Assunto de agora</b><span>${esc(x.a)}</span></button>`);
+    if (certeiroDist(10).length) at.unshift(`<button type="button" class="g-at g-cert" data-gat="ms"><b>🏹 Treino certeiro · 10</b><span>o que mais vale ponto e você mais erra, já misturado</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="mix"><b>🔀 Misturadas · 10</b><span>só do que você já estudou</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="sim"><b>⏱ Simulado · 20</b><span>na proporção da prova, cronometrado</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="ce"><b>✅ Certo ou Errado · 10</b><span>${esc(G.disc || "da disciplina escolhida")}, rápido</span></button>`);
@@ -1535,6 +1538,7 @@
       toast(k === "mix" ? "Misturadas montadas: 10 questões só dos assuntos que você já estudou." : "Simulado montado: 20 questões na proporção da prova."); return;
     }
     if (k === "pz"){ G.prazos = true; setMode("assunto"); startRun(); return; }
+    if (k === "ms"){ if (G.conc !== alvo()){ G.conc = alvo(); G.sel.clear(); renderPicker(); } G.rel = "ms"; setMode("assunto"); startRun(); return; }
     if (/^r(pt|rl|if|mt)$/.test(k)){ G.rel = k.slice(1); setMode("assunto"); startRun(); return; }   // v245   // v238: prazos da lei em lacuna, das disciplinas de Direito do concurso
     if (k === "ce"){ setMode("ce"); $("g-ceqtd").value = "10"; renderSummary(); irGo(); }
   });
@@ -1771,23 +1775,71 @@
   // fichas de outro grupo que servem a uma disciplina com outro nome (a TI e a LGPD da PC-PR no nível da PM SC; leis do edital da PM SC)
   const BANCO_EXTRA = {"Informática": new Set(["TI-4", "TI-7", "TI-9", "LEG-6", "TJ-6", "TJ-7", "TJ-8"]), "Noções de Informática": new Set(["TI-4", "TI-7", "TI-9", "TJ-6", "TJ-7", "TJ-8"]), "Legislação Especial": new Set(["PEN-7", "LEG-9"]), "Matemática": new Set(["RLM-1", "RLM-2", "RLM-3", "RLM-4", "EST-1", "EST-4"]), "Matemática e Raciocínio Lógico": new Set(["RLM-1", "RLM-2", "RLM-3", "RLM-4"]), "Raciocínio Lógico": new Set(["RLM-1", "RLM-2", "RLM-3", "RLM-4"]), "Conhecimentos Específicos": new Set(["PEN-1", "PEN-2", "PEN-4", "PEN-5", "PEN-7", "PP-1", "PP-2", "CF-1", "CF-2", "DH-1", "LEI-13022"])};
   const bancoVistas = () => { try { return new Set(JSON.parse(lsGet(BANCO_K) || "[]")); } catch(e){ return new Set(); } };
-  function bancoTirar(r, slot, livre){
+  // 22/12/2026: questão pronta do assunto pedido. Antes, quem escolhia "Interpretação" no modo sem IA podia receber crase.
+  // "as" vem na própria questão (int, pv, sig, fig, sin, coe); sem ele, vale a ficha de que ela faz parte.
+  const BANCO_ASS = [[/interpreta|compreens|infer[êe]nc/i, ["int", "pv"], ["LP-1"]], [/ponto de vista|opini[ãa]o|tese/i, ["pv"], ["LP-1"]], [/significa[çc]|vocabul/i, ["sig", "sin"], ["LP-4"]], [/figurado|figuras? de/i, ["fig"], []], [/sin[ôo]nim|ant[ôo]nim/i, ["sin", "sig"], []],
+    [/coes[ãa]o|rela[çc][õo]es entre ideias|conjun|conect/i, ["coe"], ["LP-7", "LPV-3", "LP-5"]], [/crase/i, [], ["LPV-2"]], [/pontua|v[íi]rgula/i, [], ["LPV-1"]], [/concord/i, [], ["LPV-4", "LP-10"]], [/reg[êe]ncia|coloca[çc][ãa]o pronominal/i, [], ["LPV-5"]], [/verdade.*mentira/i, [], ["RLMV-2"]],
+    [/^windows|pastas.*arquivos/i, ["win"], []], [/^excel|planilha/i, ["xl"], []], [/^word|editor de texto/i, ["word"], []], [/teams/i, ["teams"], []], [/onedrive|nuvem/i, ["od"], []], [/correio|e-?mail|internet|navegador|busca/i, ["net"], []]];
+  const BANCO_INFO = new Set(["net", "win", "word", "xl", "teams", "od"]);
+  const BANCO_AS = {int:"Interpretação: informações literais e inferências", pv:"Ponto de vista do autor", sig:"Significação contextual de palavras e expressões", fig:"Sentido próprio e figurado", sin:"Sinônimos e antônimos", coe:"Relações entre ideias e recursos de coesão", net:"Correio eletrônico e internet (URL, links, busca e impressão)", win:"Windows 10 ou superior: pastas, arquivos, atalhos, área de transferência", xl:"Excel: células, fórmulas e funções", word:"Word: formatação, parágrafos, colunas, marcadores e numeração", teams:"Teams: chats, chamadas, grupos, reuniões e gravação", od:"OneDrive: armazenamento e compartilhamento"};
+  const bancoDoAssunto = a => { const m = BANCO_ASS.find(x => x[0].test(a || "")); return m ? q => q.as ? m[1].includes(q.as) : m[2].includes(q.fi) : null; };
+  // 22/12/2026: questão pronta de Direito só entra no treino do TJ-SP se o artigo estiver no recorte do edital. Antes, o simulado podia
+  // trazer inquérito, flagrante ou crimes hediondos, que são de outra prova.
+  const _faixas = new Map();
+  function editalFaixas(conc, disc){
+    const k = conc + "|" + disc; if (_faixas.has(k)) return _faixas.get(k);
+    const l = []; incDe(conc, disc).forEach(([a]) => { if (!/^(CP|CPP|CPC|CF), arts?\./.test(a)) return; const t = a.split(" — ")[0].replace(/\./g, "");
+      for (const m of t.matchAll(/(\d+)[ºo]?(-[A-Z])?(?: a (\d+))?/g)) l.push([+m[1], +(m[3] || m[1])]); });
+    _faixas.set(k, l); return l;
+  }
+  function noEdital(q, disc, conc, titulo){
+    if (conc === "TJ-SP Escrevente" && /Inform/i.test(disc) && q.g !== "MEU") return BANCO_INFO.has(q.as);   // redes, firewall e nuvem IaaS/PaaS não caem no TJ-SP
+    if (conc !== "TJ-SP Escrevente" || !/^Direito (Penal|Processual Penal|Processual Civil|Constitucional|Administrativo)$/.test(disc) || q.g === "MEU") return true;
+    if (/Lei \d/.test(String(titulo || "").replace(/\([^)]*\)/g, ""))) return false;
+    const F = editalFaixas(conc, disc), arts = t => [...String(t || "").matchAll(/\barts?\. ?(\d[\d.]*)/g)].map(m => +m[1].replace(/\./g, "")), ns = arts(q.e).length ? arts(q.e) : arts(q.c).slice(0, 1);
+    return ns.length > 0 && ns.every(n => F.some(([a, b]) => n >= a && n <= b));
+  }
+  function bancoTirar(r, slot, livre, soAssunto){
     if (!slot || typeof FD === "undefined" || !FD) return null;
     const doBloco = r.cfg.mode === "assunto" && (r.cfg.fx || []).length;
     if (!livre && !doBloco && (!r.cfg.banco || r.cfg.mode !== "sim" || (slot.assunto && !slot.inc))) return null;
-    const vistas = livre === "repete" ? new Set() : bancoVistas(), usadas = r.qs.map(q => q.banco).filter(Boolean), L = LETTERS.slice(0, r.cfg.alts);
+    const vistas = livre === "repete" ? new Set() : bancoVistas(), qs0 = r.qs || [], usadas = qs0.map(q => q.banco).filter(Boolean), L = LETTERS.slice(0, r.cfg.alts);
     const fdisc = id => { const f = FD.fichas.find(x => x.id === id); return f ? f.d : ""; };
     const extra = BANCO_EXTRA[slot.disc], fx = doBloco ? new Set(r.cfg.fx) : null;
-    const serve = q => fx ? fx.has(q.fi) : (BANCO_G.has(q.g) && fdisc(q.fi) === slot.disc) || (extra && extra.has(q.fi));
-    const pool = FD.questoes.filter(q => !q.arq && q.a.length === L.length && serve(q) && !vistas.has(q.id) && !usadas.includes(q.id) && (livre === "repete" || !(est.qa && est.qa[q.id])));
+    const serve = q => fx ? fx.has(q.fi) : (BANCO_G.has(q.g) && fdisc(q.fi) === slot.disc) || (extra && extra.has(q.fi)) || (BANCO_INFO.has(q.as) && /Inform/i.test(slot.disc || ""));
+    let pool = FD.questoes.filter(q => !q.arq && q.a.length === L.length && serve(q) && noEdital(q, slot.disc, r.cfg.conc, (FD.fichas.find(x => x.id === q.fi) || {}).t) && !vistas.has(q.id) && !usadas.includes(q.id) && (livre === "repete" || !(est.qa && est.qa[q.id])));
+    const doAss = !doBloco && slot.assunto && (!slot.inc || soAssunto) ? bancoDoAssunto(slot.assunto) : null;
+    if (doAss){ const p = pool.filter(doAss); if (p.length || soAssunto) pool = p; }
     if (!pool.length) return null;
-    const q = pool[Math.floor(Math.random() * pool.length)], f = FD.fichas.find(x => x.id === q.fi) || {};
+    // questões do mesmo texto saem em sequência (até 3), como na prova: lê uma vez, responde várias
+    const fim = qs0[qs0.length - 1], mesmo = fim && fim.tx && qs0.slice(-3).filter(q => q.tx === fim.tx).length < 3 ? pool.filter(q => q.tx === fim.tx) : [];
+    const lista = mesmo.length ? mesmo : pool, q = lista[Math.floor(Math.random() * lista.length)], mt = q.tx ? /^(Leia o texto[^\n]*)\n\n([\s\S]+)\n\n([^\n]+)$/.exec(q.e) : null, f = FD.fichas.find(x => x.id === q.fi) || {};
     vistas.add(q.id); lsSet(BANCO_K, JSON.stringify([...vistas].slice(-600)));
-    return {base:null, prova:"", textoProva:"", check:null, checks:null, doutrina:false, ctxLei:"", banco:q.id, fichaBanco:q.fi,
-      disc:slot.disc, banca:r.cfg.banca, assunto:String(f.t || slot.disc).replace(/\s*\((?:o que cai|lei seca)[^)]*\)\s*$/i, ""), pedido:doBloco ? String(slot.assunto || "") : "", inc:!doBloco,
-      texto_base:"", enunciado:q.e, alternativas:Object.fromEntries(L.map((l, i) => [l, String(q.a[i])])), gabarito:q.gab,
+    return {base:null, prova:"", textoProva:"", check:null, checks:null, doutrina:false, ctxLei:"", banco:q.id, fichaBanco:q.fi, tx:q.tx || "",
+      disc:slot.disc, banca:r.cfg.banca, assunto:q.as && BANCO_AS[q.as] || String(f.t || slot.disc).replace(/\s*\((?:o que cai|lei seca)[^)]*\)\s*$/i, ""), pedido:doBloco || (doAss && doAss(q) && !slot.inc) ? String(slot.assunto || "") : "", inc:!doBloco && !(doAss && doAss(q) && !slot.inc),
+      texto_base:mt ? mt[2] : "", enunciado:mt ? mt[3] : q.e, alternativas:Object.fromEntries(L.map((l, i) => [l, String(q.a[i])])), gabarito:q.gab,
       comentarios:Object.fromEntries(L.map(l => [l, ""])), regra:String(q.c || ""), fonte:`Questão pronta da Central (ficha ${q.fi})`, aviso:"",
       picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
+  }
+  // 22/12/2026 (Central 5, 7ª rodada): Treino certeiro. Um toque monta 10 questões: a disciplina entra pelos pontos em risco na prova
+  // (peso × chance de erro medida, no máximo 3 por disciplina) e o assunto, pela incidência na banca × os seus erros ainda abertos.
+  function certeiroPeso(disc){
+    const abertos = items.filter(i => !errArq(i) && !i.dominada && discNoAlvo(i.concurso, i.disciplina, i.assunto) === disc).map(i => new Set(toks(i.assunto || "")));
+    return incDe(alvo(), disc).map(([a, p]) => { const t = new Set(toks(a)); const e = abertos.filter(x => { let n = 0; x.forEach(w => { if (t.has(w)) n++; }); return n && n >= Math.min(2, x.size); }).length; return {a, e, w:(p || 3) * (1 + Math.min(4, e) * 0.5)}; });
+  }
+  function certeiroDist(n){
+    const ps = perf().filter(x => x.d !== "Atualidades" && x.risco > 0 && ((CONC[alvo()] || {}).disc || {})[x.d]), c = ps.map(x => ({d:x.d, v:0, r:x.risco}));
+    for (let k = 0; k < n && c.length; k++){ const l = c.filter(x => x.v < Math.max(3, Math.ceil(n / c.length))); if (!l.length) break; l.sort((a, b) => b.r / (b.v + 1) - a.r / (a.v + 1))[0].v++; }
+    return c.filter(x => x.v).sort((a, b) => b.v - a.v || b.r - a.r);
+  }
+  function certeiroPlano(n){
+    const out = [], fila = certeiroDist(n).map(x => ({d:x.d, k:x.v, bag:certeiroPeso(x.d)}));
+    while (out.length < n){   // intercalado: nunca a mesma disciplina duas vezes seguidas, enquanto houver outra
+      const ult = out.length ? out[out.length - 1].disc : "", x = fila.filter(f => f.k > 0).sort((a, b) => (a.d === ult) - (b.d === ult) || b.k - a.k || Math.random() - 0.5)[0]; if (!x) break; x.k--;
+      let a = ""; if (x.bag.length){ let v = Math.random() * x.bag.reduce((t, b) => t + b.w, 0), i = 0; while (i < x.bag.length - 1 && (v -= x.bag[i].w) > 0) i++; a = x.bag[i].a; if (x.bag.length > 1) x.bag.splice(i, 1); }
+      out.push({disc:x.d, assunto:a, inc:false});
+    }
+    return out;
   }
   function startRun(same){
     if (run && run.ctl) run.ctl.abort();
@@ -1801,7 +1853,7 @@
         : Object.assign(base, {mode:"assunto", disc:G.disc, n:+$("g-qtd").value});
       // 04/11/2026: veio de um bloco do plano e nada mudou no formulário: as questões prontas das fichas do bloco saem primeiro
       if (G.prazos){ G.prazos = false; cfg = Object.assign(cfg, {mode:"assunto", prazos:true, disc:"Prazos da lei seca", n:10}); }
-      if (G.rel){ cfg = Object.assign(cfg, {mode:"assunto", rel:G.rel, disc:{pt:"Português relâmpago", rl:"Lógica relâmpago", if:"Informática relâmpago", mt:"Matemática relâmpago"}[G.rel], n:10}); G.rel = null; }
+      if (G.rel){ cfg = Object.assign(cfg, {mode:"assunto", rel:G.rel, disc:{pt:"Português relâmpago", rl:"Lógica relâmpago", if:"Informática relâmpago", mt:"Matemática relâmpago", ms:"Treino certeiro"}[G.rel], n:10}); G.rel = null; }
       if (cfg.mode === "assunto" && !cfg.prazos && G.fx && G.fx.k === G.conc + "|" + G.disc + "|" + [...G.sel].join(",") && !$("g-custom").value.trim()) cfg.fx = G.fx.fx;
     }
     if (cfg.mode === "sim"){
@@ -1817,7 +1869,8 @@
     }
     if (cfg.prazos){ const ds = Object.keys((CONC[cfg.conc] || {}).disc || {}).filter(d => DISC_LEGAL.test(d)).sort(() => Math.random() - 0.5);
       plan = Array.from({length:cfg.n}, (_, i) => { const d = ds[i % ds.length], a = sorteador(cfg.conc, d)(); return {disc:d, assunto:a, inc:!!a}; }); assuntos = []; }
-    if (cfg.rel){ const rx = {pt:/Portugu/i, rl:/Racioc/i, if:/Inform/i, mt:/Matem/i}[cfg.rel], d = Object.keys((CONC[cfg.conc] || {}).disc || {}).find(x => rx.test(x)) || cfg.disc;
+    if (cfg.rel === "ms"){ plan = certeiroPlano(cfg.n); assuntos = []; }
+    else if (cfg.rel){ const rx = {pt:/Portugu/i, rl:/Racioc/i, if:/Inform/i, mt:/Matem/i}[cfg.rel], d = Object.keys((CONC[cfg.conc] || {}).disc || {}).find(x => rx.test(x)) || cfg.disc;
       plan = Array.from({length:cfg.n}, () => ({disc:d, assunto:"", inc:false})); assuntos = []; }
     run = {cfg, assuntos, plan, qs:[], idx:0, gen:false, ctl:null, err:null, elapsed:0, finished:false, confirmEnd:false};
     if (typeof altFechar === "function") altFechar();
@@ -1936,7 +1989,7 @@
       return;
     }
     const rev = sim ? r.finished : !!q.picked;
-    let h = `<div class="meta"><span class="chip">${esc(r.cfg.conc)} · ${esc(r.cfg.banca)}</span><span>${esc(q.disc)}</span>${!sim || rev ? `<span>·</span><span>${esc(q.assunto)}</span>` : ""}<span class="chip ex">${q.banco ? "pronta da Central" : q.atalho ? "tabela oficial de atalhos" : q.logica ? (q.ger === "as" ? "solução única conferida" : q.ger === "qt" ? "conferida em todos os cenários" : "tabela-verdade") : q.excel || q.conta ? "conta refeita na página" : q.email ? "regra do e-mail (Para/Cc/Cco)" : q.ptpar ? "norma-padrão · banco fechado" : q.prazo ? "prazo da lei seca" : q.semIa ? "lei seca literal" : "gerada"}</span>${baseChip(q)}${checkChip(q)}</div>`;
+    let h = `<div class="meta"><span class="chip">${esc(r.cfg.conc)} · ${esc(r.cfg.banca)}</span><span>${esc(q.disc)}</span>${!sim || rev ? `<span>·</span><span>${esc(q.assunto)}</span>` : ""}<span class="chip ex">${q.banco ? "pronta da Central" : q.atalho ? "tabela oficial de atalhos" : q.logica ? (/^(vm|or|sg|ar)/.test(q.ger || "") ? "conferida em todos os casos" : q.ger === "as" ? "solução única conferida" : q.ger === "qt" ? "conferida em todos os cenários" : "tabela-verdade") : q.excel || q.conta ? "conta refeita na página" : q.email ? "regra do e-mail (Para/Cc/Cco)" : q.ptpar ? "norma-padrão · banco fechado" : q.prazo ? "prazo da lei seca" : q.semIa ? "lei seca literal" : "gerada"}</span>${baseChip(q)}${checkChip(q)}</div>`;
     if ((sim || r.corr) && rev){ const es = simErros(r), pos = es.indexOf(r.idx), sv = es.filter(j => r.qs[j].saved).length; h = `<div class="sim-cor"><b>${pos >= 0 ? `Erro ${pos + 1} de ${es.length}` : anulada(q) ? `Questão ${r.idx + 1}: anulada` : `Questão ${r.idx + 1}: acertou`}</b><span>${sv} de ${es.length} no caderno</span><i style="--p:${es.length ? Math.round(sv / es.length * 100) : 100}%"></i></div>` + h; }
     if (q.aviso && (!sim || rev)) h += `<div class="notice">${esc(q.aviso)}</div>`;
     if (q.texto_base) h += `<div class="textbase">${esc(q.texto_base)}</div>`;
@@ -1971,7 +2024,8 @@
         h += `<div class="gen-wait"><span class="dot" aria-hidden="true"></span><div class="hint">Resolvendo a questão de novo, do zero, para conferir o gabarito…</div></div>`;
       }
       if (q.saved){
-        h += `<div class="row"><span class="chip done">No caderno · primeira revisão amanhã</span></div>`;
+        h += `<div class="row g-nocad"><span class="chip done">No Caderno · volta amanhã</span>${q.erroId ? `<label class="g-mot"><span>Motivo</span><select data-gmot aria-label="Por que errou">${Object.entries(CAUSES).map(([k,v]) => `<option value="${k}" ${k === q.causaSal ? "selected" : ""}>${esc(v.label)}</option>`).join("")}</select></label><button class="btn ghost sm" type="button" data-gtira>Tirar</button>` : ""}</div>`;
+      } else if (q.autoSal){ h += `<div class="row g-nocad"><span class="chip">Indo para o Caderno…</span></div>`;
       } else if (!ok || q.wantSave){
         const causa = q.draftCausa || (ok ? "chute" : "conteudo");
         h += `<div class="box" id="g-savebox" data-qi="${r.idx}"><b>Mandar para o caderno de erros</b>
@@ -1982,7 +2036,7 @@
           <div class="row"><button class="btn primary" type="button" data-gsave>${sim || r.corr ? (simProx(r, r.idx, true) >= 0 ? "Salvar e ir ao próximo erro" : "Salvar e ver o resultado") : "Salvar no caderno"}</button>${ok?`<button class="btn ghost" type="button" data-gnosave>Cancelar</button>`:""}</div></div>`;
       }
       // 09/12/2026: errou e ainda não mandou para o caderno → a barra não gruda, para o "Mandar para o caderno" vir antes da próxima
-      h += `<div class="row${(sim || r.corr ? !(simErro(q) && !q.saved) : ok || q.saved) ? " g-acts" : ""}">`;
+      h += `<div class="row${(sim || r.corr ? !(simErro(q) && !q.saved) : ok || q.saved || q.autoSal) ? " g-acts" : ""}">`;
       if (sim || r.corr){
         const ant = simErros(r).filter(j => j < r.idx).pop(), prox = simProx(r, r.idx, false);
         if (ant != null) h += `<button class="btn" type="button" data-gjump="${ant}">◀ Erro anterior</button>`;
@@ -2073,7 +2127,7 @@
         if (r.cal) h += `<div class="tr-ses"><span class="nuc-lbl">Plano de hoje</span><b>✓ Simulado lançado no calendário: ${r.cal.ok} de ${r.cal.n}</b><span class="hint">Próximo passo: corrigir os erros, um por um (botão abaixo). O painel do dia já está na correção.</span><button class="btn sm" type="button" data-volta-ses="">Voltar à Sessão de hoje</button></div>`;
         if (blocos.length) h += `<div class="sim-blocos">${blocos.map(x => `<div class="sb ${x.cod}"><span class="sb-n">${esc(x.b.nome)}</span><b class="sb-v">${x.bo}/${x.bn}</b><div class="track"><div class="fill" style="width:${Math.max(4, x.bo / x.bn * 100)}%"></div></div><span class="sb-s">${x.cod === "elim" ? "eliminaria" : x.cod === "meta" ? "na meta" : "abaixo da meta"}</span><small>meta ${metaQ(x.bn, x.b.meta / x.q * 100)}${x.b.min ? ` · mín. ${metaQ(x.bn, x.b.min / x.q * 100)}` : ""}</small></div>`).join("")}</div>`;
         const es = simErros(r), pend = es.filter(i => !r.qs[i].saved);
-        h += pend.length ? `<div class="row g-acts sim-cta"><button class="btn primary" type="button" data-gjump="${pend[0]}">${pend.length > 1 ? `Corrigir os ${pend.length} erros, um por um` : "Corrigir o erro"}</button></div>`
+        h += pend.length ? `<div class="row g-acts sim-cta"><button class="btn primary" type="button" data-gjump="${pend[0]}">${pend.length > 1 ? `Corrigir os ${pend.length} erros, um por um` : "Corrigir o erro"}</button><button class="btn" type="button" data-gtodos>${pend.length > 1 ? `Mandar os ${pend.length} para o Caderno` : "Mandar para o Caderno"}</button></div>`
           : `<div class="sim-ok">✓ ${es.length ? "Todos os erros já estão no caderno." : "Nenhum erro: nada para o caderno."}</div>`;
         if (nul) h += `<div class="notice">${nul} quest${nul>1?"ões ficaram":"ão ficou"} fora da nota porque a conferência independente chegou a outra resposta. Abra pelo número tracejado para ver a justificativa.</div>`;
         const ord = Object.entries(by).sort((a, b) => (a[1].n ? a[1].ok / a[1].n : 2) - (b[1].n ? b[1].ok / b[1].n : 2) || b[1].n - a[1].n);
@@ -2096,7 +2150,7 @@
     h += trSesHtml(r, valid.length, ok, pendE, pct);
     h += trCalHtml(valid);
     if (Object.keys(by).length > 1) h += `<div class="bars">` + Object.entries(by).map(([a,b]) => `<div class="bar-row"><span class="name" title="${esc(a)}">${esc(a)}</span><span class="val">${b.ok}/${b.n}</span><div class="track"><div class="fill" style="width:${Math.max(4,b.ok/b.n*100)}%"></div></div></div>`).join("") + `</div>`;
-    if (pendE) h += `<div class="row sim-cta"><button class="btn primary" type="button" data-gcor>Corrigir ${pendE > 1 ? `os ${pendE} erros, um por um` : "o erro"}</button></div>`;
+    if (pendE) h += `<div class="row sim-cta"><button class="btn primary" type="button" data-gcor>Corrigir ${pendE > 1 ? `os ${pendE} erros, um por um` : "o erro"}</button><button class="btn" type="button" data-gtodos>${pendE > 1 ? `Mandar os ${pendE} para o Caderno` : "Mandar para o Caderno"}</button></div>`;
     else if (nErr) h += `<div class="sim-ok">✓ ${nErr > 1 ? "Todos os erros já estão" : "O erro já está"} no Caderno: a primeira revisão é amanhã.</div>`;
     h += `<div class="row"><button class="btn${pendE ? "" : " primary"}" type="button" data-gagain>Mais ${r.cfg.n} dos mesmos assuntos</button><button class="btn ghost" type="button" data-gnew>Novo treino</button></div></div>`;
     $("g-play").innerHTML = h;
@@ -2121,18 +2175,25 @@
     const doc = {criado_em:today(), concurso:run.cfg.conc, banca:run.cfg.banca, disciplina:q.disc, assunto:q.pedido || q.assunto, marcada:q.picked, gabarito:q.gabarito, acertou:q.picked===q.gabarito, origem:run.cfg.mode === "sim" ? "simulado" : "gerador"}; if (q.conf) doc.certeza = {c:"alta", d:"media", x:"chute"}[q.conf];
     try { const ref = await db.collection("treinos").add(doc); q.treinoId = ref && ref.id; } catch(e){}
   }
-  async function saveToCaderno(q){
+  // 22/12/2026 (9ª rodada): no Treino, errou → já vai para o Caderno, com regra, gatilho e a certeza que ele marcou (todo erro entra
+  // no ciclo D+1). O motivo se ajusta em um toque e dá para tirar. Desliga em Ajustes. Nos testes antigos (v5-tudo) fica desligado.
+  const autoOn = () => lsGet("g-auto") === "1" || (lsGet("g-auto") !== "0" && lsGet("v5-tudo") !== "1");
+  { const c = $("g-auto-on"); if (c){ c.checked = autoOn(); c.addEventListener("change", () => lsSet("g-auto", c.checked ? "1" : "0")); } }
+  const autoVai = q => !!(q && q.picked && (q.picked !== q.gabarito || q.conf === "x") && !q.saved && !anulada(q) && autoOn() && db && !readOnly && run && run.cfg.mode !== "sim");
+  async function autoCaderno(q){ if (!q.autoSal) return; await saveToCaderno(q, true); if (!q.saved){ q.autoSal = false; renderPlay(); } }
+  async function saveToCaderno(q, auto){
     if (!db){ toast("Painel sem conexão com o banco de dados"); return; }
     const t = today(), c = run.cfg;
     const doc = {
       criado_em:t, concurso:c.conc, banca:c.banca, disciplina:q.disc, assunto:q.inc ? q.assunto : (q.pedido || q.assunto),
       enunciado:(q.texto_base ? q.texto_base + "\n\n" : "") + q.enunciado, alternativas:q.alternativas,
-      marcada:q.picked || null, gabarito:q.gabarito, causa:$("g-causa").value, certeza:!!($("g-certeza") && $("g-certeza").checked), regra:$("g-regra").value.trim() || q.regra, gatilho:($("g-gatilho") ? $("g-gatilho").value.trim() : ""),
+      marcada:q.picked || null, gabarito:q.gabarito, ...(auto ? {causa:q.conf === "x" ? "chute" : "conteudo", certeza:q.conf === "c", regra:q.regra || "", gatilho:q.gatilho || ""}
+        : {causa:$("g-causa").value, certeza:!!($("g-certeza") && $("g-certeza").checked), regra:$("g-regra").value.trim() || q.regra, gatilho:($("g-gatilho") ? $("g-gatilho").value.trim() : "")}),
       explicacao:Object.keys(q.comentarios).filter(l => q.comentarios[l]).map(l => `${l}) ${q.comentarios[l]}`).join("\n"),
       fonte:baseFonte(q), qid:"", origem:c.mode === "sim" ? "simulado" : "gerador", ...(q.ger ? {ger:q.ger} : {}),
       etapa:0, dominada:false, proxima_revisao:addDays(t,1), historico:[]
     };
-    try { await db.collection("erros").add(doc); q.saved = true; q.wantSave = false; toast("Salvo no caderno. Primeira revisão amanhã."); renderPlay(); }
+    try { const ref = await db.collection("erros").add(doc); q.saved = true; q.wantSave = false; q.erroId = ref && ref.id || ""; q.causaSal = doc.causa; if (!auto) toast("Salvo no caderno. Primeira revisão amanhã."); if (!auto || (run && run.qs[run.idx] === q)) renderPlay(); }
     catch(e){ handleWriteError(e); }
   }
   async function checkGabarito(q, silent){
@@ -2156,13 +2217,14 @@
       if (sim && !run.finished){ q.picked = q.picked === b.dataset.gpick ? null : b.dataset.gpick; renderPlay(); }
       else if (!sim && !q.picked){
         if (confOn()){ q.pre = b.dataset.gpick; renderPlay(); const c = document.querySelector("#g-play .g-conf"); if (c && window.innerWidth <= 640) c.querySelector("button").focus({preventScroll:true}); }
-        else { q.picked = b.dataset.gpick; renderPlay(); logTreino(q); gVerdito(); }
+        else { q.picked = b.dataset.gpick; q.autoSal = autoVai(q); renderPlay(); logTreino(q); gVerdito(); autoCaderno(q); }
       }
     }
     else if (b.dataset.gconf && q && !sim && q.pre && !q.picked){
       q.conf = b.dataset.gconf; q.picked = q.pre;
       if (q.conf === "x" && q.picked === q.gabarito){ q.wantSave = true; q.draftCausa = "chute"; }
-      renderPlay(); logTreino(q); gVerdito();
+      q.autoSal = autoVai(q);
+      renderPlay(); logTreino(q); gVerdito(); autoCaderno(q);
     }
     else if (b.dataset.gjump){ jump(+b.dataset.gjump); }
     else if (b.hasAttribute("data-gall") && q){ q.showAll = true; renderPlay(); }
@@ -2170,6 +2232,8 @@
       b.disabled = true; await saveToCaderno(q);
       if (q.saved && run && (sim ? run.finished : run.corr) && run.qs[run.idx] === q){ const nx = simProx(run, run.idx, true); if (nx >= 0) jump(nx); else { run.idx = run.plan.length; renderPlay(); $("gen-play").scrollIntoView({block:"start"}); } }
     }
+    else if (b.hasAttribute("data-gtira") && q && q.erroId){ b.disabled = true;
+      try { await db.collection("erros").doc(q.erroId).delete(); q.saved = false; q.erroId = ""; q.autoSal = false; q.wantSave = false; toast("Tirado do Caderno."); renderPlay(); } catch(err){ b.disabled = false; handleWriteError(err); } }
     else if (b.hasAttribute("data-gchute") && q){ q.wantSave = true; renderPlay(); }
     else if (b.hasAttribute("data-gnosave") && q){ q.wantSave = false; renderPlay(); }
     else if (b.hasAttribute("data-gcheck") && q){ checkGabarito(q, false); }
@@ -2189,8 +2253,15 @@
     else if (b.hasAttribute("data-gback")){ run.idx = Math.max(0, run.qs.filter(x => x.picked).length - 1); renderPlay(); }
     else if (b.hasAttribute("data-retry")){ run.err = null; renderPlay(); pump(); }
     else if (b.hasAttribute("data-gagain")){ startRun(true); }
+    else if (b.hasAttribute("data-gtodos")){ b.disabled = true; let n = 0;   // 22/12: em lote, sem abrir um por um
+      for (const j of simErros(run).filter(j => !run.qs[j].saved)){ await saveToCaderno(run.qs[j], true); if (!run.qs[j].saved) break; n++; }
+      if (n) toast(`${n} ${n > 1 ? "erros foram" : "erro foi"} para o Caderno. Voltam amanhã.`); renderPlay(); }
     else if (b.hasAttribute("data-gcor")){ run.corr = true; const es = simErros(run).filter(j => !run.qs[j].saved); if (es.length) jump(es[0]); }
     else if (b.hasAttribute("data-gnew")){ run = null; renderPlay(); }
+  });
+  $("g-play").addEventListener("change", async e => {
+    const s = e.target; if (!s.matches || !s.matches("[data-gmot]") || !run) return; const q = run.qs[run.idx]; if (!q || !q.erroId) return;
+    try { await db.collection("erros").doc(q.erroId).update({causa:s.value}); q.causaSal = s.value; toast("Motivo ajustado."); } catch(err){ handleWriteError(err); }
   });
   $("g-stop").addEventListener("click", () => { if (run && run.ctl) run.ctl.abort(); if (run){ run.plan = run.plan.slice(0, Math.max(run.qs.length, run.idx)); } renderPlay(); });
 

@@ -57,7 +57,25 @@
   // ---------- Mapa da prova: as questões da prova, uma a uma, com o que você já acertaria hoje ----------
   let v5Disc = null, v5Toque = false;
   // treino que começa com um toque, montado na página (Relâmpago): vale para as matérias com gerador próprio
+  // 22/12/2026 (11ª rodada): acertou com certeza → a próxima vem sozinha em 4 s, na revisão e no Treino. Reler o que já se sabe rende
+  // pouco; o tempo vai para o que falta. Qualquer toque, rolagem ou tecla cancela. Erro, dúvida e chute nunca avançam sozinhos.
+  const SEG_MS = 4000, segOn = () => lsGet("v5-segue") === "1" || (lsGet("v5-segue") !== "0" && lsGet("v5-tudo") !== "1");
+  let segT = 0, segK = "", segIni = 0, segNao = "";
+  function segPara(){ if (!segT) return; clearTimeout(segT); segT = 0; segNao = segK; document.querySelectorAll(".v5-segue").forEach(b => { b.classList.remove("v5-segue"); b.style.animationDelay = ""; }); }
+  function v5Segue(k, b){   // k = questão da vez; b = botão "Próxima" já na tela
+    if (!k || !b || !segOn() || segNao === k){ if (segT && k !== segK) segPara(); return; }
+    if (segK !== k || !segT){ clearTimeout(segT); segK = k; segIni = Date.now();
+      segT = setTimeout(() => { segT = 0; segNao = segK; const x = document.querySelector(".v5-segue"); if (x && x.offsetParent && !document.hidden) x.click(); else if (x) x.classList.remove("v5-segue"); }, SEG_MS); }
+    b.classList.add("v5-segue"); b.style.setProperty("--seg", SEG_MS + "ms"); b.style.setProperty("--ja", (segIni - Date.now()) + "ms");
+  }
+  function segRevisao(){ const r = reviewing; if (r && r.revealed && r.acertou && r.conf === "c" && !r.showOrig && !r.showAll) v5Segue("r:" + r.id, document.querySelector("#review [data-next].btn.primary")); else if (segT && segK[0] === "r") segPara(); }
+  function segTreino(){ const r = run, q = r && r.qs[r.idx]; if (q && !r.finished && r.cfg.mode !== "sim" && !r.corr && q.picked && q.picked === q.gabarito && q.conf === "c" && !q.showAll && !q.wantSave && r.idx + 1 < r.plan.length) v5Segue("t:" + (r._seg ||= Math.random()) + r.idx, document.querySelector("#g-play [data-gnext]")); else if (segT && segK[0] === "t") segPara(); }
+  ["pointerdown", "wheel", "keydown", "touchmove"].forEach(ev => document.addEventListener(ev, e => { if (segT && !(e.target.closest && e.target.closest(".v5-segue"))) segPara(); }, {passive:true, capture:true}));
+  { const c = $("g-seg-on"); if (c){ c.checked = segOn(); c.addEventListener("change", () => { lsSet("v5-segue", c.checked ? "1" : "0"); segPara(); }); } }
   const v5Rel = d => /Portugu/i.test(d) ? "rpt" : /Racioc/i.test(d) ? "rrl" : /Inform/i.test(d) ? "rif" : /Matem/i.test(d) ? "rmt" : /^Direito/i.test(d) ? "pz" : "";
+  // o que o Treino certeiro vai trazer, pelo nome curto das disciplinas
+  const v5Curto = d => /Portugu/i.test(d) ? "Português" : /Racioc/i.test(d) ? "Lógica" : d.replace(/^Direito Processual (\w)/, "Proc. $1").replace(/^Direito /, "").replace(/^Noções de /, "").replace(/^Legislação Interna do TJSP$/, "Normas do TJ-SP");
+  function v5Certeiro(){ try { const l = certeiroDist(10); return l.length ? l.slice(0, 4).map(x => `${x.v} de ${v5Curto(x.d)}`).join(", ") + (l.length > 4 ? ` e mais ${l.slice(4).reduce((s, x) => s + x.v, 0)}` : "") : ""; } catch(_){ return ""; } }
   function v5MapaDados(){
     let r = []; try { r = perf(); } catch(_){ return null; }
     const pa = provaDe(alvo()); if (!r.length || !pa) return null;
@@ -77,16 +95,27 @@
     const sel = o.c.find(x => x.d === v5Disc) || (matchMedia("(min-width:900px)").matches ? ganho : null), abaixo = o.bl.filter(b => b.min && b.i < b.min);
     const frase = abaixo.length ? `Hoje você cairia em ${esc(abaixo.map(b => b.nome).join(" e "))}: o edital exige ${abaixo.map(b => b.min).join(" e ")}.`
       : o.meta && o.est < o.meta ? `Faltam ${o.meta - o.est} para a sua meta de ${o.meta}.` : o.meta ? `Acima da sua meta de ${o.meta}.` : "";
+    const cd = v5Certeiro();
     return `<div class="v5m-top"><p class="v5m-n"><b>${o.est}</b><span>de ${o.tot}</span></p><div class="v5m-t"><h2>Se a prova fosse hoje</h2><p>${frase}${sel ? "" : " Toque numa matéria para treinar."}</p></div></div>
       <div class="v5m-bl">${o.bl.map(b => `<div class="v5m-b"><div class="v5m-h"><b>${esc(b.nome)}</b><span>${b.i} de ${b.q}${b.min ? ` · mínimo ${b.min}` : ""}${b.meta ? ` · meta ${b.meta}` : ""}</span></div>
         <div class="v5m-c" style="--w:${(b.q / maior * 100).toFixed(2)}%;--n:${b.q}">${b.ds.map(x => `<button type="button" class="v5m-d" data-v5disc="${esc(x.d)}" data-disc="${esc(x.d)}" aria-pressed="${x === sel}" style="flex:${x.q}" aria-label="${esc(x.d)}: ${x.i} de ${x.q}">${'<i class="on"></i>'.repeat(x.i)}${"<i></i>".repeat(x.q - x.i)}</button>`).join("")}${b.min ? `<em style="left:${(b.min / b.q * 100).toFixed(2)}%" title="Mínimo do edital: ${b.min}"></em>` : ""}</div></div>`).join("")}</div>
       ${!sel ? "" : `<div class="v5m-s" data-disc="${esc(sel.d)}"><div class="v5m-st"><b>${esc(sel.d)}</b><span>${sel.i} de ${sel.q} · ${sel.n >= 1 ? `${Math.round(sel.ok / sel.n * 100)}% em ${Math.round(sel.n)} questões` : "sem questões lançadas"}${sel.ab ? ` · ${sel.ab} ${sel.ab > 1 ? "erros abertos" : "erro aberto"}` : ""}</span></div>
-        <div class="v5m-sa">${v5Rel(sel.d) ? `<button type="button" class="btn sm v5m-rel" data-v5rel="${v5Rel(sel.d)}">${v5Rel(sel.d) === "pz" ? "10 de prazos" : "10 rápidas"}</button>` : ""}<button type="button" class="btn sm" data-v5treinar="${esc(sel.d)}">Treinar</button>${sel.ab ? `<button type="button" class="btn sm" data-v5erros="${esc(sel.d)}">Ver erros</button>` : ""}</div></div>`}`;
+        <div class="v5m-sa">${v5Rel(sel.d) ? `<button type="button" class="btn sm v5m-rel" data-v5rel="${v5Rel(sel.d)}">${v5Rel(sel.d) === "pz" ? "10 de prazos" : "10 rápidas"}</button>` : ""}<button type="button" class="btn sm" data-v5treinar="${esc(sel.d)}">Treinar</button>${sel.ab ? `<button type="button" class="btn sm" data-v5erros="${esc(sel.d)}">Ver erros</button>` : ""}</div></div>`}${cd && !v5Cel() ? `<button type="button" class="v5m-cert" data-v5rel="ms"><b>Treino certeiro · 10 questões</b><span>${esc(cd)}</span></button>` : ""}`;
+  }
+  // no celular, o Treino certeiro fica logo abaixo da ação de agora: dentro do mapa, ele empurrava a revisão para fora da 1ª tela
+  const v5Cel = () => !matchMedia("(min-width:900px)").matches;
+  function v5CertCel(){
+    const hero = document.querySelector("#h-nuc .nuc-hero"), ja = $("v5-cert"), cd = v5Cel() && hero ? v5Certeiro() : "";
+    if (!cd){ if (ja) ja.remove(); return; }
+    const b = ja || document.createElement("button"); b.id = "v5-cert"; b.type = "button"; b.className = "v5m-cert"; b.onclick = () => { setTab("gerador"); window.scrollTo(0, 0); const x = document.querySelector('#g-atalhos [data-gat="ms"]'); if (x) x.click(); };
+    const h = `<b>Treino certeiro · 10 questões</b><span>${esc(cd)}</span>`; if (b._h !== h) b.innerHTML = b._h = h;
+    if (hero.nextElementSibling !== b) hero.after(b);
   }
   function v5Mapa(){
     const el = $("v5-mapa"); if (!el) return;
     let h = ""; try { h = v5MapaHtml(); } catch(_){}
     el.hidden = !h; if (h) setH(el, h);
+    v5CertCel();
   }
   function v5Topo(){
     const t = $("v5-tit"), s = $("v5-sub"); if (!t || !s) return;
@@ -140,6 +169,8 @@
       n.addEventListener("click", e => { const b = e.target.closest("[data-v5seg]"); if (b) v5Abre(aba, b.dataset.v5seg); });
       v.insertBefore(n, v.firstChild); v5Abre(aba, aba === "hoje" ? "estudo" : v5Seg(aba), true);
     }
+    // o painel do dia se redesenha sozinho; o botão do Treino certeiro volta para o lugar
+    new MutationObserver(() => { if (!$("v5-cert") && v5Cel() && document.querySelector("#h-nuc .nuc-hero")) v5CertCel(); }).observe($("h-nuc"), {childList:true, subtree:true});
     // Mapa da prova
     const mp = document.createElement("section"); mp.id = "v5-mapa"; mp.className = "v5-mapa"; mp.hidden = true; mp.setAttribute("aria-label", "Mapa da prova");
     $("view-hoje").querySelector(".v5-segs").after(mp);
@@ -193,6 +224,7 @@
     // busca: antes dos resultados, as ações da Central (sem digitar nada, as principais)
     const v5Acoes = [
       ["Abrir a revisão do Caderno", "erros vencidos lote revisar", () => { setTab("caderno"); window.scrollTo(0, 0); }],
+      ["Treino certeiro", "10 questoes o que mais vale ponto fraco erro", () => v5Gat("ms")],
       ["Regras de cabeça", "fecho recuperacao gatilho", () => regrasAbre()],
       ["Registrar um erro", "adicionar print questao", () => { setTab("caderno"); $("add-panel").hidden || $("btn-add").click(); $("btn-add").click(); }],
       ["Relâmpago de Português", "10 questoes rapidas", () => v5Gat("rpt")], ["Relâmpago de Lógica", "rlm raciocinio 10 questoes", () => v5Gat("rrl")],
@@ -257,7 +289,7 @@
     const sr0 = startRun; startRun = function(){ v5Play(true); runDono = true; const r = sr0.apply(this, arguments); retPinta(); return r; };
     const sm0 = setMode; setMode = function(){ v5Play(false); return sm0.apply(this, arguments); };
     $("g-form").addEventListener("submit", () => setTimeout(() => { if (altAtivo()) v5Play(true); }, 0));
-    const rp0 = renderPlay; renderPlay = function(){ const r = rp0.apply(this, arguments); if (!run && !altAtivo()) v5Play(false); runGuarda(); return r; };
+    const rp0 = renderPlay; renderPlay = function(){ const r = rp0.apply(this, arguments); if (!run && !altAtivo()) v5Play(false); runGuarda(); segTreino(); return r; };
     addEventListener("pagehide", runGuarda); document.addEventListener("visibilitychange", () => { if (document.hidden) runGuarda(); });
     setInterval(() => { if (run && run.cfg.mode === "sim" && !run.finished && !document.hidden) runGuarda(); }, 5000);
     window.addEventListener("load", () => setTimeout(() => {
@@ -313,7 +345,7 @@
       const f = document.querySelector('#view-hoje [data-nuc-feito="__fecho:0"]'); if (f) regrasBotao(f.parentElement, true);
       const nb = document.querySelector('#view-hoje [data-nb="__fecho"]:not(.done)'); if (nb) regrasBotao(nb, false);
     } catch(_){} };
-    const rv0 = renderReview; renderReview = function(){ const r = rv0.apply(this, arguments); const v = document.querySelector("#review>.empty"); if (v && !reviewing && feitasHoje() && !$("review").querySelector("[data-v5regras]")){ const d = document.createElement("div"); d.className = "v5r-cta"; d.innerHTML = `<div><b>Antes de sair</b><span>Puxe de cabeça as regras que você errou hoje. Leva 2 minutos.</span></div><button type="button" class="btn primary" data-v5regras>Começar</button>`; $("review").appendChild(d); } return r; };
+    const rv0 = renderReview; renderReview = function(){ const r = rv0.apply(this, arguments); segRevisao(); const v = document.querySelector("#review>.empty"); if (v && !reviewing && feitasHoje() && !$("review").querySelector("[data-v5regras]")){ const d = document.createElement("div"); d.className = "v5r-cta"; d.innerHTML = `<div><b>Antes de sair</b><span>Puxe de cabeça as regras que você errou hoje. Leva 2 minutos.</span></div><button type="button" class="btn primary" data-v5regras>Começar</button>`; $("review").appendChild(d); } return r; };
     const irPara = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function(...a){ try { v5Revela(this); } catch(_){} return irPara.apply(this, a); };
     const rh0 = renderHoje; renderHoje = function(){ return comMemo(() => { const r = rh0.apply(this, arguments); if (!$("view-hoje").hidden) v5Mapa(); v5Topo(); regrasBotoes(); return r; }); };
