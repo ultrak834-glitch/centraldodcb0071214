@@ -480,3 +480,4 @@ V5 #v5-tempo>button:last-child:nth-child(even){grid-column:1/-1;min-height:0}@me
 .df{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:currentColor}
 .g-trava{margin:10px 0 0}.vp-1{margin-top:12px}.vp-1 .vp-in{padding-top:14px}
 .prv-t{background:color-mix(in srgb,var(--primary) 34%,transparent);color:inherit;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rp .pm-op{grid-template-columns:1fr}.rp .pm-op button{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:16px;line-height:1.4}.rp .pm-op button>b{color:var(--muted)}

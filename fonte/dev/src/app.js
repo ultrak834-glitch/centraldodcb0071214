@@ -1030,6 +1030,7 @@
   });
   function renderLote(n, venc){
     try { duBotao(); } catch(_){}
+    try { rpBotao(); } catch(_){}
     try { renderGat(); } catch(_){}
     const el = $("q-count");
     if (reviewing){ el.textContent = n ? `${n} no lote` : ""; }
