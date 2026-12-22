@@ -91,6 +91,14 @@
   }
   // 22/12/2026 (13ª rodada): os assuntos em que mais há erro aberto, já no nome do edital; um toque começa 10 questões só dele
   const v5AssCurto = a => { const s = a.replace(/^Lei ([\d.]+)\/\d+ \([^)]*\)/, "Lei $1").replace(/^(CF|CP|CPC|CPP), arts?\. [^—]*— /, "").split(/[:;(]/)[0].trim(); return s.length > 44 ? s.slice(0, 42).replace(/\s+\S*$/, "") + "…" : s; };
+  function v5TreinaAss(b){ G.conc = alvo(); G.disc = b.dataset.d; G.sel = new Set([b.dataset.v5ass]); G.loc = true; $("g-custom").value = ""; setOpt($("g-qtd"), 10); setMode("assunto"); setTab("gerador"); renderPicker(); window.scrollTo(0, 0); startRun(); }
+  // 22/12/2026 (18ª rodada): no Raio-X, os assuntos que mais custam pontos na prova inteira: questões da disciplina × incidência × erros abertos
+  function v5RxFracos(){
+    const cx = $("by-disc"); if (!cx) return; let l = [];
+    try { const q = EDITAL[alvo()] || {}; l = perf().filter(x => x.d !== "Atualidades" && q[x.d]).flatMap(x => { const ps = certeiroPeso(x.d), t = ps.reduce((s, y) => s + y.w, 0) || 1; return ps.filter(y => y.e).map(y => ({d:x.d, a:y.a, e:y.e, v:q[x.d] * y.w / t * (1 - x.est)})); }).sort((a, b) => b.v - a.v).slice(0, 6); } catch(_){ l = []; }
+    let b = $("v5-rxf"); if (!b){ b = document.createElement("div"); b.id = "v5-rxf"; b.className = "v5m-fr v5-rxf"; (cx.parentElement.querySelector(".rx-leg") || cx).before(b); b.addEventListener("click", e => { const x = e.target.closest("[data-v5ass]"); if (x) v5TreinaAss(x); }); }
+    b.hidden = !l.length; setH(b, l.length ? `<span>O que mais custa pontos · toque para 10 questões</span>${l.map((x, i) => `<button type="button" data-v5ass="${esc(x.a)}" data-d="${esc(x.d)}" data-disc="${esc(x.d)}"><i>${i + 1}</i><span><b>${esc(v5AssCurto(x.a))}</b><small>${esc(v5Curto(x.d))} · ${x.e} erro${x.e > 1 ? "s" : ""} aberto${x.e > 1 ? "s" : ""}</small></span></button>`).join("")}` : "");
+  }
   function v5Fracos(d){
     let l = []; try { l = certeiroPeso(d).filter(x => x.e).sort((a, b) => b.w * b.e - a.w * a.e).slice(0, 3); } catch(_){ return ""; }
     return l.length ? `<div class="v5m-fr"><span>Onde você mais erra em ${esc(v5Curto(d))} · toque para 10 questões</span>${l.map(x => `<button type="button" data-v5ass="${esc(x.a)}" data-d="${esc(d)}"><b>${esc(v5AssCurto(x.a))}</b><small>${x.e} erro${x.e > 1 ? "s" : ""}</small></button>`).join("")}</div>` : "";
@@ -183,7 +191,7 @@
     mp.addEventListener("click", e => {
       const d = e.target.closest("[data-v5disc]"); if (d){ v5Disc = v5Disc === d.dataset.v5disc ? null : d.dataset.v5disc; v5Mapa(); const f = mp.querySelector(`[data-v5disc="${CSS.escape(d.dataset.v5disc)}"]`); if (f) f.focus({preventScroll:true}); return; }
       const rl = e.target.closest("[data-v5rel]"); if (rl){ v5Gat(rl.dataset.v5rel); return; }
-      const fr = e.target.closest("[data-v5ass]"); if (fr){ G.conc = alvo(); G.disc = fr.dataset.d; G.sel = new Set([fr.dataset.v5ass]); G.loc = true; $("g-custom").value = ""; setOpt($("g-qtd"), 10); setMode("assunto"); setTab("gerador"); renderPicker(); window.scrollTo(0, 0); startRun(); return; }
+      const fr = e.target.closest("[data-v5ass]"); if (fr){ v5TreinaAss(fr); return; }
       const t = e.target.closest("[data-v5treinar]"); if (t){ G.conc = alvo(); G.disc = t.dataset.v5treinar; G.sel = new Set(); setMode("assunto"); setTab("gerador"); window.scrollTo(0, 0); return; }
       const x = e.target.closest("[data-v5erros]"); if (x) v5Erros(x.dataset.v5erros);
     });
@@ -355,6 +363,7 @@
     const rv0 = renderReview; renderReview = function(){ const r = rv0.apply(this, arguments); segRevisao(); const v = document.querySelector("#review>.empty"); if (v && !reviewing && feitasHoje() && !$("review").querySelector("[data-v5regras]")){ const d = document.createElement("div"); d.className = "v5r-cta"; d.innerHTML = `<div><b>Antes de sair</b><span>Puxe de cabeça as regras que você errou hoje. Leva 2 minutos.</span></div><button type="button" class="btn primary" data-v5regras>Começar</button>`; $("review").appendChild(d); } return r; };
     const irPara = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function(...a){ try { v5Revela(this); } catch(_){} return irPara.apply(this, a); };
+    const rb0 = renderBars; renderBars = function(){ const r = rb0.apply(this, arguments); v5RxFracos(); return r; };
     const rh0 = renderHoje; renderHoje = function(){ return comMemo(() => { const r = rh0.apply(this, arguments); if (!$("view-hoje").hidden) v5Mapa(); v5Topo(); regrasBotoes(); return r; }); };
     const st0 = setTab; setTab = function(t){
       if (t !== abaAtual) document.body.classList.remove("v5-foco");

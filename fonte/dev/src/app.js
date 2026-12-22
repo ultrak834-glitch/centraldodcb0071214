@@ -1804,6 +1804,8 @@
     return l;
   }
   function artsDaQ(q){ const arts = t => [...String(t || "").matchAll(/\barts?\. ?(\d[\d.]*)/g)].map(m => +m[1].replace(/\./g, "")); return arts(q.e).length ? arts(q.e) : arts(q.c).slice(0, 1); }
+  // questão tirada do texto de um código → o assunto do edital em que o artigo está (é o nome que vai para o Caderno se ele errar)
+  function assDaLei(q, conc, disc){ if (!/^LEI-(CF|CP|CPP|CPC)$/.test(q.fi || "")) return ""; const ns = artsDaQ(q); if (!ns.length) return ""; const x = incDe(conc, disc).find(([a]) => { const F = faixaAss(a); return F.length && ns.every(n => F.some(([i, j]) => n >= i && n <= j)); }); return x ? x[0] : ""; }
   // Matemática e Lógica do TJ-SP: contagem, juros compostos e desvio padrão são de outras provas
   const FORA_MAT = /desvio padr|dispers[ãa]o|juros compost|anagrama|algarismos distintos|equipes diferentes|comiss[õo]es|a vari[áa]vel|por 100 mil/i;
   function noEdital(q, disc, conc, titulo){
@@ -1832,7 +1834,7 @@
     const lista = mesmo.length ? mesmo : pool, q = lista[Math.floor(Math.random() * lista.length)], mt = q.tx ? /^(Leia o texto[^\n]*)\n\n([\s\S]+)\n\n([^\n]+)$/.exec(q.e) : null, f = FD.fichas.find(x => x.id === q.fi) || {};
     vistas.add(q.id); lsSet(BANCO_K, JSON.stringify([...vistas].slice(-600)));
     return {base:null, prova:"", textoProva:"", check:null, checks:null, doutrina:false, ctxLei:"", banco:q.id, fichaBanco:q.fi, tx:q.tx || "",
-      disc:slot.disc, banca:r.cfg.banca, assunto:q.as && BANCO_AS[q.as] || String(f.t || slot.disc).replace(/\s*\((?:o que cai|lei seca)[^)]*\)\s*$/i, ""), pedido:doBloco || (doAss && doAss(q) && !slot.inc) ? String(slot.assunto || "") : "", inc:!doBloco && !(doAss && doAss(q) && !slot.inc),
+      disc:slot.disc, banca:r.cfg.banca, assunto:q.as && BANCO_AS[q.as] || assDaLei(q, r.cfg.conc, slot.disc) || String(f.t || slot.disc).replace(/\s*\((?:o que cai|lei seca)[^)]*\)\s*$/i, ""), pedido:doBloco || (doAss && doAss(q) && !slot.inc) ? String(slot.assunto || "") : "", inc:!doBloco && !(doAss && doAss(q) && !slot.inc),
       texto_base:mt ? mt[2] : "", enunciado:mt ? mt[3] : q.e, alternativas:Object.fromEntries(L.map((l, i) => [l, String(q.a[i])])), gabarito:q.gab,
       comentarios:Object.fromEntries(L.map(l => [l, ""])), regra:String(q.c || ""), fonte:`Questão pronta da Central (ficha ${q.fi})`, aviso:"",
       picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};

@@ -222,7 +222,7 @@ V5 body.v5-foco .v5-sair{display:flex;align-items:center;gap:8px;position:fixed;
   V5 #v5-side nav.tabs .tab{width:100%;flex:none!important;flex-direction:row!important;gap:12px!important;padding:0 13px!important;min-height:46px!important;font-size:16px!important;border-radius:13px!important;color:var(--ink-2)!important;text-align:left}
   V5 #v5-side nav.tabs .tab[aria-selected="true"]{background:var(--forte)!important;color:#fff!important}
   V5 #v5-side nav.tabs .tab[aria-selected="true"] .t-ico{color:#fff!important}
-  V5 #v5-side .tab{position:relative}V5 #v5-side .tab .t-ico{position:static!important}V5 .tab .t-ico[data-n]:not([data-n="0"])::after{top:13px!important;left:auto!important;right:12px!important;height:20px;line-height:20px;border-radius:10px;color:#fff!important;background:#d63a32!important;border:0!important;box-shadow:none!important}
+  V5 #v5-side .tab{position:relative}V5 #v5-side .tab .t-ico{position:static!important;transform:none!important;filter:none!important;animation:none!important}V5 .tab .t-ico[data-n]:not([data-n="0"])::after{top:13px!important;left:auto!important;right:12px!important;height:20px;line-height:20px;border-radius:10px;color:#fff!important;background:#d63a32!important;border:0!important;box-shadow:none!important}
   V5 .v5-tools{display:grid;gap:1px;border-top:1px solid var(--line);padding-top:16px}
   V5 .v5-tools button{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:var(--muted);font:550 14.5px/1 var(--body);min-height:40px;padding:0 13px;border-radius:11px;cursor:pointer;text-align:left}
   V5 .v5-tools button:hover{background:var(--s2);color:var(--ink)}
@@ -399,3 +399,9 @@ V5 #review .rv-mais{gap:4px 8px}V5 #review .rv-mais .btn{color:var(--ink-2)}
   V5 #review:not(:has(.verdict))>.meta+.rv-etapa{display:none}
   V5 #review .flash-strip{padding:8px 10px 8px 14px!important}V5 #review .flash-strip>span>.hint{display:none}
 }
+/* 18ª rodada (22/12/2026): Raio-X que vira treino; Treino certeiro em destaque */
+V5 .v5-rxf{margin-bottom:18px}V5 .v5-rxf[hidden]{display:none}V5 .v5-rxf button{justify-content:flex-start;gap:12px}V5 .v5-rxf button>span{display:grid;gap:1px;min-width:0}
+V5 .v5-rxf i{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:var(--dc);background:color-mix(in srgb,var(--dc) 18%,transparent)}
+@media (min-width:900px){V5 .v5-rxf{grid-template-columns:1fr 1fr}V5 .v5-rxf button{flex-direction:row!important;align-items:center!important}V5 .v5-rxf>span{grid-column:1/-1}}
+V5 .g-at.g-cert{grid-column:1/-1;background:var(--forte)!important;border:0!important;padding:14px 16px}V5 .g-at.g-cert b,V5 .g-at.g-cert span{color:#fff!important}V5 .g-at.g-cert span{font-size:13.5px;opacity:.9}
+@media (max-width:899px){V5 .v5-rxf button:nth-of-type(6){display:none}}
