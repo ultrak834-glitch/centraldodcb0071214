@@ -183,7 +183,7 @@
         let e = null; try { e = JSON.parse(lsGet("est-espelho") || "null"); } catch(_){}
         if (e && e.cx && Object.keys(e.cx).length && !(d && +d.at >= +e.at)){ est = {cx:e.cx, qa:e.qa || {}, lidas:e.lidas || {}, pm:e.pm || {}}; estLoaded = true; toast("Recuperei o progresso dos flashcards guardado neste aparelho."); estSalvar(); if (!folha) renderFichas(); return; }
       }
-      est = {cx:Object.assign({}, d && d.cx), qa:Object.assign({}, d && d.qa), lidas:Object.assign({}, d && d.lidas), pm:Object.assign({}, d && d.pm)}; estLoaded = true;
+      est = {cx:Object.assign({}, d && d.cx), qa:Object.assign({}, d && d.qa), lidas:Object.assign({}, d && d.lidas), pm:Object.assign({}, d && d.pm)}; estLoaded = true; try { v5ParesHoje(); } catch(_){}
       try { if (d) lsSet("est-espelho", JSON.stringify(Object.assign({at:+d.at || 0}, est))); } catch(_){}
       if (!folha) renderFichas();
     }, () => {});

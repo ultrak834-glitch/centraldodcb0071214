@@ -483,7 +483,7 @@
     if (!h.length && isReincidente(it) && diffDays(it.criado_em || t, t) <= 2) return true;
     return false;
   }
-  const reinc = it => { const h = it.historico || []; return (h.length && falhou(h[h.length - 1]) ? 2 : 0) + (isReincidente(it) ? 1 : 0); };
+  const reinc = it => { const h = it.historico || []; return (h.length && falhou(h[h.length - 1]) ? 2 : 0) + (isReincidente(it) ? 1 : 0) + duPeso(it); };
   const nuncaRevisado = it => !it.dominada && !(it.historico || []).length;
   // intercala: duas vagas na ordem normal, a terceira para o erro novo mais atrasado; o que sobrar de um lado segue no fim
   function intercalaNovos(lista){
@@ -1012,6 +1012,7 @@
     if (typeof toast === "function") toast(ok ? "Gatilhos copiados" : "Selecione o texto e copie");
   });
   function renderLote(n, venc){
+    try { duBotao(); } catch(_){}
     try { renderGat(); } catch(_){}
     const el = $("q-count");
     if (reviewing){ el.textContent = n ? `${n} no lote` : ""; }

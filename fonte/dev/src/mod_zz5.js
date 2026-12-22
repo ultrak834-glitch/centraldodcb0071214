@@ -123,13 +123,21 @@
     if (!cd){ if (ja) ja.remove(); return; }
     const b = ja || document.createElement("button"); b.id = "v5-cert"; b.type = "button"; b.className = "v5m-cert"; b.onclick = () => { setTab("gerador"); window.scrollTo(0, 0); const x = document.querySelector('#g-atalhos [data-gat="ms"]'); if (x) x.click(); };
     const h = `<b>Treino certeiro · 10 questões</b><span>${esc(cd)}</span>`; if (b._h !== h) b.innerHTML = b._h = h;
+    if (hero.nextElementSibling !== b && !(hero.nextElementSibling && hero.nextElementSibling.id === "v5-pares" && hero.nextElementSibling.nextElementSibling === b)) hero.after(b);
+  }
+  // 27ª rodada: o par que venceu (D+1, D+3…) chega em Hoje; ninguém precisa lembrar de procurar
+  function v5ParesHoje(){
+    const hero = document.querySelector("#h-nuc .nuc-hero"), ja = $("v5-pares"), n = hero && estLoaded ? pmVence().length : 0;
+    if (!n){ if (ja) ja.remove(); return; }
+    const b = ja || document.createElement("button"); b.id = "v5-pares"; b.type = "button"; b.className = "v5m-cert"; b.dataset.paresAbre = "";
+    const h = `<b>${n} ${n > 1 ? "pares para rever" : "par para rever"} · ${n > 7 ? "2 min" : "1 min"}</b><span>${esc([...new Set(pmVence().map(k => pmFam(k.split(".")[0])[2]))].slice(0, 2).join(", "))}</span>`; if (b._h !== h) b.innerHTML = b._h = h;
     if (hero.nextElementSibling !== b) hero.after(b);
   }
   function v5Mapa(){
     const el = $("v5-mapa"); if (!el) return;
     let h = ""; try { h = v5MapaHtml(); } catch(_){}
     el.hidden = !h; if (h) setH(el, h);
-    v5CertCel();
+    v5CertCel(); v5ParesHoje();
   }
   function v5Topo(){
     const t = $("v5-tit"), s = $("v5-sub"); if (!t || !s) return;
@@ -184,7 +192,7 @@
       v.insertBefore(n, v.firstChild); v5Abre(aba, aba === "hoje" ? "estudo" : v5Seg(aba), true);
     }
     // o painel do dia se redesenha sozinho; o botão do Treino certeiro volta para o lugar
-    new MutationObserver(() => { if (!$("v5-cert") && v5Cel() && document.querySelector("#h-nuc .nuc-hero")) v5CertCel(); }).observe($("h-nuc"), {childList:true, subtree:true});
+    new MutationObserver(() => { if (!$("v5-pares") && document.querySelector("#h-nuc .nuc-hero")) v5ParesHoje(); if (!$("v5-cert") && v5Cel() && document.querySelector("#h-nuc .nuc-hero")) v5CertCel(); }).observe($("h-nuc"), {childList:true, subtree:true});
     // Mapa da prova
     const mp = document.createElement("section"); mp.id = "v5-mapa"; mp.className = "v5-mapa"; mp.hidden = true; mp.setAttribute("aria-label", "Mapa da prova");
     $("view-hoje").querySelector(".v5-segs").after(mp);
@@ -242,6 +250,7 @@
       ["Treino certeiro", "10 questoes o que mais vale ponto fraco erro", () => v5Gat("ms")],
       ["Regras de cabeça", "fecho recuperacao gatilho", () => regrasAbre()],
       ["Registrar um erro", "adicionar print questao", () => { setTab("caderno"); $("add-panel").hidden || $("btn-add").click(); $("btn-add").click(); }],
+      ["Duelo: erros vencidos com duas alternativas", "fila atrasados vencidos rapido mutirao caderno", () => dueloAbre()],
       ["Pares que a banca troca", "contraste parecidos concussao corrupcao impedimento suspeicao crase", () => paresAbre()],
       ["Relâmpago de Português", "10 questoes rapidas", () => v5Gat("rpt")], ["Relâmpago de Lógica", "rlm raciocinio 10 questoes", () => v5Gat("rrl")],
       ["Relâmpago de Informática", "10 questoes excel word", () => v5Gat("rif")], ["Relâmpago de prazos da lei", "direito 10 questoes", () => v5Gat("pz")], ["Relâmpago de Matemática", "10 questoes conta", () => v5Gat("rmt")],
@@ -373,13 +382,14 @@
       b.textContent = reg ? `Registrar ${reg.ok} de ${reg.n} e seguir` : passoTxt(p); if (!leve) onde.querySelectorAll(".btn.primary").forEach(x => x.classList.remove("primary")); leve ? onde.append(b) : onde.prepend(b); };
     document.addEventListener("click", e => { const b = e.target.closest("[data-v5passo]"); if (!b) return; e.preventDefault(); e.stopPropagation();
       if (b.dataset.v5passo){ if (!nucPronto()) return; nucRegistrar(b.dataset.v5passo, +b.dataset.n, +b.dataset.ok, today()); }
+      if (folha && b.closest(".pm-fim")) folhaFechar();
       if (folha && b.closest(".fl-fim")){ const s = b.closest(".fl-fim").querySelector('[data-fl="sessao"]'); if (s) s.click(); }
       setTab("hoje"); const p = passoAgora(), h = document.querySelector("#view-hoje .nuc-hero"); try { regrasBotoes(); } catch(_){}
       if (p && p.b && p.b.isConnected && !(b.dataset.v5passo && p.qc)) p.b.click(); else if (h) h.scrollIntoView({block:"start"}); }, true);   // depois de registrar, o QConcursos do assunto seguinte só abre com outro toque
     const passoTreino = () => { const res = document.querySelector("#g-play>.result"); if (!res || !run || res.querySelector("[data-v5passo]")) return; if (document.querySelector("#g-play [data-gcor],#g-play .sim-cta")) return;
       const vs = run.qs.filter(q => q.picked && !anulada(q)), ok = vs.filter(q => q.picked === q.gabarito).length, ses = res.querySelector(".tr-ses [data-volta-ses]"), k = ses && ses.dataset.voltaSes;
       const ls = res.querySelectorAll(":scope>.row"), l = ls[ls.length - 1]; if (l && vs.length) passoBotao(l, k && ok / vs.length >= 0.8 ? {k, n:vs.length, ok} : null, run.cfg.mode === "sim" && !run.cal); };
-    const fr0 = folhaRender; folhaRender = function(){ const r = fr0.apply(this, arguments); try { passoBotao(document.querySelector(".fl-fim .fl-acts")); } catch(_){} return r; };
+    const fr0 = folhaRender; folhaRender = function(){ const r = fr0.apply(this, arguments); try { passoBotao(document.querySelector(".fl-fim .fl-acts")); passoBotao(document.querySelector(".pm-fim>.row"), null, true); } catch(_){} return r; };
     const rb0 = renderBars; renderBars = function(){ const r = rb0.apply(this, arguments); v5RxFracos(); return r; };
     const rh0 = renderHoje; renderHoje = function(){ return comMemo(() => { const r = rh0.apply(this, arguments); if (!$("view-hoje").hidden) v5Mapa(); v5Topo(); regrasBotoes(); return r; }); };
     const st0 = setTab; setTab = function(t){

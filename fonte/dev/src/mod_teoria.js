@@ -19,7 +19,7 @@
     if (!j || !j.tr || (TI && (+TI.j.ts || 0) >= (+j.ts || 0) && TI.j.h === j.h)) return;
     if (TI && (+TI.j.ts || 0) > (+j.ts || 0)) return;
     TI = tiPreparar(j); tiCache = null; tiFalhou = false; tiMemo.clear(); tiRecMemo.clear(); tiDiscMemo.clear();
-    try { renderHoje(); if (reviewing && reviewing.revealed) renderReview(); } catch(e){ try { console.warn("Teoria dirigida", e); } catch(_){} }
+    try { renderHojeLogo(); if (reviewing && reviewing.revealed) renderReview(); } catch(e){ try { console.warn("Teoria dirigida", e); } catch(_){} }
   }
   function tiCarregar(){
     if (tiP) return tiP;
