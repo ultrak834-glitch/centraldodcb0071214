@@ -1015,7 +1015,7 @@
     el.classList.remove("todas");
     el.innerHTML = rows.length ? rows.map((r, i) => {
       const x = i >= 5 ? " rx-x" : "", in_ = `<span class="name">${esc(r.name)}</span><span class="val">${r.val}</span><span class="track"><span class="fill ${cls||""}" style="width:${Math.max(4,r.n/max*100)}%"></span></span>`;
-      return f && r.v != null ? `<button type="button" class="bar-row rx-r${x}" data-rx-f="${f}" data-v="${esc(r.v)}" title="Ver só os erros de ${esc(r.name)}">${in_}</button>` : `<div class="bar-row${x}" title="${esc(r.name)}">${in_}</div>`;
+      return f && r.v != null ? `<button type="button" class="bar-row rx-r${x}" data-rx-f="${f}" data-v="${esc(r.v)}" data-disc="${f === "disc" ? esc(r.v) : ""}" title="Ver só os erros de ${esc(r.name)}">${in_}</button>` : `<div class="bar-row${x}" title="${esc(r.name)}">${in_}</div>`;
     }).join("") + (f && rows.length > 5 ? `<button type="button" class="btn ghost sm rx-mais" data-rx-mais>Ver todas (${rows.length})</button>` : "") : `<div class="hint">Aparece quando houver erros registrados.</div>`;
   }
   function renderBars(){
@@ -1143,7 +1143,7 @@
     list.innerHTML = avisoArq + rows.slice(0, listMax).map(it => {
       const s = status(it), rc = isReincidente(it);
       const sub = [it.disciplina, br(it.criado_em), (CAUSES[it.causa]||{label:it.causa}).label, it.concurso !== av ? it.concurso : "", s.k === "off" ? s.text : ""].filter(Boolean).map(esc).join(" · ");
-      return `<details class="item it2 st-${s.k}${rc ? " rc" : ""}" data-id="${esc(it.id)}" ${openIds.has(it.id)?"open":""}>
+      return `<details class="item it2 st-${s.k}${rc ? " rc" : ""}" data-disc="${esc(it.disciplina)}" data-id="${esc(it.id)}" ${openIds.has(it.id)?"open":""}>
         <summary><span class="it-m"><b>${rc ? '<span class="it-fogo" role="img" aria-label="Reincidente">🔥</span> ' : ""}${esc(it.assunto)}</b><span class="it-s">${sub}</span></span>
           <span class="it-r">${emTrava48h(it) ? '<span class="trava-badge">⏳ 48h</span>' : ""}${it.exemplo ? '<span class="chip ex">exemplo</span>' : ""}<span class="it-st">${stCurto(s)}</span></span>
         </summary>

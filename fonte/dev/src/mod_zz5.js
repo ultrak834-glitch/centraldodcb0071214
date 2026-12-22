@@ -1,0 +1,227 @@
+  // ==========================================================================
+  // 21/12/2026 · CENTRAL 5 (pedido dele: "melhora a central ao máximo… quero que ela fique irreconhecível de tão melhor").
+  // Casca nova: menu lateral no PC, título por tela, telas curtas (segmentos) e o Mapa da prova (70 questões) na abertura.
+  // Só monta com a classe v5 no <html> (head.html). Move elementos que já existem, sem trocar id nem gravar nada no banco:
+  // no visual Grafite ou no Clássico este módulo não faz nada.
+  // Aparelho: cad-visual ("" = Central 5, "grafite", "classico"), v5-seg (segmento aberto por aba), v5-tudo ("1" = tela inteira, sem segmentos).
+  // ==========================================================================
+  const v5On = document.documentElement.classList.contains("v5");
+  const V5_SEG = {
+    hoje: [["estudo", "Estudo"], ["desemp", "Desempenho"], ["agenda", "Agenda"]],
+    caderno: [["revisar", "Revisar"], ["raiox", "Raio-X"], ["erros", "Todos os erros"]],
+    fichas: [["estudar", "Estudar"], ["biblioteca", "Biblioteca"], ["materiais", "Materiais"]],
+    provas: [["provas", "Provas"], ["ajuda", "Comandos"]]
+  };
+  const V5_TIT = {hoje:"Hoje", caderno:"Caderno de erros", gerador:"Treino", fichas:"Fichas", provas:"Provas"};
+  const v5Ico = (d, extra = "") => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" ${extra}>${d}</svg>`;
+  const V5_IC = {
+    busca: v5Ico('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'),
+    trazer: v5Ico('<path d="M12 3.5v11M7.5 10l4.5 4.5L16.5 10"/><path d="M4 15.5v3A1.5 1.5 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500v-3"/>'),
+    audio: v5Ico('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.500" y="13.500" width="4" height="6.500" rx="1.600"/><rect x="16.500" y="13.500" width="4" height="6.500" rx="1.600"/>'),
+    painel: v5Ico('<path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/>'),
+    pomo: v5Ico('<circle cx="12" cy="13.500" r="7"/><path d="M12 9.500v4l2.500 1.500M9.500 3h5"/>'),
+    mais: v5Ico('<path d="M12 5v14M5 12h14"/>'),
+    backup: v5Ico('<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8.500 20v-6h7v6"/>'),
+    foco: v5Ico('<path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.500V9M15 4h3.500A1.500 1.500 0 0 1 20 5.500V9M20 15v3.500a1.500 1.500 0 0 1-1.500 1.500H15M9 20H5.500A1.500 1.500 0 0 1 4 18.500V15"/>'),
+    ajustes: v5Ico('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>')
+  };
+  const v5Seg = v => { let o = {}; try { o = JSON.parse(lsGet("v5-seg") || "{}") || {}; } catch(_){} return v ? o[v] : o; };
+  const v5Tudo = () => lsGet("v5-tudo") === "1";
+
+  // ---------- segmentos: cada aba em telas curtas ----------
+  function v5Abre(aba, seg, semTopo){
+    const v = $("view-" + aba), ss = V5_SEG[aba]; if (!v || !ss) return;
+    if (!ss.some(s => s[0] === seg)) seg = ss[0][0];
+    if (v5Tudo()) delete v.dataset.seg; else v.dataset.seg = seg;
+    const nav = v.querySelector(":scope > .v5-segs"); if (nav){ nav.hidden = v5Tudo(); nav.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v5seg === seg))); }
+    const o = v5Seg(); o[aba] = seg; lsSet("v5-seg", JSON.stringify(o));
+    if (!semTopo) window.scrollTo(0, 0);
+  }
+  // alguém mandou a tela ir até um elemento que está em outro segmento: abre o segmento antes
+  function v5Revela(el){
+    if (!el || !el.closest || v5Tudo()) return;
+    const v = el.closest(".view"); if (!v || !v.dataset.seg) return;
+    const aba = v.id.slice(5), alvoSeg = (() => {
+      if (aba === "hoje"){
+        if (el.closest(".nuc2-main") || el.closest("#h-checkin")) return "estudo";
+        if (el.closest(".nuc-datas") || el.closest("#view-hoje > .grid") || el.closest("#view-hoje > .panel")) return "agenda";
+        if (el.closest(".nuc2-side")) return "desemp";
+        return null;
+      }
+      const p = el.closest("[data-s]"); return p ? p.dataset.s.split(" ")[0] : null;
+    })();
+    if (alvoSeg && alvoSeg !== v.dataset.seg) v5Abre(aba, alvoSeg, true);
+  }
+
+  // ---------- Mapa da prova: as questões da prova, uma a uma, com o que você já acertaria hoje ----------
+  let v5Disc = null, v5Toque = false;
+  function v5MapaDados(){
+    let r = []; try { r = perf(); } catch(_){ return null; }
+    const pa = provaDe(alvo()); if (!r.length || !pa) return null;
+    const tot = r.reduce((s, x) => s + x.q, 0), est = Math.round(r.reduce((s, x) => s + x.q * x.est, 0)); if (!tot) return null;
+    // questões inteiras por disciplina cuja soma é a projeção (maiores restos)
+    const c = r.map(x => ({d:x.d, q:x.q, n:x.n, ok:x.ok, ab:x.abertos, pct:x.est, v:x.q * x.est, i:Math.floor(x.q * x.est)}));
+    let falta = est - c.reduce((s, x) => s + x.i, 0);
+    [...c].sort((a, b) => (b.v - b.i) - (a.v - a.i)).forEach(x => { if (falta > 0 && x.i < x.q){ x.i++; falta--; } });
+    const m = metaDe(alvo()), bl = m ? m.blocos.map(b => ({nome:b.nome, min:b.min || 0, meta:b.meta || 0, ds:c.filter(x => b.discs.includes(x.d))})) : [{nome:pa.id, min:0, meta:0, ds:c}];
+    const dentro = new Set(bl.flatMap(b => b.ds.map(x => x.d))), fora = c.filter(x => !dentro.has(x.d)); if (fora.length) bl.push({nome:"Outras", min:0, meta:0, ds:fora});
+    bl.forEach(b => { b.q = b.ds.reduce((s, x) => s + x.q, 0); b.i = b.ds.reduce((s, x) => s + x.i, 0); b.ds.sort((x, y) => y.q - x.q); });
+    return {pa, tot, est, c, bl:bl.filter(b => b.q), meta:m ? bl.reduce((s, b) => s + b.meta, 0) || metaQ(tot, m.pct) : 0, dias:nucDias(today(), pa.data)};
+  }
+  function v5MapaHtml(){
+    const o = v5MapaDados(); if (!o) return "";
+    const maior = Math.max(...o.bl.map(b => b.q)), ganho = [...o.c].filter(x => x.d !== "Atualidades").sort((a, b) => (b.q - b.v) - (a.q - a.v))[0];
+    const sel = o.c.find(x => x.d === v5Disc) || (matchMedia("(min-width:900px)").matches ? ganho : null), abaixo = o.bl.filter(b => b.min && b.i < b.min);
+    const frase = abaixo.length ? `Hoje você cairia em ${esc(abaixo.map(b => b.nome).join(" e "))}: o edital exige ${abaixo.map(b => b.min).join(" e ")}.`
+      : o.meta && o.est < o.meta ? `Faltam ${o.meta - o.est} para a sua meta de ${o.meta}.` : o.meta ? `Acima da sua meta de ${o.meta}.` : "";
+    return `<div class="v5m-top"><p class="v5m-n"><b>${o.est}</b><span>de ${o.tot}</span></p><div class="v5m-t"><h2>Se a prova fosse hoje</h2><p>${frase}${sel ? "" : " Toque numa matéria para treinar."}</p></div></div>
+      <div class="v5m-bl">${o.bl.map(b => `<div class="v5m-b"><div class="v5m-h"><b>${esc(b.nome)}</b><span>${b.i} de ${b.q}${b.min ? ` · mínimo ${b.min}` : ""}${b.meta ? ` · meta ${b.meta}` : ""}</span></div>
+        <div class="v5m-c" style="--w:${(b.q / maior * 100).toFixed(2)}%;--n:${b.q}">${b.ds.map(x => `<button type="button" class="v5m-d" data-v5disc="${esc(x.d)}" data-disc="${esc(x.d)}" aria-pressed="${x === sel}" style="flex:${x.q}" aria-label="${esc(x.d)}: ${x.i} de ${x.q}">${'<i class="on"></i>'.repeat(x.i)}${"<i></i>".repeat(x.q - x.i)}</button>`).join("")}${b.min ? `<em style="left:${(b.min / b.q * 100).toFixed(2)}%" title="Mínimo do edital: ${b.min}"></em>` : ""}</div></div>`).join("")}</div>
+      ${!sel ? "" : `<div class="v5m-s" data-disc="${esc(sel.d)}"><div class="v5m-st"><b>${esc(sel.d)}</b><span>${sel.i} de ${sel.q} · ${sel.n >= 1 ? `${Math.round(sel.ok / sel.n * 100)}% em ${Math.round(sel.n)} questões` : "sem questões lançadas"}${sel.ab ? ` · ${sel.ab} ${sel.ab > 1 ? "erros abertos" : "erro aberto"}` : ""}</span></div>
+        <div class="v5m-sa"><button type="button" class="btn sm" data-v5treinar="${esc(sel.d)}">Treinar</button>${sel.ab ? `<button type="button" class="btn sm" data-v5erros="${esc(sel.d)}">Ver erros</button>` : ""}</div></div>`}`;
+  }
+  function v5Mapa(){
+    const el = $("v5-mapa"); if (!el) return;
+    let h = ""; try { h = v5MapaHtml(); } catch(_){}
+    el.hidden = !h; if (h) setH(el, h);
+  }
+  function v5Topo(){
+    const t = $("v5-tit"), s = $("v5-sub"); if (!t || !s) return;
+    const aba = abaAtual || "hoje", pa = provaDe(alvo()), T = today(), d = pa && pa.data >= T ? nucDias(T, pa.data) : null;
+    const prova = d == null ? "" : d === 0 ? `Hoje é a prova: ${pa.id}` : `${d} ${d > 1 ? "dias" : "dia"} para o ${pa.id.replace(/ Escrevente$/, "")}`;
+    let tit = aba === "caderno" && window.innerWidth < 900 ? "Caderno" : V5_TIT[aba] || "Central", sub = prova;
+    if (aba === "hoje" && window.innerWidth < 900) tit = new Date(T + "T12:00:00").toLocaleDateString("pt-BR", {weekday:"long"}).replace("-feira", "").replace(/^./, c => c.toUpperCase()) + ", " + br(T);
+    else if (aba === "hoje") tit = new Date(T + "T12:00:00").toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"}).replace("-feira", "").replace(/^./, c => c.toUpperCase());
+    if (aba === "caderno"){ const n = queue().length; sub = n ? `${n} ${n > 1 ? "erros vencidos" : "erro vencido"}` : "Nada vencido hoje"; }
+    { const mb = $("v5-mais"); if (mb) mb.hidden = aba !== "caderno"; document.body.dataset.v5aba = aba; }
+    const fb = $("v5-foco"); if (fb) fb.hidden = !(aba === "caderno" || aba === "gerador" && !$("gen-play").hidden);
+    if (t.textContent !== tit) t.textContent = tit; if (s.textContent !== sub) s.textContent = sub;
+    const c = $("v5-dias"); if (c && pa) setH(c, d == null ? "" : `<b>${d}</b><span>${d === 1 ? "dia" : "dias"} para a prova</span><small>${esc(pa.id)} · ${br(pa.data)}</small>`);
+  }
+
+  if (v5On){
+    const wrap = document.querySelector(".wrap"), top = wrap.querySelector("header.top"), nav = wrap.querySelector("nav.tabs");
+    // menu lateral (PC) / barra de baixo (celular): a mesma <nav> de sempre
+    const side = document.createElement("aside"); side.id = "v5-side";
+    side.innerHTML = `<div class="v5-marca"><span class="v5-logo" aria-hidden="true">${v5Ico('<circle cx="6" cy="7" r="3.100" class="c"/><circle cx="14" cy="7" r="3.100"/><circle cx="6" cy="16" r="3.100"/><circle cx="14" cy="16" r="3.100" class="c"/>', 'class="lg"')}</span><b>Central</b></div>
+      <div class="v5-tools" role="group" aria-label="Ferramentas">
+        <button type="button" data-v5ir="busca">${V5_IC.busca}<span>Buscar</span><kbd>Ctrl K</kbd></button>
+        <button type="button" data-v5ir="trazer">${V5_IC.trazer}<span>Trazer questões</span></button>
+        <button type="button" data-v5ir="audio">${V5_IC.audio}<span>Áudios dos erros</span></button>
+        <button type="button" data-v5ir="painel">${V5_IC.painel}<span>Painel de horas</span></button>
+        <button type="button" data-v5ir="pomo">${V5_IC.pomo}<span>Pomodoro</span></button>
+        <button type="button" data-v5ir="backup">${V5_IC.backup}<span>Backup</span></button>
+        <button type="button" data-v5ir="ajustes">${V5_IC.ajustes}<span>Ajustes e links</span></button>
+      </div><div class="v5-dias" id="v5-dias"></div>`;
+    wrap.insertBefore(side, wrap.firstChild); side.insertBefore(nav, side.children[1]);
+    // título da tela
+    const bar = document.createElement("div"); bar.id = "v5-bar";
+    bar.innerHTML = `<div class="v5-tt"><h1 id="v5-tit"></h1><p id="v5-sub"></p></div><div class="v5-ac" id="v5-ac"><button type="button" class="v5-ib sempre" id="v5-foco" data-v5ir="foco" aria-label="Modo foco" title="Modo foco: só a questão na tela (tecla F; Esc sai)" hidden>${V5_IC.foco}</button><button type="button" class="v5-ib" id="v5-mais" data-v5ir="mais" aria-label="Registrar erro" hidden>${V5_IC.mais}</button><button type="button" class="v5-ib" data-v5ir="busca" aria-label="Buscar">${V5_IC.busca}</button><button type="button" class="v5-ib" data-v5ir="menu" aria-label="Menu" aria-expanded="false" id="v5-menu">${V5_IC.ajustes}</button></div>`;
+    side.after(bar); bar.after(top);
+    const ac = $("v5-ac"); ["hud-streak"].forEach(id => { const e = $(id); if (e) ac.insertBefore(e, ac.firstChild); });
+    // menu do celular: as ferramentas que no PC ficam na lateral
+    const mm = document.createElement("div"); mm.className = "v5-mm"; mm.innerHTML = ["trazer", "audio", "painel", "pomo", "backup"].map(k => `<button type="button" data-v5ir="${k}">${V5_IC[k]}<span>${{trazer:"Trazer questões", audio:"Áudios dos erros", painel:"Painel de horas", pomo:"Pomodoro", backup:"Backup"}[k]}</span></button>`).join("");
+    top.appendChild(mm);   // no fim: o primeiro filho do cabeçalho é onde o extra.html põe o tamanho do texto
+    const cad = $("view-caderno"), acts = $("cad-actions"); cad.insertBefore(acts, cad.firstChild);
+    // onde cada painel mora
+    const marca = (sel, s) => document.querySelectorAll(sel).forEach(e => { e.dataset.s = s; });
+    marca("#view-caderno > .grid", "revisar raiox"); marca("#view-caderno > .grid > .panel", "revisar"); marca("#view-caderno > .grid > .side", "raiox");
+    marca("#termometro-box", "raiox"); marca("#stats", "raiox"); { const p = $("list").closest(".panel"); if (p) p.dataset.s = "erros"; }
+    [["f-sessoes", "estudar"], ["f-grid", "biblioteca"], ["f-eco-panel", "materiais"], ["f-aulas", "materiais"]].forEach(([id, s]) => { const e = $(id), p = e && (e.classList.contains("panel") ? e : e.closest(".panel")); if (p) p.dataset.s = s; });
+    marca("#view-fichas > .ent-cta", "materiais"); marca("#view-fichas > .panel:not([data-s])", "materiais");
+    marca("#view-provas > *", "provas"); marca("#pv-v108-panel", "ajuda"); { const p = $("pv-cmd-det"); if (p && p.closest(".panel")) p.closest(".panel").dataset.s = "ajuda"; }
+    // barra de segmentos
+    for (const aba in V5_SEG){
+      const v = $("view-" + aba), n = document.createElement("div"); n.className = "v5-segs"; n.setAttribute("role", "group"); n.setAttribute("aria-label", "Partes de " + V5_TIT[aba]);
+      n.innerHTML = V5_SEG[aba].map(([k, r]) => `<button type="button" data-v5seg="${k}" aria-pressed="false">${r}</button>`).join("");
+      n.addEventListener("click", e => { const b = e.target.closest("[data-v5seg]"); if (b) v5Abre(aba, b.dataset.v5seg); });
+      v.insertBefore(n, v.firstChild); v5Abre(aba, aba === "hoje" ? "estudo" : v5Seg(aba), true);
+    }
+    // Mapa da prova
+    const mp = document.createElement("section"); mp.id = "v5-mapa"; mp.className = "v5-mapa"; mp.hidden = true; mp.setAttribute("aria-label", "Mapa da prova");
+    $("view-hoje").querySelector(".v5-segs").after(mp);
+    mp.addEventListener("click", e => {
+      const d = e.target.closest("[data-v5disc]"); if (d){ v5Disc = v5Disc === d.dataset.v5disc ? null : d.dataset.v5disc; v5Mapa(); const f = mp.querySelector(`[data-v5disc="${CSS.escape(d.dataset.v5disc)}"]`); if (f) f.focus({preventScroll:true}); return; }
+      const t = e.target.closest("[data-v5treinar]"); if (t){ G.conc = alvo(); G.disc = t.dataset.v5treinar; G.sel = new Set(); setMode("assunto"); setTab("gerador"); window.scrollTo(0, 0); return; }
+      const x = e.target.closest("[data-v5erros]"); if (x) v5Erros(x.dataset.v5erros);
+    });
+    const v5Erros = d => {
+      setTab("caderno"); $("flt-conc").value = ""; $("flt-status").value = ""; $("flt-q").value = ""; listQ = ""; $("flt-cause").value = "";
+      renderFilters(); $("flt-disc").value = d; listMax = LIST_PASSO; renderList(); v5Abre("caderno", "erros");
+    };
+    // modo foco: some com menu, abas e botões; fica a questão. Esc, F ou o botão saem. Tela cheia só quando o navegador deixa.
+    const sair = document.createElement("button"); sair.type = "button"; sair.className = "v5-sair"; sair.textContent = "Sair do foco"; document.body.appendChild(sair);
+    const foco = on => {
+      document.body.classList.toggle("v5-foco", on);
+      if (on && abaAtual === "caderno") v5Abre("caderno", "revisar", true);
+      try { const p = on ? document.documentElement.requestFullscreen && document.documentElement.requestFullscreen() : document.fullscreenElement && document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); } catch(_){}
+      window.scrollTo(0, 0);
+    };
+    const temFoco = () => abaAtual === "caderno" || abaAtual === "gerador" && !$("gen-play").hidden;
+    sair.addEventListener("click", () => foco(false));
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("v5-foco")) foco(false); });
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !$("sheet").hidden && $("sheet").offsetParent !== null) return;
+      const on = document.body.classList.contains("v5-foco");
+      if (e.key === "Escape" && on){ foco(false); return; }
+      if (e.key.toLowerCase() !== "f" || e.target.closest && e.target.closest("input,textarea,select,[contenteditable]")) return;
+      if (on || temFoco()) foco(!on);
+    });
+    const bt = $("btn-v5tudo"), btR = () => { bt.textContent = v5Tudo() ? "Tudo numa página · trocar para telas curtas" : "Telas curtas · trocar para tudo numa página"; };
+    if (bt){ bt.hidden = false; btR(); bt.addEventListener("click", () => { lsSet("v5-tudo", v5Tudo() ? "0" : "1"); btR(); for (const a in V5_SEG) v5Abre(a, v5Seg(a), true); }); }
+    const ir = k => {
+      if (k === "foco"){ foco(true); return; }
+      if (k === "busca") abrirBuscaGlobal();
+      else if (k === "trazer") entAbrir("qc");
+      else if (k === "mais"){ const b = $("btn-add"); if (b) b.click(); }
+      else if (k === "pomo"){ const b = $("pomo-fab"); if (b) b.click(); }
+      else if (k === "backup") abrirModalBackup();
+      else if (k === "audio"){ const b = document.querySelector("#cad-actions [data-au-abrir]"); if (b) b.click(); }
+      else if (k === "painel"){ const b = $("hl-pill"); if (b) b.click(); }
+      else if (k === "ajustes" || k === "menu"){ const on = document.body.classList.toggle("v5-aj"); $("v5-menu").setAttribute("aria-expanded", String(on)); if (on) top.classList.add("xl-on"); return; }
+      document.body.classList.remove("v5-aj"); $("v5-menu").setAttribute("aria-expanded", "false");
+    };
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-v5ir]"); if (b){ ir(b.dataset.v5ir); return; }
+      if (document.body.classList.contains("v5-aj") && !e.target.closest("header.top")){ document.body.classList.remove("v5-aj"); $("v5-menu").setAttribute("aria-expanded", "false"); }
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("v5-aj")){ document.body.classList.remove("v5-aj"); $("v5-menu").focus(); } });
+    // busca: antes dos resultados, as ações da Central (sem digitar nada, as principais)
+    const v5Acoes = [
+      ["Abrir a revisão do Caderno", "erros vencidos lote revisar", () => { setTab("caderno"); window.scrollTo(0, 0); }],
+      ["Registrar um erro", "adicionar print questao", () => { setTab("caderno"); $("add-panel").hidden || $("btn-add").click(); $("btn-add").click(); }],
+      ["Relâmpago de Português", "10 questoes rapidas", () => v5Gat("rpt")], ["Relâmpago de Lógica", "rlm raciocinio 10 questoes", () => v5Gat("rrl")],
+      ["Relâmpago de Informática", "10 questoes excel word", () => v5Gat("rif")], ["Relâmpago de prazos da lei", "direito 10 questoes", () => v5Gat("pz")], ["Relâmpago de Matemática", "10 questoes conta", () => v5Gat("rmt")],
+      ["Simulado de 20 questões", "prova cronometrado", () => v5Gat("sim")], ["Certo ou Errado", "bate pronto rapido", () => v5Gat("ce")],
+      ["Flashcards do dia", "cartoes fichas memoria", () => { setTab("fichas"); const b = document.querySelector("#f-sessoes .sess-dia"); if (b) b.click(); }],
+      ["Treinar redação", "tema proposta texto", () => { setTab("gerador"); const b = $("g-mode-red"); if (b) b.click(); window.scrollTo(0, 0); }],
+      ["Trazer questões do QConcursos", "importar erros", () => ir("trazer")], ["Áudios dos erros", "ouvir revisao", () => ir("audio")],
+      ["Painel de horas", "rendimento grafico", () => ir("painel")], ["Pomodoro", "foco cronometro", () => ir("pomo")], ["Baixar o backup", "copia seguranca restaurar", () => ir("backup")],
+      ["Trocar entre claro e escuro", "tema noite dia", () => $("btn-theme-toggle").click()]
+    ];
+    const v5Gat = k => { setTab("gerador"); window.scrollTo(0, 0); const b = document.querySelector(`#g-atalhos [data-gat="${k}"]`); if (b) b.click(); };
+    const bg0 = abrirBuscaGlobal; abrirBuscaGlobal = function(){
+      const r = bg0.apply(this, arguments), inp = $("cmdk-in"), res = $("cmdk-res"); if (!inp || !res) return r;
+      $("sheet-t").textContent = "Buscar"; inp.placeholder = "Assunto, lei, ficha, erro ou ação";
+      const cx = document.createElement("div"); cx.className = "v5-cmd"; res.before(cx);
+      const pinta = () => { const q = normTxt(inp.value.trim()), ps = q.split(/\s+/).filter(Boolean);
+        const l = v5Acoes.map((a, i) => [a, i]).filter(([a]) => ps.every(p => normTxt(a[0] + " " + a[1]).includes(p))).slice(0, q ? 4 : 9);
+        cx.innerHTML = l.map(([a, i]) => `<button type="button" data-v5cmd="${i}">${esc(a[0])}</button>`).join(""); res.hidden = !q; };
+      inp.addEventListener("input", pinta); pinta();
+      inp.addEventListener("keydown", e => { if (e.key !== "Enter") return; const b = cx.querySelector("button") || res.querySelector(".cmdk-item"); if (b && inp.value.trim()){ e.preventDefault(); b.click(); } });
+      cx.addEventListener("click", e => { const b = e.target.closest("[data-v5cmd]"); if (!b) return; const f = v5Acoes[+b.dataset.v5cmd][2]; if (typeof folhaFechar === "function") folhaFechar(); else $("sheet").hidden = true; setTimeout(f, 60); });
+      return r;
+    };
+    const irPara = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function(...a){ try { v5Revela(this); } catch(_){} return irPara.apply(this, a); };
+    const rh0 = renderHoje; renderHoje = function(){ const r = rh0.apply(this, arguments); if (!$("view-hoje").hidden) v5Mapa(); v5Topo(); return r; };
+    const st0 = setTab; setTab = function(t){
+      if (t !== abaAtual) document.body.classList.remove("v5-foco");
+      const r = st0.apply(this, arguments);
+      if (!v5Toque && V5_SEG[t]) v5Abre(t, V5_SEG[t][0][0], true);   // quem chega por um botão (Abrir a revisão, ficha…) cai na tela principal da aba; o toque no menu volta à última
+      v5Topo(); return r;
+    };
+    nav.addEventListener("click", () => { v5Toque = true; setTimeout(() => { v5Toque = false; }, 0); }, true);
+    document.addEventListener("click", e => { if (e.target.closest("[data-nuc-cal]")){ e.preventDefault(); e.stopPropagation(); v5Abre("hoje", "agenda"); } }, true);
+    const rs0 = renderStats; renderStats = function(){ const r = rs0.apply(this, arguments); try { v5Topo(); } catch(_){} return r; };
+  }
