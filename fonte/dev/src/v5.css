@@ -335,7 +335,7 @@ V5 #g-play{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}V5 #g-play>
 V5 .textbase{border:0!important;border-radius:14px!important;background:var(--s2)!important}
 V5 .flash-strip{border:0!important;border-radius:13px!important;background:var(--s2)!important}
 V5 #g-play :is(.res-hero,.result,.sim-res,.score){border:0!important}
-@media (max-width:899px){V5 #f-sessoes>.sess[data-sess="qerr"]{grid-column:1/-1}V5 #f-sessoes>.sess[data-sess="rev"]:not(:disabled)~.sess[data-sess="qerr"]{grid-column:auto}}
+@media (max-width:899px){V5 #f-sessoes>.sess[data-sess="qerr"]{grid-column:auto}V5 #f-sessoes>.sess[data-sess="rev"]:not(:disabled)~.sess[data-sess="qerr"]{grid-column:1/-1}}
 /* 3ª rodada: letra mínima, contraste e área de toque */
 V5 :is(.hprog>span,.pd,.pm,.pp,.q>span,.dist span,.fid,.fmeta,.it-st,.stat .l,.nd-n,.nmp-leg,.nr-n,.ns-d,.ns-n,.nuc-ag,.nuc-kv,.nuc-mn,.nr-leg span,.h-full>span,.h-min>span,.h-plt>span){font-size:12.5px!important}
 V5 .nmp-w{font-size:11px!important}
@@ -495,3 +495,5 @@ V5 .tr-r{display:grid;gap:8px;justify-items:start}V5 .tr-r>strong{font-size:18px
 V5 #v5-tempo:has(>#v5-fila)>button:last-child:nth-child(even){grid-column:auto;min-height:68px}V5 #v5-tempo:has(>#v5-fila)>button:last-child:nth-child(odd){grid-column:1/-1}@media (min-width:900px){V5 #v5-tempo:has(>#v5-fila)>button:last-child:nth-child(odd){grid-column:auto}}
 /* 64ª */
 V5 #g-form.g-fecha>:not(#g-meu,.seg4){display:none!important}V5 #g-form.g-fecha .seg4 button{background:transparent!important;color:var(--ink)!important}V5 #g-form.g-fecha .seg4 button::before{filter:none}
+/* 65ª: o assunto do erro aparece inteiro (até 2 linhas) */
+V5 .it-m>b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.3}
