@@ -244,7 +244,7 @@
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("v5-aj")){ document.body.classList.remove("v5-aj"); $("v5-menu").focus(); } });
     // 46ª rodada: atalhos do ícone do app (segurar o ícone) e link direto: #ir-revisao, #ir-certeiro, #ir-duelo, #ir-lacunas, #ir-edital, #ir-ouvir
-    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), ouvir:() => ouvidoAbre()};
+    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), ouvir:() => ouvidoAbre()};
     const v5Hash = () => {
       const f = v5Vai[(/^#ir-([a-z]+)$/.exec(location.hash) || [])[1]]; if (!f) return; try { history.replaceState(null, "", location.pathname + location.search); } catch(_){}
       let n = 0; const vai = () => { if ((!estLoaded || !nucLoaded ? n < 40 : !items.length && n < 8) && ++n){ setTimeout(vai, 200); return; } try { f(); } catch(e){ console.error("[Central] atalho", e); } }; vai();
@@ -261,6 +261,7 @@
       ["Repasse do dia: refazer os erros da revisão de hoje", "repassar errei hoje de novo reaprender caderno", () => repasseAbre()],
       ["Duelo: erros vencidos com duas alternativas", "fila atrasados vencidos rapido mutirao caderno", () => dueloAbre()],
       ["Lei em lacunas: os artigos que você errou", "lei seca artigo lacuna completar palavra trocada pode deve prazo", () => lacunaAbre({})],
+      ["Bancada de lógica: negação, equivalência, tabela-verdade e argumento", "rlm raciocinio logico negar proposicao condicional contrapositiva de morgan silogismo todo algum nenhum calculadora", () => bancadaAbre()],
       ["Edital na mão: todos os assuntos e o estado de cada um", "edital verticalizado assuntos disciplinas falta ver fraco firme progresso", () => editalAbre()],
       ["Caminho até a meta: os assuntos que somam os pontos que faltam", "meta 60 pontos quanto falta prioridade rende projecao", () => editalAbre("meta")],
       ["Varredura do edital: 1 questão de cada assunto que falta ver", "diagnostico assuntos novos nunca vistos edital", () => vrComeca()],

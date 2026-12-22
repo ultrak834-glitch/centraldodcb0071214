@@ -800,7 +800,7 @@
         if (!r.showAll) h += `<div><button class="btn ghost sm" type="button" data-mall>Ver comentário de todas as alternativas</button></div>`;
         h += `<div class="rule">${esc(it.regra || mq.regra)}</div>${it.gatilho ? `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>` : ""}`;
         // 16/12/2026: erro trazido sem explicação que cai no espelho (sem IA, o espelho do assunto): o pedido ao Gemini continua à mão
-        h += vpHtml(mq.ps, r.acertou === false) + artDoErro(it, r.acertou === false && !mq.base) + asLink(it);
+        h += vpHtml(mq.ps, r.acertou === false) + blLink(Object.assign({disc:it.disciplina}, mq)) + artDoErro(it, r.acertou === false && !mq.base) + asLink(it);
         if (r.acertou === false) h += pmBotao(mq);
         if (!it.regra && it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>A original ainda está sem Regra e Gatilho</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;
         { const fl = artCitado(it) ? "" : fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
@@ -847,7 +847,7 @@
       if (it.regra) h += `<div class="rule">${esc(it.regra)}</div>`;
       else if (it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>Sem Regra e Gatilho ainda</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;   // 10/12/2026 (v228)
       if (it.gatilho) h += `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>`;
-      if (r.revealed) h += artDoErro(it, r.acertou === false) + asLink(it);
+      if (r.revealed) h += blLink(it) + artDoErro(it, r.acertou === false) + asLink(it);
       if (r.acertou === false) h += pmBotao(it);
       { const fl = artCitado(it) ? "" : fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
       if (typeof teoriaDoErroHtml === "function") h += rvTeoria(teoriaDoErroHtml(it, r.acertou === false), r.acertou === false);   // 19/11/2026: aula e páginas da teoria deste erro (mod_teoria.js)
@@ -1552,8 +1552,9 @@
     at.push(`<button type="button" class="g-at" data-gat="mix"><b>🔀 Misturadas · 10</b><span>só do que você já estudou</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="sim"><b>⏱ Simulado · 20</b><span>na proporção da prova, cronometrado</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="ce"><b>✅ Certo ou Errado · 10</b><span>${esc(G.disc || "da disciplina escolhida")}, rápido</span></button>`);
+    if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => /Racioc|L[óo]gic/i.test(d))) at.push(`<button type="button" class="g-at" data-bancada><b>⇄ Bancada de lógica</b><span>cole a frase da questão: negação, equivalentes e cada alternativa conferida</span></button>`);
     if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => DISC_LEGAL.test(d))) at.push(`<button type="button" class="g-at" data-lacuna><b>▢ Lei em lacunas</b><span>os artigos que você errou, sem as palavras que a banca troca</span></button>`);   // 22/12: mod_lacuna.js
-    at.push(`<button type="button" class="g-at" data-ouvido><b>🎧 De ouvido · 20</b><span>perguntas em voz alta, mãos livres</span></button>`);   // 22/12: mod_ouvido.js
+    at.push(`<button type="button" class="g-at g-larg" data-ouvido><b>🎧 De ouvido · 20</b><span>perguntas em voz alta, mãos livres</span></button>`);   // 22/12: mod_ouvido.js
     // v245: Relâmpago · 10 — baterias montadas e conferidas na página, sem IA e sem custo (prazos da lei seca e os pontos cegos)
     const dsc = Object.keys((CONC[G.conc] || {}).disc || {}), rels = [["pz", "Prazos", dsc.some(d => DISC_LEGAL.test(d))], ["rpt", "Português", dsc.some(d => /Portugu/i.test(d))], ["rrl", "Lógica", dsc.some(d => /Racioc/i.test(d))], ["rif", "Informática", dsc.some(d => /Inform/i.test(d))], ["rmt", "Matemática", dsc.some(d => /Matem/i.test(d))]].filter(x => x[2]);
     if (rels.length) at.push(`<div class="g-at g-rel"><b>⚡ Relâmpago · 10</b><span>montado e conferido na página: sem IA e sem custo</span><div class="g-rel-row">${rels.map(([k, n]) => `<button type="button" class="chip" data-gat="${k}">${n}</button>`).join("")}</div></div>`);
@@ -2088,7 +2089,7 @@
       const extra = sim ? `${ok && !q.saved && !q.wantSave ? `<button class="btn ghost sm" type="button" data-gchute>Acertei no chute</button>` : ""}${!q.check && !q.checking ? `<button class="btn ghost sm" type="button" data-gcheck>Conferir gabarito</button>` : ""}` : "";
       if (!q.showAll || extra) h += `<div class="row">${!q.showAll ? `<button class="btn ghost sm" type="button" data-gall>Ver comentário de todas as alternativas</button>` : ""}${extra}</div>`;
       if (q.regra) h += `<div class="rule">${esc(q.regra)}</div>`;
-      h += vpHtml(q.ps, !ok);
+      h += vpHtml(q.ps, !ok) + blLink(q);
       if (!q.base) h += artDoErro({fonte:q.banco ? "" : q.fonte, regra:q.regra, assunto:q.assunto, disciplina:q.disc, concurso:r.cfg.conc}, !ok);
       if (!ok) h += pmBotao(q);
       h += baseHtml(q) || `<div class="hint">A questão veio sem base legal indicada. Confira antes de fixar a regra.</div>`;
