@@ -39,6 +39,7 @@
   }
   // alguém mandou a tela ir até um elemento que está em outro segmento: abre o segmento antes
   function v5Revela(el){
+    if (el && el.closest && el.closest(".gen-grid > .panel:first-child")) document.body.classList.remove("v5-play");
     if (!el || !el.closest || v5Tudo()) return;
     const v = el.closest(".view"); if (!v || !v.dataset.seg) return;
     const aba = v.id.slice(5), alvoSeg = (() => {
@@ -212,14 +213,68 @@
       cx.addEventListener("click", e => { const b = e.target.closest("[data-v5cmd]"); if (!b) return; const f = v5Acoes[+b.dataset.v5cmd][2]; if (typeof folhaFechar === "function") folhaFechar(); else $("sheet").hidden = true; setTimeout(f, 60); });
       return r;
     };
+    // ---------- treino em tela própria e retomada (21/12/2026): com questão na tela, o formulário sai; se a página recarregar, o treino volta ----------
+    const RUN_K = "v5-run", gp = $("gen-play"), novoB = document.createElement("button");
+    novoB.type = "button"; novoB.id = "v5-novo"; novoB.className = "btn ghost sm"; novoB.textContent = "Montar outro";
+    gp.querySelector(".panel-head .row").appendChild(novoB);
+    const v5Play = on => { document.body.classList.toggle("v5-play", !!on && !v5Tudo()); };
+    novoB.addEventListener("click", () => { v5Play(false); $("g-form").closest(".panel").scrollIntoView({block:"start"}); });
+    const runVale = r => !!r && !r.finished && r.plan && r.idx < r.plan.length && r.qs.some(q => q && q.picked);
+    let runDono = false;   // só mexe no guardado depois que esta página começou ou retomou um treino
+    const runGuarda = () => {
+      if (!runDono) return;
+      try {
+        if (run && (run.finished || run.idx >= run.plan.length)){ localStorage.removeItem(RUN_K); return; }
+        if (!runVale(run)) return;   // treino novo ainda sem resposta não apaga o anterior
+        const r = run; localStorage.setItem(RUN_K, JSON.stringify({t:Date.now(), cfg:r.cfg, assuntos:r.assuntos, plan:r.plan, idx:r.idx, elapsed:r.elapsed, qs:r.qs.map(q => Object.assign({}, q, {checking:false}))}));
+      } catch(_){}
+    };
+    const runLido = () => { try { const o = JSON.parse(localStorage.getItem(RUN_K) || "null"); return o && Date.now() - o.t < 36 * 3600e3 && o.cfg && CONC[o.cfg.conc] && Array.isArray(o.qs) && Array.isArray(o.plan) && runVale(o) ? o : null; } catch(_){ return null; } };
+    const runVolta = o => {
+      run = {cfg:o.cfg, assuntos:o.assuntos || [], plan:o.plan, qs:o.qs, idx:Math.min(o.idx, o.qs.length), gen:false, ctl:null, err:null, elapsed:o.elapsed || 0, finished:false, confirmEnd:false};
+      runDono = true; G.mode !== (o.cfg.mode === "sim" ? "sim" : "assunto") && setMode(o.cfg.mode === "sim" ? "sim" : "assunto");
+      if (typeof altFechar === "function") altFechar();
+      setTab("gerador"); v5Play(true); renderPlay(); retPinta(); pump(); window.scrollTo(0, 0);
+    };
+    let v5Pronta = false; const v5Viva = () => { if (v5Pronta) try { sessionStorage.setItem("v5-viva", abaAtual || ""); } catch(_){} };   // aba aberta, para a volta depois de recarregar
+    const rets = ["hoje", "gerador"].map(a => { const d = document.createElement("section"); d.className = "v5-ret"; d.hidden = true; d.setAttribute("aria-label", "Treino em andamento"); const v = $("view-" + a), sg = v.querySelector(":scope > .v5-segs"); if (sg) sg.after(d); else v.insertBefore(d, v.firstChild); return d; });
+    const retPinta = () => {
+      const o = run && !run.finished ? null : runLido();
+      rets.forEach(d => {
+        d.hidden = !o; if (!o) return;
+        const n = o.qs.filter(q => q && q.picked).length, sim = o.cfg.mode === "sim";
+        d.innerHTML = `<div><b>${sim ? "Simulado em andamento" : "Treino em andamento"}</b><span>${sim ? "" : esc(o.cfg.disc) + " · "}${n} de ${o.plan.length} respondidas${sim ? " · " + fmt(o.elapsed || 0) : ""}</span></div><button type="button" class="btn primary sm" data-v5cont>Continuar</button><button type="button" class="btn ghost sm" data-v5desc>Descartar</button>`;
+      });
+    };
+    document.addEventListener("click", e => {
+      if (e.target.closest("[data-v5cont]")){ const o = runLido(); if (o) runVolta(o); }
+      else if (e.target.closest("[data-v5desc]")){ try { localStorage.removeItem(RUN_K); } catch(_){} retPinta(); }
+    });
+    const sr0 = startRun; startRun = function(){ v5Play(true); runDono = true; const r = sr0.apply(this, arguments); retPinta(); return r; };
+    const sm0 = setMode; setMode = function(){ v5Play(false); return sm0.apply(this, arguments); };
+    $("g-form").addEventListener("submit", () => setTimeout(() => { if (altAtivo()) v5Play(true); }, 0));
+    const rp0 = renderPlay; renderPlay = function(){ const r = rp0.apply(this, arguments); if (!run && !altAtivo()) v5Play(false); runGuarda(); return r; };
+    addEventListener("pagehide", runGuarda); document.addEventListener("visibilitychange", () => { if (document.hidden) runGuarda(); });
+    setInterval(() => { if (run && run.cfg.mode === "sim" && !run.finished && !document.hidden) runGuarda(); }, 5000);
+    window.addEventListener("load", () => setTimeout(() => {
+      retPinta();
+      // a página recarregou sozinha (versão nova) com o treino aberto: volta direto para a questão
+      let viva = false; try { viva = sessionStorage.getItem("v5-viva") === "gerador"; } catch(_){}
+      const o = runLido(); if (viva && o && !run && Date.now() - o.t < 10 * 60e3) runVolta(o);
+      v5Pronta = true; v5Viva();
+    }, 0));
+    // o formulário (HTML) com os emojis no mesmo traço da fonte da página
+    { const w = document.createTreeWalker(wrap, NodeFilter.SHOW_TEXT); while (w.nextNode()){ const n = w.currentNode; if (n.data.includes("\ufe0f") && !n.parentElement.closest("script,style,textarea")) n.data = n.data.replace(/\ufe0f/g, ""); }
+      wrap.querySelectorAll("[data-i]").forEach(e => { e.dataset.i = e.dataset.i.replace(/\ufe0f/g, ""); }); }
     const irPara = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function(...a){ try { v5Revela(this); } catch(_){} return irPara.apply(this, a); };
     const rh0 = renderHoje; renderHoje = function(){ const r = rh0.apply(this, arguments); if (!$("view-hoje").hidden) v5Mapa(); v5Topo(); return r; };
     const st0 = setTab; setTab = function(t){
       if (t !== abaAtual) document.body.classList.remove("v5-foco");
+      if (!v5Toque) document.body.classList.remove("v5-play");
       const r = st0.apply(this, arguments);
       if (!v5Toque && V5_SEG[t]) v5Abre(t, V5_SEG[t][0][0], true);   // quem chega por um botão (Abrir a revisão, ficha…) cai na tela principal da aba; o toque no menu volta à última
-      v5Topo(); return r;
+      v5Topo(); v5Viva(); return r;
     };
     nav.addEventListener("click", () => { v5Toque = true; setTimeout(() => { v5Toque = false; }, 0); }, true);
     document.addEventListener("click", e => { if (e.target.closest("[data-nuc-cal]")){ e.preventDefault(); e.stopPropagation(); v5Abre("hoje", "agenda"); } }, true);

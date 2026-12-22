@@ -303,3 +303,31 @@ V5 body.v5-aj header.top :is(.duo-hud,#btn-theme-toggle){position:static!importa
 V5 body.v5-aj header.top{flex-wrap:nowrap!important;align-items:stretch!important}V5 body.v5-aj header.top>*{flex:none!important;max-width:none!important}
 V5 #h-checkin .ag-note{max-width:none!important}
 V5 body.v5-aj header.top>.v5-mm{order:-2!important}V5 body.v5-aj header.top>.duo-hud{order:-1!important;margin:0!important}
+/* 2ª rodada (21/12/2026): treino em tela própria, retomada, revisão com a questão mais alta */
+V5 body.v5-play .gen-grid{grid-template-columns:minmax(0,1fr)!important}V5 body.v5-play .gen-grid>.panel:first-child{display:none!important}
+V5 body.v5-play #gen-play{width:100%;max-width:880px;margin-inline:auto}
+V5 #v5-novo{display:none}V5 body.v5-play:not(.v5-foco) #v5-novo{display:inline-flex}
+V5 .v5-ret{display:flex;align-items:center;gap:8px;background:var(--brand-soft,var(--s2));border-radius:16px;padding:12px 14px 12px 18px}
+V5 .v5-ret[hidden]{display:none}V5 .v5-ret>div{flex:1;min-width:0;display:grid;gap:1px}V5 .v5-ret b{font-size:16px}V5 .v5-ret span{font-size:14px;color:var(--ink-2)}
+V5 #view-hoje:is([data-seg="desemp"],[data-seg="agenda"])>.v5-ret,V5 body.v5-foco .v5-ret{display:none!important}
+V5 #review>.meta+.hint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+V5 #lote-box{order:9}
+V5 .red-regras{border:0!important;border-radius:13px!important;background:var(--s2)!important;padding:13px 15px!important}
+@media (max-width:899px){
+  V5 #g-play>.meta>.chip:first-child{display:none}
+  V5 #review>.meta,V5 #g-play>.meta{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;white-space:nowrap}V5 :is(#review,#g-play)>.meta>*{flex:none}
+  V5 .v5-ret{flex-wrap:wrap}V5 .v5-ret>div{flex:1 1 100%}V5 .v5-ret .btn{flex:1}
+}
+V5 #gen-play{position:relative}V5 #gen-play>.panel-head{flex-wrap:nowrap}V5 body.v5-play:not(.v5-foco) #gen-play>.panel-head h2{font-size:0!important;margin:0}
+V5 body.v5-play:not(.v5-foco) #gen-play>.panel-head>.row{flex:1;justify-content:space-between;flex-wrap:nowrap}
+V5 body.v5-play #v5-novo{flex:none;padding-inline:12px!important;background:var(--s2)!important}
+V5 body.v5-play #g-progress{color:var(--ink-2);font-weight:600;min-width:0}
+V5 #review{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}V5 #review>.meta+.hint{margin-top:-6px}
+V5 #g-play>.meta{margin-bottom:10px}V5 #g-play>.red-regras{margin-top:12px}V5 #gen-play:has(.red-regras){min-height:0!important}
+V5 body.v5-play:not(.v5-foco) #gen-play>.panel-head h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+V5 body.v5-play:not(.v5-foco) #gen-play>.panel-head .row{margin:0!important;padding:0!important}V5 body.v5-play #g-progress{padding:0!important;margin:0!important}
+V5 #g-play{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}V5 #g-play>.meta{margin-bottom:0}V5 #g-play>.red-regras{margin-top:0}
+V5 .textbase{border:0!important;border-radius:14px!important;background:var(--s2)!important}
+V5 .flash-strip{border:0!important;border-radius:13px!important;background:var(--s2)!important}
+V5 #g-play :is(.res-hero,.result,.sim-res,.score){border:0!important}
+@media (max-width:899px){V5 #f-sessoes>.sess[data-sess="qerr"]{grid-column:1/-1}V5 #f-sessoes>.sess[data-sess="rev"]:not(:disabled)~.sess[data-sess="qerr"]{grid-column:auto}}
