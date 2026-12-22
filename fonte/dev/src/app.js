@@ -2070,6 +2070,8 @@
       const com = rev && q.comentarios[l] && (l===q.gabarito || l===q.picked || q.showAll) ? `<span class="acom">${esc(q.comentarios[l])}</span>` : "";
       return `<button class="alt ${cls}" type="button" data-gpick="${l}" ${rev?"disabled":""} ${sim && !rev ? `aria-pressed="${l===q.picked}"` : ""}><span class="let">${l}</span><span class="abody"><span>${dfAlt(q.alternativas, l, q.picked, q.gabarito, rev)}</span>${com}</span></button>`;
     }).join("") + `</div>`;
+    // 22/12/2026 (47ª rodada): travou na lógica? Só o 1º passo, e volta a tentar. Acerto com ajuda conta como dúvida
+    if (!sim && !rev && q.ps && q.ps.l && q.ps.l.length > 1) h += q.dica ? `<div class="vp vp-1"><div class="vp-in">${q.ps.dica ? `<p class="hint">${esc(q.ps.dica)}</p>` : ""}<ol>${vpLinha(q.ps, q.ps.l[0], 0)}</ol><p class="hint">Agora continue daqui.</p></div></div>` : `<button type="button" class="btn ghost sm g-trava" data-gdica>Travei: ver só o 1º passo</button>`;
     // 09/12/2026 (benchmarking: hipercorreção e calibração; Butterfield & Metcalfe 2001, Butler, Karpicke & Roediger 2008):
     // no Treino, a certeza vem ANTES do gabarito. Erro com certeza ganha 1 revisão a mais; acerto no chute vai para o Caderno.
     if (!sim && !rev && q.pre) h += `<div class="g-conf g-acts" role="group" aria-label="Quanta certeza?"><span class="gc-t">Antes do gabarito: quanta certeza na <b>${esc(q.pre)}</b>?</span><div class="gc-b"><button class="btn primary" type="button" data-gconf="c">✔ Certeza</button><button class="btn" type="button" data-gconf="d">≈ Dúvida</button><button class="btn" type="button" data-gconf="x">🎲 Chute</button></div></div>`;
@@ -2078,7 +2080,7 @@
     }
     if (rev){
       const ok = q.picked === q.gabarito, nul = anulada(q);
-      h += `<div class="verdict ${ok?"ok":"no"}">${!q.picked ? "Em branco" : ok ? "Acertou" : "Errou"}</div>`;
+      h += `<div class="verdict ${ok?"ok":"no"}">${!q.picked ? "Em branco" : ok ? q.dica ? "Acertou com ajuda" : "Acertou" : "Errou"}</div>`;
       if (!sim && !q.rep && q.conf && q.picked){ const m = CONF_MSG[(ok ? "ok" : "no") + q.conf]; if (m) h += `<div class="g-cmsg ${ok ? "" : "no"}${q.conf === "c" && !ok ? " hiper" : ""}">${m}</div>`; }
       if (nul) h += `<div class="notice">Questão anulada: a conferência independente não chegou ao mesmo gabarito, então ela fica fora da nota. Veja a justificativa abaixo e confira na lei.</div>`;
       if (sim && q.time) h += `<div class="hint">Tempo nesta questão: ${fmt(q.time)}</div>`;
@@ -2330,6 +2332,7 @@
     }
     else if (b.hasAttribute("data-gtira") && q && q.erroId){ b.disabled = true;
       try { await db.collection("erros").doc(q.erroId).delete(); q.saved = false; q.erroId = ""; q.autoSal = false; q.wantSave = false; toast("Tirado do Caderno."); renderPlay(); } catch(err){ b.disabled = false; handleWriteError(err); } }
+    else if (b.hasAttribute("data-gdica") && q){ q.dica = true; renderPlay(); }
     else if (b.hasAttribute("data-gchute") && q){ q.wantSave = true; renderPlay(); }
     else if (b.hasAttribute("data-gnosave") && q){ q.wantSave = false; renderPlay(); }
     else if (b.hasAttribute("data-gcheck") && q){ checkGabarito(q, false); }

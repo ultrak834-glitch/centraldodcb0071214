@@ -38,7 +38,7 @@
       disc:slot.disc, banca:r.cfg.banca, assunto:slot.assunto && QT_ASS.test(slot.assunto) ? String(slot.assunto) : "Diagramas lógicos", pedido:String(slot.assunto || ""), inc:!slot.assunto,
       texto_base:"", enunciado:`Uma negação lógica da afirmação “${g.txt(g.f0)}.” é:`, alternativas:Object.fromEntries(alts.map((x, i) => [L[i], g.txt(x.f) + "."])), gabarito:gab,
       comentarios:Object.fromEntries(alts.map((x, i) => [L[i], x.ok ? `Certa: ${g.rg}.` : `Errada: ${qtPorque(g, x.f)}${x.f.tab === g.f0.tab ? " (equivale à própria afirmação)" : ""}.`])),
-      regra:g.rg, gatilho:g.gt, fonte:"Lógica clássica (conferida em todos os modelos)", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
+      regra:g.rg, gatilho:g.gt, ps:{m:"s", l:[{t:`Ache o quantificador: “${{T:"todo", N:"nenhum", S:"algum… é", O:"algum… não é"}[g.k]}”.`, r:"Negar é dizer o mínimo que já derruba a frase."}, {t:g.gt, r:""}, {t:`Monte: ${g.txt(g.c)}.`, r:g.c.inv ? "Trocar a ordem dos grupos aqui não muda o sentido." : "É a alternativa certa."}]}, fonte:"Lógica clássica (conferida em todos os modelos)", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
   }
   const QT_ASS = /diagrama|quantific|todo|nenhum|algum|silogis|argumenta/i, AS_ASS = /associa|relações arbitr|ordena/i;
   // ---------- associação lógica ----------

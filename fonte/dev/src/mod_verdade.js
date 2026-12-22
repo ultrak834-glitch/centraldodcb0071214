@@ -79,6 +79,13 @@
   // modelo = máscara de 8 bits: quais combinações de pertencer (ou não) aos três grupos têm alguém
   const sgV = (f, m) => { let tem = false; for (let z = 0; z < 8; z++) if (m >> z & 1 && z >> f.x & 1 && ((z >> f.y & 1) === (f.k === "T" || f.k === "O" ? 0 : 1))) { tem = true; break; } return f.k === "T" || f.k === "N" ? !tem : tem; };
   const sgCheio = m => [0, 1, 2].every(g => { for (let z = 0; z < 8; z++) if (m >> z & 1 && z >> g & 1) return true; return false; });   // os três grupos têm alguém
+  // resolução: com "algum", segue-se uma pessoa X pelos grupos; sem "algum", os grupos entram um dentro do outro ou se separam
+  function sgPassos(prem, T, tx, c){
+    const s = prem.find(p => p.k === "S"), o = prem.find(p => p !== s), fim = {t:`Conclusão: ${tx(c).charAt(0).toLowerCase() + tx(c).slice(1)}.`, r:""};
+    if (s){ const z = [s.x, s.y].find(i => i === o.x || (o.k === "N" && i === o.y)); if (z == null) return null; const w = z === o.x ? o.y : o.x, a = s.x === z ? s.y : s.x;
+      return {m:"s", l:[{t:`${tx(s)}: chame essa pessoa de X.`, r:`X é ${T[a]} e também é ${T[z]}.`}, {t:`${tx(o)}.`, r:`X é ${T[z]}, então X ${o.k === "N" ? "não " : ""}é ${T[w]}.`}, Object.assign(fim, {r:`X é ${T[a]} e ${o.k === "N" ? "não é" : "é"} ${T[w]}. Isso vale para X, não para todos.`})]}; }
+    return {m:"s", l:prem.slice().sort((a, b) => (a.k === "N") - (b.k === "N")).map(p => ({t:`${tx(p)}.`, r:p.k === "T" ? `Desenhe o grupo ${T[p.x]} dentro do grupo ${T[p.y]}.` : `Desenhe ${T[p.x]} e ${T[p.y]} separados, sem ponto em comum.`})).concat(Object.assign(fim, {r:c.k === "N" ? "Quem está dentro de um grupo separado fica separado também." : "O grupo de dentro fica todo no maior; o contrário não vale."}))};
+  }
   function sgQuestao(nA){
     for (let t = 0; t < 60; t++){
       const T = vdSort(vdUm(SG_T)), tx = f => ({T:`Todo ${T[f.x]} é ${T[f.y]}`, N:`Nenhum ${T[f.x]} é ${T[f.y]}`, S:`Algum ${T[f.x]} é ${T[f.y]}`, O:`Algum ${T[f.x]} não é ${T[f.y]}`})[f.k];
@@ -93,6 +100,7 @@
       const min = x => x.charAt(0).toLowerCase() + x.slice(1), cm = f => { const nunca = cheios.every(m => !sgV(f, m)), [x, y] = [T[f.x], T[f.y]]; return nunca ? `Errada: contradiz as premissas; ${f.k === "T" ? `há ${x} que não é ${y}` : f.k === "N" ? `há ${x} que é ${y}` : f.k === "S" ? `nenhum ${x} é ${y}` : `todo ${x} é ${y}`}.`
         : `Errada: não decorre das premissas; elas permitem que ${f.k === "T" ? `algum ${x} não seja ${y}` : f.k === "N" ? `algum ${x} seja ${y}` : f.k === "S" ? `nenhum ${x} seja ${y}` : `todo ${x} seja ${y}`}.`; };
       return {tb:`Considere verdadeiras as afirmações:\n${prem.map(p => `– ${tx(p)}.`).join("\n")}`, en:"A partir dessas afirmações, é correto concluir que", ce:a => `é correto concluir que ${a}`, ger:"sg",
+        ps:sgPassos(prem, T, tx, certa),
         alts:[{a:min(tx(certa)), ok:true, c:"Certa: vale em todas as situações em que as duas premissas são verdadeiras."}].concat(er.map(f => ({a:min(tx(f)), ok:false, c:cm(f)}))),
         rg:"Silogismo: desenhe os conjuntos. “Todo A é B” põe A dentro de B; “algum” é só interseção; “nenhum” separa os dois.", gt:"“Todo A é B” NÃO dá “todo B é A”; conclusão com “todo” ou “nenhum” não sai de premissa com “algum”."};
     }

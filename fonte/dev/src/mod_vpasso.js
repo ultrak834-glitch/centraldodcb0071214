@@ -44,4 +44,4 @@
     for (const t of [2, 3, 4]){ const f = (ini, s) => { if (s.length === t) return todas.some(w => s.every(x => x.ok(w))) ? null : s; for (let i = ini; i < l.length; i++){ const r = f(i + 1, s.concat(l[i])); if (r) return r; } return null; }; const r = f(0, []); if (r) return r; }
     return null;
   }
-  if (window.__SEED) window.__vp = {VD_G, asQuestao, vpHtml};   // só no teste
+  if (window.__SEED) window.__vp = {VD_G, lgQuestao, lgPassos, lgTxt, siQuant, asQuestao, vpHtml};   // só no teste
