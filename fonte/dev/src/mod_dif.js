@@ -15,4 +15,13 @@
     if (!rev || !marc || marc === gab || (l !== marc && l !== gab)) return esc(alts[l]);
     const d = dfPar(alts[marc], alts[gab]); return d ? (l === marc ? dfTxt(d.A, d.da) : dfTxt(d.B, d.db)) : esc(alts[l]);
   }
-  if (window.__SEED) window.__df = {dfPar, dfAlt};   // só no teste
+  // 48ª rodada: Português: na correção, o trecho do texto citado na explicação (ou no enunciado) fica marcado no próprio texto
+  function pvTexto(tx, q, rev){
+    if (!rev || !/Portugu/i.test(q.disc || q.disciplina || "")) return esc(tx);
+    const baixo = tx.toLowerCase(), ex = [q.regra, (q.comentarios || {})[q.gabarito], q.explicacao].filter(Boolean).join(" "), fr = [], pega = (t, min) => (t.match(/[“"]([^”"]{3,400})[”"]/g) || []).forEach(f => f.slice(1, -1).split(/…|\.\.\.|\(\.\.\.\)/).forEach(p => { const x = p.trim().replace(/[.,;:!?]+$/, "").toLowerCase(); if (x.length >= min) fr.push(x); }));
+    pega(ex, 8); pega(q.enunciado || "", 4); const on = [];
+    fr.forEach(f => { let i = -1; const L = /[\p{L}\d]/u; while ((i = baixo.indexOf(f, i + 1)) >= 0){ if (!(i && L.test(baixo[i - 1])) && !L.test(baixo[i + f.length] || " ")){ on.push([i, i + f.length]); break; } } });
+    if (!on.length || baixo.length !== tx.length) return esc(tx); on.sort((a, b) => a[0] - b[0]); let h = "", k = 0;
+    on.forEach(([a, b]) => { if (b <= k) return; a = Math.max(a, k); h += esc(tx.slice(k, a)) + `<mark class="prv-t">${esc(tx.slice(a, b))}</mark>`; k = b; }); return h + esc(tx.slice(k));
+  }
+  if (window.__SEED) window.__df = {dfPar, dfAlt, pvTexto};   // só no teste

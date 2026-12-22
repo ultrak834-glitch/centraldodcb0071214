@@ -786,7 +786,7 @@
       const cc = (mq.espAss ? `<span class="chip ex" title="Sem IA: questão nova do mesmo assunto, montada e conferida na página">espelho do assunto · sem IA</span>` : "") + baseChip(mq) + checkChip(mq) + (lastR ? `<span class="chip today">espelho guardado · errou em ${br(lastR.data)}</span>` : mq.dbId && mq.criado_em && mq.criado_em !== today() ? `<span class="chip">espelho guardado de ${br(mq.criado_em)}</span>` : "");
       if (cc) h += `<div class="meta">${cc}</div>`;
       if (mq.aviso) h += `<div class="notice">${esc(mq.aviso)}</div>`;
-      if (mq.texto_base) h += `<div class="textbase">${esc(mq.texto_base)}</div>`;
+      if (mq.texto_base) h += `<div class="textbase">${pvTexto(mq.texto_base, Object.assign({disc:it.disciplina}, mq), r.revealed)}</div>`;
       h += `<div class="stem">${esc(mq.enunciado)}</div><div class="alts">` + Object.keys(mq.alternativas).map(l => {
         let cls = "";
         if (r.revealed){ if (l===mq.gabarito) cls="right"; else if (l===r.picked) cls="wrong"; } else if (l === r.pre) cls = "sel";
@@ -2060,7 +2060,7 @@
     if ((sim || r.corr) && rev){ const es = simErros(r), pos = es.indexOf(r.idx), sv = es.filter(j => r.qs[j].saved).length; h = `<div class="sim-cor"><b>${pos >= 0 ? `Erro ${pos + 1} de ${es.length}` : anulada(q) ? `Questão ${r.idx + 1}: anulada` : `Questão ${r.idx + 1}: acertou`}</b><span>${sv} de ${es.length} no caderno</span><i style="--p:${es.length ? Math.round(sv / es.length * 100) : 100}%"></i></div>` + h; }
     if (q.rep) h = `<div class="rep-top"><b>Repescagem</b><span>${q.novo ? "outra questão, a mesma regra que você errou" : "você errou esta há pouco; a ordem das alternativas mudou"}</span></div>` + h;
     if (q.aviso && (!sim || rev)) h += `<div class="notice">${esc(q.aviso)}</div>`;
-    if (q.texto_base) h += `<div class="textbase">${esc(q.texto_base)}</div>`;
+    if (q.texto_base) h += `<div class="textbase">${pvTexto(q.texto_base, q, rev)}</div>`;
     h += `<div class="stem">${esc(q.enunciado)}</div><div class="alts">`;
     h += Object.keys(q.alternativas).map(l => {
       let cls = "";
