@@ -744,6 +744,18 @@
       const {t, dia, gasto, ...x} = o; reviewing = Object.assign(x, {it, startedAt:Date.now() - Math.min(gasto || 0, 600e3)});
     } catch(_){}
   }
+  // 22/12/2026 (71ª rodada): nos seus dados, quase toda a prática é o lote do Caderno, e o Caderno só tem o que já foi errado:
+  // Penal, Processo Penal, Processo Civil e as Normas do TJ-SP (19 das 70 questões) não têm quase nenhum registro. No fim do lote,
+  // a ação principal passa a ser 10 questões novas do Treino certeiro (prontas, sem IA, o que mais vale ponto); quem errar vai para o Caderno.
+  function loteNovasHtml(){
+    let l = []; try { l = typeof certeiroDist === "function" ? certeiroDist(10) : []; } catch(_){ l = []; }
+    let bz = 0; try { bz = estLoaded && typeof bzVence === "function" ? bzVence().length : 0; } catch(_){}
+    const bzB = bz ? `<button class="btn" type="button" data-bizus>💡 ${bz} bizu${bz > 1 ? "s" : ""} para lembrar</button>` : "";
+    if (!l.length || readOnly) return bzB ? `<div class="rv-novas"><b>Antes de sair: ${bz} bizu${bz > 1 ? "s" : ""} para lembrar</b>${bzB}</div>` : "";
+    const nunca = (() => { try { return perf().filter(x => (EDITAL[alvo()] || {})[x.d] && x.d !== "Atualidades" && x.n < 1 && !x.rn).map(x => x.d); } catch(_){ return []; } })();
+    const txt = typeof v5Certeiro === "function" ? v5Certeiro() : l.map(x => `${x.v} de ${x.d}`).join(", ");
+    return `<div class="rv-novas"><b>Agora, 10 questões novas</b><span class="hint">Questões primeiro, do que mais vale ponto e você mais erra: ${esc(txt)}.${nunca.length ? ` Sem nenhum registro até hoje: ${esc(nunca.slice(0, 4).join(", "))}.` : ""} O que errar entra no Caderno.</span><div class="row"><button class="btn primary" type="button" data-lote-novas>Começar as 10</button>${bzB}</div></div>`;
+  }
   function renderReview(){
     revVolta(); renderReview0(); revGuarda();
     const r = reviewing, k = r ? r.id + "|" + (r.mode || "") : "-", pr = r ? String(r.picked || "") + (r.revealed ? "!" : "") : "";
@@ -756,11 +768,12 @@
     if (!reviewing && !q.length){
       if (venc){
         const fh = feitasHoje();
-        box.innerHTML = `<div class="empty"><strong>Lote de hoje concluído</strong>${fh} revis${fh === 1 ? "ão feita" : "ões feitas"} hoje. Ficam ${venc} para os próximos lotes, já na ordem que mais vale pontos.</div><div class="row" style="justify-content:center"><button class="btn primary" type="button" data-volta-ses>Voltar à Sessão de hoje</button><button class="btn" type="button" data-mais="10">Fazer mais 10 agora</button></div>`;   // 08/12/2026: o fim do lote aponta o próximo passo
+        const cq = loteNovasHtml();
+        box.innerHTML = `<div class="empty"><strong>Lote de hoje concluído</strong>${fh} revis${fh === 1 ? "ão feita" : "ões feitas"} hoje. Ficam ${venc} para os próximos lotes, já na ordem que mais vale pontos.</div>${cq}<div class="row" style="justify-content:center"><button class="btn${cq ? "" : " primary"}" type="button" data-volta-ses>Voltar à Sessão de hoje</button><button class="btn" type="button" data-mais="10">Fazer mais 10 agora</button></div>`;   // 08/12/2026: o fim do lote aponta o próximo passo
         revProxAtualiza(); return;
       }
       const next = items.filter(i => !i.dominada && naVez(i)).map(i => i.proxima_revisao).sort()[0];
-      box.innerHTML = `<div class="empty"><strong>Fila zerada</strong>${items.length ? (next ? `Próxima revisão em ${br(next)}.` : "Todos os erros estão dominados.") : "Nenhum erro registrado ainda. Mande os prints no chat ou use “Registrar erro”."}</div>`;
+      box.innerHTML = `<div class="empty"><strong>Fila zerada</strong>${items.length ? (next ? `Próxima revisão em ${br(next)}.` : "Todos os erros estão dominados.") : "Nenhum erro registrado ainda. Mande os prints no chat ou use “Registrar erro”."}</div>${loteNovasHtml()}`;
       revProxAtualiza(); return;
     }
     const r = reviewing || {id:q[0].id, it:q[0], picked:null, revealed:false, startedAt:Date.now()};
@@ -824,6 +837,7 @@
         // 16/12/2026: erro trazido sem explicação que cai no espelho (sem IA, o espelho do assunto): o pedido ao Gemini continua à mão
         h += vpHtml(mq.ps, r.acertou === false) + blLink(Object.assign({disc:it.disciplina}, mq)) + rtLink(it) + artDoErro(it, r.acertou === false && !mq.base) + asLink(it);
         if (r.acertou === false) h += pmBotao(mq);
+        h += bzHtmlErro(it, r.acertou === false);   // 22/12 (71ª): bizu do erro (mod_bizu.js)
         if (!it.regra && it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>A original ainda está sem Regra e Gatilho</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;
         { const fl = artCitado(it) ? "" : fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
         if (typeof teoriaDoErroHtml === "function") h += rvTeoria(teoriaDoErroHtml(it, r.acertou === false), r.acertou === false);   // 19/11/2026: teoria deste erro (mod_teoria.js)
@@ -847,7 +861,7 @@
     }
 
     if (it.enunciado) h += `<div class="stem">${esc(it.enunciado)}</div>`;
-    { const fp = faltaParte(it); if (fp) h += `<div class="hint rv-falta">🖼 ${fp}</div>`; }
+    { const fp = faltaParte(it); if (fp) h += `<div class="hint rv-falta">🖼 ${fp}${!readOnly && passes(it) >= 2 ? `<div class="row"><button class="btn sm" type="button" data-incompleta>Tirar da revisão: questão incompleta</button></div>` : ""}</div>`; }   // 22/12 (71ª): Q3392632 passou 10 vezes pela revisão sem a parte em imagem
     if (hasAlts(it)){
       h += `<div class="alts">` + LETTERS.filter(l => it.alternativas[l]).map(l => {
         let cls = "";
@@ -871,6 +885,7 @@
       if (it.gatilho) h += `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>`;
       if (r.revealed) h += blLink(it) + rtLink(it) + artDoErro(it, r.acertou === false) + asLink(it);
       if (r.acertou === false) h += pmBotao(it);
+      h += bzHtmlErro(it, r.acertou === false);   // 22/12 (71ª): bizu do erro (mod_bizu.js)
       { const fl = artCitado(it) ? "" : fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
       if (typeof teoriaDoErroHtml === "function") h += rvTeoria(teoriaDoErroHtml(it, r.acertou === false), r.acertou === false);   // 19/11/2026: aula e páginas da teoria deste erro (mod_teoria.js)
       if (it.explicacao) h += `<div class="explain">${esc(it.explicacao)}</div>`;
@@ -1002,6 +1017,7 @@
     const b = e.target.closest("button"); if (!b) return;
     if (b.hasAttribute("data-volta-ses")){ setTab("hoje"); const n = document.querySelector("#h-nuc .nuc-hero, #h-nuc"); if (n) n.scrollIntoView({block:"start"}); return; }   // 09/12/2026: volta ao painel do dia
     if (b.dataset.mais){ lsSet("cad-lote-extra", today() + "|" + (loteExtra() + (+b.dataset.mais))); render(); return; }
+    if (b.hasAttribute("data-lote-novas")){ setTab("gerador"); window.scrollTo(0, 0); if (G.conc !== alvo()){ G.conc = alvo(); G.sel.clear(); renderPicker(); } G.rel = "ms"; setMode("assunto"); startRun(); return; }
     if (!reviewing) return;
     const r = reviewing;
     if (b.dataset.pick){ const p = b.dataset.pick, gab = r.mode === "espelho" && r.mq ? r.mq.gabarito : r.it.gabarito;
@@ -1024,6 +1040,14 @@
     else if (b.hasAttribute("data-mcheck") && r.mq){ checkMirror(r.mq, r.it, false); }
     else if (b.hasAttribute("data-mfix")){ grade(true, r.picked); }
     else if (b.hasAttribute("data-train-rev")){ trainTopic(r.it); }
+    else if (b.hasAttribute("data-incompleta")){   // 22/12 (71ª): o erro fica guardado no Caderno; apagar o campo fora_edital no banco traz de volta
+      const it = r.it; b.disabled = true;
+      db.collection("erros").doc(it.id).update({fora_edital:"questão incompleta: a figura ou a expressão não veio com o texto"}).then(() => {
+        it.fora_edital = "questão incompleta"; toast("Tirada da revisão. Continua guardada no Caderno."); delete mirrors[it.id]; reviewing = null;
+        const q = batch().filter(i => i.id !== it.id); if (q.length) reviewing = {id:q[0].id, it:q[0], picked:null, revealed:false, startedAt:Date.now()};
+        renderReview(); renderStats();
+      }).catch(err => { b.disabled = false; handleWriteError(err); });
+    }
     else if (b.hasAttribute("data-next")){
       const done = r.id; delete mirrors[done]; reviewing = null;
       const q = batch().filter(i => i.id !== done);
@@ -1052,6 +1076,7 @@
   });
   function renderLote(n, venc){
     try { duBotao(); } catch(_){}
+    try { clBotao(); } catch(_){}
     try { rpBotao(); } catch(_){}
     try { renderGat(); } catch(_){}
     const el = $("q-count");
@@ -1153,6 +1178,7 @@
           ${it.regra?`<div class="rule">${esc(it.regra)}</div>`:""}
           ${it.gatilho?`<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>`:""}
           ${it.explicacao?`<div class="explain">${esc(it.explicacao)}</div>`:""}
+          ${bzHtmlErro(it, false)}
           ${it.fonte?`<div class="hint">Base: ${fonteHtml(it.fonte)}</div>`:""}
           ${hist?`<div class="hist">Revisões: ${hist}</div>`:""}
           ${espStats(it)}
@@ -1178,7 +1204,7 @@
     const termos = semAc(listQ).trim().split(/\s+/).filter(Boolean);
     const texto = i => semAc([i.assunto, i.disciplina, i.regra, i.gatilho, i.enunciado, i.explicacao, i.fonte, i.qid, i.concurso].join(" "));
     const base = items.filter(i => (!fc||i.concurso===fc) && (!fd||i.disciplina===fd) && (!fk||i.causa===fk) && (!termos.length || (t => termos.every(x => t.includes(x)))(texto(i))));
-    const stBate = (i, v) => !v || (v === "reinc" ? isReincidente(i) : v === "fix" ? emTrava48h(i) : status(i).k === v);
+    const stBate = (i, v) => !v || (v === "reinc" ? isReincidente(i) : v === "fix" ? emTrava48h(i) : v === "bz" ? bzTemBizu(i) : v === "nobz" ? !bzTemBizu(i) : status(i).k === v);   // 22/12 (v394): com bizu / sem bizu
     const guarda = v => !fc && v !== "off", ocultos = {};
     const rows = base.filter(i => {
       if (!stBate(i, fs)) return false;
@@ -1187,7 +1213,7 @@
     }).sort((a,b) => (b.criado_em||"").localeCompare(a.criado_em||""));
     const conta = v => v === fs ? rows.length : base.filter(i => stBate(i, v) && !(guarda(v) && errArq(i))).length;
     $("cad-chips").innerHTML = LST_CHIPS.map(([v, rot]) => { const n = conta(v); return `<button type="button" class="cad-chip${n ? "" : " z"}" data-fst="${v}" aria-pressed="${fs === v}">${rot} <b>${n}</b></button>`; }).join("")
-      + (fs === "fix" || fs === "off" ? `<button type="button" class="cad-chip" data-fst="${fs}" aria-pressed="true">${fs === "fix" ? "⏳ Trava de 48h" : "Fora da prova"} <b>${rows.length}</b></button>` : "");
+      + (["fix", "off", "bz", "nobz"].includes(fs) ? `<button type="button" class="cad-chip" data-fst="${fs}" aria-pressed="true">${{fix:"⏳ Trava de 48h", off:"Fora da prova", bz:"💡 Com bizu", nobz:"Sem bizu ainda"}[fs]} <b>${rows.length}</b></button>` : "");
     const nf = [fc, fd, fk].filter(Boolean).length + (fs === "fix" || fs === "off" ? 1 : 0);
     $("flt-mais").textContent = nf ? `Filtros · ${nf}` : "Filtros";
     $("flt-mais").classList.toggle("on", !!nf);
@@ -1198,13 +1224,14 @@
     const avisoArq = nOc ? `<p class="hint arq-aviso">${nOc} ${nOc === 1 ? "erro guardado" : "erros guardados"} de prova arquivada (${esc(Object.keys(ocultos).join(", "))}), fora da revisão. Para ver, escolha a prova no filtro de concurso.</p>` : "";
     if (!rows.length){ list.innerHTML = avisoArq + `<div class="empty">${!items.length ? "Nenhum erro registrado ainda." : termos.length ? `Nada com “${esc(listQ.trim())}”${fs || fc || fd || fk ? " nesses filtros" : ""}.` : "Nenhum erro com esses filtros."}</div>`; return; }
     const resto = rows.length - listMax, av = alvo();
-    listRef = filtrado && fs !== "due" ? rows.filter(rpDa).map(i => i.id) : [];   // 67ª rodada: refazer o que o filtro mostra; o que vence hoje já tem a revisão
-    list.innerHTML = avisoArq + (listRef.length ? `<div class="row rp-lista"><button class="btn primary" type="button" data-rp-lista>Refazer ${listRef.length > RP_LOTE ? `${RP_LOTE} destes ${listRef.length}` : listRef.length > 1 ? `estes ${listRef.length}` : "este"}</button><span class="hint">Até acertar uma vez, sem mudar as datas.</span></div>` : "") + rows.slice(0, listMax).map(it => {
+    listRef = filtrado && fs !== "due" ? rows.filter(rpDa).map(i => i.id) : [];
+    let bzDsc = ""; try { const nb = fd ? bzTodos().filter(b => b.d === fd).length : 0; if (nb) bzDsc = `<div class="row bz-cad"><button class="btn sm" type="button" data-bz-disc-tr="${esc(fd)}">💡 Treinar os ${nb} bizus de ${esc(v5Curto ? v5Curto(fd) : fd)}</button></div>`; } catch(_){}   // 22/12 (v377)   // 67ª rodada: refazer o que o filtro mostra; o que vence hoje já tem a revisão
+    list.innerHTML = avisoArq + bzDsc + (listRef.length ? `<div class="row rp-lista"><button class="btn primary" type="button" data-rp-lista>Refazer ${listRef.length > RP_LOTE ? `${RP_LOTE} destes ${listRef.length}` : listRef.length > 1 ? `estes ${listRef.length}` : "este"}</button><span class="hint">Até acertar uma vez, sem mudar as datas.</span></div>` : "") + rows.slice(0, listMax).map(it => {
       const s = status(it), rc = isReincidente(it);
       const sub = [it.disciplina, br(it.criado_em), (CAUSES[it.causa]||{label:it.causa}).label, it.concurso !== av ? it.concurso : "", s.k === "off" ? s.text : ""].filter(Boolean).map(esc).join(" · ");
       return `<details class="item it2 st-${s.k}${rc ? " rc" : ""}" data-disc="${esc(it.disciplina)}" data-id="${esc(it.id)}" ${openIds.has(it.id)?"open":""}>
         <summary><span class="it-m"><b>${rc ? '<span class="it-fogo" role="img" aria-label="Reincidente">🔥</span> ' : ""}${esc(it.assunto)}</b><span class="it-s">${sub}</span></span>
-          <span class="it-r">${emTrava48h(it) ? '<span class="trava-badge">⏳ 48h</span>' : ""}${it.exemplo ? '<span class="chip ex">exemplo</span>' : ""}<span class="it-st">${stCurto(s)}</span></span>
+          <span class="it-r">${bzTemBizu(it) ? '<span class="it-bz" role="img" aria-label="Tem bizu" title="Tem bizu">💡</span>' : ""}${emTrava48h(it) ? '<span class="trava-badge">⏳ 48h</span>' : ""}${it.exemplo ? '<span class="chip ex">exemplo</span>' : ""}<span class="it-st">${stCurto(s)}</span></span>
         </summary>
         <div class="item-body">${openIds.has(it.id) ? corpoItem(it) : ""}</div></details>`;
     }).join("") + (resto > 0 ? `<div class="row list-mais"><button class="btn" type="button" data-mais>Mostrar mais ${Math.min(LIST_PASSO, resto)}</button><span class="hint">${resto} ${resto > 1 ? "erros ainda não aparecem" : "erro ainda não aparece"} nesta lista</span></div>` : "");
@@ -1578,6 +1605,7 @@
     at.push(`<button type="button" class="g-at" data-gat="ce"><b>✅ Certo ou Errado · 10</b><span>${esc(G.disc || "da disciplina escolhida")}, rápido</span></button>`);
     if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => /Racioc|L[óo]gic/i.test(d))) at.push(`<button type="button" class="g-at" data-bancada><b>⇄ Bancada de lógica</b><span>cole a frase da questão: negação, equivalentes e cada alternativa conferida</span></button>`);
     if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => DISC_LEGAL.test(d))) at.push(`<button type="button" class="g-at" data-lacuna><b>▢ Lei em lacunas</b><span>os artigos que você errou, sem as palavras que a banca troca</span></button>`);   // 22/12: mod_lacuna.js
+    { let nv = 0; try { nv = estLoaded ? bzVence().length : 0; } catch(_){} at.push(`<button type="button" class="g-at" data-bizus><b>💡 Bizus${nv ? ` <i class="g-vc">${nv} para lembrar</i>` : ""}</b><span>mnemônico, regra de uma linha e gatilho, com revisão D+1 a D+15</span></button>`); }   // 22/12: mod_bizu.js
     at.push(`<button type="button" class="g-at" data-roteiro><b>⑂ Roteiros de decisão</b><span>poucas perguntas até a resposta: crase, “que”, qual crime, qual recurso</span></button>`);
     if ((CONC[G.conc] || {}).disc && Object.keys(CONC[G.conc].disc).some(d => /portug/i.test(d))) at.push(`<button type="button" class="g-at" data-caca><b>⌖ Caça ao erro</b><span>toque na palavra errada da frase: crase, vírgula, concordância</span></button>`);
     at.push(`<button type="button" class="g-at g-larg" data-ouvido><b>🎧 De ouvido</b><span>perguntas em voz alta, mãos livres</span></button>`);   // 22/12: mod_ouvido.js
@@ -1585,7 +1613,7 @@
     const dsc = Object.keys((CONC[G.conc] || {}).disc || {}), rels = [["pz", "Prazos", dsc.some(d => DISC_LEGAL.test(d))], ["rpt", "Português", dsc.some(d => /Portugu/i.test(d))], ["rrl", "Lógica", dsc.some(d => /Racioc/i.test(d))], ["rif", "Informática", dsc.some(d => /Inform/i.test(d))], ["rmt", "Matemática", dsc.some(d => /Matem/i.test(d))]].filter(x => x[2]);
     if (rels.length) at.push(`<div class="g-at g-rel"><b>⚡ Relâmpago · 10</b><span>montado e conferido na página: sem IA e sem custo</span><div class="g-rel-row">${rels.map(([k, n]) => `<button type="button" class="chip" data-gat="${k}">${n}</button>`).join("")}</div></div>`);
     // 22/12 (56ª rodada): questões em cima, com a explicação; ferramentas embaixo, só o nome e o que vence hoje
-    const eFer = h => /data-(pares-abre|bancada|lacuna|roteiro|caca|ouvido)/.test(h), fer = at.filter(eFer), nq = at.filter(h => !eFer(h)); if (nq.filter(h => !/g-cert|g-rel/.test(h)).length % 2){ const i = nq.findIndex(h => h.includes('data-gat="ce"')); nq[i] = nq[i].replace("g-at", "g-at g-larg"); }
+    const eFer = h => /data-(pares-abre|bancada|lacuna|roteiro|caca|ouvido|bizus)/.test(h), fer = at.filter(eFer), nq = at.filter(h => !eFer(h)); if (nq.filter(h => !/g-cert|g-rel/.test(h)).length % 2){ const i = nq.findIndex(h => h.includes('data-gat="ce"')); nq[i] = nq[i].replace("g-at", "g-at g-larg"); }
     el.innerHTML = `<div class="g-at-h"><span class="nuc-lbl">Começar rápido</span><span class="hint">1 toque abre a 1ª questão</span></div><div class="g-at-row">${nq.join("")}</div>${fer.length ? `<div class="g-at-h g-fer-h"><span class="nuc-lbl">Ferramentas</span></div><div class="g-at-row g-fer">${fer.join("")}</div>` : ""}`;
     try { filaLista().forEach(([k, n]) => { const b = el.querySelector(k === "caca" ? "[data-caca] b" : k === "lacuna" ? "[data-lacuna] b" : "x"); if (b) b.insertAdjacentHTML("beforeend", ` <i class="g-vc">${n}</i>`); }); } catch(_){}
   }
@@ -1843,15 +1871,15 @@
   const bancoVistas = () => { try { return new Set(JSON.parse(lsGet(BANCO_K) || "[]")); } catch(e){ return new Set(); } };
   // 22/12/2026: questão pronta do assunto pedido. Antes, quem escolhia "Interpretação" no modo sem IA podia receber crase.
   // "as" vem na própria questão (int, pv, sig, fig, sin, coe); sem ele, vale a ficha de que ela faz parte.
-  const BANCO_ASS = [[/9\.099.*3º a 19/, ["j1"], []], [/9\.099.*60 a 83/, ["j2"], []], [/12\.153/, ["j3"], []], [/interpreta|compreens|infer[êe]nc/i, ["int", "pv"], ["LP-1"]], [/ponto de vista|opini[ãa]o|tese/i, ["pv"], ["LP-1"]], [/significa[çc]|vocabul/i, ["sig", "sin"], ["LP-4"]], [/figurado|figuras? de/i, ["fig"], []], [/sin[ôo]nim|ant[ôo]nim/i, ["sin"], []],
-    [/coes[ãa]o|rela[çc][õo]es entre ideias|conjun|conect/i, ["coe"], ["LP-7", "LPV-3", "LP-5"]], [/crase/i, [], ["LPV-2"]], [/pontua|v[íi]rgula/i, [], ["LPV-1"]], [/concord/i, [], ["LPV-4", "LP-10"]], [/reg[êe]ncia|coloca[çc][ãa]o pronominal/i, [], ["LPV-5"]], [/verdade.*mentira|relacionament|arbitr/i, [], ["RLMV-2"]], [/estruturas l[óo]gicas|equival|nega[çc]/i, [], ["RLM-1", "RLMV-1"]], [/argumenta/i, [], ["RLMV-1"]], [/porcent|juros/i, [], ["RLM-4", "RLMV-3"]],
+  const BANCO_ASS = [[/estruturas l[óo]gicas/i, ["est"], ["RLM-1", "RLMV-1"]], [/classes de palavras/i, ["cls", "coe"], ["LP-12", "LP-3"]], [/9\.099.*3º a 19/, ["j1"], []], [/9\.099.*60 a 83/, ["j2"], []], [/12\.153/, ["j3"], []], [/interpreta|compreens|infer[êe]nc/i, ["int", "pv"], ["LP-1"]], [/ponto de vista|opini[ãa]o|tese/i, ["pv"], ["LP-1"]], [/significa[çc]|vocabul/i, ["sig", "sin"], ["LP-4"]], [/figurado|figuras? de/i, ["fig"], []], [/sin[ôo]nim|ant[ôo]nim/i, ["sin"], []],
+    [/coes[ãa]o|rela[çc][õo]es entre ideias|conjun|conect/i, ["coe"], ["LP-7", "LPV-3", "LP-5"]], [/crase/i, ["cra"], ["LPV-2"]], [/pontua|v[íi]rgula/i, ["pon"], ["LPV-1"]], [/concord/i, ["con"], ["LPV-4", "LP-10"]], [/reg[êe]ncia/i, ["reg"], ["LPV-5"]], [/coloca[çc][ãa]o pronominal/i, ["col"], []], [/verdade.*mentira|relacionament|arbitr/i, ["rel"], ["RLMV-2"]], [/estruturas l[óo]gicas|equival|nega[çc]/i, ["est"], ["RLM-1", "RLMV-1"]], [/argumenta.*diagram/i, ["arg", "dia"], ["RLMV-1"]], [/argumenta/i, ["arg"], ["RLMV-1"]], [/diagram/i, ["dia"], []], [/porcent|juros/i, [], ["RLM-4", "RLMV-3"]],
     [/windows|pastas.*arquivos|explorador de arquivos/i, ["win"], []], [/excel.*gr[áa]fic|classifica[çc][ãa]o.*impress/i, ["x2"], []], [/word.*tabelas/i, ["w2"], []], [/excel|planilha|calc\b/i, ["xl"], []], [/\bword\b|editor(es)? de texto|writer/i, ["word"], []], [/teams/i, ["teams"], []], [/onedrive|nuvem/i, ["od"], []], [/correio|e-?mail|internet|navegador|busca|chrome|firefox|\bedge\b|google/i, ["net"], []],
     // 22/12/2026 (20ª rodada): Estatuto, Improbidade, garantias processuais e as regras internas do TJ-SP também têm questão pronta por assunto
     [/10\.261.*239/, ["e2"], []], [/10\.261.*86/, ["e1"], []], [/8\.429.*san[çc]/i, ["i2"], []], [/8\.429.*atos/i, ["i1"], []], [/^CF.*garantias processuais/i, ["c5g"], []],
     [/850\/2021/, [], ["TJ-2"]], [/963\/2025/, [], ["TJ-1"]], [/LC 1\.111/, [], ["TJ-4"]], [/^Regimento Interno/, [], ["TJ-6"]], [/Cap\. II, Se/, [], ["TJ-3"]], [/Cap\. III, Se[çc][õo]es VIII/, [], ["TJ-7"]], [/Cap\. III, Se[çc][õo]es I,/, [], ["TJ-5"]], [/Cap\. XI/, [], ["TJ-8"]]];
   const BANCO_ADM = new Map([["e1", "Direito Administrativo"], ["e2", "Direito Administrativo"], ["i1", "Direito Administrativo"], ["i2", "Direito Administrativo"], ["j1", "Direito Processual Civil"], ["j3", "Direito Processual Civil"], ["j2", "Direito Processual Penal"]]);
   const BANCO_INFO = new Set(["net", "win", "word", "xl", "teams", "od", "w2", "x2"]);
-  const BANCO_AS = {j1:"Lei 9.099/1995, arts. 3º a 19 — Juizado Especial Cível", j2:"Lei 9.099/1995, arts. 60 a 83, 88 e 89 — Juizado Especial Criminal", j3:"Lei 12.153/2009 — Juizados Especiais da Fazenda Pública", int:"Interpretação: informações literais e inferências", pv:"Ponto de vista do autor", sig:"Significação contextual de palavras e expressões", fig:"Sentido próprio e figurado", sin:"Sinônimos e antônimos", coe:"Relações entre ideias e recursos de coesão", net:"Correio eletrônico e internet (URL, links, busca e impressão)", win:"Windows 10 ou superior: pastas, arquivos, atalhos, área de transferência", xl:"Excel: células, fórmulas e funções", word:"Word: formatação, parágrafos, colunas, marcadores e numeração", w2:"Word: tabelas, quebras, numeração de páginas, legendas, índices, campos e caixas de texto", x2:"Excel: gráficos, classificação, impressão, dados externos e macros", teams:"Teams: chats, chamadas, grupos, reuniões e gravação", od:"OneDrive: armazenamento e compartilhamento",
+  const BANCO_AS = {j1:"Lei 9.099/1995, arts. 3º a 19 — Juizado Especial Cível", j2:"Lei 9.099/1995, arts. 60 a 83, 88 e 89 — Juizado Especial Criminal", j3:"Lei 12.153/2009 — Juizados Especiais da Fazenda Pública", int:"Interpretação: informações literais e inferências", pv:"Ponto de vista do autor", sig:"Significação contextual de palavras e expressões", fig:"Sentido próprio e figurado", sin:"Sinônimos e antônimos", coe:"Relações entre ideias e recursos de coesão", cls:"Classes de palavras: emprego e sentido (conjunções, preposições, pronomes, advérbios)", con:"Concordância verbal e nominal", cra:"Crase", pon:"Pontuação", reg:"Regência verbal e nominal", col:"Colocação pronominal", est:"Estruturas lógicas: proposições, conectivos, negação e equivalência", arg:"Lógica de argumentação", dia:"Diagramas lógicos", rel:"Relações arbitrárias: associação e ordenação de pessoas, lugares e eventos", net:"Correio eletrônico e internet (URL, links, busca e impressão)", win:"Windows 10 ou superior: pastas, arquivos, atalhos, área de transferência", xl:"Excel: células, fórmulas e funções", word:"Word: formatação, parágrafos, colunas, marcadores e numeração", w2:"Word: tabelas, quebras, numeração de páginas, legendas, índices, campos e caixas de texto", x2:"Excel: gráficos, classificação, impressão, dados externos e macros", teams:"Teams: chats, chamadas, grupos, reuniões e gravação", od:"OneDrive: armazenamento e compartilhamento",
     e1:"Lei 10.261/1968 (Estatuto dos Funcionários Públicos Civis de SP), arts. 1º a 86", e2:"Lei 10.261/1968, arts. 171 a 175 e 239 a 323", i1:"Lei 8.429/1992 (Improbidade) — atos de improbidade", i2:"Lei 8.429/1992 (Improbidade) — sanções, processo e prescrição", c5g:"CF, art. 5º — garantias processuais e remédios constitucionais"};
   // ficha de regra interna → o nome do assunto no edital (é o que vai para o Caderno)
   const BANCO_FI = f => { const x = BANCO_ASS.find(b => !b[1].length && b[2].length === 1 && /^TJ-/.test(b[2][0]) && b[2][0] === f); if (!x) return ""; const y = incDe("TJ-SP Escrevente", "Legislação Interna do TJSP").find(([a]) => x[0].test(a)); return y ? y[0] : ""; };
@@ -2125,6 +2153,7 @@
       h += vpHtml(q.ps, !ok) + blLink(q) + (ok ? "" : rtLink(q));
       if (!q.base) h += artDoErro({fonte:q.banco ? "" : q.fonte, regra:q.regra, assunto:q.assunto, disciplina:q.disc, concurso:r.cfg.conc}, !ok);
       if (!ok) h += pmBotao(q);
+      if (!nul) h += bzHtmlErro({id:q.erroId || "", disciplina:q.disc, assunto:q.assunto, regra:q.regra, gatilho:q.gatilho, fonte:q.banco ? "" : q.fonte, concurso:r.cfg.conc}, !ok);   // 22/12: o bizu do assunto também no Treino
       h += baseHtml(q) || `<div class="hint">A questão veio sem base legal indicada. Confira antes de fixar a regra.</div>`;
       if (q.check){
         h += `<div class="box">${checkBox(q)}${nul && q.check.gabarito ? `<div class="row"><button class="btn sm" type="button" data-gfix="${esc(q.check.gabarito)}">Usar ${esc(q.check.gabarito)} como gabarito</button><span class="hint">Confira na lei antes de fixar.</span></div>` : ""}</div>`;
@@ -2204,6 +2233,20 @@
     const dica = g.c[0] >= 3 && pc(g.c) < 80 ? `Com certeza você acertou só ${pc(g.c)}%: desconfie da primeira impressão e leia o comando até o fim.` : g.x[1] ? `${g.x[1]} acerto${g.x[1] > 1 ? "s" : ""} no chute: ${g.x[1] > 1 ? "vão" : "vai"} para o Caderno como chute, porque a regra ainda não está firme.` : g.c[0] && pc(g.c) >= 90 ? "Sua certeza é confiável: quando diz que sabe, sabe." : "";
     return `<div class="tr-cal"><span class="nuc-kl">Sua certeza</span><div class="tc-g">${["c","d","x"].filter(k => g[k][0]).map(k => `<div class="tc-i ${k}"><b>${pc(g[k])}%</b><span>${NOME[k]}</span><small>${g[k][1]} de ${g[k][0]}</small></div>`).join("")}</div>${dica ? `<p class="hint">${esc(dica)}</p>` : ""}</div>`;
   }
+  // 22/12/2026 (v366): gabarito telegráfico, uma linha por questão: número, gabarito, o que marcou, a regra e a base que decidem
+  function gabTelHtml(qs, aberto){
+    const l = (qs || []).filter(q => q && q.gabarito); if (!l.length) return "";
+    const lin = (q, i) => { const nul = anulada(q), ok = q.picked && q.picked === q.gabarito, st = nul ? "anulada" : !q.picked ? "branco" : ok ? "✓" : "✗ " + q.picked;
+      const rg = clip(String(q.regra || "").replace(/\s+/g, " "), 150), fo = q.banco ? "" : clip(String(q.fonte || "").replace(/\s+/g, " "), 60);
+      return `<li class="${nul ? "nul" : ok ? "ok" : "no"}"><b>${i + 1}. ${esc(q.gabarito)}</b><span class="gt-st">${esc(st)}</span><span class="gt-r">${rg ? esc(rg) : `<i>${esc(q.disc || "")} · ${esc(clip(q.assunto || "", 60))}</i>`}${fo ? ` <small>· ${esc(fo)}</small>` : ""}</span></li>`; };
+    return `<details class="gab-tel eco-det"${aberto && window.innerWidth > 640 ? " open" : ""}><summary><span class="eco-st"><b>Gabarito telegráfico</b><small class="hint">uma linha por questão: gabarito, o que você marcou e a regra</small></span></summary><ol>${l.map(lin).join("")}</ol><div class="row"><button type="button" class="btn sm ghost" data-gt-cp>📋 Copiar gabarito</button></div></details>`;
+  }
+  // 22/12 (v388): copiar o gabarito telegráfico em texto simples (uma linha por questão)
+  document.addEventListener("click", async e => {
+    const b = e.target.closest && e.target.closest("[data-gt-cp]"); if (!b) return; const d = b.closest(".gab-tel"); if (!d) return;
+    const tx = [...d.querySelectorAll("ol > li")].map(li => [...li.children].map(c => c.textContent.replace(/\s+/g, " ").trim()).filter(Boolean).join(" · ")).join("\n");
+    try { await navigator.clipboard.writeText("Gabarito telegráfico\n" + tx); toast("Gabarito copiado."); } catch(_){ toast("Este aparelho não deixou copiar."); }
+  });
   function renderResult(){
     const r = run, sim = r.cfg.mode === "sim";
     const pend = r.qs.filter(q => q.checking).length;
@@ -2242,6 +2285,7 @@
         if (nul) h += `<div class="notice">${nul} quest${nul>1?"ões ficaram":"ão ficou"} fora da nota porque a conferência independente chegou a outra resposta. Abra pelo número tracejado para ver a justificativa.</div>`;
         const ord = Object.entries(by).sort((a, b) => (a[1].n ? a[1].ok / a[1].n : 2) - (b[1].n ? b[1].ok / b[1].n : 2) || b[1].n - a[1].n);
         h += `<details class="sim-disc eco-det"${window.innerWidth > 640 ? " open" : ""}><summary><span class="eco-st"><b>Por disciplina</b><small class="hint">${ord.length} disciplina${ord.length > 1 ? "s" : ""}, as piores primeiro</small></span><span class="eco-ab" aria-hidden="true"></span></summary><div class="bars">` + ord.map(([d,b]) => `<div class="bar-row"><span class="name" title="${esc(d)}">${esc(d)}</span><span class="val">${b.ok}/${b.n}${b.nul ? ` · ${b.nul} anul.` : ""}${w && w[d] ? ` · peso ${w[d]}` : ""}</span><div class="track"><div class="fill" style="width:${b.n ? Math.max(4, b.ok/b.n*100) : 0}%"></div></div></div>`).join("") + `</div></details>`;
+        h += gabTelHtml(r.qs, true);   // 22/12 (v366)
         h += `<p class="hint" style="margin:0">Os números lá em cima abrem cada questão, com a correção e os comentários.</p>`;
         h += `<div class="row"><button class="btn${pend.length ? "" : " primary"}" type="button" data-gagain>Novo simulado igual</button><button class="btn ghost" type="button" data-gnew>Voltar à montagem</button></div>`;
       }
@@ -2263,6 +2307,7 @@
     if (Object.keys(by).length > 1) h += `<div class="bars">` + Object.entries(by).map(([a,b]) => `<div class="bar-row"><span class="name" title="${esc(a)}">${esc(a)}</span><span class="val">${b.ok}/${b.n}</span><div class="track"><div class="fill" style="width:${Math.max(4,b.ok/b.n*100)}%"></div></div></div>`).join("") + `</div>`;
     if (pendE) h += `<div class="row sim-cta"><button class="btn primary" type="button" data-gcor>Corrigir ${pendE > 1 ? `os ${pendE} erros, um por um` : "o erro"}</button><button class="btn" type="button" data-gtodos>${pendE > 1 ? `Mandar os ${pendE} para o Caderno` : "Mandar para o Caderno"}</button></div>`;
     else if (nErr) h += `<div class="sim-ok">✓ ${nErr > 1 ? "Todos os erros já estão" : "O erro já está"} no Caderno: a primeira revisão é amanhã.</div>`;
+    h += gabTelHtml(done, false);   // 22/12 (v366)
     h += `<div class="row"><button class="btn${pendE ? "" : " primary"}" type="button" data-gagain>Mais ${r.cfg.n} dos mesmos assuntos</button><button class="btn ghost" type="button" data-gnew>Novo treino</button></div></div>`;
     $("g-play").innerHTML = h;
   }
@@ -3102,7 +3147,7 @@
     setH($("h-banca"), `<div class="lote-seg" role="group" aria-label="Ordem"><button type="button" data-bord="exp" aria-pressed="${bancaOrd === "exp"}">mais cobrados</button><button type="button" data-bord="risco" aria-pressed="${bancaOrd === "risco"}">onde eu perco mais</button></div>`
       + rows.map(r => `<div class="prow"><div class="ph"><span class="name" title="${esc(r.as)}">${esc(r.as)}</span><span class="val">≈ ${num1(r.exp)} q</span></div>
         <div class="ptrack" style="width:${Math.max(6, r.exp/mx*100)}%" aria-hidden="true"><div class="pfill" style="width:${r.exp ? r.risco/r.exp*100 : 0}%"></div></div>
-        <div class="pm"><span>${esc(r.d)} · ${String(r.p).replace(".", ",")}% da disciplina · ~${num1(r.risco)} em risco${(focoDe(alvo(), r.d, r.as) || {}).in ? " · foco 80%" : ""}</span><button class="btn ghost sm" type="button" data-train-as="${esc(r.d)}|${esc(r.as)}">Treinar</button></div></div>`).join(""));
+        <div class="pm"><span>${esc(r.d)} · ${String(r.p).replace(".", ",")}% da disciplina · ~${num1(r.risco)} em risco${(focoDe(alvo(), r.d, r.as) || {}).in ? " · foco 80%" : ""}</span><button class="btn ghost sm" type="button" data-train-as="${esc(r.d)}|${esc(r.as)}">Treinar</button>${(() => { const b = bzDoAssunto0(r.d, r.as); return b ? `<button class="btn ghost sm" type="button" data-bz-abre-ass="${esc(r.d)}|${esc(r.as)}">💡 ${bzDoAss(r.d, r.as).length} bizu${bzDoAss(r.d, r.as).length > 1 ? "s" : ""}</button>` : ""; })()}</div></div>`).join(""));
   }
   function trainDisc(d){
     const a = alvo(); G.conc = CONC[a] ? a : Object.keys(CONC)[0]; G.disc = d; G.sel = new Set(); $("g-custom").value = ""; setMode("assunto");

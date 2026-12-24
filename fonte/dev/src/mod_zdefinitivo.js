@@ -139,7 +139,7 @@
         </div>
       </div>
       <p class="hint" style="margin:0">Pela Diretriz-Mãe v108, todo tópico com falha repetida recebe a tag <b>[🔥 REINCIDENTE]</b>, entra no topo da fila e exige validação em 48h com Pares Mínimos antes de ser dado como dominado.</p>
-      <div class="term-grid">${cardsHtml}</div>`;
+      <div class="term-grid">${cardsHtml}</div>${reincs.length ? '<div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-clinica="">Abrir a Clínica do reincidente</button></div>' : ""}`;
 
     // 09/12/2026 (Caderno 2.0): no Caderno o termômetro vem depois da revisão e fechado (antes empurrava a revisão 1.700 px para baixo no celular)
     if (boxC){ boxC.hidden = false; const ab = boxC.querySelector("details.term-det"); setH(boxC, `<details class="term-det"${ab && ab.open ? " open" : ""}><summary><span class="eyebrow">Termômetro de reincidência</span><b>🔥 ${reincs.length} erro${reincs.length === 1 ? "" : "s"} reincidente${reincs.length === 1 ? "" : "s"}${travas.length ? ` · ⏳ ${travas.length} na trava de 48 h` : ""}</b><span class="hint">${top3.length ? "Onde mais se repete: " + esc(top3.map(g => g.disc).join(", ")) : ""}</span></summary>${inner}</details>`); }
@@ -549,7 +549,7 @@
     // 08/12/2026: histórico da Sessão (assuntos e dias) que falta; v254: + o resto do núcleo (horas, questões do QC) e o estado dos flashcards
     const bn = obj(obj(j.estado).nucleo), bf = obj(obj(j.estado).fichas);
     if (Object.keys(bn).length && typeof nuc !== "undefined" && nucLoaded){ const n = bkMesclar(nuc, bn, ["tp", "ses", "teo", "hd"]) + (troca ? bkJuntaSessao(nuc, bn) : 0); if (n){ cont.sessao = n; nucGravar(); } }
-    if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas", "pm", "ar", "ca"]) + (troca ? bkJuntaFichas(est, bf) : 0); if (n){ cont.fichas = n; estSalvar(); } }
+    if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas", "pm", "ar", "ca", "bz", "bzm"]) + (troca ? bkJuntaFichas(est, bf) : 0); if (n){ cont.fichas = n; estSalvar(); } }
     const lo = obj(j.local); let nl = 0;
     for (const k in lo){ if (BK_LOCAL_FORA.test(k) || typeof lo[k] !== "string") continue; try { if (localStorage.getItem(k) == null){ localStorage.setItem(k, lo[k]); nl++; } } catch(_){} }
     if (nl) cont.local = nl;
@@ -848,6 +848,7 @@
       if (b.dataset.cmdkAct){
         const [tp, id] = b.dataset.cmdkAct.split(":");
         if (typeof folhaFechar === "function") folhaFechar(); else $("sheet").hidden = true;
+        if (tp === "bizu"){ setTimeout(() => bizusAbre({um:b.dataset.cmdkAct.slice(5)}), 30); return; }   // 22/12 (v376): id pode ter ":" (bizu do seu erro)
         if (tp === "ficha"){ setTab("fichas"); setTimeout(() => abrirFicha(id), 50); }
         else if (tp === "erro"){ setTab("caderno"); openIds.add(id); renderList(); setTimeout(() => { const el = document.querySelector(`details[data-id="${id}"]`); if (el) el.scrollIntoView({behavior:"smooth", block:"center"}); }, 60); }
         return;

@@ -254,7 +254,7 @@ V5 body.v5-foco .v5-sair{display:flex;align-items:center;gap:8px;position:fixed;
 @media (max-width:899px){
   V5 body{padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(96px + env(safe-area-inset-bottom,0px))!important}
   V5 #v5-side{display:contents}
-  V5 :is(.v5-marca,.v5-tools,.v5-dias){display:none!important}
+  V5 :is(.v5-marca,.v5-tools,.v5-dias,.v5-rap){display:none!important}
   V5 #v5-side nav.tabs{position:fixed!important;top:auto!important;left:0;right:0;bottom:0;z-index:15;margin:0!important;display:flex!important;background:var(--surface)!important;border:0!important;border-radius:0!important;box-shadow:0 -1px 0 var(--line)!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}
   V5 body.kb #v5-side nav.tabs{display:none!important}
   V5 #v5-side nav.tabs .tab{flex:1 1 0!important;flex-direction:column;justify-content:center;gap:3px!important;font-size:12.5px!important;min-height:54px;color:var(--muted)!important;padding:4px 0!important}
@@ -501,3 +501,72 @@ V5 .it-m>b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-w
 V5 #review>.meta>.reinc-badge{order:-1}
 /* 67ª: refazer o que o filtro mostra */
 V5 .rp-lista{align-items:center;gap:12px;margin:2px 0 6px}V5 .rp-lista .hint{flex:1 1 150px}
+
+/* 22/12/2026 (v357): os bizus no desenho da Central 5: campos lisos, sem contorno, faixa da cor da matéria */
+V5 .bz-c{border:0!important;background:var(--s2)!important;box-shadow:inset 0 4px 0 var(--bzc);border-radius:var(--r)}
+V5 .bz-c .bz-r{background:var(--s3)}V5 .bz-c .bz-g{background:var(--amber-soft)}
+V5 .bz-s{box-shadow:none;color:#12141c}
+V5 .bz-k{border:0;background:color-mix(in srgb,var(--bzc) 26%,transparent);color:var(--ink)}
+V5 .bz-li{border:0!important;background:var(--surface)!important;box-shadow:inset 4px 0 0 var(--dc)}V5 .bz-li[open]>summary{border-bottom:0}V5 .bz-li .bz-c{box-shadow:none;border-radius:0 0 var(--r) var(--r)}
+V5 .bz-dia{border:0!important;background:var(--surface)!important;box-shadow:inset 5px 0 0 var(--bzc);border-radius:var(--r)}
+V5 .bz-dia .bz-dk{color:var(--muted)}
+V5 .rv-novas{border:0!important;background:var(--primary-soft)!important;border-radius:var(--r)}
+V5 .bz-fil .chip{border:0!important;background:var(--s2)!important;color:var(--ink-2)!important;border-radius:10px!important;min-height:36px}V5 .bz-fil .chip.on{background:var(--ink)!important;color:var(--ground)!important}
+
+/* ==========================================================================
+   22/12/2026 (v358): otimização de leitura e toque, celular e PC. Só ajuste de apresentação:
+   nada é escondido nem removido (nenhuma regra aqui usa display:none, visibility ou hidden).
+   ========================================================================== */
+/* toque: sem o clarão azul do Android, com resposta visível ao apertar */
+V5 :is(button,a,summary,label,[role="button"]){-webkit-tap-highlight-color:transparent}
+V5 :is(button,.btn,a.btn,.alt,.chip,summary):active{scale:.985}
+/* teclado: todo controle mostra onde está o foco */
+V5 :is(button,a,select,input,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--primary)!important;outline-offset:2px}
+/* leitura: linhas de no máximo ~75 caracteres no PC (no celular a tela já limita) */
+V5 :is(.stem,.textbase,.explain,.rule,.acom,.bz-r,.bz-g,.hint){overflow-wrap:break-word}
+@media (min-width:900px){V5 :is(#gen-play,#view-caderno,#sheet-body) :is(.stem,.textbase,.explain,.rule,.notice,.verdict){max-width:75ch}V5 :is(#gen-play,#view-caderno,#sheet-body) .alts{max-width:calc(75ch + 60px)}}
+V5 :is(.stem,.textbase) img{max-width:100%;height:auto;object-fit:contain}
+V5 :is(p,.hint,.stem,.explain,.acom){text-wrap:pretty}V5 :is(h1,h2,h3,h4,.bz-t,.nuc-t){text-wrap:balance}
+/* números que mudam não fazem o texto pular */
+V5 :is(.chip,#v5-tempo b,.v5-dias b,.bz-fim>strong,.sim-cor b,time){font-variant-numeric:tabular-nums}
+/* campos: 16px evita o zoom automático ao tocar num campo no celular */
+@media (max-width:899px){V5 :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:max(16px,1em)}}
+/* quem pede menos movimento no aparelho recebe menos movimento aqui */
+@media (prefers-reduced-motion:reduce){V5 *,V5 *::before,V5 *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}V5 :is(button,.btn,a.btn,.alt,.chip,summary):active{scale:none}}
+/* bizus no PC: cartão do treino centrado e a lista em colunas quando a folha é larga */
+@media (min-width:900px){V5 #sheet-body .bz:not(:has(.bz-lista)){max-width:680px;margin-inline:auto}V5 #sheet-body .bz-lista{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));align-items:start}V5 #v5-bzdia{max-width:1180px}}
+/* contraste: o texto mais apagado (--faint) passa de 4,5:1 sobre todos os fundos da Central, nos dois temas (antes ficava em 3,1 a 4,1) */
+V5{--faint:#9196a8!important}V5L{--faint:#5f6576!important}
+/* 22/12 (v361): ciclo de hoje no Hoje */
+V5 #v5-ciclo{margin:12px 0 0}
+V5 .v5c-w{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-radius:var(--r);background:var(--surface)}V5 .v5-ciclo{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:8px;padding:13px 16px;border-radius:var(--r);color:var(--ink)}
+V5 .v5-ciclo:hover{background:var(--surface-hover)}V5 .v5-ciclo:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+V5 .v5c-t{font:600 15px/1.2 var(--body)}
+V5 .v5c-l{display:flex;flex-wrap:wrap;gap:6px}V5 .v5c-e{padding:4px 9px;border-radius:9px;background:var(--s2);color:var(--ink-2);font-size:13.5px;font-variant-numeric:tabular-nums}V5 .v5c-e b{color:var(--ink)}V5 .v5c-e.rc{background:var(--red-soft);color:var(--ink)}
+/* 22/12 (v363): "Estudar rápido" no menu do celular e na lateral do PC */
+V5 .v5-mm .v5-rap-t{grid-column:1/-1;margin:6px 2px 0;font:600 13px/1.2 var(--body);color:var(--muted)}
+V5 .v5-mm .v5r-i,V5 .v5-rap .v5r-i{font-size:18px;line-height:1;width:21px;text-align:center;flex:none}
+V5 .v5-rap{margin:6px 0 0}V5 .v5-rap>summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;padding:0 13px;border-radius:11px;color:var(--muted);font:600 14px/1 var(--body)}V5 .v5-rap>summary::-webkit-details-marker{display:none}
+V5 .v5-rap>summary::after{content:"▾";margin-left:auto;font-size:12px}V5 .v5-rap[open]>summary::after{content:"▴"}V5 .v5-rap>summary:hover{background:var(--s2)}
+V5 .v5-rap-g{display:grid;gap:2px;padding:2px 0 6px}V5 .v5-rap-g button{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--ink-2);font:550 14px/1.15 var(--body);min-height:38px;padding:0 13px;border-radius:11px;cursor:pointer;text-align:left}V5 .v5-rap-g button:hover{background:var(--s2);color:var(--ink)}
+V5 .v5c-ouv{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin:0 12px 0 0;min-height:44px;padding:0 14px;border-radius:11px;background:var(--s2);color:var(--ink);font:600 14px/1 var(--body)}V5 .v5c-ouv:hover{background:var(--s3)}V5 .v5c-ouv:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+V5 #v5-tempo>#v5-baixa{grid-column:1/-1;background:color-mix(in srgb,var(--amber) 18%,var(--surface))}
+V5 .v5c-am{margin:6px 0 0;font:500 13.5px/1.35 var(--body);color:var(--ink-2)}V5 .v5c-am.v5c-so{margin:10px 0 0}
+V5 #v5-rap kbd{margin-left:auto;font:500 12px/1 var(--body);color:var(--faint);white-space:nowrap}@media (max-width:900px),(pointer:coarse){V5 .v5-mm kbd,V5 #v5-rap kbd{display:none}}
+V5 .v5q-n{margin-left:auto;font:700 12px/1 var(--body);color:var(--primary);font-variant-numeric:tabular-nums}V5 .v5q-n:empty{display:none}V5 .v5q-n+kbd{margin-left:8px}
+V5 .bz-ag{color:var(--ink-2)}
+/* v432: Hoje mais curto. O passo de agora já está no painel azul: na lista ele fica numa linha */
+V5 .v5m-n{flex:none}V5 .v5m-n span{white-space:nowrap}
+V5 #h-nuc .nuc-b[data-nb="__rev"].cur>p.hint,V5 #h-nuc .nuc-b[data-nb="__rev"].cur [data-nuc-rev],V5 #h-nuc .nuc-b[data-nb="__rev"].cur .nuc-selo{display:none}
+V5 .bz-dia .row{align-items:center}V5 .bz-ics{display:inline-flex;gap:2px;margin-left:auto}V5 .bz-dia .bz-ics .btn{flex:none;min-width:40px;padding:0;font-size:17px}V5 .bz-dia{grid-template-columns:minmax(0,1fr)}V5 .bz-pt{flex-wrap:wrap}
+@media (max-width:480px){V5 .bz-dia .row>.btn{flex:0 1 auto!important}V5 .bz-dia .row{flex-wrap:nowrap;gap:5px}V5 .bz-dia .row>.btn{padding-inline:11px;white-space:nowrap}V5 .bz-dia .bz-ics{gap:0}V5 .bz-dia .bz-ics .btn{min-width:36px}}
+@media (max-width:380px){V5 .bz-dia .row{flex-wrap:wrap}V5 .bz-dia .row>.btn{flex:1 1 auto!important}}
+
+/* v432: Clínica do reincidente (mod_clinica.js) */
+.cl-p{display:flex;align-items:center;gap:6px;margin:2px 0 10px}.cl-p i{width:34px;height:8px;border-radius:99px;background:var(--line,rgba(128,128,128,.3))}.cl-p i.on{background:var(--ok,#2e9e5b)}.cl-p span{font-size:13.5px;color:var(--muted);margin-left:4px}
+.cl-l{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}.cl-l button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;width:100%;min-height:58px;padding:10px 14px;border-radius:14px;border:1px solid var(--line,rgba(128,128,128,.3))}.cl-l button:hover{border-color:var(--primary)}.cl-l button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}.cl-l i{font-style:normal;font-weight:700;color:var(--muted);text-align:center}.cl-l b{display:block;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}.cl-l small{display:block;font-size:13px;color:var(--muted);margin-top:2px}.cl-l .cl-ok{opacity:.65}.cl-l .cl-ok i{color:var(--ok,#2e9e5b)}
+.cl-tx{white-space:pre-line;font-size:15px;line-height:1.55;padding:10px 14px;border-radius:12px;background:var(--sf2,var(--surface));margin-bottom:10px;max-height:38vh;overflow:auto}
+.cl-r{display:grid;gap:4px;margin-top:10px;padding:10px 14px;border-radius:12px;border:1px dashed var(--line,rgba(128,128,128,.4));font-size:14px;line-height:1.45}.cl-r b{font-size:12.5px;color:var(--muted)}
+.cl-bz{margin-top:10px;border:1px solid var(--line,rgba(128,128,128,.3));border-radius:12px}.cl-bz summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:6px 14px;font-size:14.5px;font-weight:600}.cl-bz .bz-c{border:0;margin:0}.cl-b{margin-top:12px}.cl-b .btn.primary{flex:1 1 180px}.cl-h{display:flex;gap:5px;margin:8px 0 12px}.cl-h i{width:16px;height:16px;border-radius:5px;background:var(--bad,#d0473f)}.cl-h .h1{background:var(--ok,#2e9e5b)}.cl-h .h2{background:var(--line,rgba(128,128,128,.4))}
+.cl.pm-fim h4{margin:12px 0 6px;font-size:14.5px}.cl.pm-fim ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.cl.pm-fim li{padding:10px 14px;border-radius:12px;border:1px solid var(--line,rgba(128,128,128,.3));font-size:14.5px;line-height:1.45}.cl.pm-fim li b{display:block;margin-bottom:3px}
+#du-abre+#cl-abre{margin-top:0}

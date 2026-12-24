@@ -21,6 +21,7 @@
     audio: v5Ico('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.500" y="13.500" width="4" height="6.500" rx="1.600"/><rect x="16.500" y="13.500" width="4" height="6.500" rx="1.600"/>'),
     painel: v5Ico('<path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/>'),
     pomo: v5Ico('<circle cx="12" cy="13.500" r="7"/><path d="M12 9.500v4l2.500 1.500M9.500 3h5"/>'),
+    bizus: v5Ico('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.500 10.900c.600.500 1 1.200 1 2.100h5c0-.900.400-1.600 1-2.100A6 6 0 0 0 12 3z"/>'),
     mais: v5Ico('<path d="M12 5v14M5 12h14"/>'),
     backup: v5Ico('<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8.500 20v-6h7v6"/>'),
     foco: v5Ico('<path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.500V9M15 4h3.500A1.500 1.500 0 0 1 20 5.500V9M20 15v3.500a1.500 1.500 0 0 1-1.500 1.500H15M9 20H5.500A1.500 1.500 0 0 1 4 18.500V15"/>'),
@@ -125,11 +126,39 @@
     const hero = document.querySelector("#h-nuc .nuc-hero"), ja = $("v5-tempo"); if (!hero || !estLoaded){ if (ja) ja.remove(); return; }
     const d = ja || document.createElement("div"); if (!ja){ d.id = "v5-tempo"; d.setAttribute("role", "group"); d.setAttribute("aria-label", "Tempo livre agora"); }
     const fz = filaHtml(), np = pmVence().length, nr = rpLista().length, nd = np || nr >= 3 ? 0 : duLista().length, cd = v5Cel() && v5Certeiro(), B = (id, at, a, b) => `<button type="button" id="${id}" ${at}><b>${a}</b><span>${esc(b)}</span></button>`;
-    const h = `<p>Tempo livre agora</p>` + fz + (fz ? "" : nr >= 3 ? B("v5-repasse", "data-repasse", `${Math.max(3, Math.ceil(Math.min(nr, RP_LOTE) * .7))} min`, `Repasse: ${nr} erros de hoje, até acertar`) : np ? B("v5-pares", 'data-pares-abre=""', "3 min", `${np} ${np > 1 ? "pares para rever" : "par para rever"}`) : nd >= 4 ? B("v5-duelo", "data-duelo", "3 min", `Duelo: ${Math.min(nd, DU_N)} erros vencidos`) : pmLista().length ? B("v5-pares", 'data-pares-abre=""', "3 min", "Pares que a banca troca") : "")
+    // 22/12 (v368): energia baixa → primeiro os bizus de prazos e mnemônicos (o formato dele: flashcards de prazos e lei seca)
+    const baixa = typeof nucEnergia !== "undefined" && nucEnergia === "baixa" ? B("v5-baixa", "data-bz-baixa", "5 min", "Energia baixa: prazos e mnemônicos") : "";
+    const h = `<p>Tempo livre agora</p>` + baixa + fz + (fz ? "" : nr >= 3 ? B("v5-repasse", "data-repasse", `${Math.max(3, Math.ceil(Math.min(nr, RP_LOTE) * .7))} min`, `Repasse: ${nr} erros de hoje, até acertar`) : np ? B("v5-pares", 'data-pares-abre=""', "3 min", `${np} ${np > 1 ? "pares para rever" : "par para rever"}`) : nd >= 4 ? B("v5-duelo", "data-duelo", "3 min", `Duelo: ${Math.min(nd, DU_N)} erros vencidos`) : pmLista().length ? B("v5-pares", 'data-pares-abre=""', "3 min", "Pares que a banca troca") : "")
+      + (fz ? "" : (() => { let n = 0; try { n = bzVence().length; } catch(_){} return n ? B("v5-bz", "data-bizus", `${Math.max(1, Math.ceil(Math.min(n, BZ_N) / 3))} min`, `${n} ${n > 1 ? "bizus" : "bizu"} para lembrar`) : ""; })())
       + (cd ? B("v5-cert", 'data-v5tempo="ms"', "10 min", "10 questões no que mais rende") : "") + B("v5-sim20", 'data-v5tempo="sim"', "40 min", "Simulado de 20 questões") + (pmLista().some(f => DISC_LEGAL.test(f[1])) ? B("v5-lac", "data-lacuna", "5 min", "Lei em lacunas: artigos que você errou") : "") + B("v5-ouvir", "data-ouvido", "Só ouvindo", "Perguntas em voz alta");
     if (d._h !== h) d.innerHTML = d._h = h;
     if (hero.nextElementSibling !== d) hero.after(d);
+    // 22/12 (v361): o ciclo de hoje à vista: os erros que vencem hoje por etapa (D+1, D+3, D+7...) e os reincidentes
+    let ch = ""; try { ch = v5CicloHtml(); } catch(_){}
+    let y = $("v5-ciclo"); if (!ch){ if (y) y.remove(); } else { if (!y){ y = document.createElement("div"); y.id = "v5-ciclo"; } if (y._h !== ch) y.innerHTML = y._h = ch; if (d.nextElementSibling !== y) d.after(y); }
+    const ant = y && y.isConnected ? y : d;
+    // 22/12: bizu do dia, logo abaixo
+    let bh = ""; try { bh = bzDiaHtml(); } catch(_){}
+    let z = $("v5-bzdia"); if (!bh){ if (z) z.remove(); return; }
+    if (!z){ z = document.createElement("div"); z.id = "v5-bzdia"; }
+    if (z._h !== bh) z.innerHTML = z._h = bh;
+    if (ant.nextElementSibling !== z) ant.after(z);
   }
+  // 22/12 (v387): quantos vencem amanhã (erros e bizus), para ele planejar o dia seguinte
+  function v5Amanha(){
+    const am = addDays(today(), 1), e = items.filter(i => !errArq(i) && i.proxima_revisao === am).length, z = (est && est.bz) || {}, b = Object.values(z).filter(v => v && v[1] === am).length;
+    return {e, b, txt:[e ? `${e} ${e > 1 ? "erros" : "erro"}` : "", b ? `${b} ${b > 1 ? "bizus" : "bizu"}` : ""].filter(Boolean).join(" e ")};
+  }
+  function v5CicloHtml(){
+    try { v5RapConta(); } catch(_){}
+    const q = queue(), am = estLoaded ? v5Amanha() : {txt:""};
+    if (!q.length) return am.txt ? `<p class="v5c-am v5c-so">Ciclo de hoje em dia. Amanhã vencem ${am.txt}.</p>` : "";
+    const por = new Map(); let rc = 0;
+    q.forEach(i => { const iv = ivDe(i), e = Math.min(+i.etapa || 0, iv.length - 1), k = iv[e] || 1; por.set(k, (por.get(k) || 0) + 1); if (isReincidente(i)) rc++; });
+    const et = [...por.entries()].sort((a, b) => a[0] - b[0]).map(([k, n]) => `<span class="v5c-e"><b>D+${k}</b> ${n}</span>`).join("");
+    return `<div class="v5c-w"><button type="button" class="v5-ciclo" data-v5ciclo aria-label="Revisar agora: ${q.length} ${q.length > 1 ? "erros vencem" : "erro vence"} hoje"><span class="v5c-t">Ciclo de hoje · ${q.length} ${q.length > 1 ? "erros" : "erro"}</span><span class="v5c-l">${et}${rc ? `<span class="v5c-e rc" title="Reincidentes">🔥 ${rc}</span>` : ""}</span></button><button type="button" class="v5c-ouv" data-v5ir="ouvhoje" title="Revisão do dia em áudio">🎙️ Ouvir</button></div>${am.txt ? `<p class="v5c-am">Amanhã vencem ${am.txt}.</p>` : ""}`;
+  }
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-v5ciclo]"); if (!b) return; setTab("caderno"); window.scrollTo(0, 0); });
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-v5tempo]"); if (!b) return; setTab("gerador"); window.scrollTo(0, 0); const x = document.querySelector(`#g-atalhos [data-gat="${b.dataset.v5tempo}"]`); if (x) x.click(); });
   function v5Mapa(){
     const el = $("v5-mapa"); if (!el) return;
@@ -151,6 +180,17 @@
     const c = $("v5-dias"); if (c && pa) setH(c, d == null ? "" : `<b>${d}</b><span>${d === 1 ? "dia" : "dias"} para a prova</span><small>${esc(pa.id)} · ${br(pa.data)}</small>`);
   }
 
+  // 22/12 (v363): "Estudar rápido": toda ferramenta de estudo a 2 toques (menu → ferramenta), no celular e no PC
+  const V5_RAP = [["revisao", "📝", "Revisão do dia"], ["fila", "⚡", "Fila rápida"], ["certeiro", "🎯", "10 questões certeiras"], ["sim", "⏱️", "Simulado de 20"], ["ouvir", "🎧", "Treino de ouvido"], ["ouvhoje", "🎙️", "Revisão do dia em áudio"],
+    ["pares", "⚖️", "Pares que a banca troca"], ["flash", "🃏", "Flashcards do dia"], ["duelo", "🥊", "Duelo de erros"], ["clinica", "🩺", "Clínica do reincidente"], ["repasse", "🔁", "Repasse até acertar"], ["lacunas", "📜", "Lei em lacunas"],
+    ["roteiros", "🧭", "Roteiros de decisão"], ["caca", "🔎", "Caça ao erro"], ["bancada", "🧮", "Bancada de lógica"]];
+  const v5RapHtml = () => V5_RAP.map(([k, i, n]) => `<button type="button" data-v5ir="${k}"><span class="v5r-i" aria-hidden="true">${i}</span><span>${n}</span>${["revisao", "ouvhoje", "pares"].includes(k) ? `<b class="v5q-n" data-v5cnt="${k}"></b>` : ""}${k === "ouvhoje" ? "<kbd>O</kbd>" : ""}</button>`).join("");
+  // 22/12 (v395): contagens do que vence hoje no Estudar rápido (lateral do PC e menu do celular); só leitura
+  function v5RapConta(){
+    if (!estLoaded) return; let q = [], bz = 0, pm = 0; try { q = queue(); } catch(_){} try { bz = bzVence().length; } catch(_){} try { pm = pmVence().length; } catch(_){}
+    const n = {revisao:q.length, ouvhoje:Math.min(20, q.filter(i => i.regra && i.regra.length <= 300).length) + Math.min(10, bz), pares:pm};
+    document.querySelectorAll("[data-v5cnt]").forEach(e => { const v = n[e.dataset.v5cnt] || 0; e.textContent = v ? String(v) : ""; e.title = v ? v + " para hoje" : ""; });
+  }
   if (v5On){
     const wrap = document.querySelector(".wrap"), top = wrap.querySelector("header.top"), nav = wrap.querySelector("nav.tabs");
     // menu lateral (PC) / barra de baixo (celular): a mesma <nav> de sempre
@@ -160,12 +200,13 @@
         <button type="button" data-v5ir="busca">${V5_IC.busca}<span>Buscar</span><kbd>Ctrl K</kbd></button>
         <button type="button" data-v5ir="edital">${V5_IC.edital}<span>Edital na mão</span></button>
         <button type="button" data-v5ir="trazer">${V5_IC.trazer}<span>Trazer questões</span></button>
+        <button type="button" data-v5ir="bizus">${V5_IC.bizus}<span>Bizus</span><kbd>B</kbd></button>
         <button type="button" data-v5ir="audio">${V5_IC.audio}<span>Áudios dos erros</span></button>
         <button type="button" data-v5ir="painel">${V5_IC.painel}<span>Painel de horas</span></button>
         <button type="button" data-v5ir="pomo">${V5_IC.pomo}<span>Pomodoro</span></button>
         <button type="button" data-v5ir="backup">${V5_IC.backup}<span>Backup</span></button>
         <button type="button" data-v5ir="ajustes">${V5_IC.ajustes}<span>Ajustes e links</span></button>
-      </div><div class="v5-dias" id="v5-dias"></div>`;
+      </div><details class="v5-rap" id="v5-rap"><summary>Estudar rápido</summary><div class="v5-rap-g">${v5RapHtml()}</div></details><div class="v5-dias" id="v5-dias"></div>`;
     wrap.insertBefore(side, wrap.firstChild); side.insertBefore(nav, side.children[1]);
     // título da tela
     const bar = document.createElement("div"); bar.id = "v5-bar";
@@ -173,7 +214,9 @@
     side.after(bar); bar.after(top);
     const ac = $("v5-ac"); ["hud-streak"].forEach(id => { const e = $(id); if (e) ac.insertBefore(e, ac.firstChild); });
     // menu do celular: as ferramentas que no PC ficam na lateral
-    const mm = document.createElement("div"); mm.className = "v5-mm"; mm.innerHTML = ["edital", "trazer", "audio", "painel", "pomo", "backup"].map(k => `<button type="button" data-v5ir="${k}">${V5_IC[k]}<span>${{edital:"Edital na mão", trazer:"Trazer questões", audio:"Áudios dos erros", painel:"Painel de horas", pomo:"Pomodoro", backup:"Backup"}[k]}</span></button>`).join("");
+    { const r = $("v5-rap"); if (r) r.addEventListener("toggle", () => { if (r.open) try { v5RapConta(); } catch(_){} }); }
+    const mm = document.createElement("div"); mm.className = "v5-mm"; mm.innerHTML = ["bizus", "edital", "trazer", "audio", "painel", "pomo", "backup"].map(k => `<button type="button" data-v5ir="${k}">${V5_IC[k]}<span>${{bizus:"Bizus", edital:"Edital na mão", trazer:"Trazer questões", audio:"Áudios dos erros", painel:"Painel de horas", pomo:"Pomodoro", backup:"Backup"}[k]}</span></button>`).join("");
+    mm.insertAdjacentHTML("beforeend", `<p class="v5-rap-t">Estudar rápido</p>${v5RapHtml()}`);
     top.appendChild(mm);   // no fim: o primeiro filho do cabeçalho é onde o extra.html põe o tamanho do texto
     const cad = $("view-caderno"), acts = $("cad-actions"); cad.insertBefore(acts, cad.firstChild);
     // onde cada painel mora
@@ -224,6 +267,20 @@
       if (e.key.toLowerCase() !== "f" || e.target.closest && e.target.closest("input,textarea,select,[contenteditable]")) return;
       if (on || temFoco()) foco(!on);
     });
+    // 22/12 (v362): atalhos de uma tecla no PC (fora de campo de texto e de folha aberta): B bizus, R revisão, H Hoje, / buscar, ? lista
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
+      if (e.target.closest && e.target.closest("input,textarea,select,[contenteditable]")) return;
+      if (!$("sheet").hidden && $("sheet").offsetParent !== null) return;
+      if (document.body.classList.contains("v5-foco") || (abaAtual === "gerador" && !$("gen-play").hidden) || (abaAtual === "caderno" && reviewing)) return;
+      const k = e.key;
+      if (k === "b" || k === "B"){ e.preventDefault(); bizusAbre({lista:true}); }
+      else if (k === "r" || k === "R"){ e.preventDefault(); setTab("caderno"); window.scrollTo(0, 0); }
+      else if (k === "h" || k === "H"){ e.preventDefault(); setTab("hoje"); window.scrollTo(0, 0); }
+      else if (k === "o" || k === "O"){ e.preventDefault(); ouvidoHoje(); }   // 22/12 (v393): revisão do dia em áudio
+      else if (k === "/"){ e.preventDefault(); abrirBuscaGlobal(); }
+      else if (k === "?"){ e.preventDefault(); toast("Atalhos: B bizus · R revisão · H Hoje · O ouvir os de hoje · / ou Ctrl K buscar · F modo foco"); }
+    });
     const bt = $("btn-v5tudo"), btR = () => { bt.textContent = v5Tudo() ? "Tudo numa página · trocar para telas curtas" : "Telas curtas · trocar para tudo numa página"; };
     if (bt){ bt.hidden = false; btR(); bt.addEventListener("click", () => { lsSet("v5-tudo", v5Tudo() ? "0" : "1"); btR(); for (const a in V5_SEG) v5Abre(a, v5Seg(a), true); }); }
     const ir = k => {
@@ -233,9 +290,11 @@
       else if (k === "mais"){ const b = $("btn-add"); if (b) b.click(); }
       else if (k === "pomo"){ const b = $("pomo-fab"); if (b) b.click(); }
       else if (k === "backup") abrirModalBackup();
+      else if (k === "bizus") bizusAbre({lista:true});
       else if (k === "audio"){ const b = document.querySelector("#cad-actions [data-au-abrir]"); if (b) b.click(); }
       else if (k === "painel"){ const b = $("hl-pill"); if (b) b.click(); }
-      else if (k === "ajustes" || k === "menu"){ const on = document.body.classList.toggle("v5-aj"); $("v5-menu").setAttribute("aria-expanded", String(on)); if (on) top.classList.add("xl-on"); return; }
+      else if (V5_RAP.some(x => x[0] === k)){ document.body.classList.remove("v5-aj"); $("v5-menu").setAttribute("aria-expanded", "false"); if (v5Vai[k]) v5Vai[k](); return; }
+      else if (k === "ajustes" || k === "menu"){ const on = document.body.classList.toggle("v5-aj"); $("v5-menu").setAttribute("aria-expanded", String(on)); if (on) try { v5RapConta(); } catch(_){} if (on) top.classList.add("xl-on"); return; }
       document.body.classList.remove("v5-aj"); $("v5-menu").setAttribute("aria-expanded", "false");
     };
     document.addEventListener("click", e => {
@@ -244,7 +303,8 @@
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("v5-aj")){ document.body.classList.remove("v5-aj"); $("v5-menu").focus(); } });
     // 46ª rodada: atalhos do ícone do app (segurar o ícone) e link direto: #ir-revisao, #ir-certeiro, #ir-duelo, #ir-lacunas, #ir-edital, #ir-ouvir
-    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), fila:() => filaAbre(), ouvir:() => ouvidoAbre()};
+    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), clinica:() => clinicaAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), fila:() => filaAbre(), ouvir:() => ouvidoAbre(), bizus:() => bizusAbre({lista:true}),
+      sim:() => v5Gat("sim"), ouvhoje:() => ouvidoHoje(), pares:() => paresAbre(), flash:() => { setTab("fichas"); const b = document.querySelector("#f-sessoes .sess-dia"); if (b) b.click(); }};
     const v5Hash = () => {
       const f = v5Vai[(/^#ir-([a-z]+)$/.exec(location.hash) || [])[1]]; if (!f) return; try { history.replaceState(null, "", location.pathname + location.search); } catch(_){}
       let n = 0; const vai = () => { if ((!estLoaded || !nucLoaded ? n < 40 : !items.length && n < 8) && ++n){ setTimeout(vai, 200); return; } try { f(); } catch(e){ console.error("[Central] atalho", e); } }; vai();
@@ -261,6 +321,7 @@
       ["Fila rápida: tudo o que vence hoje fora do Caderno", "vencidos pendente pares frases artigos cartoes flashcards sequencia", () => filaAbre()],
       ["Repasse do dia: refazer os erros da revisão de hoje", "repassar errei hoje de novo reaprender caderno", () => repasseAbre()],
       ["Duelo: erros vencidos com duas alternativas", "fila atrasados vencidos rapido mutirao caderno", () => dueloAbre()],
+      ["Clínica do reincidente: um assunto até acertar 3 seguidas", "erro repetido reincidencia insistir ponto fraco assunto trava", () => clinicaAbre()],
       ["Lei em lacunas: os artigos que você errou", "lei seca artigo lacuna completar palavra trocada pode deve prazo", () => lacunaAbre({})],
       ["Roteiros de decisão: poucas perguntas até a resposta", "arvore fluxograma passo a passo qual crime qual recurso duvida", () => roteiroAbre()],
       ...ROT.map(r => ["Roteiro: " + r[2], r[1] + " " + r[0] + " " + r[4][1].map(o => o[0]).join(" "), () => roteiroAbre(r[0])]),
@@ -271,6 +332,7 @@
       ["Varredura do edital: 1 questão de cada assunto que falta ver", "diagnostico assuntos novos nunca vistos edital", () => vrComeca()],
       ["Ensaio da prova: a prova inteira no tempo do edital", "simulado completo 70 questoes prova inteira ensaio geral treino final", () => ensComeca()],
       ["Treino de ouvido: perguntas em voz alta", "ouvir audio voz maos livres caminhar onibus falar", () => ouvidoAbre()],
+      ["Bizus: mnemônicos, regra de uma linha e gatilho", "bizu mnemonico sigla macete decorar gatilho regra", () => bizusAbre({lista:true})],
       ["Pares que a banca troca", "contraste parecidos concussao corrupcao impedimento suspeicao crase", () => paresAbre()],
       ["Relâmpago de Português", "10 questoes rapidas", () => v5Gat("rpt")], ["Relâmpago de Lógica", "rlm raciocinio 10 questoes", () => v5Gat("rrl")],
       ["Relâmpago de Informática", "10 questoes excel word", () => v5Gat("rif")], ["Relâmpago de prazos da lei", "direito 10 questoes", () => v5Gat("pz")], ["Relâmpago de Matemática", "10 questoes conta", () => v5Gat("rmt")],

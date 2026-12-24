@@ -8,6 +8,7 @@
     const pm = pmVence().length; if (pm) L.push({k:"pares", n:pm, t:n => n > 1 ? `${n} pares` : "1 par", m:.2, max:12, f:() => paresAbre("", true)});
     const ca = vence(est.ca, (k, v) => { const [a, i] = k.split("."); return v[0] < 9 && PT_PARES[a] && PT_PARES[a].it[+i]; }); if (ca) L.push({k:"caca", n:ca, t:n => n > 1 ? `${n} frases` : "1 frase", m:.25, max:12, f:() => cacaAbre("", true)});
     const ar = vence(est.ar, k => { const x = /^(.+)\|(\d+)(.*)$/.exec(k); return x && leiFicha(x[1]); }); if (ar) L.push({k:"lacuna", n:ar, t:n => n > 1 ? `${n} artigos` : "1 artigo", m:.8, max:5, f:() => lacunaAbre({venc:true})});
+    const bz = bzVence().length; if (bz) L.push({k:"bizus", n:bz, t:n => n > 1 ? `${n} bizus` : "1 bizu", m:.25, max:BZ_N, f:() => bizusAbre({so:true})});
     const fc = FD ? FD.cards.filter(c => vivo(c) && cxVence(c.id)).length : 0; if (fc) L.push({k:"flash", n:fc, t:n => n > 1 ? `${n} cartões` : "1 cartão", m:.2, max:20, f:() => abrirFlash({modo:"venc", n:20})});
     return L;
   }
@@ -19,7 +20,7 @@
   function filaHtml(){ if (!FD && !filaFd && estLoaded){ const t = today(); if ([est.cx, est.ar].some(o => Object.values(o || {}).some(v => v[1] <= t))){ filaFd = true; setTimeout(() => (window.requestIdleCallback || setTimeout)(() => fdLoad().catch(() => {})), 1500); } }
     const L = filaLista(); if (!L.length || L.length === 1 && /repasse|pares/.test(L[0].k)) return ""; return `<button type="button" id="v5-fila" data-fila><b>Fila rápida · ${filaMin(L)} min</b><span>${esc(L.map(x => x.t(x.n)).join(", "))}. Tudo em sequência.</span></button>`; }
   function filaFim(){
-    if (!fila || !folha) return; const r = document.querySelector("#sheet-body .pm-fim>.row, #sheet-body .fl-fim .fl-acts"); if (!r || r.querySelector("[data-fila-prox]")) return;
+    if (!fila || !folha) return; const r = document.querySelector("#sheet-body .pm-fim>.row, #sheet-body .fl-fim .fl-acts, #sheet-body .bz-fim .fl-acts"); if (!r || r.querySelector("[data-fila-prox]")) return;
     const p = filaLista().find(x => !fila.feitos.has(x.k)), b = document.createElement("button"); r.querySelectorAll(".btn.primary").forEach(x => x.classList.remove("primary"));
     b.type = "button"; b.className = "btn primary"; b.dataset.filaProx = ""; b.textContent = p ? `Próximo: ${p.t(p.n)}` : "Fila zerada: fechar"; r.insertBefore(b, r.firstChild);
   }

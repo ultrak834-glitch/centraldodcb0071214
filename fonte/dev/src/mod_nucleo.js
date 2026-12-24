@@ -638,7 +638,7 @@
   const nucSelo = on => on ? `<span class="nuc-ag">Agora</span>` : "";
   // 09/12/2026 (Plano do dia 2.0): só o bloco de agora (e o 1º assunto ainda por fazer) fica aberto; os outros viram uma linha com
   // "Ver os passos". Aberto à mão continua aberto até recarregar.
-  const nucAbre = new Set();
+  const nucAbre = new Set(), V5_UM = document.documentElement.classList.contains("v5") && lsGet("v5-tudo") !== "1";
   const nucPre = new Map();
   // volta do Treino: leva ao painel do dia se ele for desse assunto; senão, ao bloco do assunto (aberto)
   function nucIrBloco(k){
@@ -680,7 +680,7 @@
         <div class="row nuc-res"><button type="button" class="btn sm" data-nuc-tr="${esc(k)}">Questões no Treino</button>${DISC_LEGAL.test(x.disc) ? `<button type="button" class="btn sm" data-lacuna data-lac-k="${esc(k)}">Lei em lacunas</button>` : ""}${x.fx && x.fx[0] ? `<button type="button" class="btn sm" data-nuc-fx="${esc(x.fx[0])}">Ficha (${esc(x.fx[0])})</button>` : ""}${typeof nucPonteBtns === "function" ? nucPonteBtns(x) : ""}<button type="button" class="lnk" data-nuc-skip="${esc(k)}">trocar por outro</button></div>
         <form class="nuc-f" data-nuc-f="${esc(k)}" data-nuc-d="${T}" novalidate><label>Fiz <input type="number" inputmode="numeric" min="0" max="200" name="n" aria-label="Questões feitas"${nucPre.has(k) ? ` value="${nucPre.get(k)[0]}"` : ""}></label><label>acertei <input type="number" inputmode="numeric" min="0" max="200" name="ok" aria-label="Acertos"${nucPre.has(k) ? ` value="${nucPre.get(k)[1]}"` : ""}></label><button type="submit" class="btn sm primary">Registrar</button><span class="nuc-e" role="alert"></span></form>`;
     }
-    const cur = !d && nucKAg(ag)[0] === k, fech = !d && !cur && s.keys.find(q => !s.done[q]) !== k && !nucAbre.has(k);
+    const cur = !d && nucKAg(ag)[0] === k, fech = !d && !cur && (V5_UM || s.keys.find(q => !s.done[q]) !== k) && !nucAbre.has(k);   // Central 5: só o passo de agora fica aberto
     const feitos = d ? 0 : nucPsGet(T, k).filter(Boolean).length;
     return `<li class="nuc-b${d ? " done" : ""}${cur ? " cur" : ""}${fech ? " fech" : ""}" data-nb="${esc(k)}" data-disc="${esc(x.disc)}"><div class="nuc-bh">${chip}<span class="nuc-t">${esc(x.disc)}</span>${interProvasDe(x.disc).length > 1 ? `<span class="inter-badge" title="Aproveitamento cruzado em: ${esc(interProvasDe(x.disc).join(", "))}">🔗 ${interProvasDe(x.disc).length} Editais</span>` : ""}<span class="hint">≈ ${min} min</span></div><div class="nuc-a">${esc(x.a)}</div>${!fech && NUC_POR_K.has(k) ? `<button type="button" class="lnk nuc-tudo" data-as-k="${esc(k)}">Tudo deste assunto</button>` : ""}${fech ? `<button type="button" class="nuc-abre" data-nuc-abre="${esc(k)}" aria-expanded="false">Ver os 4 passos${feitos ? ` · ${feitos} feito${feitos > 1 ? "s" : ""}` : ""}<span class="nuc-abre-min"> · ≈ ${min} min</span></button>` : ""}${corpo}</li>`;
   }

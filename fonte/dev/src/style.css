@@ -3073,3 +3073,67 @@ html.v4:not(#v4) .pomo-fab{border-radius:999px!important;border:1px solid var(--
   html.v4:not(#v4) .btn.big{font-size:15.5px!important}
 }
 html.v4:not(#v4) .v108-pill{background:var(--primary-soft)!important;color:var(--primary)!important;border:1px solid var(--gold-line)!important;font:600 11px/1.5 var(--body)!important;letter-spacing:0!important;box-shadow:none!important}
+/* 22/12/2026 (71ª rodada): bizus (mod_bizu.js) e fim do lote com questões novas */
+.bz{display:grid;gap:14px;max-width:680px;margin:0 auto}
+.bz-c{--bzc:var(--dc,var(--primary,#4a5ef5));display:grid;gap:10px;padding:16px;border-radius:16px;background:var(--surface,#fff);border:1px solid var(--line,rgba(128,128,128,.25));border-top:4px solid var(--bzc)}
+.bz-cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted,#666)}
+.bz-t{font-size:16px;line-height:1.3}
+.bz-s{justify-self:start;max-width:100%;padding:8px 16px;border-radius:12px;background:color-mix(in srgb,var(--bzc) 70%,#fff);color:#12141c;font-weight:800;font-size:clamp(19px,5.2vw,26px);letter-spacing:.02em;line-height:1.2;overflow-wrap:anywhere;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.bz-it{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.bz-it li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-size:15px;line-height:1.35}
+.bz-k{min-width:34px;height:34px;padding:0 8px;display:grid;place-items:center;border-radius:9px;background:color-mix(in srgb,var(--bzc) 22%,transparent);border:2px solid var(--bzc);font-weight:800;font-size:15px}
+.bz-r,.bz-g{font-size:14.5px;line-height:1.4;padding:9px 12px;border-radius:10px;background:var(--s2,rgba(128,128,128,.08))}
+.bz-g{background:var(--amber-soft,rgba(255,180,84,.14))}
+.bz-erro{display:grid;gap:10px;margin:10px 0}
+.bz-erro>summary{cursor:pointer;padding:8px 0;font-size:14.5px}
+.bz-sem{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bz-fil{display:flex;flex-wrap:wrap;gap:6px}.bz-fil .chip.on{background:var(--primary-soft,rgba(74,94,245,.14));border-color:var(--primary,#4a5ef5)}
+.bz-lista{display:grid;gap:8px}
+.bz-li{border-radius:12px;border:1px solid var(--line,rgba(128,128,128,.25));background:var(--surface,#fff)}
+.bz-li>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px 14px;min-height:44px}
+.bz-li>summary::-webkit-details-marker{display:none}
+.bz-li>summary b{color:var(--dc,var(--primary,#4a5ef5));font-size:15px}.bz-li>summary span{font-size:14px;color:var(--ink-2,inherit)}.bz-li>summary i{font-style:normal;font-size:12px;color:var(--muted,#666)}
+.bz-li[open]>summary{border-bottom:1px solid var(--line,rgba(128,128,128,.25))}.bz-li .bz-c{border:0;border-radius:0 0 12px 12px}
+.bz-nota{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bz-nota .btn{min-height:48px}
+.bz-fim>strong{font-size:24px}.bz-fim ul{list-style:none;margin:0;padding:0}.bz-fim li{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line,rgba(128,128,128,.3))}.bz-fim li span{font-size:14.5px;color:var(--muted,#666)}
+.rv-novas{display:grid;gap:8px;justify-items:start;margin:14px auto;max-width:560px;padding:14px 16px;border-radius:14px;background:var(--primary-soft,rgba(74,94,245,.1));border:1px solid var(--gold-line,rgba(74,94,245,.35))}
+.rv-novas b{font-size:16px}
+@media (max-width:480px){.bz-c{padding:14px}.bz-li>summary{grid-template-columns:1fr;gap:2px}}
+.bz-novo{border-radius:12px;border:1px dashed var(--line-2,rgba(128,128,128,.4));padding:0 14px}.bz-novo>summary{cursor:pointer;padding:12px 0;font-weight:600}
+.bz-novo-c{display:grid;gap:10px;padding:0 0 14px}.bz-novo-c input,.bz-novo-c select{width:100%}
+/* 22/12: bizu do dia no Hoje */
+#v5-bzdia{margin:12px 0}
+.bz-dia{--bzc:var(--dc,var(--primary,#4a5ef5));display:grid;gap:8px;padding:14px 16px;border-radius:16px;background:var(--surface,#fff);border:1px solid var(--line,rgba(128,128,128,.25));border-left:5px solid var(--bzc);animation:bzEntra .35s ease both}
+.bz-dia .bz-dk{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.78rem;font-weight:600;color:var(--muted,#667);text-transform:none}
+.bz-dia .bz-t{font-size:1.02rem;line-height:1.3}
+.bz-dia .bz-dr{margin:0;line-height:1.45}
+.bz-dia .row{display:flex;flex-wrap:wrap;gap:8px}
+@keyframes bzEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bz-dia{animation:none}}
+@media (max-width:480px){.bz-dia .row .btn{flex:1 1 auto}}
+.it-bz{font-size:14px;line-height:1;margin-right:4px}
+.bz-li-ac{padding:0 16px 14px;display:flex;flex-wrap:wrap;gap:8px}
+/* 22/12 (v366): gabarito telegráfico */
+.gab-tel ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.gab-tel li{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;align-items:baseline;padding:6px 8px;border-radius:8px;font-size:14px;line-height:1.35}
+.gab-tel li b{font-variant-numeric:tabular-nums;white-space:nowrap}.gab-tel .gt-st{font-size:12.5px;white-space:nowrap;color:var(--muted,#666)}
+.gab-tel li.no{background:var(--red-soft,rgba(200,50,43,.08))}.gab-tel li.ok .gt-st{color:var(--green,#0c7f50)}.gab-tel li.no .gt-st{color:var(--red,#c8322b);font-weight:600}
+.gab-tel .gt-r small{color:var(--muted,#666)}
+@media (max-width:480px){.gab-tel li{grid-template-columns:auto 1fr}.gab-tel .gt-r{grid-column:1/-1}}
+/* 22/12 (v379): progresso dos bizus no bizu do dia */
+.bz-prog{display:grid;gap:4px;margin-top:2px}.bz-pt{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted,#666);font-variant-numeric:tabular-nums}
+.bz-pb{position:relative;height:6px;border-radius:6px;background:var(--s2,rgba(128,128,128,.15));overflow:hidden}.bz-pb i,.bz-pb b{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.bz-pb i{background:color-mix(in srgb,var(--bzc,#4a5ef5) 45%,transparent)}.bz-pb b{background:var(--green,#0c7f50)}
+/* v382: busca na lista de bizus */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bz-busca{display:block;margin:10px 0 2px}.bz-busca input{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.3));background:var(--card,transparent);color:inherit}
+.bz-busca-n:empty{display:none}.bz-li[hidden]{display:none!important}
+.bz-fx{margin-top:6px}
+.bz-tr-pb{margin:4px 0 10px}
+.v5c-am{margin:6px 0 0;font-size:13.5px;color:var(--muted,#666)}
+.bz-rit{margin:4px 0 0;font-size:12.5px;color:var(--muted,#666)}
+.v5q-n{margin-left:auto;font-weight:700;font-size:12px}.v5q-n:empty{display:none}
+.bz-fim li>.btn{justify-self:start;margin-top:4px}
+.bz-ag{margin-top:8px;font-size:12.5px;color:var(--muted,#666);font-variant-numeric:tabular-nums}
+.bz-ord{gap:6px;align-items:center;margin-top:6px}
+@media (pointer:coarse){.bz-teclas{display:none}}.bz-teclas{margin-top:8px;font-size:12px}
