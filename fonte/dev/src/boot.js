@@ -44,6 +44,11 @@
   })();
   // assunto da Sessão: 10 questões dele, já na primeira (60ª rodada)
   function treinaBloco(x){ if (lsGet("g-monta") === "1" || (x.c && x.c !== alvo())){ trainTopic({concurso:x.c || alvo(), disciplina:x.disc, assunto:x.a}); return; } v5TreinaAss({dataset:{d:x.disc, v5ass:x.a}}); }
+  // 24/12/2026 (v433): do erro direto para a 1ª questão, no assunto do edital a que ele pertence (antes parava no formulário do Treino)
+  function treinaErro(it){
+    if (!it) return; if (it.concurso && it.concurso !== alvo()){ trainTopic(it); return; }
+    const o = [...asTabela().values()].find(x => x.err.some(e => e.id === it.id)); treinaBloco({disc:o ? o.d : it.disciplina, a:o ? o.a : it.assunto});
+  }
   function trainTopic(it){
     G.conc = CONC[it.concurso] && noPlano(it.concurso) ? it.concurso : alvo(); G.disc = it.disciplina; G.sel = new Set([it.assunto]); $("g-custom").value = ""; setMode("assunto");
     setTab("gerador");

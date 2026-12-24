@@ -73,8 +73,9 @@
       conta:`${T} × ${100 - a}% = ${ctN(T - r)}`, t:[[r, "deu os arquivados, não os em andamento"], [T - a, "subtraiu a taxa como se fosse quantidade"], [T * (100 - a) / 1000, "errou a vírgula"]]};
   }
   const CT_PAL = ["CONCURSO", "ESCREVENTE", "TRIBUNAL", "JUSTIÇA", "PROCESSO"];
-  function ctSeq(t0){ const t = t0 || ctP(["pa", "dif", "alt", "mult", "cic", "cic", "let", "let"]), g = ctSeq1(t) || ctSeq1(t) || ctSeq1(t); if (g) g.tp = t; return g; }
+  function ctSeq(t0){ const t = t0 || ctP(["pa", "dif", "alt", "mult", "cic", "let", "let"].concat(FG_TIPOS)), g = ctSeq1(t) || ctSeq1(t) || ctSeq1(t); if (g) g.tp = t; return g; }
   function ctSeq1(t){
+    if (/^f/.test(t)) return figSeq(t);
     if (t === "cic"){ const w = ctP(CT_PAL), n = ctI(60, 400), L = w.length, k = (n - 1) % L;
       const en = `A sequência ${w}${w}${w}… repete as letras da palavra ${w}, sempre na mesma ordem. A ${n}ª letra dessa sequência é`;
       const letras = [...new Set(w)]; if (letras.length < 5) return null;

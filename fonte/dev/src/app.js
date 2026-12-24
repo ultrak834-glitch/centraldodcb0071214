@@ -822,7 +822,7 @@
       if (cc) h += `<div class="meta">${cc}</div>`;
       if (mq.aviso) h += `<div class="notice">${esc(mq.aviso)}</div>`;
       if (mq.texto_base) h += `<div class="textbase">${pvTexto(mq.texto_base, Object.assign({disc:it.disciplina}, mq), r.revealed)}</div>`;
-      h += `<div class="stem">${esc(mq.enunciado)}</div><div class="alts">` + Object.keys(mq.alternativas).map(l => {
+      h += `<div class="stem">${figTx(mq.enunciado)}</div>${figDe(mq.enunciado)}<div class="alts">` + Object.keys(mq.alternativas).map(l => {
         let cls = "";
         if (r.revealed){ if (l===mq.gabarito) cls="right"; else if (l===r.picked) cls="wrong"; } else if (l === r.pre) cls = "sel";
         const com = r.revealed && mq.comentarios[l] && (l===mq.gabarito || l===r.picked || r.showAll) ? `<span class="acom">${esc(mq.comentarios[l])}</span>` : "";
@@ -848,19 +848,19 @@
           h += `<div class="gen-wait"><span class="dot" aria-hidden="true"></span><div class="hint">Resolvendo a questão de novo, do zero, para conferir o gabarito…</div></div>`;
         }
         if (r.showOrig){
-          h += `<div class="box"><b>Questão original</b>${it.enunciado ? `<div class="stem" style="font-size:14px">${esc(it.enunciado)}</div>` : ""}${hasAlts(it) ? `<div class="hint">${LETTERS.filter(l => it.alternativas[l]).map(l => `${l}) ${esc(it.alternativas[l])}`).join("<br>")}</div>` : ""}<span class="hint">Gabarito original: <b>${esc(it.gabarito)}</b></span>${it.explicacao ? `<div class="explain">${esc(it.explicacao)}</div>` : ""}</div>`;
+          h += `<div class="box"><b>Questão original</b>${it.enunciado ? `<div class="stem" style="font-size:14px">${figTx(it.enunciado)}</div>${figDe(it.enunciado)}` : ""}${hasAlts(it) ? `<div class="hint">${LETTERS.filter(l => it.alternativas[l]).map(l => `${l}) ${esc(it.alternativas[l])}`).join("<br>")}</div>` : ""}<span class="hint">Gabarito original: <b>${esc(it.gabarito)}</b></span>${it.explicacao ? `<div class="explain">${esc(it.explicacao)}</div>` : ""}</div>`;
         }
         h += `<div class="row rv-mais">`;   // 22/12/2026: só "Próxima" fica presa embaixo; o resto vem antes dela, na página
         if (!r.showOrig) h += `<button class="btn ghost" type="button" data-showorig>Ver a questão original</button>`;
         if (!r.acertou && !mq.check && !mq.checking) h += `<button class="btn ghost" type="button" data-mcheck>Conferir gabarito</button>`;
-        h += `<button class="btn ghost" type="button" data-train-rev>Gerar questões deste assunto</button></div><div class="row rv-acts"><button class="btn primary" type="button" data-next>Próxima</button></div>`;
+        h += `<button class="btn ghost" type="button" data-train-rev>Treinar 10 deste assunto</button></div><div class="row rv-acts"><button class="btn primary" type="button" data-next>Próxima</button></div>`;
       }
       box.innerHTML = h;
       prefetchNext(it.id);
       revProxAtualiza(); return;
     }
 
-    if (it.enunciado) h += `<div class="stem">${esc(it.enunciado)}</div>`;
+    if (it.enunciado) h += `<div class="stem">${figTx(it.enunciado)}</div>${figDe(it.enunciado)}`;
     { const fp = faltaParte(it); if (fp) h += `<div class="hint rv-falta">🖼 ${fp}${!readOnly && passes(it) >= 2 ? `<div class="row"><button class="btn sm" type="button" data-incompleta>Tirar da revisão: questão incompleta</button></div>` : ""}</div>`; }   // 22/12 (71ª): Q3392632 passou 10 vezes pela revisão sem a parte em imagem
     if (hasAlts(it)){
       h += `<div class="alts">` + LETTERS.filter(l => it.alternativas[l]).map(l => {
@@ -903,7 +903,7 @@
       } else if (r.acertou === undefined){
         h += `<div class="row"><button class="btn primary" type="button" data-self="1">Bateu com a regra (<kbd>1</kbd>)</button><button class="btn" type="button" data-self="0">Não bateu (<kbd>2</kbd>)</button></div>`;
       } else {
-        h += `<div class="row rv-mais"><button class="btn ghost" type="button" data-train-rev>Gerar questões deste assunto</button></div><div class="row rv-acts"><button class="btn primary" type="button" data-next>Próxima <span class="kb-h">(<kbd>1</kbd> / <kbd>Enter</kbd>)</span></button></div>`;
+        h += `<div class="row rv-mais"><button class="btn ghost" type="button" data-train-rev>Treinar 10 deste assunto</button></div><div class="row rv-acts"><button class="btn primary" type="button" data-next>Próxima <span class="kb-h">(<kbd>1</kbd> / <kbd>Enter</kbd>)</span></button></div>`;
       }
     }
     box.innerHTML = h;
@@ -1039,7 +1039,7 @@
     else if (b.hasAttribute("data-showorig")){ r.showOrig = true; renderReview(); }
     else if (b.hasAttribute("data-mcheck") && r.mq){ checkMirror(r.mq, r.it, false); }
     else if (b.hasAttribute("data-mfix")){ grade(true, r.picked); }
-    else if (b.hasAttribute("data-train-rev")){ trainTopic(r.it); }
+    else if (b.hasAttribute("data-train-rev")){ treinaErro(r.it); }
     else if (b.hasAttribute("data-incompleta")){   // 22/12 (71ª): o erro fica guardado no Caderno; apagar o campo fora_edital no banco traz de volta
       const it = r.it; b.disabled = true;
       db.collection("erros").doc(it.id).update({fora_edital:"questão incompleta: a figura ou a expressão não veio com o texto"}).then(() => {
@@ -1172,7 +1172,7 @@
     const alts = hasAlts(it) ? `<div class="alts">` + LETTERS.filter(l => it.alternativas[l]).map(l => `<div class="alt ${l===it.gabarito?"right":l===it.marcada?"wrong":""}"><span class="let">${l}</span><span>${dfAlt(it.alternativas, l, it.marcada, it.gabarito, true)}</span></div>`).join("") + `</div>` : "";
     const hist = (it.historico||[]).map(h => `<span class="${h.acertou?"ok":"no"}">${br(h.data)} ${h.acertou?"✓":"✗"}${h.tipo==="espelho"?" espelho":""}</span>`).join("");
     const so = status(it);
-    return `${so.k === "off" ? `<div class="hint it-off">${esc(so.text)}</div>` : ""}${it.enunciado?`<div class="stem">${esc(it.enunciado)}</div>`:""}
+    return `${so.k === "off" ? `<div class="hint it-off">${esc(so.text)}</div>` : ""}${it.enunciado?`<div class="stem">${figTx(it.enunciado)}</div>${figDe(it.enunciado)}`:""}
           ${alts}
           <div class="hint">${it.marcada ? `Você marcou <b>${esc(gabTxt({alternativas:it.alternativas, gabarito:it.marcada}))}</b> · gabarito` : "Gabarito"} <b>${esc(gabTxt(it))}</b>${it.qid?` · Qconcursos ${esc(it.qid)}`:""}</div>
           ${it.regra?`<div class="rule">${esc(it.regra)}</div>`:""}
@@ -1183,7 +1183,7 @@
           ${hist?`<div class="hist">Revisões: ${hist}</div>`:""}
           ${espStats(it)}
           ${fichaLink(it) ? `<div>${fichaLink(it)}</div>` : ""}
-          <div class="it-acts"><button class="btn sm" type="button" data-train>Gerar questões deste assunto</button>${readOnly ? "" : `<span class="it-fsel" data-fsel-row><button class="btn ghost sm" type="button" data-fsel>${it.ficha || fichaFor(it) ? "Trocar a ficha" : "Ligar a uma ficha"}</button></span><span class="it-del" data-del-row><button class="btn ghost sm" type="button" data-del>Excluir</button></span>`}</div>`;
+          <div class="it-acts"><button class="btn sm" type="button" data-train>Treinar 10 deste assunto</button>${readOnly ? "" : `<span class="it-fsel" data-fsel-row><button class="btn ghost sm" type="button" data-fsel>${it.ficha || fichaFor(it) ? "Trocar a ficha" : "Ligar a uma ficha"}</button></span><span class="it-del" data-del-row><button class="btn ghost sm" type="button" data-del>Excluir</button></span>`}</div>`;
   }
   // 09/12/2026 (Lista do Caderno 2.0): cada erro numa linha dupla com a cor da situação (antes 272 px no celular: a folhinha A–E
   // pegava o estilo da folha de leitura .sheet e saía em coluna); busca por texto, situação em toques com contagem e, no celular,
@@ -1256,7 +1256,7 @@
     if (b.hasAttribute("data-rp-lista")){ repasseAbre(listRef); return; }
     if (b.hasAttribute("data-mais")){ listMax += LIST_PASSO; renderList(); return; }
     const row = b.closest("[data-del-row]"), id = b.closest("details").dataset.id;
-    if (b.hasAttribute("data-train")){ const it = items.find(i => i.id===id); if (it) trainTopic(it); return; }
+    if (b.hasAttribute("data-train")){ const it = items.find(i => i.id===id); if (it) treinaErro(it); return; }
     if (b.hasAttribute("data-fsel")){ const it = items.find(i => i.id===id); if (it) b.closest("[data-fsel-row]").innerHTML = fichaSelect(it); return; }
     if (b.hasAttribute("data-del")){ row.innerHTML = `<span class="hint">Excluir este erro?</span><button class="btn danger sm" type="button" data-del-yes>Excluir</button><button class="btn ghost sm" type="button" data-del-no>Cancelar</button>`; }
     else if (b.hasAttribute("data-del-no")){ row.innerHTML = `<button class="btn ghost sm" type="button" data-del>Excluir</button>`; }
@@ -1606,6 +1606,7 @@
     if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => /Racioc|L[óo]gic/i.test(d))) at.push(`<button type="button" class="g-at" data-bancada><b>⇄ Bancada de lógica</b><span>cole a frase da questão: negação, equivalentes e cada alternativa conferida</span></button>`);
     if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => DISC_LEGAL.test(d))) at.push(`<button type="button" class="g-at" data-lacuna><b>▢ Lei em lacunas</b><span>os artigos que você errou, sem as palavras que a banca troca</span></button>`);   // 22/12: mod_lacuna.js
     { let nv = 0; try { nv = estLoaded ? bzVence().length : 0; } catch(_){} at.push(`<button type="button" class="g-at" data-bizus><b>💡 Bizus${nv ? ` <i class="g-vc">${nv} para lembrar</i>` : ""}</b><span>mnemônico, regra de uma linha e gatilho, com revisão D+1 a D+15</span></button>`); }   // 22/12: mod_bizu.js
+    { let n = 0; try { n = nucLoaded ? clLista().length : 0; } catch(_){} if (n) at.push(`<button type="button" class="g-at" data-clinica=""><b>✚ Clínica do reincidente</b><span>${n} assunto${n > 1 ? "s" : ""}: um por vez, até acertar 3 seguidas</span></button>`); }
     at.push(`<button type="button" class="g-at" data-roteiro><b>⑂ Roteiros de decisão</b><span>poucas perguntas até a resposta: crase, “que”, qual crime, qual recurso</span></button>`);
     if ((CONC[G.conc] || {}).disc && Object.keys(CONC[G.conc].disc).some(d => /portug/i.test(d))) at.push(`<button type="button" class="g-at" data-caca><b>⌖ Caça ao erro</b><span>toque na palavra errada da frase: crase, vírgula, concordância</span></button>`);
     at.push(`<button type="button" class="g-at g-larg" data-ouvido><b>🎧 De ouvido</b><span>perguntas em voz alta, mãos livres</span></button>`);   // 22/12: mod_ouvido.js
@@ -2124,7 +2125,7 @@
     if (q.rep) h = `<div class="rep-top"><b>Repescagem</b><span>${q.novo ? "outra questão, a mesma regra que você errou" : "você errou esta há pouco; a ordem das alternativas mudou"}</span></div>` + h;
     if (q.aviso && (!sim || rev)) h += `<div class="notice">${esc(q.aviso)}</div>`;
     if (q.texto_base) h += `<div class="textbase">${pvTexto(q.texto_base, q, rev)}</div>`;
-    h += `<div class="stem">${esc(q.enunciado)}</div><div class="alts">`;
+    h += `<div class="stem">${figTx(q.enunciado)}</div>${figDe(q.enunciado)}<div class="alts">`;
     h += Object.keys(q.alternativas).map(l => {
       let cls = "";
       if (rev){ if (l===q.gabarito) cls = "right"; else if (l===q.picked) cls = "wrong"; }
@@ -3153,10 +3154,6 @@
     const a = alvo(); G.conc = CONC[a] ? a : Object.keys(CONC)[0]; G.disc = d; G.sel = new Set(); $("g-custom").value = ""; setMode("assunto");
     setTab("gerador"); window.scrollTo({top:0, behavior:"smooth"});
   }
-  function trainAssunto(d, as){
-    G.conc = INCIDS[alvo()] ? alvo() : "PC-PR"; G.disc = d; G.sel = new Set([as]); $("g-custom").value = ""; setMode("assunto");
-    setTab("gerador"); window.scrollTo({top:0, behavior:"smooth"});
-  }
   function setPMode(m){ pmode = m; lsSet("cad-plano-modo", m); renderHoje(); }
   const achar = key => { const [d, ii] = key.split("#"); const day = PLANX.find(x => x.d === d); return day && day.items[+ii] ? {x:day.items[+ii], d, ii:+ii} : null; };
   $("h-full").addEventListener("click", () => setPMode("full"));
@@ -3224,7 +3221,7 @@
     else if (ds.go === "add"){ setTab("caderno"); $("export-panel").hidden = true; $("add-panel").hidden = false; setTimeout(() => $("add-panel").scrollIntoView({behavior:"smooth", block:"start"}), 50); }
     else if (ds.go === "sim2"){ if (!sim2) sim2Edit = true; renderSim2(); $("h-sim2").scrollIntoView({behavior:"smooth", block:"start"}); }
     else if (ds.trainDisc){ trainDisc(ds.trainDisc); }
-    else if (ds.trainAs){ const i = ds.trainAs.indexOf("|"); trainAssunto(ds.trainAs.slice(0, i), ds.trainAs.slice(i + 1)); }
+    else if (ds.trainAs){ const i = ds.trainAs.indexOf("|"); treinaBloco({disc:ds.trainAs.slice(0, i), a:ds.trainAs.slice(i + 1)}); }
     else if (ds.bord){ bancaOrd = ds.bord; renderBanca(); }
     else if (ds.mais){ lsSet("cad-lote-extra", today() + "|" + (loteExtra() + (+ds.mais))); render(); }
     else if (ds.flash){ if (typeof abrirFlash === "function") abrirFlash(achar(ds.flash)); }

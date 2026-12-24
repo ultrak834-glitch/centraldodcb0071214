@@ -826,7 +826,7 @@
       }
       if (b.dataset.pares){
         const [disc, assunto] = b.dataset.pares.split("|");
-        trainTopic({concurso: alvo(), disciplina: disc, assunto});
+        treinaBloco({disc, a:assunto});
         return;
       }
       if (b.dataset.v108Err){

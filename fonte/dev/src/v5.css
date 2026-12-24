@@ -570,3 +570,14 @@ V5 .bz-dia .row{align-items:center}V5 .bz-ics{display:inline-flex;gap:2px;margin
 .cl-bz{margin-top:10px;border:1px solid var(--line,rgba(128,128,128,.3));border-radius:12px}.cl-bz summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:6px 14px;font-size:14.5px;font-weight:600}.cl-bz .bz-c{border:0;margin:0}.cl-b{margin-top:12px}.cl-b .btn.primary{flex:1 1 180px}.cl-h{display:flex;gap:5px;margin:8px 0 12px}.cl-h i{width:16px;height:16px;border-radius:5px;background:var(--bad,#d0473f)}.cl-h .h1{background:var(--ok,#2e9e5b)}.cl-h .h2{background:var(--line,rgba(128,128,128,.4))}
 .cl.pm-fim h4{margin:12px 0 6px;font-size:14.5px}.cl.pm-fim ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.cl.pm-fim li{padding:10px 14px;border-radius:12px;border:1px solid var(--line,rgba(128,128,128,.3));font-size:14.5px;line-height:1.45}.cl.pm-fim li b{display:block;margin-bottom:3px}
 #du-abre+#cl-abre{margin-top:0}
+
+/* v433: figuras das sequências (mod_figura.js) */
+.fg{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px;margin:2px 0 16px;color:var(--ink)}
+.fg figure{margin:0;display:grid;justify-items:center;gap:6px}
+.fg figcaption{font-size:12px;color:var(--muted)}
+.fg svg{max-width:100%;height:auto;fill:currentColor}
+.fg line{stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.fg rect{stroke:#7b7f8c;stroke-width:1.2}.fg rect.b{fill:#f4f4f1}.fg rect.p{fill:#101218}
+.fg-q{border-collapse:collapse;margin:2px 0 16px;color:var(--ink)}
+.fg-q td{width:78px;height:46px;border:1px solid var(--line);text-align:center;font-size:17px;letter-spacing:1px}
+.fg-q td.q{font-weight:700;font-size:20px}
