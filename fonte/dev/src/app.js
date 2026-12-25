@@ -533,6 +533,19 @@
     }
     return out.sort((a,b) => a.key - b.key || String(a.it.id).localeCompare(String(b.it.id))).map(o => o.it);
   }
+  // 25/12/2026 (v441): uma por regra. Três erros da mesma regra no mesmo lote são repetição em massa (a resposta do primeiro ainda está na cabeça).
+  // O lote leva um erro de cada regra; os outros da mesma regra, ou de regra já revista hoje, vão para o fim da fila e entram nos próximos dias.
+  const rgCache = new WeakMap();
+  function regraKey(it){
+    const c = rgCache.get(it); if (c && c[0] === it.regra) return c[1]; let k = "";
+    if (DISC_LEGAL.test(it.disciplina || "")){ const t = `${it.fonte || ""} ${it.regra || ""} ${it.assunto || ""}`, a = /\barts?\.?\s*(\d[\d.]*)\s*[º°o]?(-[A-Z])?(?:\s*,\s*(?:inc(?:iso)?\.?\s*)?([IVXLC]+)\b|\s*,?\s*(§\s*\d+))?/.exec(t); if (a) k = [it.disciplina, a[1].replace(/\./g, ""), a[2] || "", a[3] || (a[4] || "").replace(/\s/g, "")].join("|"); }
+    else k = irTemas(it)[0] || "";
+    rgCache.set(it, [it.regra, k]); return k;
+  }
+  function umaPorRegra(q){
+    const t = today(), vis = new Set(), a = [], b = []; items.forEach(i => { if ((i.historico || []).some(h => h.data === t)){ const k = regraKey(i); if (k) vis.add(k); } });
+    q.forEach(i => { const k = regraKey(i); if (k && vis.has(k)) b.push(i); else { if (k) vis.add(k); a.push(i); } }); return a.concat(b);
+  }
   // Lote do dia: com muita coisa vencida, a revisão vira um lote que cabe no tempo do plano.
   // O que sobra continua vencido e entra nos lotes dos próximos dias, na mesma ordem de valor.
   const LOTES = [15, 25, 40, 0];
@@ -541,7 +554,7 @@
   function loteExtra(){ const v = (lsGet("cad-lote-extra") || "").split("|"); return v[0] === today() ? (+v[1] || 0) : 0; }
   function loteMeta(){ return (typeof vespera === "function" && vespera()) ? 0 : (typeof nucVoltaHoje === "function" && nucVoltaHoje()) ? Math.min(lote || 10, 10) : lote; }   // 08/12/2026: dia de volta = lote de 10
   function batch(){
-    const q = queue(), m = loteMeta();
+    const m = loteMeta(), q = m ? umaPorRegra(queue()) : queue();
     return m ? q.slice(0, Math.max(0, m + loteExtra() - feitasHoje())) : q;
   }
 
@@ -755,7 +768,7 @@
     if (!l.length || readOnly) return bzB ? `<div class="rv-novas"><b>Antes de sair: ${bz} bizu${bz > 1 ? "s" : ""} para lembrar</b>${bzB}</div>` : "";
     const nunca = (() => { try { return perf().filter(x => (EDITAL[alvo()] || {})[x.d] && x.d !== "Atualidades" && x.n < 1 && !x.rn).map(x => x.d); } catch(_){ return []; } })();
     const txt = typeof v5Certeiro === "function" ? v5Certeiro() : l.map(x => `${x.v} de ${x.d}`).join(", ");
-    return `<div class="rv-novas"><b>Agora, 10 questões novas</b><span class="hint">Questões primeiro, do que mais vale ponto e você mais erra: ${esc(txt)}.${nunca.length ? ` Sem nenhum registro até hoje: ${esc(nunca.slice(0, 4).join(", "))}.` : ""} O que errar entra no Caderno.</span><div class="row"><button class="btn primary" type="button" data-lote-novas>Começar as 10</button>${bzB}</div></div>`;
+    return `<div class="rv-novas"><b>Agora, 10 questões novas</b><span class="hint">Questões primeiro, do que mais vale ponto e você mais erra: ${esc(txt)}.${nunca.length ? ` Sem nenhum registro até hoje: ${esc(nunca.slice(0, 4).join(", "))}.` : ""} O que errar entra no Caderno.</span><div class="row"><button class="btn primary" type="button" data-lote-novas>Começar as 10</button>${items.some(i => !i.dominada && !errArq(i)) ? `<button class="btn" type="button" data-rgerro>Seus erros em questões novas</button>` : ""}${bzB}</div></div>`;
   }
   function renderReview(){
     revVolta(); renderReview0(); revGuarda();
