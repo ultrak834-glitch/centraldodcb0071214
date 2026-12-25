@@ -348,7 +348,7 @@
     const u = nucQcUlt(); if (!u) return "";
     const n = nucDias(u, T);
     if (n < 3) return `<p class="hint nuc-qcu">Último erro do QConcursos no Caderno: ${br(u)}${n === 0 ? " (hoje)" : n === 1 ? " (ontem)" : ""}.</p>`;
-    return `<p class="nuc-av nuc-qcu">Nenhum erro novo do QConcursos chega ao Caderno desde ${br(u)} (há ${n} dias). Toque em <b>📥 Trazer</b> e cole o que você errou lá: sem isso, a revisão de amanhã não vê esses erros.</p>`;
+    return `<p class="nuc-av nuc-qcu">Erros do QConcursos no Caderno: até ${br(u)}. Toque em <b>📥 Trazer</b> para colar os mais novos e eles entram na revisão de amanhã.</p>`;
   }
   function nucAvHtml(T){
     const av = nucAvHoje(T), discs = [...new Set(NUC_S.map(x => x.disc))], ult = lsGet("nuc-av-d"), sel = discs.includes(ult) ? ult : discs[0];
@@ -638,7 +638,7 @@
   const nucSelo = on => on ? `<span class="nuc-ag">Agora</span>` : "";
   // 09/12/2026 (Plano do dia 2.0): só o bloco de agora (e o 1º assunto ainda por fazer) fica aberto; os outros viram uma linha com
   // "Ver os passos". Aberto à mão continua aberto até recarregar.
-  const nucAbre = new Set();
+  const nucAbre = new Set(), V5_UM = document.documentElement.classList.contains("v5") && lsGet("v5-tudo") !== "1";
   const nucPre = new Map();
   // volta do Treino: leva ao painel do dia se ele for desse assunto; senão, ao bloco do assunto (aberto)
   function nucIrBloco(k){
@@ -677,12 +677,12 @@
       const a = nucPsGet(T, k);
       const ps = passos.map((t, j) => `<li class="${a[j] ? "ok" : ""}${ag === k + ":" + j ? " agora" : ""}"><label><input type="checkbox" data-nuc-ps="${esc(k)}" data-j="${j}"${a[j] ? " checked" : ""}><span>${t}</span></label>${nucSelo(ag === k + ":" + j)}</li>`).join("");
       corpo = `${u ? `<p class="hint">Última vez: ${u[1] ? `${u[2]} de ${u[1]} (${nucPct(u[2], u[1])})` : "sem questões"} em ${br(u[0])}. Meta: 80%.</p>` : ""}${typeof teoriaNoBlocoHtml === "function" ? teoriaNoBlocoHtml(k) : ""}<ol class="nuc-ps">${ps}<li class="${ag === k + ":f" ? "agora" : ""}"><span class="nuc-ps4" title="Abaixo de 60% volta em 1 ou 2 dias; de 60 a 79% em 3; com 80% ou mais em 7 ou mais (nunca depois de 1/4 do tempo que falta para a prova)."><b>Registrar</b> quantas fez e acertou, aqui embaixo. O assunto volta sozinho na data certa.</span>${nucSelo(ag === k + ":f")}</li></ol>
-        <div class="row nuc-res"><button type="button" class="btn sm" data-nuc-tr="${esc(k)}">Questões no Treino</button>${x.fx && x.fx[0] ? `<button type="button" class="btn sm" data-nuc-fx="${esc(x.fx[0])}">Ficha (${esc(x.fx[0])})</button>` : ""}${typeof nucPonteBtns === "function" ? nucPonteBtns(x) : ""}<button type="button" class="lnk" data-nuc-skip="${esc(k)}">trocar por outro</button></div>
+        <div class="row nuc-res"><button type="button" class="btn sm" data-nuc-tr="${esc(k)}">Questões no Treino</button>${DISC_LEGAL.test(x.disc) ? `<button type="button" class="btn sm" data-lacuna data-lac-k="${esc(k)}">Lei em lacunas</button>` : ""}${x.fx && x.fx[0] ? `<button type="button" class="btn sm" data-nuc-fx="${esc(x.fx[0])}">Ficha (${esc(x.fx[0])})</button>` : ""}${typeof nucPonteBtns === "function" ? nucPonteBtns(x) : ""}<button type="button" class="lnk" data-nuc-skip="${esc(k)}">trocar por outro</button></div>
         <form class="nuc-f" data-nuc-f="${esc(k)}" data-nuc-d="${T}" novalidate><label>Fiz <input type="number" inputmode="numeric" min="0" max="200" name="n" aria-label="Questões feitas"${nucPre.has(k) ? ` value="${nucPre.get(k)[0]}"` : ""}></label><label>acertei <input type="number" inputmode="numeric" min="0" max="200" name="ok" aria-label="Acertos"${nucPre.has(k) ? ` value="${nucPre.get(k)[1]}"` : ""}></label><button type="submit" class="btn sm primary">Registrar</button><span class="nuc-e" role="alert"></span></form>`;
     }
-    const cur = !d && nucKAg(ag)[0] === k, fech = !d && !cur && s.keys.find(q => !s.done[q]) !== k && !nucAbre.has(k);
+    const cur = !d && nucKAg(ag)[0] === k, fech = !d && !cur && (V5_UM || s.keys.find(q => !s.done[q]) !== k) && !nucAbre.has(k);   // Central 5: só o passo de agora fica aberto
     const feitos = d ? 0 : nucPsGet(T, k).filter(Boolean).length;
-    return `<li class="nuc-b${d ? " done" : ""}${cur ? " cur" : ""}${fech ? " fech" : ""}" data-nb="${esc(k)}" data-disc="${esc(x.disc)}"><div class="nuc-bh">${chip}<span class="nuc-t">${esc(x.disc)}</span>${interProvasDe(x.disc).length > 1 ? `<span class="inter-badge" title="Aproveitamento cruzado em: ${esc(interProvasDe(x.disc).join(", "))}">🔗 ${interProvasDe(x.disc).length} Editais</span>` : ""}<span class="hint">≈ ${min} min</span></div><div class="nuc-a">${esc(x.a)}</div>${fech ? `<button type="button" class="nuc-abre" data-nuc-abre="${esc(k)}" aria-expanded="false">Ver os 4 passos${feitos ? ` · ${feitos} feito${feitos > 1 ? "s" : ""}` : ""}<span class="nuc-abre-min"> · ≈ ${min} min</span></button>` : ""}${corpo}</li>`;
+    return `<li class="nuc-b${d ? " done" : ""}${cur ? " cur" : ""}${fech ? " fech" : ""}" data-nb="${esc(k)}" data-disc="${esc(x.disc)}"><div class="nuc-bh">${chip}<span class="nuc-t">${esc(x.disc)}</span>${interProvasDe(x.disc).length > 1 ? `<span class="inter-badge" title="Aproveitamento cruzado em: ${esc(interProvasDe(x.disc).join(", "))}">🔗 ${interProvasDe(x.disc).length} Editais</span>` : ""}<span class="hint">≈ ${min} min</span></div><div class="nuc-a">${esc(x.a)}</div>${!fech && NUC_POR_K.has(k) ? `<button type="button" class="lnk nuc-tudo" data-as-k="${esc(k)}">Tudo deste assunto</button>` : ""}${fech ? `<button type="button" class="nuc-abre" data-nuc-abre="${esc(k)}" aria-expanded="false">Ver os 4 passos${feitos ? ` · ${feitos} feito${feitos > 1 ? "s" : ""}` : ""}<span class="nuc-abre-min"> · ≈ ${min} min</span></button>` : ""}${corpo}</li>`;
   }
   // 09/12/2026 (Hoje 2.0, pedido dele: "quero revisão e melhoria real, quero ver a diferença"): a Sessão abre com o painel do dia.
   // Em cima, o passo de agora com o botão que já faz a ação e, quando é bloco de assunto, o registro ali mesmo (ele se perdia
@@ -787,8 +787,8 @@
       acts = P.mixQ ? `<button type="button" class="btn" data-nuc-mix>Mais ${P.mixQ} questões misturadas</button>` : "";
     } else {
       rot = "Hoje"; tit = "A fila acabou por hoje";
-      sub = "Nenhum assunto novo e nada para reaprender. Faça um simulado no Treino.";
-      acts = `<button type="button" class="btn big primary" data-nuc-mix>▶ Abrir o Treino</button>`;
+      sub = "Nenhum assunto novo e nada para reaprender. Treine com questões misturadas do que você já viu.";
+      acts = `<button type="button" class="btn big primary" data-nuc-mix>▶ Questões misturadas</button>`;
     }
     const tri = st.length > 1 ? `<ol class="nuc-tri" aria-label="Passos de hoje">${st.map((e, i) => `<li class="${e.ok ? "ok" : e.ag ? "ag" : ""}"><button type="button" data-nuc-vai="${esc(e.k)}" title="${esc(e.t || e.n)}"><i>${e.ok ? "✓" : i + 1}</i><span>${esc(e.n)}</span></button></li>`).join("")}</ol>` : "";
     return `<div class="nuc-hero${fim ? " fim" : ""}${o.sh && sim && k !== "__rev" ? " sd" : ""}" aria-live="polite" data-pomo-meta="${esc(meta)}">
@@ -832,7 +832,7 @@
         const nm = [...new Set(hk.map(k => nucCurto(NUC_POR_K.get(k).disc)))], lista = nm.length > 1 ? nm.slice(0, -1).join(", ") + " e " + nm[nm.length - 1] : nm[0], fora = hz.ks.length - dentro.length;
         resto = `<li class="nuc-herda" role="note">↻ ${q} ficou por fazer: <b>${esc(lista)}</b>. ${hk.length > 1 ? "Abrem" : "Abre"} a Sessão de hoje, sem pular nada.${fora > 0 ? ` ${fora > 1 ? `Os outros ${fora} assuntos entram` : "O outro assunto entra"} na próxima Sessão.` : ""}</li>` + resto; } }
     if (!s.keys.length) resto += `<li class="nuc-b vazio"><p class="hint">A fila acabou por hoje: nenhum assunto novo e nada para reaprender. Faça um simulado no Treino.</p></li>`;
-    if (P.mixQ && vistos.length >= 2) resto += `<li class="nuc-b"><div class="nuc-bh"><span class="chip">Misturadas</span><span class="nuc-t">${P.mixQ} questões de assuntos já vistos</span><span class="hint">≈ ${P.mixMin} min</span></div><p class="hint">No Treino, marque assuntos já estudados de disciplinas diferentes: misturar treina reconhecer a regra, como na prova.</p><div class="row"><button type="button" class="btn sm" data-nuc-mix>Abrir o Treino</button></div></li>`;
+    if (P.mixQ && vistos.length >= 2) resto += `<li class="nuc-b"><div class="nuc-bh"><span class="chip">Misturadas</span><span class="nuc-t">${P.mixQ} questões de assuntos já vistos</span><span class="hint">≈ ${P.mixMin} min</span></div><p class="hint">Disciplinas diferentes, só do que você já estudou: misturar treina reconhecer a regra, como na prova.</p><div class="row"><button type="button" class="btn sm" data-nuc-mix>Começar as ${P.mixQ}</button></div></li>`;
     const rh = !especial && typeof redHoje === "function" ? redHoje(T) : null;
     if (rh) resto += nucRedLi(rh, !ag && !rh.feito && (!s.keys.length || s.keys.every(k => s.done[k])));
     if (P.fecho){ const fok = !!nucPsGet(T, "__fecho")[0];
@@ -855,7 +855,7 @@
         ${enH ? `<p class="hint en-h">${enH}</p>` : ""}
       </div>
       ${volta ? (feitosHoje || nucAvHoje(T).length ? `<p class="nuc-av nuc-volta"><b>Dia de volta cumprido.</b> O dia já conta na constância. Se sobrar energia, escolha mais tempo acima (vale só hoje).</p>`
-        : `<p class="nuc-av nuc-volta"><b>Volta em 30 min.</b> Seu último estudo registrado foi em ${br(nucUltAntes(T))} (há ${volta} dias). Não precisa tirar o atraso: hoje é revisão curta, 1 bloco e o registro, e o dia já conta.</p>`) : ""}
+        : `<p class="nuc-av nuc-volta" data-volta="${br(nucUltAntes(T))} há ${volta} dias"><b>Hoje em 30 min.</b> Revisão curta, 1 bloco e o registro: o dia já conta.</p>`) : ""}
       ${typeof renderMultiEditalBar === "function" ? renderMultiEditalBar(T) : ""}
       ${(pa && pa.id === "TJ-SP Escrevente" && pa.data !== RF.prova) ? `<p class="nuc-av">A data da prova do TJ-SP no cadastro (${br(pa.data)}) não é a do calendário (${br(RF.prova)}). A fila, a reta final e o calendário ainda seguem ${br(RF.prova)}: peça no chat para refazer o plano com a data nova.</p>` : ""}
       ${especial && !sh ? `<p class="nuc-av">Hoje o calendário tem ${dy.cls === "exam" ? "prova" : "simulado"}: ele está logo abaixo e é o estudo do dia. Faça antes a revisão do Caderno, se houver; os blocos de assunto ficam para se sobrar tempo.</p>` : ""}
@@ -872,7 +872,7 @@
       ${nucRetHtml()}
       ${nucInsHtml()}
       <div class="nuc-kpi">
-        <div class="nuc-k nuc-pg"><span class="nuc-kl">Edital</span><span class="nuc-kv"><b>${pg.vistos} de ${pg.tot}</b> assuntos</span><span class="nuc-pgb"><i style="width:${pgPct}%"></i></span>${pgMais ? `<small>${pgMais}</small>` : `<small>já passaram por você</small>`}</div>
+        <div class="nuc-k nuc-pg"><span class="nuc-kl">Edital <button type="button" class="lnk" data-edital>ver todos</button></span><span class="nuc-kv"><b>${pg.vistos} de ${pg.tot}</b> assuntos</span><span class="nuc-pgb"><i style="width:${pgPct}%"></i></span>${pgMais ? `<small>${pgMais}</small>` : `<small>já passaram por você</small>`}</div>
         ${pts ? `<div class="nuc-k"><span class="nuc-kl">Projeção</span><span class="nuc-kv"><b>${pts.est} de ${pts.tot}</b> pts</span><span class="nuc-pgb"><i style="width:${pts.pct}%"></i></span><small>${pts.pct}% com o que você já lançou</small></div>` : ""}
       </div>
       ${nucDatasHtml(T)}
@@ -950,8 +950,9 @@
       if (b.hasAttribute("data-nuc-autopilot")){ if (typeof acionarPilotoAutomatico === "function") acionarPilotoAutomatico(); return; }
       if (b.hasAttribute("data-nuc-rev")){ setTab("caderno"); window.scrollTo({top:0}); return; }
       if (b.hasAttribute("data-nuc-mix")){
-        if (typeof dispararMisturadas1Clique === "function") dispararMisturadas1Clique(nucPlano(today()).mixQ || 10);
-        else { setTab("gerador"); window.scrollTo({top:0}); }
+        // 22/12 (60ª rodada): 1 toque já abre as questões misturadas (antes só levava ao Treino)
+        const n = nucPlano(today()).mixQ || 10; setTab("gerador"); window.scrollTo({top:0}); const g = document.querySelector('#g-atalhos [data-gat="mix"]');
+        if (g){ G.mixN = n; g.click(); }
         return;
       }
       if (b.dataset.nucAdderr){
@@ -977,7 +978,7 @@
       }
       if (b.hasAttribute("data-nuc-ess")){ lsSet("nuc-ess", nucEss() ? "0" : "1"); renderHoje(); return; }
       if (b.hasAttribute("data-nuc-cal")){ nucCal = !nucCal; lsSet("nuc-cal", nucCal ? "1" : "0"); renderHoje(); return; }
-      if (b.dataset.nucTr){ const x = NUC_POR_K.get(b.dataset.nucTr); if (x) trainTopic({concurso:x.c || alvo(), disciplina:x.disc, assunto:x.a}); return; }
+      if (b.dataset.nucTr){ const x = NUC_POR_K.get(b.dataset.nucTr); if (x) treinaBloco(x); return; }
       // 09/12/2026 (Ficha 2.0): a ficha abre por cima da aba Hoje (antes trocava para Fichas e, ao fechar, ele ficava perdido lá);
       // vinda do passo "ler só o erro" (data-nuc-k), ela traz o botão "Li: próximo passo"
       if (b.dataset.nucFx){ abrirFicha(b.dataset.nucFx, null, b.dataset.nucK ? {ses:b.dataset.nucK} : null); return; }

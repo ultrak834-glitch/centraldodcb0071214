@@ -4,8 +4,9 @@
   const CT_MAT = /porcent|juros|propor|raz[ãa]o|regra de tr|m[ée]dia|situa[çc]|geometr|medida|per[íi]metro|[áa]rea|volume|pit[áa]goras|equa[çc]|sistema|mmc|mdc|n[úu]meros reais|aritm[ée]tica|tabela|gr[áa]fico/i, CT_SEQ = /sequ[êe]nc/i;
   const ctI = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), ctP = l => l[Math.floor(Math.random() * l.length)];
   const ctN = v => (Number.isInteger(v) ? v.toLocaleString("pt-BR") : (Math.round(v * 100) / 100).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2}));
-  function ctMat(t0){ const t = t0 || ctP(["suc", "suc", "r3i", "r3d", "pond", "pct", "jur", "pit", "ret", "vol", "sis", "rc", "rc", "raz", "div", "mmc", "mdc", "eq1", "eq2", "med", "tab", "tri"]); let g = null; for (let k = 0; k < 20 && !g; k++) g = ctMat1(t); if (g) g.tp = t; return g; }
+  function ctMat(t0){ const t = t0 || ctP(["suc", "suc", "r3i", "r3d", "pond", "pct", "jur", "pit", "ret", "vol", "sis", "rc", "rc", "raz", "div", "mmc", "mdc", "eq1", "eq2", "med", "tab", "tri", "gbar", "glin", "gset", "gqua"]); let g = null; for (let k = 0; k < 20 && !g; k++) g = ctMat1(t); if (g) g.tp = t; return g; }
   function ctMat1(t){
+    if (/^g/.test(t)) return grQuest(t);   // v473: mod_grafico.js
     if (t === "suc"){ const P = ctP([200, 400, 500, 800, 1000, 1200, 1500, 2000]), a = ctP([10, 20, 25, 30, 40, 50]), d = ctP([10, 20, 25, 30, 40]), f = P * (1 + a / 100) * (1 - d / 100);
       return {en:`Um produto custava R$ ${ctN(P)}. O preço foi aumentado em ${a}% e, depois, o novo preço recebeu desconto de ${d}%. O preço final do produto é`, r:f, un:"R$ ", rg:"Aumentos e descontos sucessivos se multiplicam: P × (1 + a) × (1 − d); nunca some as taxas.", gt:"“e, depois” = fatores multiplicados (1,a × 0,d).",
         conta:`${ctN(P)} × ${ctN(1 + a / 100)} × ${ctN(1 - d / 100)} = ${ctN(f)}`, t:[[P * (1 + (a - d) / 100), `somou as taxas (${a}% − ${d}%) sobre o preço original`], [P * (1 + a / 100), "esqueceu o desconto"], [P * (1 - d / 100), "esqueceu o aumento"], [P * (1 + a / 100) - P * d / 100, "tirou o desconto sobre o preço original"]]}; }
@@ -73,8 +74,9 @@
       conta:`${T} × ${100 - a}% = ${ctN(T - r)}`, t:[[r, "deu os arquivados, não os em andamento"], [T - a, "subtraiu a taxa como se fosse quantidade"], [T * (100 - a) / 1000, "errou a vírgula"]]};
   }
   const CT_PAL = ["CONCURSO", "ESCREVENTE", "TRIBUNAL", "JUSTIÇA", "PROCESSO"];
-  function ctSeq(t0){ const t = t0 || ctP(["pa", "dif", "alt", "mult", "cic", "cic", "let", "let"]), g = ctSeq1(t) || ctSeq1(t) || ctSeq1(t); if (g) g.tp = t; return g; }
+  function ctSeq(t0){ const t = t0 || ctP(["pa", "dif", "alt", "mult", "cic", "let", "let"].concat(FG_TIPOS, ["fpla", "fpls"])), g = ctSeq1(t) || ctSeq1(t) || ctSeq1(t); if (g) g.tp = t; return g; }
   function ctSeq1(t){
+    if (/^fpl|^fps/.test(t)) return cjEscala(t); if (/^f/.test(t)) return figSeq(t);
     if (t === "cic"){ const w = ctP(CT_PAL), n = ctI(60, 400), L = w.length, k = (n - 1) % L;
       const en = `A sequência ${w}${w}${w}… repete as letras da palavra ${w}, sempre na mesma ordem. A ${n}ª letra dessa sequência é`;
       const letras = [...new Set(w)]; if (letras.length < 5) return null;
@@ -101,23 +103,23 @@
     return {en:`Na sequência ${s.join(", ")}, …, que segue sempre o mesmo padrão, o próximo termo é`, r, rg, gt, conta:`cada termo = anterior × ${m} ${c < 0 ? "− " + -c : "+ " + c} → ${s[4]} × ${m} ${c < 0 ? "− " + -c : "+ " + c} = ${r}`, t:[[s[4] * m, `esqueceu o ${c < 0 ? "−" : "+"}${Math.abs(c)}`], [s[4] + (s[4] - s[3]), "repetiu a última diferença"], [s[4] * m + 2 * c, `aplicou o ${c < 0 ? "−" : "+"}${Math.abs(c)} duas vezes`]]};
   }
   function ctMontar(g, nAlts){
-    const fmt = v => g.letra ? v : (g.un || "") + ctN(v) + (g.su || ""), vs = new Set([fmt(g.r)]), err = [];
-    for (const [v, por] of g.t){ if (v == null || (!g.letra && (v < 0 || !Number.isInteger(v * 100) || (/^(rc|raz|mdc|eq1|tab|med)$/.test(g.tp || "") && !Number.isInteger(v))))) continue; const s = fmt(v); if (vs.has(s)) continue; vs.add(s); err.push({v, por}); }
-    if (g.letra) for (const l of g.letras){ if (err.length >= nAlts - 1) break; if (vs.has(l)) continue; vs.add(l); err.push({v:l, por:"não cai nessa posição"}); }
+    const fmt = v => g.letra ? v : (g.un || "") + ctN(v) + (g.su ? v === 1 ? g.su.replace(/s$/, "") : g.su : ""), vs = new Set([fmt(g.r)]), err = [];
+    for (const [v, por] of g.t){ if (v == null || (!g.letra && (v < 0 || !Number.isInteger(v * 100) || (/^(rc|raz|mdc|eq1|tab|med|g(?:bar|lin|set|qua))$/.test(g.tp || "") && !Number.isInteger(v))))) continue; const s = fmt(v); if (vs.has(s)) continue; vs.add(s); err.push({v, por}); }
+    if (g.letra) for (const l of g.letras){ if (err.length >= nAlts - 1) break; if (vs.has(l)) continue; vs.add(l); err.push({v:l, por:g.pl || "não cai nessa posição"}); }
     else for (const d of [1, -1, 2, -2, 5, -5, 10]){ if (err.length >= nAlts - 1) break; const x = g.r + d * (g.r >= 10000 ? 1000 : g.r >= 100 ? 10 : 1); if (x < 0 || vs.has(fmt(x))) continue; vs.add(fmt(x)); err.push({v:x, por:"não sai da conta"}); }
     return err.length >= nAlts - 1 ? {fmt, err:err.slice(0, nAlts - 1)} : null;
   }
   function siConta(r, slot, seq, ger){
-    const a = String(slot.assunto || ""), tA = seq ? null : /juros|porcent/i.test(a) ? ["suc", "pct", "jur"] : /raz[ãa]o|propor|regra de tr/i.test(a) ? ["r3i", "r3d", "rc", "raz", "div"] : /m[ée]dia/i.test(a) ? ["pond", "med"] : /geometr|medida|per[íi]metro|[áa]rea|volume|pit[áa]goras/i.test(a) ? ["pit", "ret", "vol", "tri"] : /equa[çc]|sistema/i.test(a) ? ["sis", "eq1", "eq2"] : /mmc|mdc|n[úu]meros reais/i.test(a) ? ["mmc", "mdc"] : /tabela|gr[áa]fico/i.test(a) ? ["tab"] : null;
+    const a = String(slot.assunto || ""), tA = seq ? null : /tabela|gr[áa]fico/i.test(a) ? (/m[ée]dia/i.test(a) ? ["gbar", "glin", "gset", "gqua", "pond", "med", "tab"] : ["gbar", "glin", "gset", "gqua", "tab"]) : /juros|porcent/i.test(a) ? ["suc", "pct", "jur"] : /raz[ãa]o|propor|regra de tr/i.test(a) ? ["r3i", "r3d", "rc", "raz", "div"] : /m[ée]dia/i.test(a) ? ["pond", "med"] : /geometr|medida|per[íi]metro|[áa]rea|volume|pit[áa]goras/i.test(a) ? ["pit", "ret", "vol", "tri"] : /equa[çc]|sistema/i.test(a) ? ["sis", "eq1", "eq2"] : /mmc|mdc|n[úu]meros reais/i.test(a) ? ["mmc", "mdc"] : null;
     const t0 = String(ger || "").split(":")[1] || (tA ? ctP(tA) : null);
     const L = LETTERS.slice(0, r.cfg.alts);
     for (let k = 0; k < 15; k++){
-      const g = seq ? ctSeq(t0) : ctMat(t0); if (!g || (!g.letra && !Number.isInteger(g.r * 100))) continue;
+      const cj = seq === "cj", g = cj ? cjQuestao(t0) : seq ? ctSeq(t0) : ctMat(t0); if (!g || (!g.letra && !Number.isInteger(g.r * 100))) continue;
       const M = ctMontar(g, L.length); if (!M) continue;
       const alts = [{v:g.r, ok:true}].concat(M.err).sort(() => Math.random() - 0.5), gab = L[alts.findIndex(a => a.ok)];
-      const asDef = seq ? "Sequências numéricas, de letras e figurais" : "Resolução de situações-problema";
-      return {base:null, prova:"", textoProva:"", check:{gabarito:gab, semIa:true}, checks:null, doutrina:false, ctxLei:"", banco:null, semIa:true, conta:true, ger:`${seq ? "seq" : "mat"}:${g.tp || ""}`,
-        disc:slot.disc, banca:r.cfg.banca, assunto:slot.assunto && !slot.inc && (seq ? CT_SEQ : CT_MAT).test(slot.assunto) ? String(slot.assunto) : asDef, pedido:String(slot.assunto || ""), inc:!slot.assunto,
+      const asDef = cj ? "Diagramas lógicos" : seq ? "Sequências numéricas, de letras e figurais" : "Resolução de situações-problema";
+      return {base:null, prova:"", textoProva:"", check:{gabarito:gab, semIa:true}, checks:null, doutrina:false, ctxLei:"", banco:null, semIa:true, conta:true, ger:`${cj ? "cj" : seq ? "seq" : "mat"}:${g.tp || ""}`,
+        disc:slot.disc, banca:r.cfg.banca, assunto:slot.assunto && !slot.inc && (cj ? /diagrama|conjunto/i : seq ? CT_SEQ : CT_MAT).test(slot.assunto) ? String(slot.assunto) : asDef, pedido:String(slot.assunto || ""), inc:!slot.assunto,
         texto_base:"", enunciado:g.en + ":", alternativas:Object.fromEntries(alts.map((a, i) => [L[i], M.fmt(a.v)])), gabarito:gab,
         comentarios:Object.fromEntries(alts.map((a, i) => [L[i], a.ok ? `Certa: ${g.conta}.` : `Errada: ${M.fmt(a.v)} ${a.por === "não sai da conta" || a.por === "não cai nessa posição" ? a.por : "— " + a.por}.`])),
         regra:g.rg, gatilho:g.gt, fonte:"Conta refeita pela Central", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};

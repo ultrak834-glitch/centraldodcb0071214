@@ -34,6 +34,7 @@
     return {n:+m[1].replace(".", ""), s:(m[2] || "").toUpperCase(), lei:sg ? S[resto] : ""};
   }
   const buTrecho = (tx, ps) => { const n = normTxt(tx), i = Math.max(0, Math.min(...ps.map(p => n.indexOf(p.length > 5 ? p.replace(/(?:oes|aos|ais|s)$/, "") : p)).filter(i => i >= 0).concat(n.length)) - 40); return (i && i < n.length ? "…" : "") + clip(tx.slice(i < n.length ? i : 0), 120); };
+  let buRef = [];   // 69ª rodada: erros achados na busca, para refazer de uma vez
   function buGrupos(q){
     const ps = buPal(q), a = buArtigo(q), g = [], top = (l, n) => l.filter(x => x.s > 0).sort((x, y) => y.s - x.s).slice(0, n), c = alvo(), leis = buPronto() ? buLeis : [];
     if (!ps.length && !a) return g;
@@ -47,9 +48,13 @@
     ass.forEach(x => { if (x.s < 10) x.s = 0; });
     if (!a || leiT.length) leiT.slice(0, a ? 6 : 3).filter(y => a || y.t >= ps.length * 10).forEach(({x}) => { const y = ass.find(z => z.d === x.d && refsDe(z.a).some(r => r.lei === x.id && (!r.faixas || r.faixas.some(([i, j]) => x.n >= i.n && x.n <= j.n)))); if (y && !y.s) y.s = 6; });
     const assT = top(ass, 3); if (assT.length) g.push(["Treinar agora", assT.map(({d, a}) => ({t:v5AssCurto(a), sub:v5Curto(d), k:"10 questões", attr:`data-bu-ass="${esc(a)}" data-d="${esc(d)}"`}))]);
+    { const t = assT.map(({d, a}) => d + "|" + a).filter(k => NUC_POR_K.has(k)).slice(0, 2); if (t.length) g.push(["Tudo do assunto", t.map(k => ({t:v5AssCurto(NUC_POR_K.get(k).a), sub:"acerto, erros, regras, onde ler e links", k:"abrir", attr:`data-as-k="${esc(k)}"`}))]); }
     if (leiT.length) g.push(["Lei (no recorte do edital)", leiT.map(({x}) => ({t:`${x.sg}, ${x.rot.replace(/^Art\./, "art.")}${x.tit ? " · " + x.tit : ""}`, sub:a || ps.every(p => x.nt.includes(p)) ? clip(x.tx, 120) : buTrecho(x.tx, ps), k:"abrir", attr:`data-bu-lei="${esc(x.id)}" data-art="${esc(x.art)}"`}))]);
-    const err = a && !a.lei ? [] : top(items.filter(i => !errArq(i)).map(i => ({i, s:a ? (new RegExp(`\\bart\\. ?${a.n}\\b`).test(i.regra || "") && normTxt(i.regra + " " + i.disciplina).includes(normTxt(({"LEI-CP":"CP", "LEI-CPC":"CPC", "LEI-CPP":"CPP", "LEI-CF":"CF"})[a.lei] || "#"))) ? 1 : 0 : buNota(ps, normTxt(`${i.disciplina} ${i.assunto}`), normTxt(`${i.regra || ""} ${i.gatilho || ""} ${i.qid || ""}`)) + (i.dominada ? 0 : .5) })).map(x => { if (x.s === .5) x.s = 0; return x; }), 12);
-    if (err.length) g.push(["Seus erros", err.map(({i}) => ({t:i.assunto || i.disciplina, sub:clip(i.gatilho || i.regra || i.enunciado || "", 100), k:i.dominada ? "dominado" : isReincidente(i) ? "reincidente" : "aberto", attr:`data-cmdk-act="erro:${esc(i.id)}"`}))]);
+    const err = a && !a.lei ? [] : top(items.filter(i => !errArq(i)).map(i => ({i, s:a ? (new RegExp(`\\bart\\. ?${a.n}\\b`).test(i.regra || "") && normTxt(i.regra + " " + i.disciplina).includes(normTxt(({"LEI-CP":"CP", "LEI-CPC":"CPC", "LEI-CPP":"CPP", "LEI-CF":"CF"})[a.lei] || "#"))) ? 1 : 0 : buNota(ps, normTxt(`${i.disciplina} ${i.assunto}`), normTxt(`${i.regra || ""} ${i.gatilho || ""} ${i.qid || ""}`)) + (i.dominada ? 0 : .5) })).map(x => { if (x.s === .5) x.s = 0; return x; }), 999), refz = err.filter(({i}) => rpDa(i)).map(({i}) => i.id);
+    if (err.length) g.push(["Seus erros", (refz.length > 1 ? [{t:`Refazer ${refz.length > RP_LOTE ? `${RP_LOTE} destes ${refz.length}` : `estes ${refz.length}`} erros`, sub:"Até acertar uma vez, sem mudar as datas.", k:"começar", attr:"data-bu-refaz"}] : []).concat(err.slice(0, 12).map(({i}) => ({t:i.assunto || i.disciplina, sub:clip(i.gatilho || i.regra || i.enunciado || "", 100), k:i.dominada ? "dominado" : isReincidente(i) ? "reincidente" : "aberto", attr:`data-cmdk-act="erro:${esc(i.id)}"`})))]); buRef = refz;
+    // 22/12 (v376): os bizus também aparecem na busca (título, sigla e assunto pesam mais; regra, gatilho e itens, menos)
+    if (!a && ps.length){ let bz = []; try { bz = top(bzTodos().map(b => ({b, s:buNota(ps, normTxt([b.t, b.s, b.a].join(" ")), normTxt([b.r, b.g, (b.it || []).map(x => x.join(" ")).join(" ")].join(" ")))})), 8); } catch(_){}
+      if (bz.length) g.push(["Bizus", bz.map(({b}) => ({t:(b.s ? b.s + " · " : "") + b.t, sub:clip(b.r || "", 110), k:"lembrar", attr:`data-cmdk-act="bizu:${esc(b.id)}"`}))]); }
     if (!a){
       const ds = new Set(Object.keys((CONC[c] || {}).disc || {})), sg = c === "TJ-SP Escrevente" ? /TJ-?SP/i : new RegExp((c || "").split(" ")[0], "i");
       const fi = top(FICHAS.map(f => ({f, s:buNota(ps, normTxt(f[0] + " " + f[1]), normTxt(f[2])) * (/^(TJ|LP|RLM)/.test(f[0]) && c === "TJ-SP Escrevente" ? 1.5 : 1)})), 10);
@@ -67,8 +72,9 @@
     if (esp && buCarga) buCarga.then(() => { const i = $("cmdk-in"); if (i && res.isConnected && i.value === q) buPinta(res, q, true); });
   }
   document.addEventListener("click", e => {
-    const b = e.target.closest && e.target.closest("[data-bu-mais],[data-bu-ass],[data-bu-lei]"); if (!b) return;
+    const b = e.target.closest && e.target.closest("[data-bu-mais],[data-bu-ass],[data-bu-lei],[data-bu-refaz]"); if (!b) return;
     if (b.dataset.buMais){ buMais.add(b.dataset.buMais); buPinta($("cmdk-res"), $("cmdk-in").value, true); return; }
     folhaFechar();
+    if (b.dataset.buRefaz != null){ const l = buRef; setTimeout(() => repasseAbre(l), 0); return; }
     if (b.dataset.buAss) v5TreinaAss({dataset:{d:b.dataset.d, v5ass:b.dataset.buAss}}); else abrirLeiArt(b.dataset.buLei, b.dataset.art);
   });

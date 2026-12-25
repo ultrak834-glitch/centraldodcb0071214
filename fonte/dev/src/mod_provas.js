@@ -108,7 +108,7 @@
     const taf = p.taf ? `<details class="pv-taf"><summary>Teste físico</summary><p>${esc(p.taf)}</p></details>` : "";
     const links = (p.links || []).length || p.kit ? `<div class="pv-links">${(p.links || []).map(([t, h]) => `<a href="${esc(h)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}${p.kit && !(p.links || []).some(l => l[1] === p.kit) ? `<a href="${esc(p.kit)}" target="_blank" rel="noopener">Prompts do NotebookLM ↗</a>` : ""}</div>` : "";
     const errosP = `<p class="hint" style="margin:0">${erros ? `${erros} erro${erros > 1 ? "s" : ""} registrado${erros > 1 ? "s" : ""} nesta prova` : "Nenhum erro registrado nesta prova ainda"}${eq ? ` · ${eq} erro${eq > 1 ? "s" : ""} de outras provas valem aqui pela disciplina equivalente` : ""}${p.edital_ref ? " · " + esc(p.edital_ref) : ""}</p>`;
-    const corpo = vez ? `${fatos}${pesos}${taf}${links}${errosP}${notas ? `<details class="pv-mais"><summary>Notas e histórico desta prova</summary>${notas}</details>` : ""}`
+    const corpo = vez ? `${fatos}${pesos}${taf}${links ? `<details class="pv-mais"><summary>Edital, provas e cadernos (${(links.match(/<a /g) || []).length} links)</summary>${links}</details>` : ""}${errosP}${notas ? `<details class="pv-mais"><summary>Notas e histórico desta prova</summary>${notas}</details>` : ""}`
       : `<details class="pv-mais"><summary>Detalhes: regras, pesos e links</summary>${notas}${fatos}${pesos}${taf}${links}${errosP}</details>`;
     return `<article class="pv${vez ? " vez" : " mini"}${p.status === "ativa" ? "" : " fora"}" id="pv-${esc(p.doc)}">
       <div class="panel-head"><div><div class="eyebrow">${esc(p.banca)}${p.cargo ? " · " + esc(p.cargo) : ""}</div><h3>${esc(p.id)}</h3></div><span class="chip ${vez ? "today" : p.status === "ativa" ? "" : "done"}">${esc(sit)}</span></div>
@@ -1026,6 +1026,7 @@ Responda somente com JSON:
     else {
       const nRed = redCorrigidas().length;
       h += `<div class="red-ini"><span class="eyebrow">Redação no padrão ${esc(cfg.nome)}</span><b>${nRed ? "Próxima redação" : "Sua primeira redação"}</b><span>Nota pelos critérios do edital (${cfg.desc ? cfg.desc : R.conc === RED_PM ? "conteúdo menos erros de língua por linha, de 0 a 20" : cfg.media ? "4 critérios, nota de 0 a 10" : "4 critérios, de 0 a 40"})${cfg.min ? `; abaixo de ${cfg.min} elimina` : ""}. Você escreve à mão em ${esc(cfg.tempo.split(" (")[0])}, fotografa a folha e recebe os desvios, as reescritas e 3 metas.</span><div class="row"><button class="btn primary big" type="button" data-red="abrir">Abrir a proposta</button></div></div>`;
+      if (redBanco().length) h += `<button type="button" class="du-abre ts-abre" data-paragrafo><b>Monte o parágrafo · 4 min, sem escrever</b><span>Ponha as frases na ordem e veja a função de cada uma: ideia, explicação, exemplo, fechamento.</span></button><button type="button" class="du-abre ts-abre" data-tese><b>Tese certa · 3 min, sem escrever</b><span>5 temas: ache a frase que serve de tese e o argumento que a sustenta.</span></button><button type="button" class="du-abre ts-abre" data-repert><b>Repertório da Constituição · 4 min</b><span>8 temas: ache o artigo que sustenta cada um e veja a frase pronta para citar.</span></button>`;
       h += redRegras() + redHistHtml();
     }
     box.innerHTML = h;

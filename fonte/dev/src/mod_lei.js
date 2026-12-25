@@ -222,12 +222,15 @@
   }
   // busca por palavras: os artigos das leis da disciplina que mais têm as palavras do assunto
   const PARADA = new Set("para pela pelo pelos pelas como deve pode sobre entre quando qualquer outro outra outros outras será serão este esta isso essa esse nesta neste desta deste seus suas sua seu mais menos cada sem com por dos das nos nas aos uma umas uns ser ter que não".split(" "));
+  const buscaMemo = new WeakMap();
   async function unidadesBusca(anc){
     const toks = [...new Set(nz(anc.q).split(" ").filter(w => w.length >= 4 && !PARADA.has(w)))];
     if (!toks.length) return [];
-    const todas = [];
-    for (const id of anc.leis){ const f = await leiDados(id).catch(() => null); if (f) f.arts.forEach(a => { if (f.tipo === "ref" || /^Art\./i.test(a[0])){ const u = unidade(f, a); if (u.vivos.length && u.vivos.join(" ").length >= 40) todas.push(u); } }); }
-    const txts = todas.map(u => " " + nz(u.vivos.join(" ")) + " ");
+    const todas = [], txts = [];
+    // 53ª rodada: o texto normalizado de cada lei é preparado uma vez só
+    for (const id of anc.leis){ const f = await leiDados(id).catch(() => null); if (!f) continue; let c = buscaMemo.get(f);
+      if (!c){ c = []; f.arts.forEach(a => { if (f.tipo === "ref" || /^Art\./i.test(a[0])){ const u = unidade(f, a); if (u.vivos.length && u.vivos.join(" ").length >= 40) c.push([u, " " + nz(u.vivos.join(" ")) + " "]); } }); buscaMemo.set(f, c); }
+      c.forEach(([u, t]) => { todas.push(u); txts.push(t); }); }
     const df = toks.map(w => txts.filter(t => t.includes(" " + w)).length);
     const sc = txts.map(t => toks.reduce((s, w, i) => s + (t.includes(" " + w) ? 1 / Math.log(2 + df[i]) : 0), 0));
     const melhor = sc.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0]).slice(0, 3).filter(([s]) => s > 0);

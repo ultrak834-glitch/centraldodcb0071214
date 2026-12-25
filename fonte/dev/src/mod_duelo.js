@@ -27,7 +27,7 @@
     }
     const x = p.fila[p.pos], it = x.it, r = p.esc != null;
     b.innerHTML = `<div class="pm du"><div class="pm-cab"><span>${esc(it.disciplina)} · ${esc(clip(it.assunto || "", 60))}</span><span>${p.pos + 1} de ${p.fila.length}</span></div><p class="pm-sit">${esc(it.enunciado)}</p>
-      <div class="pm-op" role="group" aria-label="Escolha">${x.op.map((l, i) => `<button type="button" data-du="${i}" class="${r ? l === it.gabarito ? "certa" : i === p.esc ? "errada" : "apaga" : ""}"${r ? " disabled" : ""}>${esc(it.alternativas[l])}${r && l === it.gabarito ? " ✓" : r && i === p.esc ? " ✗" : ""}</button>`).join("")}</div>
+      <div class="pm-op" role="group" aria-label="Escolha">${x.op.map((l, i) => `<button type="button" data-du="${i}" class="${r ? l === it.gabarito ? "certa" : i === p.esc ? "errada" : "apaga" : ""}"${r ? " disabled" : ""}>${dfAlt(it.alternativas, l, r ? it.marcada : "", it.gabarito, r)}${r && l === it.gabarito ? " ✓" : r && i === p.esc ? " ✗" : ""}</button>`).join("")}</div>
       ${r ? `${it.regra ? `<div class="pm-pq" role="status"><b>Regra:</b> ${esc(it.regra)}${it.gatilho ? `<br><b>Gatilho:</b> ${esc(it.gatilho)}` : ""}</div>` : ""}${artDoErro(it, x.op[p.esc] !== it.gabarito)}<button type="button" class="btn big primary" data-du-prox>${p.pos + 1 < p.fila.length ? "Próximo" : "Ver resultado"}</button>` : ""}</div>`;
   }
   $("sheet-body").addEventListener("click", e => {
