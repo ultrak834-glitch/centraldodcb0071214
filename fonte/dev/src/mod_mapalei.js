@@ -33,10 +33,11 @@
     l.forEach((qs, k) => { if (!mlTem(t, mlK(k))) return; r.arts++; if (qs.some(q => mlCerta(q) !== null)) r.vistos++; qs.forEach(q => { if (vis.has(q.id)) return; vis.add(q.id); const c = mlCerta(q); r.q++; if (c === null) r.novas.push(q); else { r.resp++; if (c) r.ok++; else r.erradas.push(q); } }); });
     er.forEach((v, k) => { const [lei, a] = k.split("|"); if (lei === t.lei && mlTem(t, mlK(a))) r.no += v.length; }); return r;
   }
-  function mapaLeiAbre(id, art){ folhaAbrir({tipo:"mapalei", id:id || "", art:art || "", dados:null}); fdLoad().then(() => { if (folha && folha.tipo === "mapalei"){ folha.manter = true; folhaRender(); } }, () => {}); }
+  function mapaLeiAbre(id, art, modo){ folhaAbrir({tipo:"mapalei", id:id || "", art:art || "", modo:modo || "", dados:null}); fdLoad().then(() => { if (folha && folha.tipo === "mapalei"){ folha.manter = true; folhaRender(); } }, () => {}); }
   function mlRender(t, b){
     const p = folha; t.textContent = "Mapa da lei"; if (!FD || !estLoaded){ b.innerHTML = `<p class="hint">Abrindo as leis do edital…</p>`; return; }
     const T = mlTrechos(), er = mlErros(); if (!T.length){ b.innerHTML = `<p class="hint">A prova da vez não tem lei seca guardada na Central.</p>`; return; }
+    if (p.modo === "regras"){ t.textContent = "Regras de 1 linha"; const x = p.id && ulAcha(p.id); return x ? ulRender(x, b) : ulLista(b); }   // mod_umalinha.js
     if (p.id) return mlTrecho(T.find(x => x.id === p.id) || T[0], b, er);
     const by = new Map(); T.forEach(x => { const r = mlResumo(x, er); if (!r.q && !r.no) return; if (!by.has(x.d)) by.set(x.d, []); by.get(x.d).push([x, r]); });
     let tot = 0, vis = 0; by.forEach(l => l.forEach(([, r]) => { tot += r.arts; vis += r.vistos; }));
@@ -56,7 +57,7 @@
         <div class="row">${i > 0 ? `<button type="button" class="btn ghost sm" data-ml-a="${cod(arts[i - 1])}">← Art. ${arts[i - 1].k.n}</button>` : ""}${i < arts.length - 1 ? `<button type="button" class="btn ghost sm" data-ml-a="${cod(arts[i + 1])}">Art. ${arts[i + 1].k.n} →</button>` : ""}</div></div>`;
     }
     const RT = {ok:"certo", no:"com erro", meio:"em parte", novo:"falta responder", sem:"só o texto"}, n10 = Math.min(10, r.novas.length), nE = Math.min(15, r.erradas.length);
-    b.innerHTML = `<div class="ml"><button type="button" class="lnk" data-ml-t="">← Todas as leis</button><h3>${esc(x.a)}</h3>
+    b.innerHTML = `<div class="ml"><button type="button" class="lnk" data-ml-t="">← Todas as leis</button><h3>${esc(x.a)}</h3>${ulModo(x)}
       <div class="row">${n10 ? `<button type="button" class="btn primary" data-ml-l="novas">${n10} dos artigos que falta ver</button>` : ""}${nE ? `<button type="button" class="btn" data-ml-l="erradas">Refazer ${nE > 1 ? `as ${nE} erradas` : "a errada"}</button>` : ""}</div>
       <div class="ml-g" role="group" aria-label="Artigos">${arts.map(o => { const s = est1(o); return `<button type="button" class="ml-${s}" data-ml-a="${cod(o)}" aria-pressed="${cod(o) === p.art}" aria-label="Artigo ${cod(o)}, ${RT[s]}">${o.k.n.toLocaleString("pt-BR")}${esc(o.k.s || "")}</button>`; }).join("")}</div>
       <p class="ml-lg" aria-hidden="true">${["ok", "meio", "no", "novo", "sem"].map(s => `<span><i class="ml-${s}"></i>${RT[s]}</span>`).join("")}</p>${so ? `<button type="button" class="btn ghost sm" data-ml-tudo>Mostrar os ${todos.length} artigos</button>` : ""}${det}</div>`;
@@ -81,6 +82,6 @@
   });
   document.addEventListener("click", e => {
     const x = e.target.closest && e.target.closest("[data-mapalei]"); if (!x) return; e.preventDefault();
-    const v = x.dataset.mapalei || ""; mapaLeiAbre(v.split("#")[0], v.split("#")[1] || "");
+    const v = x.dataset.mapalei || ""; mapaLeiAbre(...v.split("#"));
   });
   if (window.__SEED) window.__ml = {mlTrechos, mlQuestoes, mlResumo, mlErros, mlLote, est:() => est};   // só no teste

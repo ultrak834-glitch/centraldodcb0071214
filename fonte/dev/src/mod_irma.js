@@ -5,11 +5,12 @@
   const irPal = t => new Set(toks(t).filter(w => w.length > 3 && !irNada.has(w)));
   function irmaLista(it){   // questões do mesmo artigo, da mais parecida para a menos
     let c = null; try { c = artCitado(it); } catch(_){} if (typeof mlQuestoes !== "function") return [];
-    const x = c ? irmaDoArt(it, c) : []; if (x.length) return x;
+    const x = c ? irmaDoArt(it, c) : []; if (x.length && (x[0].g || x[0].n >= 6)) return x;   // artigo certo
+
     // sem artigo citado, ou nada parecido nele (a anotação pode citar o artigo errado): procura na lei toda, só com muita coisa em comum
     const A = irPal(`${it.regra || ""} ${it.gatilho || ""}`), vis = new Set(), out = [];
     (c ? [c.lei] : leisDaDisc(it.concurso || alvo(), it.disciplina || "")).forEach(L => (mlQuestoes().get(L) || new Map()).forEach(qs => qs.forEach(q => { if (q.arq || vis.has(q.id)) return; vis.add(q.id); const B = irPal(`${q.e} ${q.a["ABCDE".indexOf(q.gab)] || ""} ${q.c}`); let n = 0; A.forEach(w => { if (B.has(w)) n++; }); if (n >= 6) out.push({q, n, g:false, fora:true}); })));
-    const f = out.sort((a, b) => b.n - a.n).slice(0, 5); return f.length || !DISC_LEGAL.test(it.disciplina || "") ? f : irmaTema(it).map(o => Object.assign(o, {fora:true}));   // jurisprudência: pela chave da regra
+    const f = out.sort((a, b) => b.n - a.n).slice(0, 5); if (x.length) return f.length && f[0].n > x[0].n + 2 ? f : x; return f.length || !DISC_LEGAL.test(it.disciplina || "") ? f : irmaTema(it).map(o => Object.assign(o, {fora:true}));   // jurisprudência: pela chave da regra
   }
   function irmaDoArt(it, c){
     const l = (mlQuestoes().get(c.lei) || new Map()).get(c.k.n + (c.k.s || "")) || []; if (!l.length) return [];

@@ -25,7 +25,7 @@
   }
   const CX_DIAS = [1, 2, 4, 7, 15];   // intervalo, em dias, depois de acertar em cada caixa
   let FD = null, fdP = null, fdErr = false;
-  let est = {cx:{}, qa:{}, lidas:{}, pm:{}, ar:{}, ca:{}, bz:{}, bzm:{}, en:[], rt:{}}, estLoaded = false, estSujo = 0, estT = null;
+  let est = {cx:{}, qa:{}, lidas:{}, pm:{}, ar:{}, ca:{}, bz:{}, bzm:{}, en:[], rt:{}, ul:{}}, estLoaded = false, estSujo = 0, estT = null;
   let memo = lsGet("cad-memo") === "1";
   function fdLoad(){
     return fdP ||= fetch("fichas.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error("http"); return r.json(); })
@@ -320,7 +320,7 @@
     if (!f.qs.length){ b.innerHTML = `<div class="empty"><strong>Nada neste recorte</strong>Você já respondeu todas as questões daqui.</div>`; return; }
     if (f.pos >= f.qs.length){
       const ok = f.qs.filter(x => x.resp === x.q.gab).length, miss = f.qs.filter(x => tqVai(x) && !x.saved).length, nch = f.qs.filter(x => x.resp === x.q.gab && x.conf === "x").length;
-      b.innerHTML = `<div class="result"><div><div class="score">${ok}/${f.qs.length}</div><div class="hint">acertos</div></div>${miss ? `<p class="hint" style="margin:0">${miss} erro${miss > 1 ? "s" : ""}${nch ? ` (${nch} acerto${nch > 1 ? "s" : ""} no chute)` : ""} fora do caderno.</p>` : ""}<div class="row">${miss ? `<button class="btn primary" type="button" data-tq="salvartodos">Mandar ${miss > 1 ? "os " + miss + " erros" : "o erro"} para o caderno</button>` : ""}<button class="btn ${miss ? "" : "primary"}" type="button" data-tq="fechar">Fechar</button>${f.cfg.ficha ? `<button class="btn ghost" type="button" data-fir="${esc(f.cfg.ficha)}">Voltar à ficha</button>` : f.cfg.volta && f.cfg.volta.rgerro ? `<button class="btn ghost" type="button" data-rgerro>Voltar às regras</button>` : f.cfg.volta && f.cfg.volta.prazos ? `<button class="btn ghost" type="button" data-prazos>Voltar aos prazos</button>` : f.cfg.volta ? `<button class="btn ghost" type="button" data-mapalei="${esc(f.cfg.volta.id + "#" + f.cfg.volta.art)}">Voltar ao mapa</button>` : ""}</div></div>`;
+      b.innerHTML = `<div class="result"><div><div class="score">${ok}/${f.qs.length}</div><div class="hint">acertos</div></div>${miss ? `<p class="hint" style="margin:0">${miss} erro${miss > 1 ? "s" : ""}${nch ? ` (${nch} acerto${nch > 1 ? "s" : ""} no chute)` : ""} fora do caderno.</p>` : ""}<div class="row">${miss ? `<button class="btn primary" type="button" data-tq="salvartodos">Mandar ${miss > 1 ? "os " + miss + " erros" : "o erro"} para o caderno</button>` : ""}<button class="btn ${miss ? "" : "primary"}" type="button" data-tq="fechar">Fechar</button>${f.cfg.ficha ? `<button class="btn ghost" type="button" data-fir="${esc(f.cfg.ficha)}">Voltar à ficha</button>` : f.cfg.volta && f.cfg.volta.rgerro ? `<button class="btn ghost" type="button" data-rgerro>Voltar às regras</button>` : f.cfg.volta && f.cfg.volta.prazos ? `<button class="btn ghost" type="button" data-prazos>Voltar aos prazos</button>` : f.cfg.volta ? `<button class="btn ghost" type="button" data-mapalei="${esc(`${f.cfg.volta.id}#${f.cfg.volta.art || ""}#${f.cfg.volta.modo || ""}`)}">${f.cfg.volta.modo ? "Voltar às regras" : "Voltar ao mapa"}</button>` : ""}</div></div>`;
       return;
     }
     const it = f.qs[f.pos], q = it.q, r = it.resp, pre = !r && it.pre;

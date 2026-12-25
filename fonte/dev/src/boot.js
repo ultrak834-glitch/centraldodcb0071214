@@ -189,9 +189,9 @@
       // 08/12/2026: como na Sessão: documento vazio ou sumido não zera as caixas dos flashcards; volta a cópia deste aparelho (est-espelho)
       if (!d || !d.cx || !Object.keys(d.cx).length){
         let e = null; try { e = JSON.parse(lsGet("est-espelho") || "null"); } catch(_){}
-        if (e && e.cx && Object.keys(e.cx).length && !(d && +d.at >= +e.at)){ est = {cx:e.cx, qa:e.qa || {}, lidas:e.lidas || {}, pm:e.pm || {}, ar:e.ar || {}, ca:e.ca || {}, bz:e.bz || {}, bzm:e.bzm || {}, en:e.en || [], rt:e.rt || {}}; estLoaded = true; toast("Recuperei o progresso dos flashcards guardado neste aparelho."); estSalvar(); if (!folha) renderFichas(); return; }
+        if (e && e.cx && Object.keys(e.cx).length && !(d && +d.at >= +e.at)){ est = {cx:e.cx, qa:e.qa || {}, lidas:e.lidas || {}, pm:e.pm || {}, ar:e.ar || {}, ca:e.ca || {}, bz:e.bz || {}, bzm:e.bzm || {}, en:e.en || [], rt:e.rt || {}, ul:e.ul || {}}; estLoaded = true; toast("Recuperei o progresso dos flashcards guardado neste aparelho."); estSalvar(); if (!folha) renderFichas(); return; }
       }
-      est = {cx:Object.assign({}, d && d.cx), qa:Object.assign({}, d && d.qa), lidas:Object.assign({}, d && d.lidas), pm:Object.assign({}, d && d.pm), ar:Object.assign({}, d && d.ar), ca:Object.assign({}, d && d.ca), bz:Object.assign({}, d && d.bz), bzm:Object.assign({}, d && d.bzm), en:(d && Array.isArray(d.en) ? d.en : []).slice(), rt:Object.assign({}, d && d.rt)}; estLoaded = true; try { v5Tempo(); } catch(_){}
+      est = {cx:Object.assign({}, d && d.cx), qa:Object.assign({}, d && d.qa), lidas:Object.assign({}, d && d.lidas), pm:Object.assign({}, d && d.pm), ar:Object.assign({}, d && d.ar), ca:Object.assign({}, d && d.ca), bz:Object.assign({}, d && d.bz), bzm:Object.assign({}, d && d.bzm), en:(d && Array.isArray(d.en) ? d.en : []).slice(), rt:Object.assign({}, d && d.rt), ul:Object.assign({}, d && d.ul)}; estLoaded = true; try { v5Tempo(); } catch(_){}
       try { if (d) lsSet("est-espelho", JSON.stringify(Object.assign({at:+d.at || 0}, est))); } catch(_){}
       if (!folha) renderFichas();
     }, () => {});
