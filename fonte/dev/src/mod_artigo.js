@@ -49,7 +49,7 @@
   }
   function artEnche(id, tudo){
     const p = artPed.get(id), el = () => document.querySelector(`#${id} .art-c`); if (!p) return;
-    leiDados(p.c.lei).then(f => { const e = el(); if (!e) return; const h = f && artHtml(f, p.c, p.regra, tudo); if (h) e.innerHTML = h.replace('data-lac-ver=""', `data-lac-ver="${id}"`); else e.closest("details").remove(); }, () => { const e = el(); if (e) e.innerHTML = `<span class="hint">Sem conexão com o texto da lei agora.</span>`; });
+    leiDados(p.c.lei).then(f => { const e = el(); if (!e) return; const h = f && artHtml(f, p.c, p.regra, tudo); if (h) e.innerHTML = h.replace('data-lac-ver=""', `data-lac-ver="${id}"`) + irmaBtn(p.c, p.regra); else e.closest("details").remove(); }, () => { const e = el(); if (e) e.innerHTML = `<span class="hint">Sem conexão com o texto da lei agora.</span>`; });
   }
   document.addEventListener("toggle", e => { const d = e.target; if (d.classList && d.classList.contains("art-v") && d.open && d.querySelector(".art-c>.hint")) artEnche(d.id); }, true);
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-art-tudo]"); if (b) artEnche(b.closest(".art-v").id, true); });

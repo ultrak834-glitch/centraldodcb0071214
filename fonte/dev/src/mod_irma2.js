@@ -1,0 +1,30 @@
+  // ---------- 25/12/2026 (v440): a mesma regra fora da lei seca (Português, Informática e lógica) ----------
+  // Cada questão pronta pode ter uma chave de regra (campo k). Aqui, a chave é achada no erro pela regra, pelo gatilho ou pelo assunto;
+  // A terceira coluna traz questões antigas do banco que cobram a mesma regra (@xxx = todas de um assunto). Sem chave, tudo segue como antes (gerador local ou texto do mesmo assunto).
+  const IR_TEMA = [
+    ["que", /conjun[çc][ãa]o integrante|pronome relativo.*(o qual|a qual)/i, "m1"], ["manch", /manchete/i, "m63"], ["descr", /narra[çc][ãa]o.*descri|descri[çc][ãa]o.*(narra|caracteriz)|modos de organiza/i, "m147"],
+    ["isso", /“?isso.*(retoma|anaf[óo]ric)|adjetiva.*(explicativ|restritiv)/i, "lpv-1-q1 lpv-1-q2"], ["convers", /deriva[çc][ãa]o impr[óo]pria|convers[ãa]o\) muda/i, "e8 m185"], ["sufixo", /-ismo|-iano/i, ""],
+    ["denota", /imprecisa|“?apenas”?.*exclus|palavra denotativa|quantidade precisa/i, "m151 vp-cls-10 lpv-6-q1"], ["gracas", /gra[çc]as a|persuadir/i, "m65"], ["tipotx", /divinat[óo]rio/i, "e4"], ["opin", /marca de opini[ãa]o|palavra de julgamento/i, "m7"],
+    ["odem", /pronome demonstrativo antes|“o” antes de que/i, "m150"], ["funcao", /fun[çc][õo]es da linguagem|\bconativa\b/i, "m149"], ["inter", /intertextualidade/i, "m64"], ["paral", /paralelismo/i, "m66"], ["hiper", /hiper[ôo]nimo|coes[ãa]o lexical/i, "m52 vp-coe-4"],
+    ["anexo", /"?anexo"? e "?pr[óo]prio|masculino plural|adjetivo posposto/i, "lpv-4-q2"], ["aposto", /aposto e express[ãa]o de comp|companhia entre v[íi]rgulas/i, "vp-con-9"], ["lhe", /lhe possessivo|lhe com valor/i, ""],
+    ["oblq", /som nasal|[êe]nclise a partic|objeto direto, nunca lhe|nunca “?"?lhes|corta o r e vira|exigem pr[óo]clise/i, "vg-col-1 vg-col-2 m179 vp-col-1"], ["futsub", /futuro do subjuntivo/i, "m79"], ["pessoa", /uniformidade de pessoa/i, ""], ["dever", /verbo '?"?“?dever|acabar de/i, ""],
+    ["advcau", /circunst[âa]nc.*(modo|causa|finalidade)|para" diante de infinitivo/i, "m75"], ["separt", /verbo pronominal|parte do verbo/i, ""], ["vozat", /passiva.*ativa|voz passiva/i, "m157"], ["figpar", /par de opostos/i, "vi-figv-7"], ["tese", /ideia central|extrapola[çc][ãa]o/i, "m158 e1"],
+    ["chclick", /shift \+ clique|atalhos de mouse/i, ""], ["chbar", /ctrl \+ enter|barra de endere[çc]o/i, ""], ["reabre", /reabrir guia/i, "m172"], ["busca", /operadores de busca|filetype|operador de intervalo/i, "vi-net-9"], ["cco", /\bcco\b/i, "m33 p9"], ["prior", /prioridade alta/i, ""],
+    ["nist", /\bnist\b|autosservi[çc]o/i, ""], ["paas", /\bpaas\b/i, "m175"], ["nuvem", /nuvem comunit|modelos de implanta/i, ""], ["http", /\bhttps?\b.*(cliente|texto claro|requisi)|protocolo http/i, "vi-net-4"], ["ctrldel", /ctrl\+(del|backspace)/i, ""], ["alinha", /alinhamento de par[áa]grafo|justificar = ctrl/i, "vi-word-8"],
+    ["ppt", /shift\+f5/i, ""], ["nomearq", /9 caracteres|caracteres reservados/i, "m30"], ["kernel", /\bkernel\b/i, ""], ["w11", /requisitos m[íi]nimos/i, ""], ["modem", /\bmodem\b/i, "m141"], ["eerro", /[ée]erros?\b/i, ""], ["lucro", /\blucrodesc\b/i, ""], ["lokey", /ctrl\+shift\+q|calc, f4/i, ""], ["drive", /google drive.*leitor/i, ""],
+    ["argval", /argumento v[áa]lido|v[áa]lido\/inv[áa]lido|fal[áa]cia|modus tollens/i, "rlmv-1-q3 m26"], ["equiv", /contrapositiva|disjun[çc][ãa]o.*condicional|p ou q'? ≡/i, "m21"], ["morgan", /de morgan|n[ãa]o é verdade que \(/i, "vp-est-6 m161"], ["cadeia", /em cascata|propague em cadeia|condicional falsa/i, "m24"],
+    ["vmrua", /pr[óo]pria rua|condicional de (refer|cita)/i, ""], ["vmum", /par contradit[óo]rio/i, "m69"], ["vmvelho", /mais velhos mentem/i, ""], ["contraex", /contraexemplo/i, ""], ["mmc", /escala de plant[ãa]o|\bmmc\b/i, ""], ["resto", /dos demais/i, "rlmv-3-q1"], ["perc", /aumento (de x%|percentual)/i, "m189"], ["area", /[áa]rea é proporcional/i, "e11"], ["trocas", /trocas entre salas/i, ""],
+    ["favor", /favoritos \(ctrl|ctrl \+ d adiciona/i, ""], ["haver", /haver = existir/i, "vp-con-1 m47"], ["posaut", /posicionamento do autor|posi[çc][ãa]o interm|adjetiva[çc][ãa]o de autor/i, ""], ["vocab", /vocabul[áa]rio contextual|hipocrisia|sin[ôo]nimo exato/i, "@sig"], ["mesa", /mesa circular/i, "vp-rel-5"],
+    ["assoc", /fixe primeiro as (posi[çc][õo]es|pistas)|relacionamentos e associa/i, "@rel"], ["conect", /concess[ãa]o|'?“?pois/i, "vp-coe-6 m153 lpv-3-q1 @coe"], ["figur", /sentido pr[óo]prio|figurado|met[áa]fora/i, "@fig"], ["crase", /\bcrase\b/i, "@cra"], ["regen", /transitivos diretos|resultar: pede/i, "vp-reg-2 @reg"]
+  ];
+  let irIdx = null;   // chave -> questões
+  function irTemas(it){ const t = `${it.assunto || ""} ${it.regra || ""} ${it.gatilho || ""}`.replace(/\s+/g, " ");
+    return IR_TEMA.map(x => { const m = x[1].exec(`${it.regra || ""} ${it.gatilho || ""}`.replace(/\s+/g, " ")), n = m ? null : x[1].exec(t); return m ? [x[0], m.index] : n ? [x[0], 1000 + n.index] : null; }).filter(Boolean).sort((a, b) => a[1] - b[1]).map(x => x[0]); }
+  function irmaTema(it){
+    if (typeof FD === "undefined" || !FD || DISC_LEGAL.test(it.disciplina || "")) return [];
+    if (!irIdx || irIdx.fd !== FD){ const m = new Map(), por = new Map(FD.questoes.map(q => [q.id, q])); FD.questoes.forEach(q => { if (q.k) (m.get(q.k) || m.set(q.k, []).get(q.k)).push(q); });
+      IR_TEMA.forEach(x => x[2].split(" ").flatMap(i => i[0] === "@" ? FD.questoes.filter(q => q.as === i.slice(1)) : [por.get(i)]).forEach(q => { if (q) (m.get(x[0]) || m.set(x[0], []).get(x[0])).push(q); })); m.fd = FD; irIdx = m; }
+    const grupo = /Portugu/i.test(it.disciplina) ? "LP PT" : /Inform/i.test(it.disciplina) ? "TI" : /Racioc|Matem|L[óo]gic/i.test(it.disciplina) ? "RLM" : ""; if (!grupo) return [];
+    const og = String(it.enunciado || "").slice(0, 80), out = [], vis = new Set(); irTemas(it).slice(0, 2).forEach(k => (irIdx.get(k) || []).forEach(q => { if (vis.has(q.id) || q.arq || q.tx || !grupo.split(" ").includes(q.g) || q.e.slice(0, 80) === og) return; vis.add(q.id); out.push({q, n:9, g:true, tema:k}); }));
+    return out;
+  }

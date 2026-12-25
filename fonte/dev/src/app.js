@@ -611,7 +611,7 @@
       regra:String(q.regra||""), fonte:base ? base.disp : String(q.fonte||""), aviso:""
     };
   }
-  const espPronto = it => { if (mirrors[it.id] && mirrors[it.id].q) return true; if (it.ger && espLocal(it, true)) return true; if (semIa() && espAssTipo(it)) return true; const st = espLoaded && pickStored(it); return !!(st && conferida(st)); };
+  const espPronto = it => { if (mirrors[it.id] && mirrors[it.id].q) return true; if (it.ger && espLocal(it, true)) return true; if (espIrma(it, true)) return true; if (semIa() && espAssTipo(it)) return true; const st = espLoaded && pickStored(it); return !!(st && conferida(st)); };
   function ensureMirror(it){
     const have = mirrors[it.id];
     if (have) return have;
@@ -625,6 +625,7 @@
         (it.ger === "lei" ? semIaQuestao(r, slot) : it.ger === "prz" ? siPrazo(r, slot).then(q => q || semIaQuestao(r, slot)) : siAtalho(r, slot)).then(q => { if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); s.q = q; } else s.err = {code:"sem_ia"}; }, () => { s.err = {code:"sem_ia"}; })
           .finally(() => { s.gen = false; if (reviewing && reviewing.id === it.id) renderReview(); });
         return s; } }   // v236: espelho gerado na página (mesmo tipo, números/frases novos), sem IA e sem custo
+    { const iq = espIrma(it); if (iq) return mirrors[it.id] = {q:iq, err:null, gen:false}; }   // 25/12 (mod_irma.js): outra questão do mesmo artigo, sem IA
     const s = mirrors[it.id] = {q:null, err:null, gen:false};
     if (semIa()){ const lq = espPorAssunto(it); if (lq){ s.q = lq; return s; } s.err = {code:"sem_ia"}; delete mirrors[it.id]; return s; }
     if (!sample){ s.err = {code: sampleChecked ? "sampling_disabled" : "loading"}; return s; }
@@ -781,6 +782,8 @@
     if (!reviewing) reviewing = r;
     const it = r.it, st = it.etapa||0;
     if (!r.mode) r.mode = wantsMirror(it) && !(semIa() && !espPronto(it)) ? "espelho" : "original";   // sem IA: espelho só se já houver um guardado
+    // 25/12: o banco de questões ainda não tinha carregado: se em seguida aparecer a questão irmã do erro de lei, ela entra no lugar (só nos primeiros segundos, antes de qualquer toque)
+    if (r.mode === "original" && !r.espFd && typeof FD !== "undefined" && !FD && wantsMirror(it)){ r.espFd = 1; const t0 = Date.now(); fdLoad().then(() => { if (reviewing === r && !r.revealed && !r.pre && Date.now() - t0 < 4000 && espIrma(it, true)){ r.mode = null; renderReview(); } }, () => {}); }
     const esp = r.mode === "espelho";
     const _fh = feitasHoje(), _totLote = Math.max(1, _fh + q.length), _pctLote = Math.min(100, Math.round((_fh / _totLote) * 100));
     let h = `<div class="duo-prog-wrap" title="Progresso do lote de revisão de hoje (${_fh} concluídas de ${_totLote})">
@@ -818,7 +821,7 @@
       }
       r.mq = mq;
       const prevR = (mq.resultados || []).filter(x => x.data !== today()), lastR = prevR.slice(-1)[0];
-      const cc = (mq.espAss ? `<span class="chip ex" title="Sem IA: questão nova do mesmo assunto, montada e conferida na página">espelho do assunto · sem IA</span>` : "") + baseChip(mq) + checkChip(mq) + (lastR ? `<span class="chip today">espelho guardado · errou em ${br(lastR.data)}</span>` : mq.dbId && mq.criado_em && mq.criado_em !== today() ? `<span class="chip">espelho guardado de ${br(mq.criado_em)}</span>` : "");
+      const cc = (mq.irma ? `<span class="chip ex">mesma regra, outra questão</span>` : mq.espAss ? `<span class="chip ex" title="Sem IA: questão nova do mesmo assunto, montada e conferida na página">espelho do assunto · sem IA</span>` : "") + baseChip(mq) + checkChip(mq) + (lastR ? `<span class="chip today">espelho guardado · errou em ${br(lastR.data)}</span>` : mq.dbId && mq.criado_em && mq.criado_em !== today() ? `<span class="chip">espelho guardado de ${br(mq.criado_em)}</span>` : "");
       if (cc) h += `<div class="meta">${cc}</div>`;
       if (mq.aviso) h += `<div class="notice">${esc(mq.aviso)}</div>`;
       if (mq.texto_base) h += `<div class="textbase">${pvTexto(mq.texto_base, Object.assign({disc:it.disciplina}, mq), r.revealed)}</div>`;
@@ -883,7 +886,7 @@
       if (it.regra) h += `<div class="rule">${esc(it.regra)}</div>`;
       else if (it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>Sem Regra e Gatilho ainda</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;   // 10/12/2026 (v228)
       if (it.gatilho) h += `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>`;
-      if (r.revealed) h += blLink(it) + rtLink(it) + artDoErro(it, r.acertou === false) + asLink(it);
+      if (r.revealed) h += blLink(it) + rtLink(it) + artDoErro(it, r.acertou === false) + asLink(it) + irmaBtnTema(it);
       if (r.acertou === false) h += pmBotao(it);
       h += bzHtmlErro(it, r.acertou === false);   // 22/12 (71ª): bizu do erro (mod_bizu.js)
       { const fl = artCitado(it) ? "" : fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
@@ -969,7 +972,7 @@
   async function grade(acertou, picked, conf){
     const r = reviewing, it = r.it, t = today(), esp = r.mode === "espelho" && r.mq;
     const tempoSeg = r.startedAt ? Math.max(1, Math.min(900, Math.round((Date.now() - r.startedAt) / 1000))) : null;
-    r.tempoSeg = tempoSeg;
+    r.tempoSeg = tempoSeg; if (esp && esp.mapa && esp.mapa[picked] && estLoaded && !readOnly){ (est.qa ||= {})[esp.banco] = [esp.mapa[picked], t]; estSalvar(); }
     if (r.pratica){   // espelho pedida logo depois de errar: o resultado fica só na espelho; etapa, data e histórico do erro não mudam
       r.revealed = true; r.acertou = acertou; r.picked = picked; renderReview();
       if (esp){ const res = (r.mq.resultados || []).concat([{data:t, acertou, marcada: picked || null, tempo_s: tempoSeg, treino:true}]); r.mq.resultados = res; persistMirror(r.mq, {resultados: res}); }
@@ -1605,6 +1608,7 @@
     at.push(`<button type="button" class="g-at" data-gat="ce"><b>✅ Certo ou Errado · 10</b><span>${esc(G.disc || "da disciplina escolhida")}, rápido</span></button>`);
     if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => /Racioc|L[óo]gic/i.test(d))) at.push(`<button type="button" class="g-at" data-bancada><b>⇄ Bancada de lógica</b><span>cole a frase da questão: negação, equivalentes e cada alternativa conferida</span></button>`);
     if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => DISC_LEGAL.test(d))) at.push(`<button type="button" class="g-at" data-mapalei=""><b>▦ Mapa da lei</b><span>cada artigo do edital: certo, errado ou falta ver</span></button>`, `<button type="button" class="g-at" data-prazos><b>◷ Quadro de prazos</b><span>24 horas, 5 dias, 15 dias: o que é de cada número</span></button>`, `<button type="button" class="g-at" data-lacuna><b>▢ Lei em lacunas</b><span>os artigos que você errou, sem as palavras que a banca troca</span></button>`);   // 22/12: mod_lacuna.js
+    if (items.some(i => !i.dominada && !errArq(i))) at.push(`<button type="button" class="g-at" data-rgerro><b>⌗ Regras que você mais erra</b><span>seus erros juntos pela regra, com outras questões de cada uma</span></button>`);   // 25/12: mod_irma3.js
     { let nv = 0; try { nv = estLoaded ? bzVence().length : 0; } catch(_){} at.push(`<button type="button" class="g-at" data-bizus><b>💡 Bizus${nv ? ` <i class="g-vc">${nv} para lembrar</i>` : ""}</b><span>mnemônico, regra de uma linha e gatilho, com revisão D+1 a D+15</span></button>`); }   // 22/12: mod_bizu.js
     { let n = 0; try { n = nucLoaded ? clLista().length : 0; } catch(_){} if (n) at.push(`<button type="button" class="g-at" data-clinica=""><b>✚ Clínica do reincidente</b><span>${n} assunto${n > 1 ? "s" : ""}: um por vez, até acertar 3 seguidas</span></button>`); }
     at.push(`<button type="button" class="g-at" data-roteiro><b>⑂ Roteiros de decisão</b><span>poucas perguntas até a resposta: crase, “que”, qual crime, qual recurso</span></button>`);
@@ -1614,7 +1618,7 @@
     const dsc = Object.keys((CONC[G.conc] || {}).disc || {}), rels = [["pz", "Prazos", dsc.some(d => DISC_LEGAL.test(d))], ["rpt", "Português", dsc.some(d => /Portugu/i.test(d))], ["rrl", "Lógica", dsc.some(d => /Racioc/i.test(d))], ["rif", "Informática", dsc.some(d => /Inform/i.test(d))], ["rmt", "Matemática", dsc.some(d => /Matem/i.test(d))]].filter(x => x[2]);
     if (rels.length) at.push(`<div class="g-at g-rel"><b>⚡ Relâmpago · 10</b><span>montado e conferido na página: sem IA e sem custo</span><div class="g-rel-row">${rels.map(([k, n]) => `<button type="button" class="chip" data-gat="${k}">${n}</button>`).join("")}</div></div>`);
     // 22/12 (56ª rodada): questões em cima, com a explicação; ferramentas embaixo, só o nome e o que vence hoje
-    const eFer = h => /data-(pares-abre|bancada|mapalei|prazos|lacuna|roteiro|caca|raio|ouvido|bizus)/.test(h), fer = at.filter(eFer), nq = at.filter(h => !eFer(h)); if (nq.filter(h => !/g-cert|g-rel/.test(h)).length % 2){ const i = nq.findIndex(h => h.includes('data-gat="ce"')); nq[i] = nq[i].replace("g-at", "g-at g-larg"); }
+    const eFer = h => /data-(pares-abre|bancada|mapalei|prazos|rgerro|lacuna|roteiro|caca|raio|ouvido|bizus)/.test(h), fer = at.filter(eFer), nq = at.filter(h => !eFer(h)); if (nq.filter(h => !/g-cert|g-rel/.test(h)).length % 2){ const i = nq.findIndex(h => h.includes('data-gat="ce"')); nq[i] = nq[i].replace("g-at", "g-at g-larg"); }
     el.innerHTML = `<div class="g-at-h"><span class="nuc-lbl">Começar rápido</span><span class="hint">1 toque abre a 1ª questão</span></div><div class="g-at-row">${nq.join("")}</div>${fer.length ? `<div class="g-at-h g-fer-h"><span class="nuc-lbl">Ferramentas</span></div><div class="g-at-row g-fer">${fer.join("")}</div>` : ""}`;
     try { filaLista().forEach(([k, n]) => { const b = el.querySelector(k === "caca" ? "[data-caca] b" : k === "lacuna" ? "[data-lacuna] b" : "x"); if (b) b.insertAdjacentHTML("beforeend", ` <i class="g-vc">${n}</i>`); }); } catch(_){}
   }
@@ -2343,6 +2347,7 @@
   function repQ(q, conc){
     let n = null;
     if (q.ger) n = espLocal({ger:q.ger, alternativas:q.alternativas, disciplina:q.disc, assunto:q.assunto, concurso:conc, banca:q.banca});
+    else n = espIrma({disciplina:q.disc, assunto:q.assunto, concurso:conc, regra:q.regra, gatilho:"", fonte:q.fonte, enunciado:q.enunciado, alternativas:q.alternativas, gabarito:q.gabarito});
     if (n && n.enunciado + JSON.stringify(n.alternativas) === q.enunciado + JSON.stringify(q.alternativas)) n = null;
     if (n) n = Object.assign({base:null, prova:"", textoProva:"", ctxLei:"", texto_base:"", comentarios:{}, fonte:"", aviso:""}, n, {disc:q.disc, banca:q.banca, assunto:q.assunto, novo:true});
     else {
