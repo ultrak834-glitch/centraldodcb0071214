@@ -7,6 +7,8 @@
     const rp = rpLista().length, resta = batch().length; if (rp && (rp >= 3 || !resta)) L.push({k:"repasse", n:rp, t:n => n > 1 ? `${n} erros de hoje` : "1 erro de hoje", m:.7, max:RP_LOTE, f:repasseAbre});
     const pm = pmVence().length; if (pm) L.push({k:"pares", n:pm, t:n => n > 1 ? `${n} pares` : "1 par", m:.2, max:12, f:() => paresAbre("", true)});
     const ca = vence(est.ca, (k, v) => { const [a, i] = k.split("."); return v[0] < 9 && PT_PARES[a] && PT_PARES[a].it[+i]; }); if (ca) L.push({k:"caca", n:ca, t:n => n > 1 ? `${n} frases` : "1 frase", m:.25, max:12, f:() => cacaAbre("", true)});
+    const af = afVence(); if (af) L.push({k:"arrume", n:af, t:n => n > 1 ? `${n} frases para arrumar` : "1 frase para arrumar", m:.3, max:AF_N, f:() => arrumeAbre("", true)});
+    const ag = agVence().length; if (ag) L.push({k:"arg", n:ag, t:n => n > 1 ? `${n} argumentos` : "1 argumento", m:.2, max:AG_N, f:() => argAbre(true)});
     const ar = vence(est.ar, k => { const x = /^(.+)\|(\d+)(.*)$/.exec(k); return x && leiFicha(x[1]); }); if (ar) L.push({k:"lacuna", n:ar, t:n => n > 1 ? `${n} artigos` : "1 artigo", m:.8, max:5, f:() => lacunaAbre({venc:true})});
     const bz = bzVence().length; if (bz) L.push({k:"bizus", n:bz, t:n => n > 1 ? `${n} bizus` : "1 bizu", m:.25, max:BZ_N, f:() => bizusAbre({so:true})});
     const fc = FD ? FD.cards.filter(c => vivo(c) && cxVence(c.id)).length : 0; if (fc) L.push({k:"flash", n:fc, t:n => n > 1 ? `${n} cartões` : "1 cartão", m:.2, max:20, f:() => abrirFlash({modo:"venc", n:20})});

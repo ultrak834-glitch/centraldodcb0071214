@@ -33,6 +33,7 @@
       ${ds.length > 1 ? `<div class="chips" role="group" aria-label="Disciplina"><button type="button" class="chip${p.d ? "" : " on"}" data-rg-d="">Tudo</button>${ds.map(([d, m]) => `<button type="button" class="chip${p.d === d ? " on" : ""}" data-rg-d="${esc(d)}">${esc(d)} · ${m}</button>`).join("")}</div>` : ""}
       ${n && !p.d ? `<div class="row"><button type="button" class="btn primary" data-rg-p>Prova dos seus erros: ${n} questões novas</button></div>` : ""}
       <ul class="qp">${com.map(o => `<li><button type="button" class="ed-a qp-l" data-rg-k="${esc(o.k)}"><i class="ml-${st(o)}"></i><span>${esc(o.nome)}<small>errou ${o.ps} vez${o.ps > 1 ? "es" : ""}${o.v ? ` · ${o.v} para hoje` : ""} · ${o.qs.length} quest${o.qs.length > 1 ? "ões" : "ão"}</small></span></button></li>`).join("")}</ul>
+      <div class="row"><button type="button" class="btn" data-fh>Baixar a folha dobrável${p.d ? " de " + esc(p.d) : ""}: pista de um lado, regra do outro</button></div>
       ${sem ? `<p class="hint">Mais ${sem} erro${sem > 1 ? "s" : ""} sem questão parecida pronta: ${sem > 1 ? "voltam" : "volta"} na revisão com a questão original.</p>` : ""}</div>`;
   }
   $("sheet-body").addEventListener("click", e => {
@@ -43,7 +44,7 @@
   });
   document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-rgerro]"); if (x){ e.preventDefault(); rgErroAbre(); } });
   // 25/12/2026 (v442): os atalhos da correção numa linha só, com a mesma cara (antes, cada um numa linha e num estilo)
-  function rvLinks(it, q){ const h = irmaBtnTema(it) + ctLink(it) + rtLink(it) + blLink(q) + asLink(it); return h ? `<div class="rv-lk">${h.replace(/ ghost/g, "")}</div>` : ""; }
+  function rvLinks(it, q){ const h = irmaBtnTema(it) + ctLink(it) + afLink(it) + agLink(it) + rtLink(it) + blLink(q) + asLink(it); return h ? `<div class="rv-lk">${h.replace(/ ghost/g, "")}</div>` : ""; }
   // 25/12/2026 (v442): acertou com certeza e há outros erros vencidos da mesma regra. Cada um pode esperar 3 dias num toque.
   // Só a data muda: etapa, histórico e contagem de acertos ficam como estavam, e tocar de novo desfaz.
   const rgEsp = new Map();   // id -> data que estava antes
