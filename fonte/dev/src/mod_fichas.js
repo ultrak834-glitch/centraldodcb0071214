@@ -108,6 +108,9 @@
     if (folha.tipo === "lacuna"){ const b = $("sheet-body"); lacRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_lacuna.js
     if (folha.tipo === "roteiro"){ rtRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_roteiro.js
     if (folha.tipo === "teclado"){ tkRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_teclado.js
+    if (folha.tipo === "plan"){ plRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_planilha.js
+    if (folha.tipo === "par"){ pgRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_paragrafo.js
+    if (folha.tipo === "monta"){ moRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_monta.js
     if (folha.tipo === "arg"){ agRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_argumento.js
     if (folha.tipo === "arrume"){ afRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_arrume.js
     if (folha.tipo === "caca"){ caRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_caca.js

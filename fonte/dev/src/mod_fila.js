@@ -9,6 +9,8 @@
     const ca = vence(est.ca, (k, v) => { const [a, i] = k.split("."); return v[0] < 9 && PT_PARES[a] && PT_PARES[a].it[+i]; }); if (ca) L.push({k:"caca", n:ca, t:n => n > 1 ? `${n} frases` : "1 frase", m:.25, max:12, f:() => cacaAbre("", true)});
     const af = afVence(); if (af) L.push({k:"arrume", n:af, t:n => n > 1 ? `${n} frases para arrumar` : "1 frase para arrumar", m:.3, max:AF_N, f:() => arrumeAbre("", true)});
     const ag = agVence().length; if (ag) L.push({k:"arg", n:ag, t:n => n > 1 ? `${n} argumentos` : "1 argumento", m:.2, max:AG_N, f:() => argAbre(true)});
+    const mo = moVence().length; if (mo) L.push({k:"monta", n:mo, t:n => n > 1 ? `${n} frases de lógica` : "1 frase de lógica", m:.35, max:MO_N, f:() => montaAbre(true)});
+    const pg = pgVence().length; if (pg) L.push({k:"par", n:pg, t:n => n > 1 ? `${n} parágrafos` : "1 parágrafo", m:.7, max:PG_N, f:() => paragrafoAbre(true)});
     const tk = tkVence().length; if (tk) L.push({k:"teclado", n:tk, t:n => n > 1 ? `${n} atalhos` : "1 atalho", m:.2, max:TK_N, f:() => tecladoAbre("", true)});
     const ar = vence(est.ar, k => { const x = /^(.+)\|(\d+)(.*)$/.exec(k); return x && leiFicha(x[1]); }); if (ar) L.push({k:"lacuna", n:ar, t:n => n > 1 ? `${n} artigos` : "1 artigo", m:.8, max:5, f:() => lacunaAbre({venc:true})});
     const bz = bzVence().length; if (bz) L.push({k:"bizus", n:bz, t:n => n > 1 ? `${n} bizus` : "1 bizu", m:.25, max:BZ_N, f:() => bizusAbre({so:true})});
