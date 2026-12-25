@@ -706,3 +706,10 @@ V5 .g-at.g-circ{grid-column:1/-1}
 .an h4{margin:4px 0 0}.an-k{margin:0;padding:0;list-style:none;display:grid;gap:12px}.an-k li{background:none!important;border:0;padding:0}.an-k ul{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:3px solid var(--line);display:grid;gap:5px;font-size:15.5px;line-height:1.45}.an-k i{font-style:normal;color:var(--muted)}
 .an-p{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}.an-et{display:block;color:var(--ink);margin-bottom:8px}.an-et i{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--blue-2,#9db0ff)}
 .an summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+/* v489: Ache a prova */
+.ev-q{margin:0;font-size:17px;font-weight:600;line-height:1.4}.ev-t{display:grid;gap:10px}.ev-t p{margin:0;font-size:16.5px;line-height:1.65;white-space:normal;max-width:70ch}
+.ev-t button{display:inline;min-height:0;min-width:0;padding:2px 3px;margin:0;border:0;border-radius:5px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ev-t button[aria-pressed="true"]{background:color-mix(in srgb,var(--blue,#5b7cff) 32%,transparent)}.ev-t button:focus-visible{outline:2px solid var(--blue,#5b7cff)}
+@media (hover:hover){.ev-t button:hover{background:var(--sunken)}.ev-t button[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--blue,#5b7cff) 32%,transparent)}}
+.ev-t .ev-c{background:color-mix(in srgb,var(--green) 26%,transparent);border-radius:5px;padding:2px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ev-t .ev-x{border-bottom:2px dashed var(--red)}
+.ev-f{font-weight:600;font-size:15.5px;color:var(--green)}.ev-f.ruim{color:var(--ink)}.ev-ok{position:sticky;bottom:10px}
