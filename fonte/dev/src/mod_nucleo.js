@@ -855,7 +855,7 @@
         ${enH ? `<p class="hint en-h">${enH}</p>` : ""}
       </div>
       ${volta ? (feitosHoje || nucAvHoje(T).length ? `<p class="nuc-av nuc-volta"><b>Dia de volta cumprido.</b> O dia já conta na constância. Se sobrar energia, escolha mais tempo acima (vale só hoje).</p>`
-        : `<p class="nuc-av nuc-volta"><b>Hoje em 30 min.</b> Revisão curta, 1 bloco e o registro: o dia já conta.</p>`) : ""}
+        : `<p class="nuc-av nuc-volta" data-volta="${br(nucUltAntes(T))} há ${volta} dias"><b>Hoje em 30 min.</b> Revisão curta, 1 bloco e o registro: o dia já conta.</p>`) : ""}
       ${typeof renderMultiEditalBar === "function" ? renderMultiEditalBar(T) : ""}
       ${(pa && pa.id === "TJ-SP Escrevente" && pa.data !== RF.prova) ? `<p class="nuc-av">A data da prova do TJ-SP no cadastro (${br(pa.data)}) não é a do calendário (${br(RF.prova)}). A fila, a reta final e o calendário ainda seguem ${br(RF.prova)}: peça no chat para refazer o plano com a data nova.</p>` : ""}
       ${especial && !sh ? `<p class="nuc-av">Hoje o calendário tem ${dy.cls === "exam" ? "prova" : "simulado"}: ele está logo abaixo e é o estudo do dia. Faça antes a revisão do Caderno, se houver; os blocos de assunto ficam para se sobrar tempo.</p>` : ""}
