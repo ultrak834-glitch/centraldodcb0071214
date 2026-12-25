@@ -102,7 +102,7 @@
     return {en:`Na sequência ${s.join(", ")}, …, que segue sempre o mesmo padrão, o próximo termo é`, r, rg, gt, conta:`cada termo = anterior × ${m} ${c < 0 ? "− " + -c : "+ " + c} → ${s[4]} × ${m} ${c < 0 ? "− " + -c : "+ " + c} = ${r}`, t:[[s[4] * m, `esqueceu o ${c < 0 ? "−" : "+"}${Math.abs(c)}`], [s[4] + (s[4] - s[3]), "repetiu a última diferença"], [s[4] * m + 2 * c, `aplicou o ${c < 0 ? "−" : "+"}${Math.abs(c)} duas vezes`]]};
   }
   function ctMontar(g, nAlts){
-    const fmt = v => g.letra ? v : (g.un || "") + ctN(v) + (g.su || ""), vs = new Set([fmt(g.r)]), err = [];
+    const fmt = v => g.letra ? v : (g.un || "") + ctN(v) + (g.su ? v === 1 ? g.su.replace(/s$/, "") : g.su : ""), vs = new Set([fmt(g.r)]), err = [];
     for (const [v, por] of g.t){ if (v == null || (!g.letra && (v < 0 || !Number.isInteger(v * 100) || (/^(rc|raz|mdc|eq1|tab|med)$/.test(g.tp || "") && !Number.isInteger(v))))) continue; const s = fmt(v); if (vs.has(s)) continue; vs.add(s); err.push({v, por}); }
     if (g.letra) for (const l of g.letras){ if (err.length >= nAlts - 1) break; if (vs.has(l)) continue; vs.add(l); err.push({v:l, por:"não cai nessa posição"}); }
     else for (const d of [1, -1, 2, -2, 5, -5, 10]){ if (err.length >= nAlts - 1) break; const x = g.r + d * (g.r >= 10000 ? 1000 : g.r >= 100 ? 10 : 1); if (x < 0 || vs.has(fmt(x))) continue; vs.add(fmt(x)); err.push({v:x, por:"não sai da conta"}); }

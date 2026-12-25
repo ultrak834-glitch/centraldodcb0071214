@@ -43,7 +43,7 @@
   const QT_ASS = /diagrama|quantific|todo|nenhum|algum|silogis|argumenta/i, AS_ASS = /associa|relações arbitr|ordena/i;
   // ---------- associação lógica ----------
   const AS_P = ["Ana", "Bruno", "Carla", "Diego", "Elisa", "Fábio"], AS_AT = [
-    {n:"profissão", v:["escrevente", "oficial de justiça", "analista", "contador", "técnico"], f:(p, v) => `${p} é ${v}`, nf:(p, v) => `${p} não é ${v}`},
+    {n:"profissão", v:["escrevente", "oficial de justiça", "analista", "contabilista", "motorista"], f:(p, v) => `${p} é ${v}`, nf:(p, v) => `${p} não é ${v}`},
     {n:"cidade", v:["Campinas", "Santos", "Sorocaba", "Taubaté", "Bauru"], f:(p, v) => `${p} mora em ${v}`, nf:(p, v) => `${p} não mora em ${v}`},
     {n:"cor do carro", v:["azul", "branco", "prata", "preto", "vermelho"], f:(p, v) => `o carro de ${p} é ${v}`, nf:(p, v) => `o carro de ${p} não é ${v}`}];
   const asPerms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];

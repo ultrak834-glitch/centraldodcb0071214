@@ -62,7 +62,7 @@
       ["Ela é responsável pelo arquivo.", "Ela é responsável no arquivo.", "“Responsável” pede “por”.", "Responsável POR."],
       ["O juiz discordou do parecer.", "O juiz discordou ao parecer.", "Discordar pede “de”.", "Discordar DE; concordar COM."],
       ["As regras a que me refiro são antigas.", "As regras que me refiro são antigas.", "Referir-se A: a preposição vem antes do pronome relativo.", "Relativo: leve a preposição do verbo para antes do “que”."],
-      ["O resultado com que sonhava chegou.", "O resultado que sonhava com chegou.", "Sonhar COM: a preposição vem antes do relativo.", "Preposição do verbo sempre antes do “que”."],
+      ["O resultado com que sonhava chegou.", "O resultado que sonhava chegou.", "Sonhar COM: a preposição vem antes do relativo.", "Preposição do verbo sempre antes do “que”."],
       ["O documento consta do processo.", "O documento consta ao processo.", "Constar pede “de” ou “em” para indicar onde está registrado.", "Constar DE ou EM."]]},
     conc:{nome:"a concordância está", ass:"Concordância verbal e nominal", it:[
       ["Faz dois anos que ele trabalha no fórum.", "Fazem dois anos que ele trabalha no fórum.", "Fazer indicando tempo é impessoal: fica no singular.", "Fazer + tempo decorrido = singular."],
