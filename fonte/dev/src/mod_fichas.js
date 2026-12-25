@@ -112,6 +112,8 @@
     if (folha.tipo === "repasse"){ const b = $("sheet-body"); rpRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_repasse.js
     if (folha.tipo === "duelo"){ const b = $("sheet-body"); duRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_duelo.js
     if (folha.tipo === "clinica"){ const b = $("sheet-body"); clRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 24/12: mod_clinica.js
+    if (folha.tipo === "prazos"){ const b = $("sheet-body"), y = b.scrollTop; qpRender($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 25/12: mod_quadro.js
+    if (folha.tipo === "mapalei"){ const b = $("sheet-body"), y = b.scrollTop; mlRender($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 25/12: mod_mapalei.js
     if (folha.tipo === "raio"){ const b = $("sheet-body"); raioRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 24/12: mod_raio.js
     if (folha.tipo === "tese"){ const b = $("sheet-body"); teseRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 24/12: mod_tese.js
     if (folha.tipo === "bizus"){ const b = $("sheet-body"); bzRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_bizu.js
@@ -305,18 +307,18 @@
     const sq = folhaSeq, dep = folhaDepois();
     fdLoad().then(() => {
       if (sq !== folhaSeq || !folha || folha.tipo !== "teste") return;
-      let qs = o.ficha ? qsDe(o.ficha) : o.erradas ? FD.questoes.filter(q => vivo(q) && est.qa[q.id] && est.qa[q.id][0] !== q.gab) : vezPrimeiro(FD.questoes.filter(q => vivo(q) && q.lx !== "baixa" && !est.qa[q.id] && (!o.grupo || q.g === o.grupo))).slice(0, 10);
+      let qs = o.ids ? o.ids.map(id => FD.questoes.find(q => q.id === id)).filter(Boolean) : o.ficha ? qsDe(o.ficha) : o.erradas ? FD.questoes.filter(q => vivo(q) && est.qa[q.id] && est.qa[q.id][0] !== q.gab) : vezPrimeiro(FD.questoes.filter(q => vivo(q) && q.lx !== "baixa" && !est.qa[q.id] && (!o.grupo || q.g === o.grupo))).slice(0, 10);
       folha.qs = qs.map(q => ({q, resp:null, saved:false})); folhaRender();
     }, dep);
   }
   function testeRender(t, b){
-    const f = folha; t.textContent = f.cfg.ficha ? `Teste · ${f.cfg.ficha}` : "Questões-espelho";
+    const f = folha; t.textContent = f.cfg.nome || (f.cfg.ficha ? `Teste · ${f.cfg.ficha}` : "Questões-espelho");
     if (!FD){ b.innerHTML = `<p class="notice">Não deu para abrir as questões agora (sem internet ou o arquivo não carregou).</p><div class="row"><button type="button" class="btn" data-fd-retry>↻ Tentar de novo</button></div>`; return; }
     if (!f.qs) return;
     if (!f.qs.length){ b.innerHTML = `<div class="empty"><strong>Nada neste recorte</strong>Você já respondeu todas as questões daqui.</div>`; return; }
     if (f.pos >= f.qs.length){
       const ok = f.qs.filter(x => x.resp === x.q.gab).length, miss = f.qs.filter(x => tqVai(x) && !x.saved).length, nch = f.qs.filter(x => x.resp === x.q.gab && x.conf === "x").length;
-      b.innerHTML = `<div class="result"><div><div class="score">${ok}/${f.qs.length}</div><div class="hint">acertos</div></div>${miss ? `<p class="hint" style="margin:0">${miss} erro${miss > 1 ? "s" : ""}${nch ? ` (${nch} acerto${nch > 1 ? "s" : ""} no chute)` : ""} fora do caderno.</p>` : ""}<div class="row">${miss ? `<button class="btn primary" type="button" data-tq="salvartodos">Mandar ${miss > 1 ? "os " + miss + " erros" : "o erro"} para o caderno</button>` : ""}<button class="btn ${miss ? "" : "primary"}" type="button" data-tq="fechar">Fechar</button>${f.cfg.ficha ? `<button class="btn ghost" type="button" data-fir="${esc(f.cfg.ficha)}">Voltar à ficha</button>` : ""}</div></div>`;
+      b.innerHTML = `<div class="result"><div><div class="score">${ok}/${f.qs.length}</div><div class="hint">acertos</div></div>${miss ? `<p class="hint" style="margin:0">${miss} erro${miss > 1 ? "s" : ""}${nch ? ` (${nch} acerto${nch > 1 ? "s" : ""} no chute)` : ""} fora do caderno.</p>` : ""}<div class="row">${miss ? `<button class="btn primary" type="button" data-tq="salvartodos">Mandar ${miss > 1 ? "os " + miss + " erros" : "o erro"} para o caderno</button>` : ""}<button class="btn ${miss ? "" : "primary"}" type="button" data-tq="fechar">Fechar</button>${f.cfg.ficha ? `<button class="btn ghost" type="button" data-fir="${esc(f.cfg.ficha)}">Voltar à ficha</button>` : f.cfg.volta && f.cfg.volta.prazos ? `<button class="btn ghost" type="button" data-prazos>Voltar aos prazos</button>` : f.cfg.volta ? `<button class="btn ghost" type="button" data-mapalei="${esc(f.cfg.volta.id + "#" + f.cfg.volta.art)}">Voltar ao mapa</button>` : ""}</div></div>`;
       return;
     }
     const it = f.qs[f.pos], q = it.q, r = it.resp, pre = !r && it.pre;
