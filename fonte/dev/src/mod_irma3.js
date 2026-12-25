@@ -42,4 +42,21 @@
     if (d.rgK != null){ const o = rgLista().find(o => o.k === d.rgK); if (o){ const ids = [], vis = new Set(); while (ids.length < 10){ const q = rgQ(o, vis); if (!q) break; vis.add(q.id); ids.push(q.id); } abrirTeste({ids, nome:o.nome, volta}); } }
   });
   document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-rgerro]"); if (x){ e.preventDefault(); rgErroAbre(); } });
+  // 25/12/2026 (v442): os atalhos da correção numa linha só, com a mesma cara (antes, cada um numa linha e num estilo)
+  function rvLinks(it, q){ const h = irmaBtnTema(it) + rtLink(it) + blLink(q) + asLink(it); return h ? `<div class="rv-lk">${h.replace(/ ghost/g, "")}</div>` : ""; }
+  // 25/12/2026 (v442): acertou com certeza e há outros erros vencidos da mesma regra. Cada um pode esperar 3 dias num toque.
+  // Só a data muda: etapa, histórico e contagem de acertos ficam como estavam, e tocar de novo desfaz.
+  const rgEsp = new Map();   // id -> data que estava antes
+  function rgIrmaos(r){
+    if (r.acertou !== true || r.chute || r.pratica || readOnly || (r.conf ? r.conf !== "c" : confOn())) return "";
+    if (!r.rgIr){ const k = regraKey(r.it), t = today(); r.rgIr = k ? items.filter(i => i.id !== r.it.id && !i.dominada && status(i).k === "due" && regraKey(i) === k && (i.regra || i.gatilho) && !(i.historico || []).some(h => h.data === t)).slice(0, 8).map(i => i.id) : []; }
+    const L = r.rgIr.map(id => items.find(i => i.id === id)).filter(Boolean); if (!L.length) return "";
+    return `<div class="rgi"><b>${L.length > 1 ? `Mais ${L.length} erros desta regra esperam revisão` : "Mais 1 erro desta regra espera revisão"}</b><span class="hint">Leia a regra. Se já está firme, adie por 3 dias.</span><ul>${L.map(i => { const v = rgEsp.has(i.id); return `<li${v ? ' class="on"' : ""}><span>${esc(clip(i.regra || i.gatilho, 170))}</span><button type="button" class="btn sm" data-rg-esp="${esc(i.id)}" aria-pressed="${v}">${v ? `Volta ${br(i.proxima_revisao).slice(0, 5)} ✓` : "Adiar"}</button></li>`; }).join("")}</ul></div>`;
+  }
+  $("review").addEventListener("click", async e => {
+    const b = e.target.closest("[data-rg-esp]"); if (!b || readOnly) return; const id = b.dataset.rgEsp, i = items.find(x => x.id === id); if (!i) return; b.disabled = true;
+    const v = rgEsp.has(id), data = v ? rgEsp.get(id) : limiteProva(i, addDays(today(), 3)); if (v) rgEsp.delete(id); else rgEsp.set(id, i.proxima_revisao || today());
+    try { await db.collection("erros").doc(id).update({proxima_revisao:data}); i.proxima_revisao = data; } catch(err){ if (v) rgEsp.set(id, data); else rgEsp.delete(id); handleWriteError(err); }
+    if (reviewing && reviewing.revealed){ const d = document.createElement("div"); d.innerHTML = rgIrmaos(reviewing); const a = document.querySelector("#review .rgi"); if (a && d.firstChild) a.replaceWith(d.firstChild); const f = document.querySelector(`#review [data-rg-esp="${CSS.escape(id)}"]`); if (f) f.focus({preventScroll:true}); }
+  });
   if (window.__SEED) window.__rg = {rgLista, rgProva, lote:() => batch().map(i => ({id:i.id, d:i.disciplina, k:regraKey(i)}))};   // só no teste

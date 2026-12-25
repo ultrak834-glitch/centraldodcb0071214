@@ -75,7 +75,7 @@
       ["Maior ou menor", ["Qual?", [["O maior ou o menor de todos", rtF("MÁXIMO ou MÍNIMO", "Só o intervalo.", "=MÁXIMO(A1:A9)")], ["O 2º, o 3º…", rtF("MAIOR ou MENOR", "Intervalo e posição.", "=MAIOR(A1:A9;2)")]]]], ["Média", rtF("MÉDIA", "Célula vazia não entra na conta; zero entra.", "=MÉDIA(A1:A9)")]]]]
   ];
   const rtDe = it => { if (!it) return null; const d = it.disciplina || it.disc || "", fam = x => /portug/i.test(x) ? "p" : /inform|tecnol/i.test(x) ? "i" : /racioc|matem|atual/i.test(x) ? "-" : "d", t = String(it.assunto || ""), t2 = String(it.regra || ""); const serve = ROT.filter(r => fam(r[1]) === fam(d)); return serve.find(r => r[3].test(t)) || serve.find(r => r[3].test(t2)) || null; };
-  const rtLink = it => { const r = rtDe(it); return r ? `<button type="button" class="btn ghost rt-ir" data-roteiro="${r[0]}">Roteiro: ${esc(r[2])}</button>` : ""; };
+  const rtLink = it => { const r = rtDe(it); return r ? `<button type="button" class="btn ghost rt-ir" data-roteiro="${r[0]}">Roteiro · ${esc(r[2])}</button>` : ""; };
   function roteiroAbre(id){ folhaAbrir({tipo:"roteiro", id:id && ROT.some(r => r[0] === id) ? id : "", c:[], solo:!!id}); }
   const rtNo = (r, c) => c.reduce((n, i) => n[1][i][1], r[4]);
   function rtRender(t, b){

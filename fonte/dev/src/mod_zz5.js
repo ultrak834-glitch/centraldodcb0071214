@@ -303,7 +303,7 @@
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("v5-aj")){ document.body.classList.remove("v5-aj"); $("v5-menu").focus(); } });
     // 46ª rodada: atalhos do ícone do app (segurar o ícone) e link direto: #ir-revisao, #ir-certeiro, #ir-duelo, #ir-lacunas, #ir-edital, #ir-ouvir
-    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), tese:() => teseAbre(), raio:() => raioAbre(), clinica:() => clinicaAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), mapalei:() => mapaLeiAbre(), prazos:() => prazosAbre(), rgerro:() => rgErroAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), fila:() => filaAbre(), ouvir:() => ouvidoAbre(), bizus:() => bizusAbre({lista:true}),
+    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), tese:() => teseAbre(), repertorio:() => repertAbre(), raio:() => raioAbre(), clinica:() => clinicaAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), mapalei:() => mapaLeiAbre(), prazos:() => prazosAbre(), rgerro:() => rgErroAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), fila:() => filaAbre(), ouvir:() => ouvidoAbre(), bizus:() => bizusAbre({lista:true}),
       sim:() => v5Gat("sim"), ouvhoje:() => ouvidoHoje(), pares:() => paresAbre(), flash:() => { setTab("fichas"); const b = document.querySelector("#f-sessoes .sess-dia"); if (b) b.click(); }};
     const v5Hash = () => {
       const f = v5Vai[(/^#ir-([a-z]+)$/.exec(location.hash) || [])[1]]; if (!f) return; try { history.replaceState(null, "", location.pathname + location.search); } catch(_){}
@@ -324,6 +324,7 @@
       ["Clínica do reincidente: um assunto até acertar 3 seguidas", "erro repetido reincidencia insistir ponto fraco assunto trava", () => clinicaAbre()],
       ["Raio-X da alternativa: interpretação frase a frase", "interpretacao texto portugues extrapola contradiz exagera generaliza alternativa inferencia", () => raioAbre()],
       ["Tese certa: treino rápido de redação", "redacao tese argumento tema dissertacao opiniao introducao", () => teseAbre()],
+      ["Repertório da Constituição: o que citar na redação", "redacao citacao artigo repertorio argumento tema constituicao federal citar", () => repertAbre(true)],
       ["Lei em lacunas: os artigos que você errou", "lei seca artigo lacuna completar palavra trocada pode deve prazo", () => lacunaAbre({})],
       ["Regras que você mais erra: erros juntos pela regra", "erro caderno repetido reincidente mesma regra questao nova prova", () => rgErroAbre()],
       ["Mapa da lei: cada artigo do edital, certo, errado ou falta ver", "lei seca artigos cpc cpp cp cf normas corregedoria estatuto progresso cobertura quadradinhos", () => mapaLeiAbre()],

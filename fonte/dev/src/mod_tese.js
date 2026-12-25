@@ -18,7 +18,15 @@
     b13:["As enchentes têm causas naturais e humanas, e não se sabe qual pesa mais.", "Os meteorologistas utilizam satélites cada vez mais modernos.", "Chuvas fortes costumam atingir várias cidades durante o verão."],
     b14:["Trabalhar por aplicativo agrada a alguns e desagrada a outros, conforme a necessidade.", "Os restaurantes deveriam reduzir o uso de embalagens plásticas nas entregas.", "Muitos trabalhadores fazem entregas e corridas por meio de aplicativos."],
     b15:["Uns preferem textos formais, outros preferem textos simples, e há lugar para os dois.", "As repartições públicas deveriam ampliar o horário de atendimento.", "Os órgãos públicos enviam cartas e mensagens aos cidadãos."],
-    b16:["As críticas nas redes podem ser justas ou injustas, dependendo do ponto de vista.", "A velocidade da internet ainda é baixa em muitas regiões do país.", "Usuários comentam diariamente a conduta de pessoas e empresas nas redes sociais."]};
+    b16:["As críticas nas redes podem ser justas ou injustas, dependendo do ponto de vista.", "A velocidade da internet ainda é baixa em muitas regiões do país.", "Usuários comentam diariamente a conduta de pessoas e empresas nas redes sociais."],
+    b17:["Algumas pessoas confiam nas vacinas e outras não, e cada família sabe o que é melhor.", "Os postos de saúde precisam de mais dentistas e fisioterapeutas.", "As vacinas são aplicadas em postos de saúde de todo o país."],
+    b18:["Publicar fotos dos filhos pode ser bonito ou perigoso, conforme a situação.", "As escolas infantis deveriam oferecer refeições mais saudáveis.", "Muitos pais publicam fotos e vídeos de seus filhos nas redes."],
+    b19:["Cuidar de alguém é difícil para uns e gratificante para outros.", "Os cursos superiores da área da saúde deveriam ser mais curtos.", "Muitas pessoas cuidam de crianças e idosos dentro de casa."],
+    b20:["A indústria e o consumidor têm seus motivos, e não é simples dizer quem está errado.", "As fábricas de eletrônicos deveriam pagar salários maiores aos operários.", "Celulares, pilhas e computadores descartados são chamados de lixo eletrônico."],
+    b21:["Há quem goste de livro em papel e há quem goste de tela, e ambos estão certos.", "Os autores brasileiros merecem receber mais direitos autorais.", "Hoje é possível ler livros no telefone, no computador e em papel."],
+    b22:["Praças agradam a alguns moradores, enquanto outros preferem ficar em casa.", "Os condomínios deveriam cobrar taxas menores de seus moradores.", "As cidades têm praças, parques e centros comerciais."],
+    b23:["Os procedimentos estéticos podem fazer bem ou mal, e isso depende de cada um.", "Os cursos de fotografia deveriam ensinar o uso correto da iluminação.", "Clínicas oferecem diversos tipos de procedimentos estéticos."],
+    b24:["O atendimento por robôs tem pontos positivos e negativos, como toda tecnologia.", "Os servidores públicos deveriam trabalhar em prédios mais modernos.", "Empresas e órgãos públicos usam robôs para responder a mensagens."]};
   const TS_N = 5;
   function teseMonta(){
     const vistos = (lsGet("tese-vistos") || "").split(",").filter(Boolean), todos = RED_BANCO.filter(p => TS_ERR[p.id] && p.cam), novos = todos.filter(p => !vistos.includes(p.id));

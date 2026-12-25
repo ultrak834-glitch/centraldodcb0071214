@@ -9,6 +9,10 @@ if os.path.exists('src/plan_tjsp.json'): plan += json.load(open('src/plan_tjsp.j
 mods = ['src/app.js'] + sorted(f'src/{f}' for f in os.listdir('src') if f.startswith('mod_') and f.endswith('.js')) + ['src/boot.js']
 js = '(function(){\n' + '\n'.join(rd(m) for m in mods) + '\n})();\n'
 js = js.replace('\ufe0f', '')   # 21/12/2026: sem o seletor de emoji colorido; a fonte Noto Emoji embutida desenha todos no mesmo traço
+# 25/12/2026 (v442): todos os módulos dividem um escopo só; função repetida em dois arquivos troca a do outro sem avisar
+from collections import Counter
+dup = [k for k, n in Counter(re.findall(r'^  (?:async )?(?:function|const|let) +([A-Za-z0-9_$]+)', js, re.M)).items() if n > 1]
+assert not dup, 'nome repetido entre módulos: ' + ', '.join(dup)
 inj = {
   'FICHAS': rd('src/fichas_idx.json'),
   'INCID': json.dumps(json.load(open('src/incid.json', encoding='utf8')), ensure_ascii=False, separators=(',', ':')),

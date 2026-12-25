@@ -113,6 +113,7 @@
     if (folha.tipo === "duelo"){ const b = $("sheet-body"); duRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_duelo.js
     if (folha.tipo === "clinica"){ const b = $("sheet-body"); clRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 24/12: mod_clinica.js
     if (folha.tipo === "rgerro"){ const b = $("sheet-body"), y = b.scrollTop; rgRender($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 25/12: mod_irma3.js
+    if (folha.tipo === "repert"){ const b = $("sheet-body"), y = b.scrollTop; cfrRender($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 25/12: mod_repertorio.js
     if (folha.tipo === "prazos"){ const b = $("sheet-body"), y = b.scrollTop; qpRender($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 25/12: mod_quadro.js
     if (folha.tipo === "mapalei"){ const b = $("sheet-body"), y = b.scrollTop; mlRender($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 25/12: mod_mapalei.js
     if (folha.tipo === "raio"){ const b = $("sheet-body"); raioRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 24/12: mod_raio.js

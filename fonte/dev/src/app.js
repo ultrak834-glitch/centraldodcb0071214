@@ -851,7 +851,7 @@
         if (!r.showAll) h += `<div><button class="btn ghost sm" type="button" data-mall>Ver comentário de todas as alternativas</button></div>`;
         h += `<div class="rule">${esc(it.regra || mq.regra)}</div>${it.gatilho ? `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>` : ""}`;
         // 16/12/2026: erro trazido sem explicação que cai no espelho (sem IA, o espelho do assunto): o pedido ao Gemini continua à mão
-        h += vpHtml(mq.ps, r.acertou === false) + blLink(Object.assign({disc:it.disciplina}, mq)) + rtLink(it) + artDoErro(it, r.acertou === false && !mq.base) + asLink(it);
+        h += vpHtml(mq.ps, r.acertou === false) + artDoErro(it, r.acertou === false && !mq.base) + rvLinks(it, Object.assign({disc:it.disciplina}, mq)) + rgIrmaos(r);
         if (r.acertou === false) h += pmBotao(mq);
         h += bzHtmlErro(it, r.acertou === false);   // 22/12 (71ª): bizu do erro (mod_bizu.js)
         if (!it.regra && it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>A original ainda está sem Regra e Gatilho</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;
@@ -899,7 +899,7 @@
       if (it.regra) h += `<div class="rule">${esc(it.regra)}</div>`;
       else if (it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>Sem Regra e Gatilho ainda</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;   // 10/12/2026 (v228)
       if (it.gatilho) h += `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>`;
-      if (r.revealed) h += blLink(it) + rtLink(it) + artDoErro(it, r.acertou === false) + asLink(it) + irmaBtnTema(it);
+      if (r.revealed) h += artDoErro(it, r.acertou === false) + rvLinks(it, it) + rgIrmaos(r);
       if (r.acertou === false) h += pmBotao(it);
       h += bzHtmlErro(it, r.acertou === false);   // 22/12 (71ª): bizu do erro (mod_bizu.js)
       { const fl = artCitado(it) ? "" : fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
