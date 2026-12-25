@@ -183,7 +183,7 @@
   // 22/12 (v363): "Estudar rápido": toda ferramenta de estudo a 2 toques (menu → ferramenta), no celular e no PC
   const V5_RAP = [["revisao", "📝", "Revisão do dia"], ["fila", "⚡", "Fila rápida"], ["certeiro", "🎯", "10 questões certeiras"], ["sim", "⏱️", "Simulado de 20"], ["ouvir", "🎧", "Treino de ouvido"], ["ouvhoje", "🎙️", "Revisão do dia em áudio"],
     ["pares", "⚖️", "Pares que a banca troca"], ["flash", "🃏", "Flashcards do dia"], ["duelo", "🥊", "Duelo de erros"], ["clinica", "🩺", "Clínica do reincidente"], ["repasse", "🔁", "Repasse até acertar"], ["rgerro", "🧷", "Regras que você mais erra"], ["lacunas", "📜", "Lei em lacunas"],
-    ["mapalei", "🗺️", "Mapa da lei"], ["prazos", "📅", "Quadro de prazos"], ["roteiros", "🧭", "Roteiros de decisão"], ["caca", "🔎", "Caça ao erro"], ["arrume", "✎", "Arrume a frase"], ["argumento", "⊢", "Vale ou não vale?"], ["raio", "🩻", "Raio-X da alternativa"], ["bancada", "🧮", "Bancada de lógica"]];
+    ["mapalei", "🗺️", "Mapa da lei"], ["prazos", "📅", "Quadro de prazos"], ["roteiros", "🧭", "Roteiros de decisão"], ["caca", "🔎", "Caça ao erro"], ["arrume", "✎", "Arrume a frase"], ["argumento", "⊢", "Vale ou não vale?"], ["teclado", "⌨️", "Teclado de atalhos"], ["raio", "🩻", "Raio-X da alternativa"], ["bancada", "🧮", "Bancada de lógica"]];
   const v5RapHtml = () => V5_RAP.map(([k, i, n]) => `<button type="button" data-v5ir="${k}"><span class="v5r-i" aria-hidden="true">${i}</span><span>${n}</span>${["revisao", "ouvhoje", "pares"].includes(k) ? `<b class="v5q-n" data-v5cnt="${k}"></b>` : ""}${k === "ouvhoje" ? "<kbd>O</kbd>" : ""}</button>`).join("");
   // 22/12 (v395): contagens do que vence hoje no Estudar rápido (lateral do PC e menu do celular); só leitura
   function v5RapConta(){
@@ -303,7 +303,7 @@
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("v5-aj")){ document.body.classList.remove("v5-aj"); $("v5-menu").focus(); } });
     // 46ª rodada: atalhos do ícone do app (segurar o ícone) e link direto: #ir-revisao, #ir-certeiro, #ir-duelo, #ir-lacunas, #ir-edital, #ir-ouvir
-    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), tese:() => teseAbre(), repertorio:() => repertAbre(), raio:() => raioAbre(), clinica:() => clinicaAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), mapalei:() => mapaLeiAbre(), prazos:() => prazosAbre(), contraste:() => ctAbre(), regras1:() => mapaLeiAbre("", "", "regras"), rgerro:() => rgErroAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), argumento:() => argAbre(), arrume:() => arrumeAbre(), fila:() => filaAbre(), ouvir:() => ouvidoAbre(), bizus:() => bizusAbre({lista:true}),
+    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), tese:() => teseAbre(), repertorio:() => repertAbre(), raio:() => raioAbre(), clinica:() => clinicaAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), mapalei:() => mapaLeiAbre(), prazos:() => prazosAbre(), contraste:() => ctAbre(), regras1:() => mapaLeiAbre("", "", "regras"), rgerro:() => rgErroAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), argumento:() => argAbre(), teclado:() => tecladoAbre(), arrume:() => arrumeAbre(), fila:() => filaAbre(), ouvir:() => ouvidoAbre(), bizus:() => bizusAbre({lista:true}),
       sim:() => v5Gat("sim"), ouvhoje:() => ouvidoHoje(), pares:() => paresAbre(), flash:() => { setTab("fichas"); const b = document.querySelector("#f-sessoes .sess-dia"); if (b) b.click(); }};
     const v5Hash = () => {
       const f = v5Vai[(/^#ir-([a-z]+)$/.exec(location.hash) || [])[1]]; if (!f) return; try { history.replaceState(null, "", location.pathname + location.search); } catch(_){}
@@ -335,6 +335,7 @@
       ...ROT.map(r => ["Roteiro: " + r[2], r[1] + " " + r[0] + " " + r[4][1].map(o => o[0]).join(" "), () => roteiroAbre(r[0])]),
       ["Folha dobrável dos erros: para ler ou imprimir em A4", "papel imprimir pdf baixar resumo vespera regra gatilho copiar", () => rgErroAbre()],
       ["Vale ou não vale? Argumento válido ou inválido", "rlm raciocinio logico argumento valido invalido falacia silogismo modus ponens tollens premissa conclusao todo algum nenhum", () => argAbre()],
+      ["Teclado de atalhos: monte o atalho nas teclas", "informatica word excel chrome windows outlook powerpoint ctrl shift alt tecla", () => tecladoAbre()],
       ["Arrume a frase: ponha a vírgula ou a crase", "portugues crase virgula pontuacao acento gramatica frase", () => arrumeAbre()],
       ["Caça ao erro: toque na palavra errada da frase", "portugues crase virgula concordancia regencia colocacao gramatica frase", () => cacaAbre()],
       ["Bancada de lógica: negação, equivalência, tabela-verdade e argumento", "rlm raciocinio logico negar proposicao condicional contrapositiva de morgan silogismo todo algum nenhum calculadora", () => bancadaAbre()],

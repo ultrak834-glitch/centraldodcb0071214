@@ -626,3 +626,11 @@ V5 .ml .chips .chip{border:0!important;min-height:38px;padding:0 14px;cursor:poi
 .ag-p{margin:14px 0 0;padding:0 0 0 22px;font-size:19px;line-height:1.35}.ag-p li{margin:0 0 8px}.ag-p li::marker{color:var(--muted);font-size:14px}
 .ag-l{margin:12px 0 0;padding:12px 0 0;border-top:1px solid color-mix(in srgb,var(--muted) 45%,transparent);font-size:19px;line-height:1.35;font-weight:600}.ag-l span{color:var(--muted);font-weight:500}.ag-o{margin:16px 0 0;font-size:20px;line-height:1.35}
 .ag-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 12px}.ag-b .btn{margin:0;width:100%}
+/* 25/12 (v454): Teclado de atalhos */
+.tk-a{margin:14px 0 18px;font-size:21px;line-height:1.3;font-weight:600}.tk-m{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 10px}.tk-k{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 16px}
+.tk-m button,.tk-k button{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;background:var(--sunken);border:1px solid var(--line);box-shadow:0 2px 0 var(--line);font-weight:600;font-size:16px;touch-action:manipulation;min-width:0;overflow-wrap:anywhere}
+.tk-k button{font-size:15px}.tk button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.tk .on{background:var(--ink);color:var(--ground);transform:translateY(2px);box-shadow:none}.tk .bom{background:color-mix(in srgb,var(--green,#2f9e63) 34%,transparent);border-color:var(--green,#2f9e63)}.tk .falta{border:2px dashed var(--green,#2f9e63)}.tk .sobra{background:color-mix(in srgb,var(--bad,#d0473f) 30%,transparent);text-decoration:line-through}
+.pm.tk,.pm.ag,.pm.af{width:100%}.tk kbd,.pm-fim kbd{font-family:inherit;font-size:.92em;font-weight:600;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--sunken)}
+@media (max-width:420px){.tk-k button{font-size:13px}}
+.g-fer-g{margin:12px 0 6px;font-size:14px;font-weight:600;color:var(--ink)}.g-fer-h+.g-fer-g{margin-top:4px}
