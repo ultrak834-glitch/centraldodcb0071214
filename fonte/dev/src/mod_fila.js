@@ -15,6 +15,8 @@
     const dg = dgVence().length; if (dg) L.push({k:"dia", n:dg, t:n => n > 1 ? `${n} diagramas` : "1 diagrama", m:.6, max:DG_N, f:() => diagramaAbre(true)});
     const qf = qfVence().length; if (qf) L.push({k:"faz", n:qf, t:n => n > 1 ? `${n} atos de quem faz` : "1 ato de quem faz", m:.15, max:QF_N, f:() => fazAbre(true)});
     const rz = rzVence().length; if (rz) L.push({k:"rev", n:rz, t:n => n > 1 ? `${n} textos para revisar` : "1 texto para revisar", m:4, max:RZ_N, f:() => reviseAbre(true)});
+    const hp = hpVence().length; if (hp) L.push({k:"sup", n:hp, t:n => n > 1 ? `${n} formatos de verdades e mentiras` : "1 formato de verdades e mentiras", m:1.2, max:HP_N, f:() => suponhaAbre(true)});
+    const an = anVence().length; if (an) L.push({k:"ana", n:an, t:n => n > 1 ? `${n} redações por dentro` : "1 redação por dentro", m:4, max:AN_N, f:() => anatomiaAbre(true)});
     const cz = czVence().length; if (cz) L.push({k:"comp", n:cz, t:n => n > 1 ? `${n} textos com lacunas` : "1 texto com lacunas", m:1.2, max:CZ_N, f:() => completaAbre(true)});
     const fx = fxVence().length; if (fx) L.push({k:"faixa", n:fx, t:n => n > 1 ? `${n} recursos do Word e do Excel` : "1 recurso do Word ou do Excel", m:.25, max:FX_N, f:() => faixaAbre("", true)});
     const tk = tkVence().length; if (tk) L.push({k:"teclado", n:tk, t:n => n > 1 ? `${n} atalhos` : "1 atalho", m:.2, max:TK_N, f:() => tecladoAbre("", true)});

@@ -348,7 +348,7 @@
     const u = nucQcUlt(); if (!u) return "";
     const n = nucDias(u, T);
     if (n < 3) return `<p class="hint nuc-qcu">Último erro do QConcursos no Caderno: ${br(u)}${n === 0 ? " (hoje)" : n === 1 ? " (ontem)" : ""}.</p>`;
-    return `<p class="nuc-av nuc-qcu">Nenhum erro novo do QConcursos chega ao Caderno desde ${br(u)} (há ${n} dias). Toque em <b>📥 Trazer</b> e cole o que você errou lá: sem isso, a revisão de amanhã não vê esses erros.</p>`;
+    return `<p class="nuc-av nuc-qcu">Erros do QConcursos no Caderno: até ${br(u)}. Toque em <b>📥 Trazer</b> para colar os mais novos e eles entram na revisão de amanhã.</p>`;
   }
   function nucAvHtml(T){
     const av = nucAvHoje(T), discs = [...new Set(NUC_S.map(x => x.disc))], ult = lsGet("nuc-av-d"), sel = discs.includes(ult) ? ult : discs[0];
@@ -855,7 +855,7 @@
         ${enH ? `<p class="hint en-h">${enH}</p>` : ""}
       </div>
       ${volta ? (feitosHoje || nucAvHoje(T).length ? `<p class="nuc-av nuc-volta"><b>Dia de volta cumprido.</b> O dia já conta na constância. Se sobrar energia, escolha mais tempo acima (vale só hoje).</p>`
-        : `<p class="nuc-av nuc-volta"><b>Volta em 30 min.</b> Seu último estudo registrado foi em ${br(nucUltAntes(T))} (há ${volta} dias). Não precisa tirar o atraso: hoje é revisão curta, 1 bloco e o registro, e o dia já conta.</p>`) : ""}
+        : `<p class="nuc-av nuc-volta"><b>Hoje em 30 min.</b> Revisão curta, 1 bloco e o registro: o dia já conta.</p>`) : ""}
       ${typeof renderMultiEditalBar === "function" ? renderMultiEditalBar(T) : ""}
       ${(pa && pa.id === "TJ-SP Escrevente" && pa.data !== RF.prova) ? `<p class="nuc-av">A data da prova do TJ-SP no cadastro (${br(pa.data)}) não é a do calendário (${br(RF.prova)}). A fila, a reta final e o calendário ainda seguem ${br(RF.prova)}: peça no chat para refazer o plano com a data nova.</p>` : ""}
       ${especial && !sh ? `<p class="nuc-av">Hoje o calendário tem ${dy.cls === "exam" ? "prova" : "simulado"}: ele está logo abaixo e é o estudo do dia. Faça antes a revisão do Caderno, se houver; os blocos de assunto ficam para se sobrar tempo.</p>` : ""}
