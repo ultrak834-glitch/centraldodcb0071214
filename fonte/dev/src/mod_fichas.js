@@ -120,6 +120,8 @@
     if (folha.tipo === "sup"){ hpRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Suponha e confira
     if (folha.tipo === "ana"){ anRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Redação por dentro
     if (folha.tipo === "evi"){ evRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Ache a prova
+    if (folha.tipo === "def"){ defRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: O defeito da alternativa
+    if (folha.tipo === "cas"){ casRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Processo do começo ao fim
     if (folha.tipo === "comp"){ czRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_completa.js
     if (folha.tipo === "faixa"){ fxRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_faixa.js
     if (folha.tipo === "papel"){ ppRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_papel.js
