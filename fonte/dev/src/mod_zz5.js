@@ -183,7 +183,7 @@
   // 22/12 (v363): "Estudar rápido": toda ferramenta de estudo a 2 toques (menu → ferramenta), no celular e no PC
   const V5_RAP = [["revisao", "📝", "Revisão do dia"], ["fila", "⚡", "Fila rápida"], ["certeiro", "🎯", "10 questões certeiras"], ["sim", "⏱️", "Simulado de 20"], ["ouvir", "🎧", "Treino de ouvido"], ["ouvhoje", "🎙️", "Revisão do dia em áudio"],
     ["pares", "⚖️", "Pares que a banca troca"], ["flash", "🃏", "Flashcards do dia"], ["duelo", "🥊", "Duelo de erros"], ["clinica", "🩺", "Clínica do reincidente"], ["repasse", "🔁", "Repasse até acertar"], ["rgerro", "🧷", "Regras que você mais erra"], ["lacunas", "📜", "Lei em lacunas"],
-    ["mapalei", "🗺️", "Mapa da lei"], ["prazos", "📅", "Quadro de prazos"], ["roteiros", "🧭", "Roteiros de decisão"], ["caca", "🔎", "Caça ao erro"], ["arrume", "✎", "Arrume a frase"], ["argumento", "⊢", "Vale ou não vale?"], ["teclado", "⌨️", "Teclado de atalhos"], ["raio", "🩻", "Raio-X da alternativa"], ["bancada", "🧮", "Bancada de lógica"]];
+    ["mapalei", "🗺️", "Mapa da lei"], ["prazos", "📅", "Quadro de prazos"], ["roteiros", "🧭", "Roteiros de decisão"], ["caca", "🔎", "Caça ao erro"], ["arrume", "✎", "Arrume a frase"], ["argumento", "⊢", "Vale ou não vale?"], ["teclado", "⌨️", "Teclado de atalhos"], ["raio", "🩻", "Raio-X da alternativa"], ["manchete", "📰", "Manchete completa"], ["bancada", "🧮", "Bancada de lógica"]];
   const v5RapHtml = () => V5_RAP.map(([k, i, n]) => `<button type="button" data-v5ir="${k}"><span class="v5r-i" aria-hidden="true">${i}</span><span>${n}</span>${["revisao", "ouvhoje", "pares"].includes(k) ? `<b class="v5q-n" data-v5cnt="${k}"></b>` : ""}${k === "ouvhoje" ? "<kbd>O</kbd>" : ""}</button>`).join("");
   // 22/12 (v395): contagens do que vence hoje no Estudar rápido (lateral do PC e menu do celular); só leitura
   function v5RapConta(){
@@ -303,7 +303,7 @@
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("v5-aj")){ document.body.classList.remove("v5-aj"); $("v5-menu").focus(); } });
     // 46ª rodada: atalhos do ícone do app (segurar o ícone) e link direto: #ir-revisao, #ir-certeiro, #ir-duelo, #ir-lacunas, #ir-edital, #ir-ouvir
-    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), tese:() => teseAbre(), repertorio:() => repertAbre(), raio:() => raioAbre(), clinica:() => clinicaAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), mapalei:() => mapaLeiAbre(), prazos:() => prazosAbre(), contraste:() => ctAbre(), regras1:() => mapaLeiAbre("", "", "regras"), rgerro:() => rgErroAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), argumento:() => argAbre(), teclado:() => tecladoAbre(), arrume:() => arrumeAbre(), fila:() => filaAbre(), ouvir:() => ouvidoAbre(), bizus:() => bizusAbre({lista:true}),
+    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), tese:() => teseAbre(), repertorio:() => repertAbre(), raio:() => raioAbre(), manchete:() => mancheteAbre(), clinica:() => clinicaAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), mapalei:() => mapaLeiAbre(), prazos:() => prazosAbre(), contraste:() => ctAbre(), regras1:() => mapaLeiAbre("", "", "regras"), rgerro:() => rgErroAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), argumento:() => argAbre(), teclado:() => tecladoAbre(), arrume:() => arrumeAbre(), fila:() => filaAbre(), ouvir:() => ouvidoAbre(), bizus:() => bizusAbre({lista:true}),
       sim:() => v5Gat("sim"), ouvhoje:() => ouvidoHoje(), pares:() => paresAbre(), flash:() => { setTab("fichas"); const b = document.querySelector("#f-sessoes .sess-dia"); if (b) b.click(); }};
     const v5Hash = () => {
       const f = v5Vai[(/^#ir-([a-z]+)$/.exec(location.hash) || [])[1]]; if (!f) return; try { history.replaceState(null, "", location.pathname + location.search); } catch(_){}
@@ -322,6 +322,7 @@
       ["Repasse do dia: refazer os erros da revisão de hoje", "repassar errei hoje de novo reaprender caderno", () => repasseAbre()],
       ["Duelo: erros vencidos com duas alternativas", "fila atrasados vencidos rapido mutirao caderno", () => dueloAbre()],
       ["Clínica do reincidente: um assunto até acertar 3 seguidas", "erro repetido reincidencia insistir ponto fraco assunto trava", () => clinicaAbre()],
+      ["Manchete completa: qual resume a notícia", "manchete titulo noticia jornal resumo portugues interpretacao", () => mancheteAbre()],
       ["Raio-X da alternativa: interpretação frase a frase", "interpretacao texto portugues extrapola contradiz exagera generaliza alternativa inferencia", () => raioAbre()],
       ["Tese certa: treino rápido de redação", "redacao tese argumento tema dissertacao opiniao introducao", () => teseAbre()],
       ["Repertório da Constituição: o que citar na redação", "redacao citacao artigo repertorio argumento tema constituicao federal citar", () => repertAbre(true)],
