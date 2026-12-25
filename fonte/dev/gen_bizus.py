@@ -2240,6 +2240,146 @@ bz('cf-criacao', 'Direito Constitucional', 'CF, arts. 37 e 38 — administraçã
    [('LEI-CF', '37', 'somente por lei específica poderá ser criada autarquia e autorizada a instituição de empresa pública, de sociedade de economia mista e de fundação'),
     ('LEI-CF', '37', 'cabendo à lei complementar, neste último caso, definir as áreas de sua atuação'), ('LEI-CF', '37', 'depende de autorização legislativa, em cada caso, a criação de subsidiárias')])
 
+# ---------- 25/12/2026 (v445): um bizu para cada regra que ele errou no TJ-SP e que ainda não tinha ----------
+_E2 = 'Lei 10.261/1968, arts. 171 a 175 e 239 a 323'; _E1 = 'Lei 10.261/1968 (Estatuto dos Funcionários Públicos Civis de SP), arts. 1º a 86'; _S = 'LEI-SP10261'
+_C5 = 'CF, art. 5º — direitos e deveres individuais e coletivos'; _C5G = 'CF, art. 5º — garantias processuais e remédios constitucionais'
+_PI = 'Interpretação: informações literais e inferências'; _PC = 'Classes de palavras: emprego e sentido (conjunções, preposições, pronomes, advérbios)'
+bz('sp-repor', 'Direito Administrativo', _E2, 'Causou prejuízo: repõe como?', 'ALCANCE, DESFALQUE, OMISSÃO = DE UMA VEZ · O RESTO = ATÉ UM DÉCIMO',
+   [['1x', 'Alcance, desfalque, remissão ou omissão em recolher no prazo: de uma só vez'], ['1/10', 'Outros prejuízos: desconto de até a 10ª parte do vencimento']],
+   'Dinheiro que devia ter entrado no cofre volta de uma vez; dano comum sai em descontos de até a 10ª parte.', '“Alcance: descontado em parcelas” = ERRADO.', 'Lei 10.261, arts. 247 e 248',
+   [(_S, '247', 'repor, de uma só vez, a importância do prejuízo causado em virtude de alcance, desfalque, remissão ou omissão em efetuar recolhimento'), (_S, '248', 'não excedendo o desconto à 10ª (décima) parte do valor destes')])
+bz('sp-esporte', 'Direito Administrativo', _E1, 'Competição esportiva: com ou sem salário', 'BRASIL OU ESTADO, OFICIAL = RECEBE · CLUBE = NÃO RECEBE',
+   [['SEM', 'Sem prejuízo: representa o Brasil ou o Estado em competição oficial'], ['COM', 'Com prejuízo: quaisquer outros casos'], ['GOV', 'Sempre com autorização do Governador e prazo certo']],
+   'Representou o Brasil ou o Estado em prova oficial: sem prejuízo. Outro caso: com prejuízo.', '“Só se representar o Brasil” = ERRADO: o Estado também vale.', 'Lei 10.261, art. 75',
+   [(_S, '75', 'sem prejuízo do vencimento ou remuneração, quando representar o Brasil, ou o Estado, em competições desportivas oficiais'), (_S, '75', 'com prejuízo do vencimento ou remuneração, em quaisquer outros casos')])
+bz('sp-procurador', 'Direito Administrativo', _E2, 'Servidor procurador de alguém: pode?', 'SÓ CÔNJUGE OU ATÉ 2º GRAU',
+   [['PODE', 'Cônjuge, pais, filhos, avós, netos e irmãos'], ['NÃO', 'Tio, sobrinho, primo, amigo, mesmo de graça e fora do expediente']],
+   'É proibido ser procurador ou intermediário em repartição pública, exceto por cônjuge ou parente até 2º grau.', 'Tio e sobrinho são 3º grau; primo é 4º: proibido.', 'Lei 10.261, art. 243, IX',
+   [(_S, '243', 'constituir-se procurador de partes ou servir de intermediário perante qualquer repartição pública, exceto quando se tratar de interesse de cônjuge ou parente até segundo grau')])
+bz('sp-usura', 'Direito Administrativo', _E2, 'Usura x empréstimo comum', 'JURO ABUSIVO = PROIBIDO · EMPRESTAR A UM AMIGO ≠ USURA',
+   [['USURA', 'Lucro excessivo com empréstimo de dinheiro: proibida'], ['INATIVO', 'Aposentado que pratica usura: cassação da aposentadoria']],
+   'A lei proíbe a usura, não todo empréstimo.', '“É vedado qualquer empréstimo entre colegas” = ERRADO.', 'Lei 10.261, arts. 243, VIII, e 259, IV',
+   [(_S, '243', 'praticar a usura'), (_S, '259', 'praticou a usura em qualquer de suas formas')])
+bz('sp-empresa', 'Direito Administrativo', _E2, 'Servidor em empresa que negocia com o Governo', 'SÓCIO DE CARTEIRA PODE · GERENTE NÃO',
+   [['PODE', 'Ser acionista, quotista ou comanditário'], ['NÃO', 'Participar da gerência ou da administração'], ['NÃO', 'Contratar com o Governo, por si ou por outro']],
+   'Gerir empresa que tem relação com o Governo é proibido; ser acionista, quotista ou comanditário pode.', '“Não pode ter nenhuma participação” = ERRADO.', 'Lei 10.261, art. 243, I, II e VI',
+   [(_S, '243', 'podendo, em qualquer caso, ser acionista, quotista ou comanditário'), (_S, '243', 'participar da gerência ou administração de empresas bancárias ou industriais')])
+bz('sp-instancias', 'Direito Administrativo', _E2, 'Absolvido no crime: volta ao cargo?', 'NEGOU FATO OU AUTORIA = VOLTA · FALTOU PROVA = NÃO',
+   [['REGRA', 'Responsabilidade administrativa é independente da civil e da criminal'], ['VOLTA', 'Decisão definitiva que nega a autoria ou o fato'], ['PARA', 'O processo só espera a Justiça por despacho motivado']],
+   'Só a decisão penal definitiva que nega o fato ou a autoria reintegra o servidor.', '“Absolvido por falta de provas: reintegração automática” = ERRADO.', 'Lei 10.261, art. 250',
+   [(_S, '250', 'A responsabilidade administrativa é independente da civil e da criminal'), (_S, '250', 'decisão que negue a existência de sua autoria ou do fato que deu origem à sua demissão')])
+bz('sp-suspensao', 'Direito Administrativo', _E2, 'Suspensão: teto e o que se perde', '90 DIAS NO MÁXIMO · PERDE TUDO DO EXERCÍCIO',
+   [['90', 'Teto de 90 dias; falta grave ou reincidência'], ['50%', 'Convertida em multa: 50% por dia de vencimento'], ['FICA', 'Com a multa, o servidor permanece em serviço']],
+   'Suspensão até 90 dias tira todas as vantagens do exercício; pode virar multa de 50% por dia, trabalhando.', '“Suspenso conserva as vantagens” = ERRADO: perde todas as do exercício.', 'Lei 10.261, art. 254',
+   [(_S, '254', 'não excederá de 90 (noventa) dias'), (_S, '254', 'perderá todas as vantagens e direitos decorrentes do exercício do cargo'), (_S, '254', 'obrigado a permanecer em serviço')])
+bz('sp-reparticao', 'Direito Administrativo', _E2, 'Proibido na repartição: com e sem exceção', 'LEVAR = COM PERMISSÃO · PARTICULAR = NUNCA',
+   [['EXCETO', 'Retirar documento ou objeto: pode, com prévia permissão'], ['SEMPRE', 'Tratar de interesse particular na repartição'], ['SEMPRE', 'Palestras, leituras e atividades estranhas no horário'], ['SEMPRE', 'Manifestação de apreço ou de desapreço']],
+   'Só a retirada de documento ou objeto admite permissão; o resto da lista é proibido sem ressalva.', '“Manifestação de apreço é permitida” = ERRADO: apreço também é proibido.', 'Lei 10.261, art. 242',
+   [(_S, '242', 'retirar, sem prévia permissão da autoridade competente, qualquer documento ou objeto existente na repartição'), (_S, '242', 'promover manifestações de apreço ou desapreço dentro da repartição')])
+bz('imp-indisp', 'Direito Administrativo', 'Lei 8.429/1992 (Improbidade) — sanções, processo e prescrição', 'Bloqueio de bens na improbidade', '40 SALÁRIOS E CASA: PROTEGIDOS · CONTA É A ÚLTIMA',
+   [['40', 'Até 40 salários mínimos em poupança, aplicação ou conta: não bloqueia'], ['CASA', 'Bem de família: não, salvo se fruto de vantagem indevida'], ['FIM', 'Conta bancária só na falta de outros bens'], ['AI', 'Da decisão cabe agravo de instrumento']],
+   'Veículos, imóveis e outros bens primeiro; conta bancária por último; a multa civil fica fora do bloqueio.', '“A urgência é presumida” = ERRADO: o perigo tem de ser demonstrado.', 'Lei 8.429, art. 16',
+   [('LEI-8429', '16', 'apenas na inexistência desses, o bloqueio de contas bancárias'), ('LEI-8429', '16', 'não podendo a urgência ser presumida'), ('LEI-8429', '16', 'caberá agravo de instrumento')])
+bz('cf-escusa', 'Direito Constitucional', _C5, 'Escusa de consciência', 'DUAS RECUSAS = PERDE',
+   [['1ª', 'Recusou a obrigação legal a todos imposta'], ['2ª', 'Recusou também a prestação alternativa, fixada em lei']],
+   'Só perde direitos quem recusa a obrigação e também a prestação alternativa.', 'Uma recusa só = não perde. Vale para crença religiosa e convicção filosófica ou política.', 'CF, art. 5º, VIII',
+   [('LEI-CF', '5', 'salvo se as invocar para eximir-se de obrigação legal a todos imposta e recusar-se a cumprir prestação alternativa, fixada em lei')])
+bz('cf-profissao', 'Direito Constitucional', _C5, 'Liberdade de profissão: norma contida', 'VALE JÁ · A LEI PODE CONTER',
+   [['JÁ', 'Sem lei, o exercício é livre'], ['LEI', 'Com lei, é preciso atender às qualificações dela']],
+   'O art. 5º, XIII, é o exemplo clássico de eficácia contida: aplica-se desde já e a lei pode restringir.', '“Depende de lei para produzir efeito” = ERRADO: isso é a limitada.', 'CF, art. 5º, XIII',
+   [('LEI-CF', '5', 'atendidas as qualificações profissionais que a lei estabelecer')])
+bz('cf-contraditorio', 'Direito Constitucional', _C5G, 'Contraditório: as duas faces', 'SABER + INFLUIR',
+   [['SABER', 'Formal: ser informado dos atos do processo'], ['INFLUIR', 'Substancial: poder reagir e influenciar a decisão'], ['ONDE', 'Processo judicial e também administrativo']],
+   'Contraditório é ciência dos atos mais possibilidade real de influir na decisão.', '“Só em processo judicial” ou “só para acusados” = ERRADO.', 'CF, art. 5º, LV',
+   [('LEI-CF', '5', 'aos litigantes, em processo judicial ou administrativo, e aos acusados em geral são assegurados o contraditório e ampla defesa')])
+bz('cf-assist', 'Direito Constitucional', _C5, 'Assistência religiosa', 'CIVIL E MILITAR, NOS TERMOS DA LEI',
+   [['ONDE', 'Entidades civis e militares de internação coletiva'], ['COMO', 'Nos termos da lei, sem preferência por um credo']],
+   'Presídio, hospital e quartel: assistência religiosa assegurada, nos termos da lei.', '“Só nas entidades militares” = ERRADO.', 'CF, art. 5º, VII',
+   [('LEI-CF', '5', 'a prestação de assistência religiosa nas entidades civis e militares de internação coletiva')])
+bz('cf-idade-conc', 'Direito Constitucional', _C5, 'Limite de idade e crença no concurso', 'IDADE = LEI + CARGO JUSTIFICA · CRENÇA = PODE REMARCAR',
+   [['IDADE', 'Só vale se a natureza das atribuições do cargo justificar (Súmula 683)'], ['CRENÇA', 'Outra data é possível, com razoabilidade e igualdade (Tema 386)']],
+   'Limite de idade só com justificativa no cargo; remarcar por crença é possível, sem ônus desproporcional.', '“Sempre” e “nunca” erram nos dois casos.', 'STF, Súmula 683 e Tema 386', ob='Jurisprudência: não está no texto da CF.')
+bz('cf-esquecimento', 'Direito Constitucional', _C5, 'Direito ao esquecimento', 'ESQUECER NÃO É DIREITO · ABUSO SE PAGA',
+   [['NÃO', 'Proibir fato verdadeiro só porque o tempo passou: incompatível com a CF'], ['SIM', 'Excesso ou abuso: responde, caso a caso']],
+   'O direito ao esquecimento é incompatível com a Constituição; abusos são julgados caso a caso.', 'Notícia antiga, verídica e lícita = pode ser divulgada.', 'STF, Tema 786', ob='Jurisprudência: não está no texto da CF.')
+bz('cf-prisao-esp', 'Direito Constitucional', _C5, 'Diploma dá prisão especial?', 'DIPLOMA NÃO SEPARA PRESO',
+   [['NÃO', 'Prisão especial só por ter curso superior: não foi recebida pela CF'], ['POR QUÊ', 'Ofende a isonomia']],
+   'O STF afastou a prisão especial fundada apenas no diploma de curso superior.', '“Bacharel tem direito a cela especial por ser bacharel” = ERRADO.', 'STF, ADPF 334', ob='Jurisprudência: não está no texto da CF.')
+bz('cf-geracoes', 'Direito Constitucional', _C5, 'Gerações dos direitos', 'LIBERDADE · IGUALDADE · FRATERNIDADE',
+   [['1ª', 'Liberdades civis e políticas: o Estado não atrapalha'], ['2ª', 'Direitos sociais: o Estado faz'], ['3ª', 'De todos: ambiente, paz']],
+   'Os direitos fundamentais são históricos, protegem a minoria contra a maioria e não são absolutos.', '“Direitos sociais são de 1ª geração” = ERRADO.', 'Doutrina', ob='Doutrina: não está no texto da CF.')
+bz('pt-hiper', 'Língua Portuguesa', 'Relações entre ideias e recursos de coesão', 'Hipônimo e hiperônimo', 'TODO X É UM Y',
+   [['HIPO', 'Espécie: cão, rosa, martelo'], ['HIPER', 'Gênero: animal, flor, ferramenta']],
+   'Se a frase “todo X é um Y” dá certo, Y é o hiperônimo de X.', 'Coletivo (lobo e matilha) e parte-todo (dedo e mão) não contam.', '')
+bz('pt-denota', 'Língua Portuguesa', _PC, 'Só, também, até: o que cada um indica', 'SÓ EXCLUI · TAMBÉM INCLUI · ATÉ INCLUI O INESPERADO',
+   [['SÓ', 'Só, apenas, somente, unicamente: exclusão'], ['TAMBÉM', 'Também, inclusive, até: inclusão'], ['MENOS', 'Menos, mais, muito: intensidade ou quantidade']],
+   '“Apenas” fecha a porta; “também” abre; “menos” mede.', 'Trocar “apenas” por “menos” muda o sentido = ERRADO.', '')
+bz('pt-lona', 'Língua Portuguesa', 'Colocação pronominal', 'Quando o “o” vira “lo” ou “no”', 'R, S, Z CAEM: LO · SOM DE NARIZ: NO',
+   [['LO', 'Verbo em R, S ou Z: comer + o = comê-lo; fiz + o = fi-lo'], ['NO', 'Verbo com fim nasal: deixam + a = deixam-na; põe + o = põe-no'], ['O', 'Nos demais: vende + o = vende-o']],
+   'Terminou em R, S, Z: corta e põe L. Terminou em som nasal: põe N.', '“Deixam-la” e “comer-o” = ERRADOS.', '')
+bz('pt-lhe', 'Língua Portuguesa', _PC, 'Os dois “lhe”', 'LHE DO VERBO = A ELE · LHE DO NOME = DELE',
+   [['A ELE', 'Entreguei-lhe o recibo = entreguei a ele'], ['DELE', 'Admirava-lhe a coragem = admirava a coragem dele']],
+   'Troque: se couber “dele, dela, seu” junto do substantivo, é possessivo; se couber “a ele”, é objeto indireto.', '“Encontrei-lhe na rua” = ERRADO: encontrar é direto, encontrei-O.', '')
+bz('pt-pessoa', 'Língua Portuguesa', _PC, 'Imperativo: não misture as pessoas', 'TU TIRA O S · VOCÊ PEDE O SUBJUNTIVO · NÃO: TODOS NO SUBJUNTIVO',
+   [['TU', 'Presente sem o S: tu falas, fala; não fales'], ['VOCÊ', 'Subjuntivo: fale; não fale'], ['NÓS', 'Subjuntivo: falemos; não falemos']],
+   'Mudou a pessoa, mudam todos os verbos e pronomes da frase, inclusive o verbo negado.', '“Vem e traga seu livro” mistura tu e você = ERRADO na norma-padrão.', '')
+bz('pt-futsub', 'Língua Portuguesa', _PC, 'Depois de “se” e “quando”', 'SE EU TIVER, VIER, VIR, PUSER, FIZER',
+   [['TER', 'Quando ele tiver'], ['VIR', 'Quando ele vier'], ['VER', 'Quando ele vir'], ['PÔR', 'Quando ele puser']],
+   'Futuro do subjuntivo nasce do “eles” no passado: eles tiveram → tiver; eles viram → vir; eles vieram → vier.', '“Se ele ver” e “quando ele ter” = ERRADOS.', '')
+bz('pt-circunst', 'Língua Portuguesa', _PC, 'Que circunstância é essa?', 'COMO = MODO · POR QUÊ = CAUSA · PARA QUÊ = FIM',
+   [['MODO', 'Falou claramente; saiu às pressas'], ['CAUSA', 'Morta de cansaço; tremia de frio'], ['FIM', 'Saiu para barrar a obra'], ['TEMPO', 'De manhã; de vez em quando']],
+   'Faça a pergunta ao verbo: a preposição “de” sozinha não diz a circunstância.', '“De cansaço” depois de estado = CAUSA, não modo.', '')
+bz('pt-dever', 'Língua Portuguesa', 'Significação contextual de palavras e expressões', 'Dever: obrigação ou suposição', 'TEM DE = OBRIGA · PROVAVELMENTE = SUPÕE',
+   [['OBRIGA', 'Você deve assinar aqui = tem de assinar'], ['SUPÕE', 'Ele deve estar em casa = provavelmente está'], ['ACABOU', 'Acabou de sair = saiu agora há pouco']],
+   'Troque por “tem de” e por “provavelmente”: a troca que mantém o sentido dá o valor.', 'Dever e acabar de nunca indicam condição.', '')
+bz('pt-duplas', 'Língua Portuguesa', _PI, 'Alternativa com duas ideias', 'UMA FALSA DERRUBA A DUPLA',
+   [['1º', 'Risque a dupla em que a primeira não cabe'], ['2º', 'Nas que sobram, teste só a segunda'], ['3º', 'Aponte no texto a prova de cada uma']],
+   'Par de substantivos ou de afirmações: as duas têm de estar no texto.', 'A isca costuma acertar a primeira e exagerar a segunda.', '')
+bz('pt-polos', 'Língua Portuguesa', 'Ponto de vista do autor', 'Neutro, realista, pessimista, irônico', 'DOIS LADOS SEM ESCOLHER = NEUTRO · AVANÇO + PROBLEMA = REALISTA',
+   [['NEUTRO', 'Apresenta os polos e não adere a nenhum'], ['REALISTA', 'Mostra dado bom e admite o problema'], ['PESSIMISTA', 'Só vê o lado ruim'], ['IRÔNICO', 'Diz o contrário do que pensa']],
+   'Procure o adjetivo que julga: se não houver em nenhum lado, o autor é neutro.', 'Citar um problema não faz do autor um pessimista.', '')
+bz('pt-pistas', 'Língua Portuguesa', _PI, 'Palavra que passa do texto', 'SÓ · TODOS · SEMPRE · DEFINITIVAMENTE: CADÊ NO TEXTO?',
+   [['EXAGERA', 'Só, todos, nunca, sempre, definitivamente'], ['ACRESCENTA', 'Causa, salário, companheiro que o texto não citou'], ['TROCA', 'Pode por deve; alguns por todos']],
+   '“O texto informa que” aceita só o que está escrito; “uma das” já avisa que existem outras.', 'Achou a palavra forte na alternativa e não achou no texto = ERRADA.', '')
+bz('pt-cronica', 'Língua Portuguesa', _PI, 'O final da crônica', 'COMEÇA NA COISA, TERMINA NA GENTE',
+   [['COMEÇO', 'Um fato pequeno do dia a dia'], ['VIRADA', 'O fato vira imagem de um comportamento'], ['FIM', 'Reflexão sobre a vida, o convívio, o tempo']],
+   'O fecho costuma ampliar o tema: do objeto ou da palavra para o modo de viver.', 'Alternativa que supõe o que o leitor pensava antes = extrapolação.', '')
+bz('if-prioridade', 'Informática', 'Correio eletrônico e internet (URL, links, busca e impressão)', 'Outlook: onde fica a prioridade', 'MARCAS MARCA · INCLUIR ANEXA',
+   [['MARCAS', 'Aba Mensagem: Acompanhar, Prioridade Alta e Baixa'], ['INCLUIR', 'Aba Mensagem: Anexar Arquivo e Assinatura'], ['OPÇÕES', 'Aba Opções: Cco, confirmação de leitura']],
+   'Prioridade fica na aba Mensagem, grupo Marcas: alta é a exclamação vermelha; baixa, a seta azul.', '“Prioridade fica no grupo Incluir” = ERRADO.', 'Outlook 2016')
+bz('if-gdrive', 'Informática', 'OneDrive: armazenamento e compartilhamento', 'Drive: os três papéis', 'LEITOR VÊ · COMENTADOR FALA · EDITOR MEXE',
+   [['LEITOR', 'Só visualiza'], ['COMENTADOR', 'Visualiza e comenta'], ['EDITOR', 'Altera o conteúdo']],
+   'Botão direito no arquivo, Compartilhar, escolha a pessoa e o papel.', '“Comentador pode editar” = ERRADO.', 'Google Drive')
+bz('if-eerros', 'Informática', 'Excel: células, fórmulas e funções', 'ÉERRO x ÉERROS', 'COM S PEGA TODOS · SEM S DEIXA O #N/D',
+   [['ÉERROS', 'Qualquer erro, inclusive #N/D'], ['ÉERRO', 'Qualquer erro, menos #N/D'], ['É.NÃO.DISP', 'Só o #N/D']],
+   'O plural pega todos; o singular deixa escapar o #N/D.', '=ÉERRO(A1), com #N/D em A1, devolve FALSO.', 'Excel em português')
+bz('if-letras', 'Informática', 'Correio eletrônico e internet (URL, links, busca e impressão)', 'Navegador: D, F, H, J, L', 'D FAVORITA · F ACHA · H HISTÓRIA · J BAIXA · L LINHA DO ENDEREÇO',
+   [['D', 'Adiciona aos favoritos'], ['F', 'Localiza na página'], ['H', 'Histórico'], ['J', 'Downloads'], ['L', 'Barra de endereço']],
+   'Todos com Ctrl, no Chrome e no Edge do Windows.', 'Ctrl + F busca na página, não abre favoritos.', 'Chrome e Edge')
+bz('rl-citacao', 'Raciocínio Lógico', 'Lógica de argumentação', 'Fala que só é verdadeira se citar o próprio lugar', 'CITOU O SEU = VERDADE · CITOU OUTRO = MENTIRA',
+   [['1º', 'A regra do enunciado manda mais que a lógica'], ['2º', 'Teste cada lugar para cada pessoa'], ['3º', 'Corte o lugar em que a fala entra em choque com a regra']],
+   'Frase sempre verdadeira só cabe a quem mora em lugar citado nela; se não cita, a regra a torna mentira.', 'Duas falas da mesma pessoa: as duas têm de valer no mesmo lugar.', '')
+bz('rl-chapeu', 'Raciocínio Lógico', 'Lógica de argumentação', 'Quem fala não é quem parece', '“MEU” É DE QUEM ESTÁ FALANDO',
+   [['1º', 'Separe pessoa, chapéu e fala em três colunas'], ['2º', 'Fixe quem mente'], ['3º', 'Só então ligue a fala à pessoa']],
+   'Rótulo trocado: “meu chapéu” é o chapéu que está na cabeça de quem fala.', 'Fala dada pelo nome do chapéu ≠ fala da pessoa de mesmo nome.', '')
+bz('mt-idades', 'Matemática', 'Resolução de situações-problema', 'Soma de idades, pesos, preços', 'FECHE O CONHECIDO · TIRE DO TOTAL · REPARTA O RESTO',
+   [['1º', 'Calcule o bloco que o enunciado já resolve'], ['2º', 'Subtraia do total'], ['3º', 'Use a última pista no que sobrou']],
+   'Primeiro o que dá para calcular direto; a incógnita fica para o resto.', 'A alternativa isca é o resultado do 2º passo.', '')
+bz('mt-caminhos', 'Matemática', 'Operações com números reais; MMC e MDC', 'Mesma conta por caminhos diferentes', 'ARREDONDE, MULTIPLIQUE, CONSERTE',
+   [['99×7', '100 × 7 − 7 = 693'], ['25×12', '100 × 3 = 300'], ['×0,25', 'Dividir por 4'], ['2³×5³', '10³ = 1.000']],
+   'Se cada passo respeita a propriedade, todos os caminhos dão o mesmo número.', 'Na distributiva, o número de fora multiplica os dois termos.', '')
+_M2 = {
+ 'sp-repor': ['alcance desfalque', 'alcance desfalque', 'de uma so vez', '10ª parte', 'indenizacao a fazenda'], 'sp-esporte': ['competicao representando', 'competicoes desportivas'],
+ 'sp-procurador': ['procurador de partes'], 'sp-usura': ['usura'], 'sp-empresa': ['acionista', 'quotista'], 'sp-instancias': ['sobrestado', 'instancias sejam independentes'], 'sp-suspensao': ['pena de suspensao', 'suspensao nao excede'],
+ 'sp-reparticao': ['interesses particulares na reparticao', 'atividade estranha ao servico', 'proibicoes expediente'], 'imp-indisp': ['indisponibilidade'],
+ 'cf-escusa': ['prestacao alternativa', 'escusa de consciencia'], 'cf-profissao': ['eficacia contida'], 'cf-contraditorio': ['contraditorio tem', 'ciencia bilateral', 'contraditorio'], 'cf-assist': ['assistencia religiosa'],
+ 'cf-idade-conc': ['limite etario', 'sumula 683', 'tema 386'], 'cf-esquecimento': ['direito ao esquecimento'], 'cf-prisao-esp': ['prisao especial'], 'cf-geracoes': ['historicidade', 'contramajoritaria', '1ª geracao'],
+ 'pt-hiper': ['hiperonimo', 'hiponimo'], 'pt-denota': ['expressa exclusao', 'expressa inclusao', 'palavra denotativa'], 'pt-lona': ['som nasal', 'vira lo la', 'corta o r'], 'pt-lhe': ['lhe possessivo', 'lhe com valor possessivo'],
+ 'pt-pessoa': ['uniformidade de pessoa', 'transposicao de imperativo'], 'pt-futsub': ['futuro do subjuntivo'], 'pt-circunst': ['adverbio em mente', 'locucoes adverbiais', 'circunstancias', 'costuma ser modo'], 'pt-dever': ['verbo dever'],
+ 'pt-duplas': ['pares de substantivos', 'alternativa com 2 afirmacoes'], 'pt-polos': ['classificado como realista', 'dois polos'], 'pt-pistas': ['o texto informa que', 'uma profissao da area', 'sintese literal'], 'pt-cronica': ['cronicas reflexivas'],
+ 'if-prioridade': ['prioridade alta', 'grupo marcas'], 'if-gdrive': ['google drive', 'perfil leitor'], 'if-eerros': ['eerro', 'eerros'], 'if-letras': ['ctrl d adiciona', 'ctrl d', 'ctrl f busca', 'ctrl j downloads'],
+ 'rl-citacao': ['propria rua', 'condicional de citacao', 'citando paises'], 'rl-chapeu': ['chapeu'], 'mt-idades': ['bloco das avos'], 'mt-caminhos': ['caminhos diferentes'], 
+}
 # 22/12/2026 (v367): trava de edital. Cada bizu fica num assunto do edital do TJ-SP (INCID_TJ em src/app.js). O que está fora do
 # recorte do TJ-SP leva fora="TJ-SP Escrevente": não entra no treino, na lista nem no bizu do dia dessa prova, mas continua ligado
 # aos erros dele de outras provas (bzDoErro usa todos).
@@ -2263,6 +2403,13 @@ _inc = json.loads(re.search(r'const INCID_TJ = (\{.*?\});\n', _app).group(1))
 _ed = set((d, a) for d, l in _inc.items() for a, _ in l)
 _sem = [b['id'] for b in B if not b.get('fora') and (b['d'], b['a']) not in _ed and not b['d'].startswith('Legisla')]
 if _sem: print('fora do edital do TJ-SP sem marca:', _sem); sys.exit(1)
+for b in B:
+    if b['id'] in ('mt-pct', 'mt-idades', 'mt-caminhos', 'mt-regra3'): b['d2'] = 'Raciocínio Lógico'   # o QConcursos põe essas contas em Raciocínio Lógico
+# 25/12/2026 (v445): mais gatilhos para os erros dele acharem bizus que já existiam
+_MAIS = {'imp-dolo': ['mero exercicio da funcao', 'ato doloso com fim ilicito'], 'sp-mandato': ['preso em flagrante', 'pronunciado'], 'mt-pct': ['aumento de x', 'aumento percentual'], 'rl-neg-se': ['negar se p entao q'], 'pt-pois': ['pois depois do verbo', 'pois antes do verbo'], 'pt-concessiva': ['concessao embora', 'embora se bem que'], 'pt-figurado': ['sentido proprio'], 'if-busca': ['operador de intervalo', 'sinal de menos', 'exige aspas'],
+ 'sp-deveres': ['dever residir', 'e dever residir'], 'pt-contexto': ['vocabulario contextual', 'adjetivo que resume'], 'pt-paronimos': ['fortuito']}
+M.update(_M2)
+for k, v in _MAIS.items(): M[k] = M.get(k, []) + v
 for b in B: b['m'] = M.get(b['id'], b['m'])
 falta = [b['id'] for b in B if b['id'] not in M]
 if falta: print('sem M:', falta)

@@ -274,8 +274,8 @@
     if (typeof fdLoad === "function") await Promise.resolve(fdLoad()).catch(() => {});
     const legal = DISC_LEGAL.test(slot.disc || "") || /\b(Lei|Decreto|Estatuto|C[óo]digo)\b.*\d/.test(slot.assunto || ""), banco = () => bancoTirar(r, slot, true);
     const lei = async s => { try { return await semIaQuestao(r, s || slot); } catch(e){ if (e && e.code === "cancelled") throw e; return null; } };
-    let q = null;
-    if (legal && Math.random() < (/prazo/i.test(slot.assunto || "") ? 0.6 : 0.2)){ try { q = await siPrazo(r, slot); } catch(e){ if (e && e.code === "cancelled") throw e; q = null; } }   // v238: prazo da lei em lacuna
+    let q = miraTirar(r, slot);   // v444: até metade do treino, a regra de um erro aberto vem antes
+    if (!q && legal && Math.random() < (/prazo/i.test(slot.assunto || "") ? 0.6 : 0.2)){ try { q = await siPrazo(r, slot); } catch(e){ if (e && e.code === "cancelled") throw e; q = null; } }   // v238: prazo da lei em lacuna
     if (q) {}
     else if (legal) q = slot.assunto && !slot.inc ? (Math.random() < 0.8 && bancoDoAssunto(slot.assunto) ? bancoTirar(r, slot, true, true) : null) || (await lei()) || banco() :   // 22/12: caso prático do mesmo recorte de artigos, na maioria das vezes (23ª rodada: o banco cresceu)
       Math.random() < 0.5 ? banco() || await lei() : (await lei()) || banco();

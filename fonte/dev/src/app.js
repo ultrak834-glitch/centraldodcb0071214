@@ -1941,12 +1941,13 @@
     const doAss = !doBloco && slot.assunto && (!slot.inc || soAssunto) ? bancoDoAssunto(slot.assunto) : null;
     if (doAss){ const p = pool.filter(doAss); if (p.length || soAssunto || (r.cfg.loc && !semIa())) pool = p; }
     else if (r.cfg.loc && !semIa() && slot.assunto) return null;
+    if (r.soMira){ const M = miraMapa(), ja = miraJa(r); pool = pool.filter(q => M.has(q.id) && !ja.has(M.get(q.id)[0])); }
     if (!pool.length) return null;
     // questões do mesmo texto saem em sequência (até 3), como na prova: lê uma vez, responde várias
     const fim = qs0[qs0.length - 1], mesmo = fim && fim.tx && qs0.slice(-3).filter(q => q.tx === fim.tx).length < 3 ? pool.filter(q => q.tx === fim.tx) : [];
-    const lista = mesmo.length ? mesmo : pool, q = lista[Math.floor(Math.random() * lista.length)], mt = q.tx ? /^(Leia o texto[^\n]*)\n\n([\s\S]+)\n\n([^\n]+)$/.exec(q.e) : null, f = FD.fichas.find(x => x.id === q.fi) || {};
+    const lista = mesmo.length ? mesmo : pool, q = bancoEscolhe(lista, r), mt = q.tx ? /^(Leia o texto[^\n]*)\n\n([\s\S]+)\n\n([^\n]+)$/.exec(q.e) : null, f = FD.fichas.find(x => x.id === q.fi) || {};
     vistas.add(q.id); lsSet(BANCO_K, JSON.stringify([...vistas].slice(-600)));
-    return {base:null, prova:"", textoProva:"", check:null, checks:null, doutrina:false, ctxLei:"", banco:q.id, fichaBanco:q.fi, tx:q.tx || "",
+    return {base:null, prova:"", textoProva:"", check:null, checks:null, doutrina:false, ctxLei:"", banco:q.id, fichaBanco:q.fi, tx:q.tx || "", mira:miVale(r) && miraMapa().get(q.id) || null,
       disc:slot.disc, banca:r.cfg.banca, assunto:q.as && BANCO_AS[q.as] || (r.cfg.conc === "TJ-SP Escrevente" && BANCO_FI(q.fi)) || assDaLei(q, r.cfg.conc, slot.disc) || String(f.t || slot.disc).replace(/\s*\((?:o que cai|lei seca)[^)]*\)\s*$/i, ""), pedido:doBloco || (doAss && doAss(q) && !slot.inc) ? String(slot.assunto || "") : "", inc:!doBloco && !(doAss && doAss(q) && !slot.inc),
       texto_base:mt ? mt[2] : "", enunciado:mt ? mt[3] : q.e, alternativas:Object.fromEntries(L.map((l, i) => [l, String(q.a[i])])), gabarito:q.gab,
       comentarios:Object.fromEntries(L.map(l => [l, ""])), regra:String(q.c || ""), fonte:`Questão pronta da Central (ficha ${q.fi})`, aviso:"",
@@ -2168,6 +2169,7 @@
       if (sim && q.time) h += `<div class="hint">Tempo nesta questão: ${fmt(q.time)}</div>`;
       const extra = sim ? `${ok && !q.saved && !q.wantSave ? `<button class="btn ghost sm" type="button" data-gchute>Acertei no chute</button>` : ""}${!q.check && !q.checking ? `<button class="btn ghost sm" type="button" data-gcheck>Conferir gabarito</button>` : ""}` : "";
       if (!q.showAll || extra) h += `<div class="row">${!q.showAll ? `<button class="btn ghost sm" type="button" data-gall>Ver comentário de todas as alternativas</button>` : ""}${extra}</div>`;
+      h += miraAviso(q, ok);
       if (q.regra) h += `<div class="rule">${esc(q.regra)}</div>`;
       h += vpHtml(q.ps, !ok) + blLink(q) + (ok ? "" : rtLink(q));
       if (!q.base) h += artDoErro({fonte:q.banco ? "" : q.fonte, regra:q.regra, assunto:q.assunto, disciplina:q.disc, concurso:r.cfg.conc}, !ok);

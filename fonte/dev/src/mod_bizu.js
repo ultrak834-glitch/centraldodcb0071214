@@ -35,6 +35,8 @@
     if (!it) return null;
     if (it.bizu && it.bizu.s) return Object.assign({}, it.bizu, {id:"e:" + it.id, d:it.bizu.d || it.disciplina, meu:it.id});
     let d = it.disciplina; try { d = discNoAlvo(it.concurso, it.disciplina, it.assunto) || d; } catch(_){}
+    // 25/12/2026 (v445): o mesmo conteúdo com outro nome de disciplina (o erro trazido do QConcursos vem com o nome de lá)
+    if (/^no[çc][õo]es de inform/i.test(d)) d = "Informática"; else if (/^legisla/i.test(d) && /10\.?261|8\.?429/.test(`${it.assunto || ""} ${it.regra || ""} ${it.fonte || ""}`)) d = "Direito Administrativo";
     let m = null, n = 1;
     BZ.forEach(b => { if (b.d !== d && b.d !== it.disciplina && !(b.d2 && (b.d2 === d || b.d2 === it.disciplina))) return; const k = bzCasa(b, it); if (k > n){ n = k; m = b; } });
     return m;
