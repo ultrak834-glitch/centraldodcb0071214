@@ -581,3 +581,5 @@ V5 .bz-dia .row{align-items:center}V5 .bz-ics{display:inline-flex;gap:2px;margin
 .fg-q{border-collapse:collapse;margin:2px 0 16px;color:var(--ink)}
 .fg-q td{width:78px;height:46px;border:1px solid var(--line);text-align:center;font-size:17px;letter-spacing:1px}
 .fg-q td.q{font-weight:700;font-size:20px}
+.ts .pm-op button small{display:block;margin-top:6px;font-size:13px;font-weight:400;opacity:.85}
+.ts-abre{margin:14px 0}

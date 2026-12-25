@@ -303,7 +303,7 @@
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("v5-aj")){ document.body.classList.remove("v5-aj"); $("v5-menu").focus(); } });
     // 46ª rodada: atalhos do ícone do app (segurar o ícone) e link direto: #ir-revisao, #ir-certeiro, #ir-duelo, #ir-lacunas, #ir-edital, #ir-ouvir
-    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), clinica:() => clinicaAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), fila:() => filaAbre(), ouvir:() => ouvidoAbre(), bizus:() => bizusAbre({lista:true}),
+    const v5Vai = {revisao:() => { setTab("caderno"); window.scrollTo(0, 0); }, certeiro:() => v5Gat("ms"), duelo:() => dueloAbre(), tese:() => teseAbre(), clinica:() => clinicaAbre(), repasse:() => repasseAbre(), lacunas:() => lacunaAbre({}), edital:() => editalAbre(), bancada:() => bancadaAbre(), roteiros:() => roteiroAbre(), caca:() => cacaAbre(), fila:() => filaAbre(), ouvir:() => ouvidoAbre(), bizus:() => bizusAbre({lista:true}),
       sim:() => v5Gat("sim"), ouvhoje:() => ouvidoHoje(), pares:() => paresAbre(), flash:() => { setTab("fichas"); const b = document.querySelector("#f-sessoes .sess-dia"); if (b) b.click(); }};
     const v5Hash = () => {
       const f = v5Vai[(/^#ir-([a-z]+)$/.exec(location.hash) || [])[1]]; if (!f) return; try { history.replaceState(null, "", location.pathname + location.search); } catch(_){}
@@ -322,6 +322,7 @@
       ["Repasse do dia: refazer os erros da revisão de hoje", "repassar errei hoje de novo reaprender caderno", () => repasseAbre()],
       ["Duelo: erros vencidos com duas alternativas", "fila atrasados vencidos rapido mutirao caderno", () => dueloAbre()],
       ["Clínica do reincidente: um assunto até acertar 3 seguidas", "erro repetido reincidencia insistir ponto fraco assunto trava", () => clinicaAbre()],
+      ["Tese certa: treino rápido de redação", "redacao tese argumento tema dissertacao opiniao introducao", () => teseAbre()],
       ["Lei em lacunas: os artigos que você errou", "lei seca artigo lacuna completar palavra trocada pode deve prazo", () => lacunaAbre({})],
       ["Roteiros de decisão: poucas perguntas até a resposta", "arvore fluxograma passo a passo qual crime qual recurso duvida", () => roteiroAbre()],
       ...ROT.map(r => ["Roteiro: " + r[2], r[1] + " " + r[0] + " " + r[4][1].map(o => o[0]).join(" "), () => roteiroAbre(r[0])]),

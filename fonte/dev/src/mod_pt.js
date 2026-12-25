@@ -278,7 +278,8 @@
     return {T, inv, alts, alvo:its[0]};
   }
   function siPortugues(r, slot, ger){
-    const tg = String(ger || "").split(":")[1], ts = ptTemas(slot.assunto), TL = ["crase", "reg", "conc", "col", "pont", "rel", "pron"];
+    const tg = String(ger || "").split(":")[1], ts = ptTemas(slot.assunto), TL = ["crase", "reg", "conc", "col", "pont", "rel", "pron", "verb"];
+    if (tg === "rs" || (!tg && (ts.length ? ts.some(t => t === "col" || t === "pron") && Math.random() < 0.5 : (!slot.assunto || slot.inc) && Math.random() < 0.18))) return siReescrita(r, slot);   // v434
     const tema = (tg && PT_PARES[tg] ? tg : null) || (ts.length ? ts[Math.floor(Math.random() * ts.length)] : null) || (!slot.assunto || slot.inc ? TL[Math.floor(Math.random() * TL.length)] : null); if (!tema) return null;
     const L = LETTERS.slice(0, r.cfg.alts), g = ptQuestao(tema, L.length), gab = L[g.alts.findIndex(a => a.ok)], a0 = g.alvo;
     return {base:null, prova:"", textoProva:"", check:{gabarito:gab, semIa:true}, checks:null, doutrina:false, ctxLei:"", banco:null, semIa:true, ptpar:true, ger:`pt:${tema}`,

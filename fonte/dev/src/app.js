@@ -637,10 +637,10 @@
   let espDuro = false;   // v243: erro reincidente → espelho mais difícil (lógica com partes negadas; Português "em desacordo")
   function espLocal(it, so){
     const g = String(it.ger || ""), k = g.split(":")[0];
-    if (!/^(lg|xl|mat|seq|pt|lei|at|prz|em|cx|cl|qt|as|vm|or|sg|ar|vl|mc|rf|a4)$/.test(k)) return null; if (so) return true; if (k === "lei" || k === "at" || k === "prz") return null;
+    if (!/^(lg|xl|mat|seq|pt|lei|at|prz|em|cx|cl|qt|as|vm|or|sg|ar|vl|mc|rf|a4|cj)$/.test(k)) return null; if (so) return true; if (k === "lei" || k === "at" || k === "prz") return null;
     const r = {cfg:{alts:Math.max(2, Object.keys(it.alternativas || {}).length || 5), banca:arqv(it) ? bancaEsp(it) : it.banca || BANCA[it.concurso] || "", conc:it.concurso}}, slot = {disc:it.disciplina, assunto:it.assunto, inc:false};
     espDuro = isReincidente(it);
-    try { const q = /^(vm|or|sg|ar|vl|mc|rf|a4)$/.test(k) ? siVerdade(r, slot, g) : k === "qt" ? siQuant(r, slot) : k === "as" ? siAssoc(r, slot) : k === "cx" ? siConect(r, slot, g) : k === "cl" ? siClasse(r, slot, g) : k === "em" ? siEmail(r, slot) : k === "lg" ? siLogica(r, slot, g) : k === "xl" ? siExcel(r, slot, g) : k === "pt" ? siPortugues(r, slot, g) : siConta(r, slot, k === "seq", g);
+    try { const q = /^(vm|or|sg|ar|vl|mc|rf|a4)$/.test(k) ? siVerdade(r, slot, g) : k === "qt" ? siQuant(r, slot) : k === "as" ? siAssoc(r, slot) : k === "cx" ? siConect(r, slot, g) : k === "cl" ? siClasse(r, slot, g) : k === "em" ? siEmail(r, slot) : k === "lg" ? siLogica(r, slot, g) : k === "xl" ? siExcel(r, slot, g) : k === "pt" ? siPortugues(r, slot, g) : siConta(r, slot, k === "cj" ? "cj" : k === "seq", g);
       if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; } catch(e){ return null; } finally { espDuro = false; }
   }
   // 16/12/2026: erro sem gerador (QConcursos, prova antiga) no modo sem IA (o app no celular não tem IA): espelho do mesmo assunto,

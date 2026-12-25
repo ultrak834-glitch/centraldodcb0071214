@@ -143,7 +143,7 @@
   }
   // o assunto "relações arbitrárias" cobre associação, ordenação e verdades e mentiras; "argumentação" e "diagramas", silogismo e condicionais
   const siArbit = (r, slot) => { const x = Math.random(); return x < 0.16 ? siAssoc(r, slot) : siVerdade(r, slot, x < 0.36 ? "a4" : x < 0.54 ? "or" : x < 0.68 ? "mc" : x < 0.84 ? "rf" : "vm"); };
-  const siArgum = (r, slot) => { const x = Math.random(), a = slot.assunto || ""; return SG_ASS.test(a) ? siVerdade(r, slot, x < 0.55 ? "ar" : "sg") : x < 0.5 ? siQuant(r, slot) : siVerdade(r, slot, "sg"); };
+  const siArgum = (r, slot) => { const x = Math.random(), a = slot.assunto || ""; if (/diagrama|conjunto/i.test(a) && Math.random() < 0.4) return siConta(r, slot, "cj"); return SG_ASS.test(a) ? siVerdade(r, slot, x < 0.55 ? "ar" : "sg") : x < 0.5 ? siQuant(r, slot) : siVerdade(r, slot, "sg"); };
   function siVerdadeCE(o, a, n, tipos){
     const out = [];
     for (let k = 0; k < n; k++){ const g = VD_G[vdTipo(tipos[k % tipos.length])](5); if (!g) continue; const certo = Math.random() < 0.45, alt = vdUm(g.alts.filter(x => x.ok === certo)), c = g.alts.find(x => x.ok), kk = g.ger.split(":")[0];

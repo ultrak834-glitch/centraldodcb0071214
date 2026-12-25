@@ -337,7 +337,7 @@
     return null;
   }
   // "Classes de palavras (conjunções, preposições, pronomes, advérbios)": 1 em 3 sai de pronomes; o resto, conectivos
-  const cxPron = (r, slot) => (CL_ASS.test(slot.assunto || "") && (!CX_ASS.test(slot.assunto) || Math.random() < 0.65) && siClasse(r, slot)) || (/pronome/i.test(slot.assunto || "") && Math.random() < 0.35 && siPortugues(r, slot, "pt:pron")) || siConect(r, slot);
+  const cxPron = (r, slot) => (/classes de palavras/i.test(slot.assunto || "") && Math.random() < 0.3 && siPortugues(r, slot, Math.random() < 0.5 ? "pt:rs" : "pt:verb")) || (CL_ASS.test(slot.assunto || "") && (!CX_ASS.test(slot.assunto) || Math.random() < 0.65) && siClasse(r, slot)) || (/pronome/i.test(slot.assunto || "") && Math.random() < 0.35 && siPortugues(r, slot, "pt:pron")) || siConect(r, slot);
   // v245: Relâmpago · 10 — gira entre os geradores da disciplina (ordem sorteada no começo da bateria)
   async function relTirar(r, slot, i){
     if (r.cfg.rel === "vr") return vrTirar(r, slot);

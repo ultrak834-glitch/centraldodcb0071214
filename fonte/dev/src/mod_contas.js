@@ -73,9 +73,9 @@
       conta:`${T} × ${100 - a}% = ${ctN(T - r)}`, t:[[r, "deu os arquivados, não os em andamento"], [T - a, "subtraiu a taxa como se fosse quantidade"], [T * (100 - a) / 1000, "errou a vírgula"]]};
   }
   const CT_PAL = ["CONCURSO", "ESCREVENTE", "TRIBUNAL", "JUSTIÇA", "PROCESSO"];
-  function ctSeq(t0){ const t = t0 || ctP(["pa", "dif", "alt", "mult", "cic", "let", "let"].concat(FG_TIPOS)), g = ctSeq1(t) || ctSeq1(t) || ctSeq1(t); if (g) g.tp = t; return g; }
+  function ctSeq(t0){ const t = t0 || ctP(["pa", "dif", "alt", "mult", "cic", "let", "let"].concat(FG_TIPOS, ["fpla", "fpls"])), g = ctSeq1(t) || ctSeq1(t) || ctSeq1(t); if (g) g.tp = t; return g; }
   function ctSeq1(t){
-    if (/^f/.test(t)) return figSeq(t);
+    if (/^fpl|^fps/.test(t)) return cjEscala(t); if (/^f/.test(t)) return figSeq(t);
     if (t === "cic"){ const w = ctP(CT_PAL), n = ctI(60, 400), L = w.length, k = (n - 1) % L;
       const en = `A sequência ${w}${w}${w}… repete as letras da palavra ${w}, sempre na mesma ordem. A ${n}ª letra dessa sequência é`;
       const letras = [...new Set(w)]; if (letras.length < 5) return null;
@@ -113,12 +113,12 @@
     const t0 = String(ger || "").split(":")[1] || (tA ? ctP(tA) : null);
     const L = LETTERS.slice(0, r.cfg.alts);
     for (let k = 0; k < 15; k++){
-      const g = seq ? ctSeq(t0) : ctMat(t0); if (!g || (!g.letra && !Number.isInteger(g.r * 100))) continue;
+      const cj = seq === "cj", g = cj ? cjQuestao(t0) : seq ? ctSeq(t0) : ctMat(t0); if (!g || (!g.letra && !Number.isInteger(g.r * 100))) continue;
       const M = ctMontar(g, L.length); if (!M) continue;
       const alts = [{v:g.r, ok:true}].concat(M.err).sort(() => Math.random() - 0.5), gab = L[alts.findIndex(a => a.ok)];
-      const asDef = seq ? "Sequências numéricas, de letras e figurais" : "Resolução de situações-problema";
-      return {base:null, prova:"", textoProva:"", check:{gabarito:gab, semIa:true}, checks:null, doutrina:false, ctxLei:"", banco:null, semIa:true, conta:true, ger:`${seq ? "seq" : "mat"}:${g.tp || ""}`,
-        disc:slot.disc, banca:r.cfg.banca, assunto:slot.assunto && !slot.inc && (seq ? CT_SEQ : CT_MAT).test(slot.assunto) ? String(slot.assunto) : asDef, pedido:String(slot.assunto || ""), inc:!slot.assunto,
+      const asDef = cj ? "Diagramas lógicos" : seq ? "Sequências numéricas, de letras e figurais" : "Resolução de situações-problema";
+      return {base:null, prova:"", textoProva:"", check:{gabarito:gab, semIa:true}, checks:null, doutrina:false, ctxLei:"", banco:null, semIa:true, conta:true, ger:`${cj ? "cj" : seq ? "seq" : "mat"}:${g.tp || ""}`,
+        disc:slot.disc, banca:r.cfg.banca, assunto:slot.assunto && !slot.inc && (cj ? /diagrama|conjunto/i : seq ? CT_SEQ : CT_MAT).test(slot.assunto) ? String(slot.assunto) : asDef, pedido:String(slot.assunto || ""), inc:!slot.assunto,
         texto_base:"", enunciado:g.en + ":", alternativas:Object.fromEntries(alts.map((a, i) => [L[i], M.fmt(a.v)])), gabarito:gab,
         comentarios:Object.fromEntries(alts.map((a, i) => [L[i], a.ok ? `Certa: ${g.conta}.` : `Errada: ${M.fmt(a.v)} ${a.por === "não sai da conta" || a.por === "não cai nessa posição" ? a.por : "— " + a.por}.`])),
         regra:g.rg, gatilho:g.gt, fonte:"Conta refeita pela Central", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
