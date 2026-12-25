@@ -44,6 +44,7 @@
   function v5Revela(el){
     if (el && el.closest && el.closest(".gen-grid > .panel:first-child")) document.body.classList.remove("v5-play");
     if (!el || !el.closest || v5Tudo()) return;
+    const dobrado = el.closest(".dob-f"); if (dobrado) dobAbre(dobrado);
     const v = el.closest(".view"); if (!v || !v.dataset.seg) return;
     const aba = v.id.slice(5), alvoSeg = (() => {
       if (aba === "hoje"){

@@ -688,3 +688,9 @@ V5 .g-at.g-circ{grid-column:1/-1}
 .rz-t button{display:inline;min-height:0;min-width:0;padding:5px 1px;margin:0;border:0;border-bottom:2px solid transparent;border-radius:5px;background:none;color:inherit;font:inherit;line-height:1.3;cursor:pointer}
 .rz-t button[aria-pressed="true"]{background:color-mix(in srgb,var(--blue,#5b7cff) 30%,transparent);border-color:var(--blue,#5b7cff)}.rz-t button:focus-visible{outline:2px solid var(--blue,#5b7cff);outline-offset:1px}
 .rz-t .rz-bom,.rz-t .rz-ruim{font-weight:700;border-bottom:2px solid var(--green);color:var(--green)}.rz-t .rz-ruim{border-color:var(--red);color:var(--ink)}.rz-t s{font-weight:400;color:var(--red);opacity:.85}.rz-t .rz-fa{border-bottom:2px dashed var(--muted)}
+/* v484: painéis da Agenda dobrados */
+.dob>.panel-head{position:relative;padding-right:30px}.dob-b{position:absolute;inset:-12px -8px;border:0;background:none;cursor:pointer;border-radius:12px}
+.dob-b::after{content:"";position:absolute;right:12px;top:50%;width:9px;height:9px;margin-top:-3px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(-45deg);transition:transform .15s}
+.dob-f .dob-b::after{transform:rotate(135deg);margin-top:-8px}.dob-b:focus-visible{outline:2px solid var(--blue,#5b7cff)}
+.dob-f>:not(.panel-head){display:none!important}
+@media (prefers-reduced-motion:reduce){.dob-b::after{transition:none}}
