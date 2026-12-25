@@ -13,6 +13,7 @@
     const pg = pgVence().length; if (pg) L.push({k:"par", n:pg, t:n => n > 1 ? `${n} parágrafos` : "1 parágrafo", m:.7, max:PG_N, f:() => paragrafoAbre(true)});
     const od = pgVence("ord").length; if (od) L.push({k:"ord", n:od, t:n => n > 1 ? `${n} ordens de processo` : "1 ordem de processo", m:.6, max:PG_N, f:() => ordemAbre(true)});
     const dg = dgVence().length; if (dg) L.push({k:"dia", n:dg, t:n => n > 1 ? `${n} diagramas` : "1 diagrama", m:.6, max:DG_N, f:() => diagramaAbre(true)});
+    const qf = qfVence().length; if (qf) L.push({k:"faz", n:qf, t:n => n > 1 ? `${n} atos de quem faz` : "1 ato de quem faz", m:.15, max:QF_N, f:() => fazAbre(true)});
     const cz = czVence().length; if (cz) L.push({k:"comp", n:cz, t:n => n > 1 ? `${n} textos com lacunas` : "1 texto com lacunas", m:1.2, max:CZ_N, f:() => completaAbre(true)});
     const fx = fxVence().length; if (fx) L.push({k:"faixa", n:fx, t:n => n > 1 ? `${n} recursos do Word e do Excel` : "1 recurso do Word ou do Excel", m:.25, max:FX_N, f:() => faixaAbre("", true)});
     const tk = tkVence().length; if (tk) L.push({k:"teclado", n:tk, t:n => n > 1 ? `${n} atalhos` : "1 atalho", m:.2, max:TK_N, f:() => tecladoAbre("", true)});
@@ -23,15 +24,15 @@
   }
   const filaMin = L => Math.max(1, Math.round(L.reduce((s, x) => s + Math.min(x.n, x.max) * x.m, 0)));
   function filaAbre(){ const L = filaLista(); if (!L.length){ fila = false; toast("Nada vencido na Fila rápida."); return; } fila = {feitos:new Set([L[0].k])}; L[0].f(); }
-  function filaSegue(){ const p = fila && filaLista().find(x => !fila.feitos.has(x.k)); if (!p){ fila = false; folhaFechar(); return; } fila.feitos.add(p.k); p.f(); }
+  function filaSegue(){ const p = fila && (fila.lista || filaLista()).find(x => !fila.feitos.has(x.k)); if (!p && fila && fila.circ){ ciFim(); return; } if (!p){ fila = false; folhaFechar(); return; } fila.feitos.add(p.k); p.f(); }
   // botão no "Tempo livre agora"
   let filaFd = false;   // cartões e artigos vencidos precisam do material: abre com a página parada, e o fdLoad refaz o botão
   function filaHtml(){ if (!FD && !filaFd && estLoaded){ const t = today(); if ([est.cx, est.ar].some(o => Object.values(o || {}).some(v => v[1] <= t))){ filaFd = true; setTimeout(() => (window.requestIdleCallback || setTimeout)(() => fdLoad().catch(() => {})), 1500); } }
     const L = filaLista(); if (!L.length || L.length === 1 && /repasse|pares/.test(L[0].k)) return ""; return `<button type="button" id="v5-fila" data-fila><b>Fila rápida · ${filaMin(L)} min</b><span>${esc(L.map(x => x.t(x.n)).join(", "))}. Tudo em sequência.</span></button>`; }
   function filaFim(){
     if (!fila || !folha) return; const r = document.querySelector("#sheet-body .pm-fim>.row, #sheet-body .fl-fim .fl-acts, #sheet-body .bz-fim .fl-acts"); if (!r || r.querySelector("[data-fila-prox]")) return;
-    const p = filaLista().find(x => !fila.feitos.has(x.k)), b = document.createElement("button"); r.querySelectorAll(".btn.primary").forEach(x => x.classList.remove("primary"));
-    b.type = "button"; b.className = "btn primary"; b.dataset.filaProx = ""; b.textContent = p ? `Próximo: ${p.t(p.n)}` : "Fila zerada: fechar"; r.insertBefore(b, r.firstChild);
+    ciAnota(); const p = (fila.lista || filaLista()).find(x => !fila.feitos.has(x.k)), b = document.createElement("button"); r.querySelectorAll(".btn.primary").forEach(x => x.classList.remove("primary"));
+    b.type = "button"; b.className = "btn primary"; b.dataset.filaProx = ""; b.textContent = p ? `Próximo: ${p.t(p.n)}` : fila.circ ? "Ver o circuito" : "Fila zerada: fechar"; r.insertBefore(b, r.firstChild);
   }
   document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-fila],[data-fila-prox]"); if (!x) return; e.preventDefault(); if (x.dataset.fila != null) filaAbre(); else filaSegue(); });
   if (window.__SEED) window.__fi = {lista:() => filaLista().map(x => [x.k, x.n])};
