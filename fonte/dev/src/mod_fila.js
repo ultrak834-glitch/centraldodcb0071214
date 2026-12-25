@@ -20,6 +20,7 @@
     const ev = evVence().length; if (ev) L.push({k:"evi", n:ev, t:n => n > 1 ? `${n} textos para achar a prova` : "1 texto para achar a prova", m:2, max:EV_N, f:() => provaAbre(true)});
     const def = defVence().length; if (def) L.push({k:"def", n:def, t:n => `${n} ${n === 1 ? "alternativa" : "alternativas"} para achar o defeito`, m:4, max:DEF_N, f:() => defeitoAbre(true)});
     const cas = casVence().length; if (cas) L.push({k:"cas", n:cas, t:n => `${n} ${n === 1 ? "processo" : "processos"} para refazer`, m:3, max:CAS_N, f:() => casoAbre(true)});
+    const lcr = lcrVence().length; if (lcr) L.push({k:"lcr", n:lcr, t:n => `${n} ${n === 1 ? "texto" : "textos"} para reler com relógio`, m:3, max:LCR_N, f:() => leituraAbre(true)});
     const cz = czVence().length; if (cz) L.push({k:"comp", n:cz, t:n => n > 1 ? `${n} textos com lacunas` : "1 texto com lacunas", m:1.2, max:CZ_N, f:() => completaAbre(true)});
     const fx = fxVence().length; if (fx) L.push({k:"faixa", n:fx, t:n => n > 1 ? `${n} recursos do Word e do Excel` : "1 recurso do Word ou do Excel", m:.25, max:FX_N, f:() => faixaAbre("", true)});
     const tk = tkVence().length; if (tk) L.push({k:"teclado", n:tk, t:n => n > 1 ? `${n} atalhos` : "1 atalho", m:.2, max:TK_N, f:() => tecladoAbre("", true)});
