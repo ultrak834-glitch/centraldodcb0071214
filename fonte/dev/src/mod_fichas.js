@@ -113,6 +113,8 @@
     if (folha.tipo === "assoc"){ qaRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_associa.js
     if (folha.tipo === "conta"){ kpRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_contagem.js
     if (folha.tipo === "quem"){ qrRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_quem.js
+    if (folha.tipo === "dia"){ dgRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_diagrama.js
+    if (folha.tipo === "comp"){ czRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_completa.js
     if (folha.tipo === "faixa"){ fxRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_faixa.js
     if (folha.tipo === "papel"){ ppRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_papel.js
     if (folha.tipo === "monta"){ moRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_monta.js
