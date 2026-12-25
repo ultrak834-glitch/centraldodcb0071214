@@ -12,6 +12,7 @@
     const mo = moVence().length; if (mo) L.push({k:"monta", n:mo, t:n => n > 1 ? `${n} frases de lógica` : "1 frase de lógica", m:.35, max:MO_N, f:() => montaAbre(true)});
     const pg = pgVence().length; if (pg) L.push({k:"par", n:pg, t:n => n > 1 ? `${n} parágrafos` : "1 parágrafo", m:.7, max:PG_N, f:() => paragrafoAbre(true)});
     const od = pgVence("ord").length; if (od) L.push({k:"ord", n:od, t:n => n > 1 ? `${n} ordens de processo` : "1 ordem de processo", m:.6, max:PG_N, f:() => ordemAbre(true)});
+    const fx = fxVence().length; if (fx) L.push({k:"faixa", n:fx, t:n => n > 1 ? `${n} recursos do Word e do Excel` : "1 recurso do Word ou do Excel", m:.25, max:FX_N, f:() => faixaAbre("", true)});
     const tk = tkVence().length; if (tk) L.push({k:"teclado", n:tk, t:n => n > 1 ? `${n} atalhos` : "1 atalho", m:.2, max:TK_N, f:() => tecladoAbre("", true)});
     const ar = vence(est.ar, k => { const x = /^(.+)\|(\d+)(.*)$/.exec(k); return x && leiFicha(x[1]); }); if (ar) L.push({k:"lacuna", n:ar, t:n => n > 1 ? `${n} artigos` : "1 artigo", m:.8, max:5, f:() => lacunaAbre({venc:true})});
     const bz = bzVence().length; if (bz) L.push({k:"bizus", n:bz, t:n => n > 1 ? `${n} bizus` : "1 bizu", m:.25, max:BZ_N, f:() => bizusAbre({so:true})});

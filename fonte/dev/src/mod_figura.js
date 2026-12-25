@@ -33,7 +33,7 @@
     return {en:`No quadro abaixo, cada linha e cada coluna seguem o mesmo padrão de formas e de quantidades.\n1ª linha: ${lin(0).join(" | ")}\n2ª linha: ${lin(1).join(" | ")}\n3ª linha: ${lin(2).slice(0, 2).join(" | ")} | ?\nA figura que deve ocupar o lugar do ponto de interrogação é`, r:fr.repeat(qr), letra:true, letras:[of[0].repeat(oq[0]), of[1].repeat(oq[1]), of[1].repeat(oq[0]), of[0].repeat(oq[1])], rg:"Em cada linha aparecem as três formas e as três quantidades, uma vez cada. O que falta na linha é a resposta.", gt:"Quadro com “?”: analise uma característica por vez (primeiro a forma, depois a quantidade).", conta:`na 3ª linha faltam a forma ${fr} e a quantidade ${qr}: ${fr.repeat(qr)}`, t:[[fr.repeat(oq[0]), "acertou a forma e errou a quantidade"], [of[0].repeat(qr), "acertou a quantidade e errou a forma"], [fr.repeat(oq[1]), "acertou a forma e errou a quantidade"]]};
   }
   // com o quadro desenhado, as linhas em texto não se repetem na tela
-  const figTx = en => esc(/^No quadro abaixo, cada linha e cada coluna/.test(en || "") ? String(en).replace(/\n[123]ª linha: .+/g, "") : en);
+  const figTx = en => esc(/^No quadro abaixo, cada linha e cada coluna/.test(en || "") ? String(en).replace(/\n[123]ª linha: .+/g, "") : String(en == null ? "" : en).replace(GR_L, ""));
   // desenho a partir do texto; sem figura conhecida, volta vazio
   function figDe(en){
     en = String(en || ""); let m; const caixa = (its, rot) => `<div class="fg" role="img" aria-label="Desenho das figuras descritas no enunciado">${its.map((s, i) => `<figure>${s}<figcaption>${rot[i]}</figcaption></figure>`).join("")}</div>`;
@@ -53,5 +53,5 @@
     }
     if (/^Em um piso, uma fila de ladrilhos pretos/.test(en)) return caixa([1, 2, 3].map(n => { let o = ""; for (let l = 0; l < 3; l++) for (let c = 0; c < n + 2; c++) o += `<rect x="${2 + c * 16}" y="${2 + l * 16}" width="16" height="16" class="${l === 1 && c > 0 && c <= n ? "p" : "b"}"/>`; return svg((n + 2) * 16 + 4, 52, o); }), ["1 preto", "2 pretos", "3 pretos"]);
     if (/^No quadro abaixo, cada linha e cada coluna/.test(en)){ const ls = [...en.matchAll(/^\dª linha: (.+)$/gm)].map(x => x[1].split(" | ")); if (ls.length === 3) return `<table class="fg-q" aria-hidden="true">${ls.map(l => `<tr>${l.map(c => `<td${c === "?" ? ' class="q"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`; }
-    return "";
+    return grDe(en);
   }
