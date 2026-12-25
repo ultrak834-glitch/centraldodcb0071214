@@ -110,6 +110,8 @@
     if (folha.tipo === "teclado"){ tkRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_teclado.js
     if (folha.tipo === "plan"){ plRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_planilha.js
     if (folha.tipo === "par"){ pgRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_paragrafo.js
+    if (folha.tipo === "assoc"){ qaRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_associa.js
+    if (folha.tipo === "papel"){ ppRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_papel.js
     if (folha.tipo === "monta"){ moRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_monta.js
     if (folha.tipo === "arg"){ agRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_argumento.js
     if (folha.tipo === "arrume"){ afRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_arrume.js

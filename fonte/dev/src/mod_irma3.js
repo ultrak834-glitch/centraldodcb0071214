@@ -44,7 +44,7 @@
   });
   document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-rgerro]"); if (x){ e.preventDefault(); rgErroAbre(); } });
   // 25/12/2026 (v442): os atalhos da correção numa linha só, com a mesma cara (antes, cada um numa linha e num estilo)
-  function rvLinks(it, q){ const h = irmaBtnTema(it) + ctLink(it) + afLink(it) + agLink(it) + moLink(it) + plLink(it, q) + tkLink(it) + mnLink(it) + rtLink(it) + blLink(q) + asLink(it); return h ? `<div class="rv-lk">${h.replace(/ ghost/g, "")}</div>` : ""; }
+  function rvLinks(it, q){ const h = irmaBtnTema(it) + ctLink(it) + afLink(it) + agLink(it) + moLink(it) + qaLink(it) + plLink(it, q) + tkLink(it) + odLink(it) + mnLink(it) + rtLink(it) + blLink(q) + asLink(it); return h ? `<div class="rv-lk">${h.replace(/ ghost/g, "")}</div>` : ""; }
   // 25/12/2026 (v442): acertou com certeza e há outros erros vencidos da mesma regra. Cada um pode esperar 3 dias num toque.
   // Só a data muda: etapa, histórico e contagem de acertos ficam como estavam, e tocar de novo desfaz.
   const rgEsp = new Map();   // id -> data que estava antes
