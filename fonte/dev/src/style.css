@@ -3155,3 +3155,17 @@ html.v4:not(#v4) .v108-pill{background:var(--primary-soft)!important;color:var(-
 .bz-df{margin:-2px 0 6px;font-size:.8em}
 .bz-lei-topo{margin:4px 0 10px;align-items:center;gap:8px;flex-wrap:wrap}
 .bz-dica,.bz-dica-b{margin:6px 0}
+
+/* v699 (28/12/2026): registro do dia trecho por trecho no Painel e relógio na barra da Central 5 */
+.hl-reg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hl-reg li{display:grid;grid-template-columns:7.2em 10px minmax(0,1fr) auto 28px;align-items:center;gap:8px;font-size:13.5px;padding:4px 0;border-bottom:1px solid var(--line)}
+.hl-reg li:last-child{border-bottom:0}
+.hl-reg .hl-rh{font-variant-numeric:tabular-nums;color:var(--muted)}
+.hl-reg .hl-rf{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hl-reg li b{font-variant-numeric:tabular-nums}
+.hl-reg li button{font-size:15px;padding:2px 6px}
+.hl-reg li.roda b{color:var(--primary,#ffc21a)}
+.hl-v5 b{font-variant-numeric:tabular-nums}
+.hl-v5 .hl-roda{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ecf8e;margin-left:6px;animation:hlPisca 1.6s ease-in-out infinite}
+@keyframes hlPisca{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.hl-v5 .hl-roda{animation:none}}
