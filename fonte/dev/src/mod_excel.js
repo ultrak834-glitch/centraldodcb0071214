@@ -50,7 +50,8 @@
     return null;
   }
   function siExcel(r, slot, ger){
-    const gp = String(ger || "").split(":"), L = LETTERS.slice(0, r.cfg.alts), g = xlQuestao(L.length, gp[1] ? +gp[1] : null); if (!g) return null;
+    const gp = String(ger || "").split(":"), t2 = /^t(\d+)$/.exec(gp[1] || ""); if (t2 || !gp[1] && Math.random() < .65){ const q = siExcel2(r, slot, t2 ? +t2[1] : null); if (q) return q; }   // 25/12: mod_excel2.js
+    const L = LETTERS.slice(0, r.cfg.alts), g = xlQuestao(L.length, gp[1] ? +gp[1] : null); if (!g) return null;
     const alts = [{v:g.m.r, ok:true}].concat(g.err).sort(() => Math.random() - 0.5), gab = L[alts.findIndex(a => a.ok)];
     return {base:null, prova:"", textoProva:"", check:{gabarito:gab, semIa:true}, checks:null, doutrina:false, ctxLei:"", banco:null, semIa:true, excel:true, ger:`xl:${g.mi}`,
       disc:slot.disc, banca:r.cfg.banca, assunto:slot.assunto && XL_ASS.test(slot.assunto) ? String(slot.assunto) : "Excel: células, fórmulas e funções", pedido:String(slot.assunto || ""), inc:!slot.assunto,

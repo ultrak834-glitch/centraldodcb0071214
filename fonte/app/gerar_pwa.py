@@ -12,7 +12,7 @@ html = open(src, encoding="utf-8").read()
 _aqui = os.path.dirname(os.path.abspath(__file__))
 _cf = os.path.join(out, "sync-config.js")
 
-BG, AC = "#07080a", "#ffc21a"
+BG, AC = "#101116", "#2f45f5"   # Central 5
 head = ('<link rel="manifest" href="manifest.webmanifest">'
         f'<meta name="theme-color" content="{BG}">'
         '<meta name="mobile-web-app-capable" content="yes">'
@@ -45,7 +45,10 @@ json.dump({
   "display": "standalone", "orientation": "any", "background_color": BG, "theme_color": BG, "lang": "pt-BR",
   "icons": [{"src": "icones/192.png", "sizes": "192x192", "type": "image/png"},
             {"src": "icones/512.png", "sizes": "512x512", "type": "image/png"},
-            {"src": "icones/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
+            {"src": "icones/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+  # segurar o ícone do app abre direto na tarefa (mod_zz5.js, v5Vai)
+  "shortcuts": [{"name": n, "url": "./#ir-" + k, "icons": [{"src": "icones/192.png", "sizes": "192x192", "type": "image/png"}]}
+                for n, k in [("Revisão do Caderno", "revisao"), ("Treino certeiro", "certeiro"), ("Duelo", "duelo"), ("Lei em lacunas", "lacunas")]]
 }, open(os.path.join(out, "manifest.webmanifest"), "w"), ensure_ascii=False, indent=1)
 
 # Service worker: abre do cache na hora (funciona sem internet) e, com internet, baixa a versão nova em segundo plano.
@@ -68,9 +71,10 @@ def icone(n, pad):
     im = Image.new("RGB", (n, n), BG); d = ImageDraw.Draw(im)
     m = int(n * pad); r = int((n - 2*m) * 0.22)
     d.rounded_rectangle([m, m, n-m, n-m], radius=r, fill=AC)
-    try: f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int((n-2*m)*0.62))
-    except OSError: f = ImageFont.load_default()
-    d.text((n/2, n/2), "C", fill=BG, font=f, anchor="mm")
+    c = n - 2*m; q = c * .15; v = c * .182   # o mesmo símbolo do menu: quatro peças, uma delas redonda
+    for ix in (-1, 1):
+        for iy in (-1, 1):
+            x, y = n/2 + ix*v, n/2 + iy*v; d.rounded_rectangle([x-q, y-q, x+q, y+q], radius=q if ix == iy else q*.45, fill="#ffffff")
     return im
 icone(192, .06).save(os.path.join(out, "icones/192.png"))
 icone(512, .06).save(os.path.join(out, "icones/512.png"))

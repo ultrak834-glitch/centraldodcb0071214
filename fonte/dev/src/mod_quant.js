@@ -38,12 +38,12 @@
       disc:slot.disc, banca:r.cfg.banca, assunto:slot.assunto && QT_ASS.test(slot.assunto) ? String(slot.assunto) : "Diagramas lógicos", pedido:String(slot.assunto || ""), inc:!slot.assunto,
       texto_base:"", enunciado:`Uma negação lógica da afirmação “${g.txt(g.f0)}.” é:`, alternativas:Object.fromEntries(alts.map((x, i) => [L[i], g.txt(x.f) + "."])), gabarito:gab,
       comentarios:Object.fromEntries(alts.map((x, i) => [L[i], x.ok ? `Certa: ${g.rg}.` : `Errada: ${qtPorque(g, x.f)}${x.f.tab === g.f0.tab ? " (equivale à própria afirmação)" : ""}.`])),
-      regra:g.rg, gatilho:g.gt, fonte:"Lógica clássica (conferida em todos os modelos)", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
+      regra:g.rg, gatilho:g.gt, ps:{m:"s", l:[{t:`Ache o quantificador: “${{T:"todo", N:"nenhum", S:"algum… é", O:"algum… não é"}[g.k]}”.`, r:"Negar é dizer o mínimo que já derruba a frase."}, {t:g.gt, r:""}, {t:`Monte: ${g.txt(g.c)}.`, r:g.c.inv ? "Trocar a ordem dos grupos aqui não muda o sentido." : "É a alternativa certa."}]}, fonte:"Lógica clássica (conferida em todos os modelos)", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
   }
   const QT_ASS = /diagrama|quantific|todo|nenhum|algum|silogis|argumenta/i, AS_ASS = /associa|relações arbitr|ordena/i;
   // ---------- associação lógica ----------
   const AS_P = ["Ana", "Bruno", "Carla", "Diego", "Elisa", "Fábio"], AS_AT = [
-    {n:"profissão", v:["escrevente", "oficial de justiça", "analista", "contador", "técnico"], f:(p, v) => `${p} é ${v}`, nf:(p, v) => `${p} não é ${v}`},
+    {n:"profissão", v:["escrevente", "oficial de justiça", "analista", "contabilista", "motorista"], f:(p, v) => `${p} é ${v}`, nf:(p, v) => `${p} não é ${v}`},
     {n:"cidade", v:["Campinas", "Santos", "Sorocaba", "Taubaté", "Bauru"], f:(p, v) => `${p} mora em ${v}`, nf:(p, v) => `${p} não mora em ${v}`},
     {n:"cor do carro", v:["azul", "branco", "prata", "preto", "vermelho"], f:(p, v) => `o carro de ${p} é ${v}`, nf:(p, v) => `o carro de ${p} não é ${v}`}];
   const asPerms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
@@ -76,7 +76,7 @@
       const certa = vv[Math.floor(Math.random() * vv.length)], err = fal.filter(s => !ditas.has(s)).sort(() => Math.random() - 0.5).slice(0, nAlts - 1);
       if (err.length < nAlts - 1) continue;
       const solTxt = P.map((p, i) => `${p}: ${V[0][sol[0][i]]}, ${V[1][sol[1][i]]}`).join("; ");
-      return {P, ats, V, pistas:usa.map(c => c.t), certa, err, solTxt};
+      return {P, ats, V, pistas:usa.map(c => c.t), certa, err, solTxt, ps:vpPistas(todas, usa, s => P.flatMap((_, i) => [V[0][s[0][i]], V[1][s[1][i]]]), P.flatMap(p => [`${p}, ${ats[0].n}`, `${p}, ${ats[1].n}`]), {uni:Array(6).fill(3), col:2})};
     }
     return null;
   }
@@ -88,7 +88,7 @@
       texto_base:`${g.P.slice(0, 2).join(", ")} e ${g.P[2]} têm, cada um, ${g.ats[0].n === "cor do carro" ? "um carro de cor" : "uma " + g.ats[0].n} diferente (${g.V[0].join(", ")}) e ${g.ats[1].n === "cor do carro" ? "um carro de cor" : "uma " + g.ats[1].n} diferente (${g.V[1].join(", ")}). Sabe-se que:\n${g.pistas.map(t => "– " + cap(t) + ".").join("\n")}`,
       enunciado:"Com base nessas informações, é correto afirmar que", alternativas:Object.fromEntries(alts.map((x, i) => [L[i], x.s + "."])), gabarito:gab,
       comentarios:Object.fromEntries(alts.map((x, i) => [L[i], x.ok ? `Certa. Solução única: ${g.solTxt}.` : `Errada: na única solução (${g.solTxt}), isso não ocorre.`])),
-      regra:"Associação: monte a tabela pessoa × atributo, marque os “não” das pistas e feche cada linha e coluna com o único valor que sobra.", gatilho:"Pista com “não” elimina; quando sobra 1 numa linha, ele vale para a coluna toda.", fonte:"Solução única conferida pela Central (todas as 36 combinações)", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
+      regra:"Associação: monte a tabela pessoa × atributo, marque os “não” das pistas e feche cada linha e coluna com o único valor que sobra.", gatilho:"Pista com “não” elimina; quando sobra 1 numa linha, ele vale para a coluna toda.", ps:g.ps || null, fonte:"Solução única conferida pela Central (todas as 36 combinações)", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
   }
   // v247: Certo/Errado de quantificadores e de associação lógica (mesmos motores)
   function siQuantCE(o, a, n){

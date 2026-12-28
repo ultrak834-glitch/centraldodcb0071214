@@ -36,7 +36,7 @@
     else if (!sub.length && m && !m.hit && m.i > 0 && m.n >= 3 && Math.max(...hs.map(x => x.n)) === 0 && !outroPar){ hs.forEach(x => { x.hit = false; }); m.hit = m.v = true; av = `<span class="hint">A anotação cita outro inciso ou parágrafo; o trecho que trata disto é o destacado.</span>`; }
     const curto = L.length <= ART_MAX || tudo; if (!curto) L.filter(x => !x.v).sort((x, y) => y.n - x.n).slice(0, Math.max(0, 3 - L.filter(x => x.v).length)).forEach(x => { if (x.n >= 2) x.v = true; });
     let h = "", pulou = false; L.forEach(x => { if (!curto && !x.v){ pulou = true; return; } if (pulou){ h += `<p class="art-p">(…)</p>`; pulou = false; } h += `<p${x.hit ? ' class="art-hit"' : ""}>${esc(x.t)}</p>`; }); if (pulou) h += `<p class="art-p">(…)</p>`;
-    return h + av + `<div class="row">${curto ? "" : `<button type="button" class="btn ghost sm" data-art-tudo>Artigo inteiro</button>`}<button type="button" class="btn ghost sm" data-leiver="${esc(c.lei + "|" + keyArt(Object.assign({p:""}, c.k)))}">Abrir na lei seca</button></div>`;
+    return h + av + `<div class="row">${curto ? "" : `<button type="button" class="btn ghost sm" data-art-tudo>Artigo inteiro</button>`}<button type="button" class="btn ghost sm" data-lacuna data-lac-ver="">Lacunas</button><button type="button" class="btn ghost sm" data-leiver="${esc(c.lei + "|" + keyArt(Object.assign({p:""}, c.k)))}">Abrir na lei seca</button></div>`;
   }
   let artSeq = 0; const artPed = new Map();
   // gaveta com o artigo; no erro já vem aberta. O texto da lei só é baixado quando a gaveta abre
@@ -49,7 +49,7 @@
   }
   function artEnche(id, tudo){
     const p = artPed.get(id), el = () => document.querySelector(`#${id} .art-c`); if (!p) return;
-    leiDados(p.c.lei).then(f => { const e = el(); if (!e) return; const h = f && artHtml(f, p.c, p.regra, tudo); if (h) e.innerHTML = h; else e.closest("details").remove(); }, () => { const e = el(); if (e) e.innerHTML = `<span class="hint">Sem conexão com o texto da lei agora.</span>`; });
+    leiDados(p.c.lei).then(f => { const e = el(); if (!e) return; const h = f && artHtml(f, p.c, p.regra, tudo); if (h) e.innerHTML = h.replace('data-lac-ver=""', `data-lac-ver="${id}"`) + irmaBtn(p.c, p.regra); else e.closest("details").remove(); }, () => { const e = el(); if (e) e.innerHTML = `<span class="hint">Sem conexão com o texto da lei agora.</span>`; });
   }
   document.addEventListener("toggle", e => { const d = e.target; if (d.classList && d.classList.contains("art-v") && d.open && d.querySelector(".art-c>.hint")) artEnche(d.id); }, true);
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-art-tudo]"); if (b) artEnche(b.closest(".art-v").id, true); });

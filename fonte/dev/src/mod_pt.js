@@ -62,7 +62,7 @@
       ["Ela é responsável pelo arquivo.", "Ela é responsável no arquivo.", "“Responsável” pede “por”.", "Responsável POR."],
       ["O juiz discordou do parecer.", "O juiz discordou ao parecer.", "Discordar pede “de”.", "Discordar DE; concordar COM."],
       ["As regras a que me refiro são antigas.", "As regras que me refiro são antigas.", "Referir-se A: a preposição vem antes do pronome relativo.", "Relativo: leve a preposição do verbo para antes do “que”."],
-      ["O resultado com que sonhava chegou.", "O resultado que sonhava com chegou.", "Sonhar COM: a preposição vem antes do relativo.", "Preposição do verbo sempre antes do “que”."],
+      ["O resultado com que sonhava chegou.", "O resultado que sonhava chegou.", "Sonhar COM: a preposição vem antes do relativo.", "Preposição do verbo sempre antes do “que”."],
       ["O documento consta do processo.", "O documento consta ao processo.", "Constar pede “de” ou “em” para indicar onde está registrado.", "Constar DE ou EM."]]},
     conc:{nome:"a concordância está", ass:"Concordância verbal e nominal", it:[
       ["Faz dois anos que ele trabalha no fórum.", "Fazem dois anos que ele trabalha no fórum.", "Fazer indicando tempo é impessoal: fica no singular.", "Fazer + tempo decorrido = singular."],
@@ -203,6 +203,71 @@
       ["Dir-lhe-ei a verdade amanhã.", "Direi-lhe a verdade amanhã.", "Futuro do presente não aceita ênclise; no início da frase, usa-se mesóclise.", "Futuro nunca aceita pronome depois do verbo."],
       ["Entregaram-me a intimação.", "Me entregaram a intimação.", "Na norma-padrão, não se inicia frase com pronome oblíquo átono.", "Começo de frase: ênclise."],
       ["Em se tratando de prazo, seja pontual.", "Em tratando-se de prazo, seja pontual.", "“Em” + gerúndio pede próclise.", "Em + gerúndio: próclise."]]}};
+  // 22/12/2026 (58ª rodada): mais frases, no FIM de cada lista (est.ca guarda "tema.posição": nunca inserir no meio)
+  const PT_MAIS = {
+    crase:[
+      ["O juiz atendeu às solicitações da defesa às 10 horas.", "O juiz atendeu às solicitações da defesa as 10 horas.", "Hora determinada leva crase: às 10 horas.", "Hora exata = “às”."],
+      ["Os documentos foram entregues à mesma servidora.", "Os documentos foram entregues a mesma servidora.", "Entregar A alguém + A mesma servidora = À. No masculino: “ao mesmo servidor”.", "“mesma” aceita artigo: troque por “ao mesmo”."],
+      ["A escrevente voltou a casa para buscar os óculos.", "A escrevente voltou à casa para buscar os óculos.", "“Casa” no sentido de lar, sem especificação, não aceita artigo: sem crase.", "“casa” sozinha (o próprio lar) = sem crase; “à casa da mãe” = com crase."],
+      ["A escrevente voltou à casa dos pais.", "A escrevente voltou a casa dos pais.", "“Casa” especificada (dos pais) aceita artigo: à casa dos pais.", "“casa” + de quem = crase."],
+      ["O réu compareceu à audiência sem advogado.", "O réu compareceu a audiência sem advogado.", "Comparecer A + A audiência = À.", "Troque por masculino: “compareceu ao julgamento”."],
+      ["A banca respondeu à candidata por escrito.", "A banca respondeu a candidata por escrito.", "Responder A alguém + A candidata = À. No masculino: “respondeu ao candidato”.", "Verbo que pede “a” (responder, obedecer, agradecer) + feminino com artigo = crase."],
+      ["Ninguém deu atenção a isso durante a sessão.", "Ninguém deu atenção à isso durante a sessão.", "“Isso” não aceita artigo feminino: sem crase.", "“isso, isto, tudo, alguém” depois do “a” = sem crase."],
+      ["Os candidatos aguardaram das 8 às 9 horas.", "Os candidatos aguardaram das 8 as 9 horas.", "Com artigo no primeiro termo (das), há artigo no segundo: às 9 horas.", "“das X às Y” = com crase; “de X a Y” = sem crase."],
+      ["Os jurados chegaram à conclusão de que o réu era inocente.", "Os jurados chegaram a conclusão de que o réu era inocente.", "Chegar A + A conclusão = À. No masculino: “chegaram ao resultado”.", "Troque por masculino: “ao”."],
+      ["O relatório foi escrito a lápis.", "O relatório foi escrito à lápis.", "“Lápis” é palavra masculina: não há crase.", "Masculino depois do “a” = sem crase."]],
+    reg:[
+      ["O filme a que assistimos ontem trata de um julgamento.", "O filme que assistimos ontem trata de um julgamento.", "Assistir (ver) pede “a”, que vem antes do relativo: a que assistimos.", "Relativo + verbo no fim: pergunte ao verbo qual preposição ele pede."],
+      ["O advogado desobedeceu à ordem do juiz.", "O advogado desobedeceu a ordem do juiz.", "Desobedecer, como obedecer, pede “a”: à ordem.", "Obedecer e desobedecer A."],
+      ["Os moradores confiam na decisão do tribunal.", "Os moradores confiam a decisão do tribunal.", "Confiar (ter confiança) pede “em”: confiam na decisão.", "Confiar EM."],
+      ["A comissão optou pela anulação da questão.", "A comissão optou a anulação da questão.", "Optar pede “por”: optou pela anulação.", "Optar POR."],
+      ["O novo prédio é semelhante ao antigo.", "O novo prédio é semelhante do antigo.", "Semelhante pede “a”: semelhante ao antigo.", "Semelhante, igual, análogo A."],
+      ["O servidor estava ansioso por notícias do concurso.", "O servidor estava ansioso às notícias do concurso.", "Ansioso pede “por” (ou “para”, antes de verbo): ansioso por notícias.", "Ansioso POR."],
+      ["Eles não abrem mão do direito de recorrer.", "Eles não abrem mão o direito de recorrer.", "Abrir mão pede “de”: abrir mão do direito.", "Abrir mão DE."],
+      ["A empresa dispõe de poucos funcionários.", "A empresa dispõe poucos funcionários.", "Dispor (ter à disposição) pede “de”.", "Dispor DE."]],
+    pont:[
+      ["Os candidatos, cansados da espera, reclamaram ao fiscal.", "Os candidatos, cansados da espera reclamaram ao fiscal.", "O trecho intercalado fica entre DUAS vírgulas.", "Abriu vírgula no meio da frase? Tem de fechar."],
+      ["Os alunos daquela escola pública venceram o concurso.", "Os alunos daquela escola pública, venceram o concurso.", "Não se separa por vírgula o sujeito do verbo, por mais longo que ele seja.", "Ache o verbo e pergunte “quem?”: entre os dois, nenhuma vírgula."],
+      ["O prefeito prometeu novas creches aos moradores.", "O prefeito prometeu, novas creches aos moradores.", "Não se separa por vírgula o verbo do seu complemento.", "Verbo + complemento: sem vírgula."],
+      ["Ele chegou cedo; não conseguiu, porém, falar com o juiz.", "Ele chegou cedo; não conseguiu, porém falar com o juiz.", "“Porém” deslocado para o meio da oração fica entre duas vírgulas.", "Conjunção no meio da oração = duas vírgulas."],
+      ["Embora chovesse muito, a audiência foi mantida.", "Embora chovesse muito a audiência foi mantida.", "Oração adverbial antes da principal pede vírgula.", "Começou por “embora, se, quando”? Vírgula no fim dela."],
+      ["Naquele prédio antigo, funcionam o cartório, a biblioteca e o arquivo.", "Naquele prédio antigo, funcionam, o cartório, a biblioteca e o arquivo.", "O sujeito depois do verbo também não se separa dele por vírgula.", "Sujeito depois do verbo: continua sem vírgula entre os dois."],
+      ["Ana, traga os autos do arquivo.", "Ana traga os autos do arquivo.", "Vocativo (a quem se fala) é separado por vírgula.", "Chamou alguém? Vírgula."],
+      ["O laudo, isto é, o parecer do perito, foi contestado.", "O laudo, isto é o parecer do perito, foi contestado.", "“Isto é” é expressão explicativa e fica entre vírgulas.", "“isto é, ou seja, por exemplo” = entre vírgulas."],
+      ["O chefe avisou a todos que o expediente terminaria mais cedo.", "O chefe avisou a todos, que o expediente terminaria mais cedo.", "Não se separa por vírgula o verbo da oração que o completa.", "Verbo + “que” (= isso): sem vírgula."]],
+    rel:[
+      ["O livro cuja capa rasgou foi substituído.", "O livro cuja a capa rasgou foi substituído.", "Depois de “cujo” não se usa artigo.", "“cujo o, cuja a” = sempre errado."],
+      ["A cidade em que nasci cresceu muito.", "A cidade de que nasci cresceu muito.", "Nascer EM um lugar: a cidade em que (ou onde) nasci.", "Pergunte ao verbo: nascer EM."],
+      ["Os princípios em que acredito não mudaram.", "Os princípios que acredito não mudaram.", "Acreditar EM: os princípios em que acredito.", "Acreditar EM → “em que”."],
+      ["A reunião de que participei terminou tarde.", "A reunião que participei terminou tarde.", "Participar DE: a reunião de que participei.", "Participar DE → “de que”."],
+      ["A situação em que ele se encontra preocupa a família.", "A situação onde ele se encontra preocupa a família.", "“Onde” só retoma lugar. “Situação” não é lugar: em que.", "“onde” sem lugar físico = troque por “em que”."],
+      ["Os colegas em quem confio são poucos.", "Os colegas de quem confio são poucos.", "Confiar EM: os colegas em quem confio.", "Confiar EM → “em quem”."],
+      ["O direito a que todos aspiram é a liberdade.", "O direito que todos aspiram é a liberdade.", "Aspirar (desejar) A: o direito a que todos aspiram.", "Aspirar A → “a que”."],
+      ["A praia aonde fomos no verão fica longe.", "A praia onde fomos no verão fica longe.", "Ir A algum lugar: aonde fomos. “Onde” indica permanência.", "Verbo de movimento (ir, chegar) = “aonde”."],
+      ["O juiz cuja decisão contestamos foi substituído.", "O juiz que a decisão contestamos foi substituído.", "Ideia de posse (a decisão do juiz) pede “cuja”.", "Dá para dizer “a decisão DELE”? Use “cujo”."],
+      ["As regras com que concordamos foram mantidas.", "As regras que concordamos foram mantidas.", "Concordar COM: as regras com que concordamos.", "Concordar COM → “com que”."]],
+    pron:[
+      ["Trouxeram um relatório para mim.", "Trouxeram um relatório para eu.", "Depois de preposição, sem verbo em seguida, usa-se “mim”.", "“para mim” no fim; “para eu” + verbo."],
+      ["O chefe pediu para eu revisar a ata.", "O chefe pediu para mim revisar a ata.", "“Eu” é o sujeito de “revisar”: para eu revisar.", "“para” + ___ + verbo no infinitivo = “eu”."],
+      ["Os autos chegaram, e o oficial os levou à sala.", "Os autos chegaram, e o oficial lhes levou à sala.", "Levar algo: o objeto direto é “os”, e não “lhes”.", "Coisa sem preposição = o, a, os, as."],
+      ["Quando vi a testemunha, perguntei-lhe o nome.", "Quando vi a testemunha, perguntei-a o nome.", "Perguntar algo A alguém: a pessoa é objeto indireto, “lhe”.", "“a ele, a ela” = “lhe”."],
+      ["Vamos vendê-los na próxima feira.", "Vamos vender-los na próxima feira.", "Verbo terminado em -r perde o r, e o pronome vira lo, la, los, las.", "Terminou em r, s ou z? Cai a letra e entra “lo”."],
+      ["Os vizinhos encontraram o cão e devolveram-no ao dono.", "Os vizinhos encontraram o cão e devolveram-lo ao dono.", "Verbo terminado em som nasal (-m, -ão, -õe): no, na, nos, nas.", "Terminou em m? Use “no”."],
+      ["Este segredo fica entre mim e você.", "Este segredo fica entre eu e você.", "Depois da preposição “entre”, usa-se “mim”.", "“entre mim e…” sempre."],
+      ["Vossa Senhoria recebeu a sua convocação?", "Vossa Senhoria recebeu a vossa convocação?", "Pronome de tratamento leva verbo e pronomes à terceira pessoa: sua.", "“Vossa” no tratamento, “sua” no resto."],
+      ["Convidei-os para a cerimônia de posse.", "Convidei-lhes para a cerimônia de posse.", "Convidar alguém: objeto direto, “os”.", "Convidar, ver, encontrar ALGUÉM = o, a, os, as."]],
+    col:[
+      ["Nada o faria desistir do concurso.", "Nada faria-o desistir do concurso.", "Palavra negativa (nada) atrai o pronome, e o futuro não aceita ênclise.", "Negativa antes do verbo: próclise."],
+      ["Contar-lhe-iam a verdade se pudessem.", "Contariam-lhe a verdade se pudessem.", "Futuro do pretérito no início da frase: mesóclise.", "Futuro nunca aceita pronome depois do verbo."],
+      ["Talvez se arrependa da decisão.", "Talvez arrependa-se da decisão.", "O advérbio “talvez”, sem vírgula, atrai o pronome.", "Advérbio sem vírgula: próclise."],
+      ["Por que se cala diante da injustiça?", "Por que cala-se diante da injustiça?", "Palavra interrogativa atrai o pronome.", "Pergunta com “que, quem, por que”: próclise."],
+      ["Se lhe pedirem o documento, entregue uma cópia.", "Se pedirem-lhe o documento, entregue uma cópia.", "A conjunção subordinativa “se” atrai o pronome.", "“se, quando, embora, que” + verbo: próclise."],
+      ["Muitos se inscreveram no último dia.", "Muitos inscreveram-se no último dia.", "Pronome indefinido (muitos, alguém, todos) atrai o pronome.", "Indefinido antes do verbo: próclise."],
+      ["Ontem à tarde, reuniram-se os vereadores.", "Ontem à tarde, se reuniram os vereadores.", "Depois de vírgula, sem palavra que atraia, usa-se ênclise.", "Pronome logo depois da vírgula de um adjunto = errado."],
+      ["Isso me preocupa bastante.", "Isso preocupa-me bastante.", "Pronome demonstrativo (isso, isto, aquilo) atrai o pronome.", "“isso, isto, aquilo” antes do verbo: próclise."],
+      ["Os livros de que me desfiz eram antigos.", "Os livros de que desfiz-me eram antigos.", "O pronome relativo “que” atrai o oblíquo.", "Relativo (que, quem, onde): próclise."]]
+  };
+  Object.keys(PT_MAIS).forEach(k => PT_PARES[k].it.push(...PT_MAIS[k]));
   const PT_ASS = {rel:/relativ/i, pont:/pontua/i, crase:/crase/i, reg:/reg[êe]ncia/i, conc:/concord/i, pron:/obl[íi]quo|pronomes? (pessoa|reto|de tratamento)|emprego d[oe]s? pronome/i, col:/coloca[çc][ãa]o/i};
   function ptTema(ass){ const k = Object.keys(PT_ASS).find(k => PT_ASS[k].test(ass || "")); return k || null; }
   // 16/12/2026: assunto do QC com dois temas ("Colocação Pronominal, Pronomes pessoais oblíquos"): sorteia entre eles
@@ -213,7 +278,8 @@
     return {T, inv, alts, alvo:its[0]};
   }
   function siPortugues(r, slot, ger){
-    const tg = String(ger || "").split(":")[1], ts = ptTemas(slot.assunto), TL = ["crase", "reg", "conc", "col", "pont", "rel", "pron"];
+    const tg = String(ger || "").split(":")[1], ts = ptTemas(slot.assunto), TL = ["crase", "reg", "conc", "col", "pont", "rel", "pron", "verb", "orto", "vic"];
+    if (tg === "rs" || (!tg && (ts.length ? ts.some(t => t === "col" || t === "pron") && Math.random() < 0.5 : (!slot.assunto || slot.inc) && Math.random() < 0.18))) return siReescrita(r, slot);   // v434
     const tema = (tg && PT_PARES[tg] ? tg : null) || (ts.length ? ts[Math.floor(Math.random() * ts.length)] : null) || (!slot.assunto || slot.inc ? TL[Math.floor(Math.random() * TL.length)] : null); if (!tema) return null;
     const L = LETTERS.slice(0, r.cfg.alts), g = ptQuestao(tema, L.length), gab = L[g.alts.findIndex(a => a.ok)], a0 = g.alvo;
     return {base:null, prova:"", textoProva:"", check:{gabarito:gab, semIa:true}, checks:null, doutrina:false, ctxLei:"", banco:null, semIa:true, ptpar:true, ger:`pt:${tema}`,

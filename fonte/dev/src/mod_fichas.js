@@ -25,11 +25,11 @@
   }
   const CX_DIAS = [1, 2, 4, 7, 15];   // intervalo, em dias, depois de acertar em cada caixa
   let FD = null, fdP = null, fdErr = false;
-  let est = {cx:{}, qa:{}, lidas:{}, pm:{}, en:[]}, estLoaded = false, estSujo = 0, estT = null;
+  let est = {cx:{}, qa:{}, lidas:{}, pm:{}, ar:{}, ca:{}, bz:{}, bzm:{}, en:[], rt:{}, ul:{}, af:{}}, estLoaded = false, estSujo = 0, estT = null;
   let memo = lsGet("cad-memo") === "1";
   function fdLoad(){
     return fdP ||= fetch("fichas.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error("http"); return r.json(); })
-      .then(d => { FD = d; fdErr = false; if (typeof entMesclar === "function") entMesclar(d); return d; })   // 09/12/2026: + o que ele trouxe pela Entrada (mod_entrada.js)
+      .then(d => { FD = d; fdErr = false; if (typeof entMesclar === "function") entMesclar(d); setTimeout(() => { try { v5Tempo(); } catch(_){} }, 0); return d; })   // 09/12/2026: + o que ele trouxe pela Entrada (mod_entrada.js)
       .catch(e => { fdP = null; fdErr = true; throw e; });
   }
   // 11/12/2026: sem internet, o aviso oferece tentar de novo aqui mesmo (antes mandava para o Raio-X, que também precisa de internet)
@@ -86,7 +86,7 @@
   let folhaSeq = 0;
   const folhaDepois = () => { const s = folhaSeq; return () => { if (s === folhaSeq) folhaRender(); }; };
   function folhaAbrir(f){ folhaSeq++; folha = f; $("sheet").hidden = false; document.documentElement.classList.add("travado"); folhaRender(); $("sheet-x").focus(); }
-  function folhaFechar(){ if (folha && folha.tipo === "ouvido") ouvPara(); folhaSeq++; folha = null; $("sheet").hidden = true; document.documentElement.classList.remove("travado"); render(); }
+  function folhaFechar(){ fila = false; if (folha && folha.tipo === "ouvido") ouvPara(); folhaSeq++; folha = null; $("sheet").hidden = true; document.documentElement.classList.remove("travado"); render(); }
   $("sheet-x").addEventListener("click", folhaFechar);
   $("sheet-body").addEventListener("scroll", () => { const b = $("sheet-body"), p = b.firstElementChild; if (!p || !p.classList.contains("fx-prog")) return; const m = b.scrollHeight - b.clientHeight; p.style.setProperty("--p", m > 0 ? Math.min(100, b.scrollTop / m * 100).toFixed(1) + "%" : "100%"); }, {passive:true});
   $("sheet").addEventListener("click", e => { if (e.target === $("sheet")) folhaFechar(); });
@@ -104,7 +104,44 @@
     // 19/11/2026 (revisão completa): a Busca (Ctrl+K) e o Backup montam o próprio conteúdo. Antes, abertos antes de o fichas.json
     // carregar, o painel virava "Carregando… Abrindo o material." para sempre (e a busca dava erro de JS).
     if (folha.tipo === "ouvido"){ ouvRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_ouvido.js
+    if (folha.tipo === "edital" || folha.tipo === "assunto"){ const b = $("sheet-body"), y = b.scrollTop; (folha.tipo === "edital" ? edRender : asRender)($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 22/12: mod_assunto.js
+    if (folha.tipo === "lacuna"){ const b = $("sheet-body"); lacRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_lacuna.js
+    if (folha.tipo === "roteiro"){ rtRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_roteiro.js
+    if (folha.tipo === "teclado"){ tkRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_teclado.js
+    if (folha.tipo === "plan"){ plRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_planilha.js
+    if (folha.tipo === "par"){ pgRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_paragrafo.js
+    if (folha.tipo === "assoc"){ qaRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_associa.js
+    if (folha.tipo === "conta"){ kpRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_contagem.js
+    if (folha.tipo === "quem"){ qrRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_quem.js
+    if (folha.tipo === "dia"){ dgRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_diagrama.js
+    if (folha.tipo === "faz"){ qfRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Quem faz?
+    if (folha.tipo === "circ"){ ciRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_circuito.js
+    if (folha.tipo === "rev"){ rzRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Revise o texto
+    if (folha.tipo === "sup"){ hpRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Suponha e confira
+    if (folha.tipo === "ana"){ anRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Redação por dentro
+    if (folha.tipo === "evi"){ evRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Ache a prova
+    if (folha.tipo === "def"){ defRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: O defeito da alternativa
+    if (folha.tipo === "cas"){ casRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Processo do começo ao fim
+    if (folha.tipo === "lcr"){ lcrRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Leitura com relógio
+    if (folha.tipo === "comp"){ czRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_completa.js
+    if (folha.tipo === "faixa"){ fxRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_faixa.js
+    if (folha.tipo === "papel"){ ppRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_papel.js
+    if (folha.tipo === "monta"){ moRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_monta.js
+    if (folha.tipo === "arg"){ agRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_argumento.js
+    if (folha.tipo === "arrume"){ afRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_arrume.js
+    if (folha.tipo === "caca"){ caRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_caca.js
+    if (folha.tipo === "bancada"){ blRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_bancada.js
+    if (folha.tipo === "repasse"){ const b = $("sheet-body"); rpRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_repasse.js
     if (folha.tipo === "duelo"){ const b = $("sheet-body"); duRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_duelo.js
+    if (folha.tipo === "clinica"){ const b = $("sheet-body"); clRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 24/12: mod_clinica.js
+    if (folha.tipo === "rgerro"){ const b = $("sheet-body"), y = b.scrollTop; rgRender($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 25/12: mod_irma3.js
+    if (folha.tipo === "repert"){ const b = $("sheet-body"), y = b.scrollTop; cfrRender($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 25/12: mod_repertorio.js
+    if (folha.tipo === "prazos"){ const b = $("sheet-body"), y = b.scrollTop; qpRender($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 25/12: mod_quadro.js
+    if (folha.tipo === "mapalei"){ const b = $("sheet-body"), y = b.scrollTop; mlRender($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 25/12: mod_mapalei.js
+    if (folha.tipo === "raio"){ const b = $("sheet-body"); raioRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 24/12: mod_raio.js
+    if (folha.tipo === "tese"){ const b = $("sheet-body"); teseRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 24/12: mod_tese.js
+    if (folha.tipo === "bizus"){ const b = $("sheet-body"); bzRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_bizu.js
+    if (folha.tipo === "contraste"){ const b = $("sheet-body"), y = b.scrollTop; ctRender($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 25/12: mod_contraste.js
     if (folha.tipo === "pares"){ const b = $("sheet-body"); pmRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_pares.js, não depende do fichas.json
     if (!["ficha", "flash", "teste"].includes(folha.tipo)) return;
     const t = $("sheet-t"), b = $("sheet-body");
@@ -222,6 +259,7 @@
     let pool;
     if (o.ficha) pool = all.filter(c => c.fi === o.ficha);
     else if (o.modo === "rev") pool = all.filter(c => cxDe(c.id) && cxDe(c.id)[0] === 0);
+    else if (o.modo === "venc") pool = all.filter(c => cxVence(c.id));   // Fila rápida (mod_fila.js)
     else if (o.modo === "est"){ const fs = fichasEstudadas(); pool = all.filter(c => fs.has(c.fi)); }   // 04/11/2026: o que ele já estudou no plano
     else if (o.modo === "par") pool = all.filter(c => c.t === "par" && c.lx !== "baixa");
     else if (o.modo === "lac") pool = all.filter(c => c.lx && c.lx !== "baixa" || (o.grupos || []).includes(c.g));
@@ -229,7 +267,7 @@
     else pool = all.filter(c => c.lx !== "baixa");
     let erradas = pool.filter(c => cxDe(c.id) && cxDe(c.id)[0] === 0);
     // sessão do plano: os cartões errados de qualquer disciplina abrem a sessão (até 8), para a pilha não ficar parada
-    if (!o.ficha && o.modo !== "par" && o.modo !== "rev"){ const fora = shuffle(all.filter(c => cxDe(c.id) && cxDe(c.id)[0] === 0 && !pool.includes(c))).slice(0, Math.max(0, 8 - erradas.length)); erradas = erradas.concat(fora); }
+    if (!o.ficha && o.modo !== "par" && o.modo !== "rev" && o.modo !== "venc"){ const fora = shuffle(all.filter(c => cxDe(c.id) && cxDe(c.id)[0] === 0 && !pool.includes(c))).slice(0, Math.max(0, 8 - erradas.length)); erradas = erradas.concat(fora); }
     const vencidas = pool.filter(c => cxDe(c.id) && cxDe(c.id)[0] > 0 && cxDe(c.id)[1] <= t);
     const novas = pool.filter(c => !cxDe(c.id));
     const resto = o.ficha ? pool.filter(c => cxDe(c.id) && cxDe(c.id)[0] > 0 && cxDe(c.id)[1] > t) : [];
@@ -294,18 +332,18 @@
     const sq = folhaSeq, dep = folhaDepois();
     fdLoad().then(() => {
       if (sq !== folhaSeq || !folha || folha.tipo !== "teste") return;
-      let qs = o.ficha ? qsDe(o.ficha) : o.erradas ? FD.questoes.filter(q => vivo(q) && est.qa[q.id] && est.qa[q.id][0] !== q.gab) : vezPrimeiro(FD.questoes.filter(q => vivo(q) && q.lx !== "baixa" && !est.qa[q.id] && (!o.grupo || q.g === o.grupo))).slice(0, 10);
+      let qs = o.ids ? o.ids.map(id => FD.questoes.find(q => q.id === id)).filter(Boolean) : o.ficha ? qsDe(o.ficha) : o.erradas ? FD.questoes.filter(q => vivo(q) && est.qa[q.id] && est.qa[q.id][0] !== q.gab) : vezPrimeiro(FD.questoes.filter(q => vivo(q) && q.lx !== "baixa" && !est.qa[q.id] && (!o.grupo || q.g === o.grupo))).slice(0, 10);
       folha.qs = qs.map(q => ({q, resp:null, saved:false})); folhaRender();
     }, dep);
   }
   function testeRender(t, b){
-    const f = folha; t.textContent = f.cfg.ficha ? `Teste · ${f.cfg.ficha}` : "Questões-espelho";
+    const f = folha; t.textContent = f.cfg.nome || (f.cfg.ficha ? `Teste · ${f.cfg.ficha}` : "Questões-espelho");
     if (!FD){ b.innerHTML = `<p class="notice">Não deu para abrir as questões agora (sem internet ou o arquivo não carregou).</p><div class="row"><button type="button" class="btn" data-fd-retry>↻ Tentar de novo</button></div>`; return; }
     if (!f.qs) return;
     if (!f.qs.length){ b.innerHTML = `<div class="empty"><strong>Nada neste recorte</strong>Você já respondeu todas as questões daqui.</div>`; return; }
     if (f.pos >= f.qs.length){
       const ok = f.qs.filter(x => x.resp === x.q.gab).length, miss = f.qs.filter(x => tqVai(x) && !x.saved).length, nch = f.qs.filter(x => x.resp === x.q.gab && x.conf === "x").length;
-      b.innerHTML = `<div class="result"><div><div class="score">${ok}/${f.qs.length}</div><div class="hint">acertos</div></div>${miss ? `<p class="hint" style="margin:0">${miss} erro${miss > 1 ? "s" : ""}${nch ? ` (${nch} acerto${nch > 1 ? "s" : ""} no chute)` : ""} fora do caderno.</p>` : ""}<div class="row">${miss ? `<button class="btn primary" type="button" data-tq="salvartodos">Mandar ${miss > 1 ? "os " + miss + " erros" : "o erro"} para o caderno</button>` : ""}<button class="btn ${miss ? "" : "primary"}" type="button" data-tq="fechar">Fechar</button>${f.cfg.ficha ? `<button class="btn ghost" type="button" data-fir="${esc(f.cfg.ficha)}">Voltar à ficha</button>` : ""}</div></div>`;
+      b.innerHTML = `<div class="result"><div><div class="score">${ok}/${f.qs.length}</div><div class="hint">acertos</div></div>${miss ? `<p class="hint" style="margin:0">${miss} erro${miss > 1 ? "s" : ""}${nch ? ` (${nch} acerto${nch > 1 ? "s" : ""} no chute)` : ""} fora do caderno.</p>` : ""}<div class="row">${miss ? `<button class="btn primary" type="button" data-tq="salvartodos">Mandar ${miss > 1 ? "os " + miss + " erros" : "o erro"} para o caderno</button>` : ""}<button class="btn ${miss ? "" : "primary"}" type="button" data-tq="fechar">Fechar</button>${f.cfg.ficha ? `<button class="btn ghost" type="button" data-fir="${esc(f.cfg.ficha)}">Voltar à ficha</button>` : f.cfg.volta && f.cfg.volta.rgerro ? `<button class="btn ghost" type="button" data-rgerro>Voltar às regras</button>` : f.cfg.volta && f.cfg.volta.prazos ? `<button class="btn ghost" type="button" data-prazos>Voltar aos prazos</button>` : f.cfg.volta ? `<button class="btn ghost" type="button" data-mapalei="${esc(`${f.cfg.volta.id}#${f.cfg.volta.art || ""}#${f.cfg.volta.modo || ""}`)}">${f.cfg.volta.modo ? "Voltar às regras" : "Voltar ao mapa"}</button>` : ""}</div></div>`;
       return;
     }
     const it = f.qs[f.pos], q = it.q, r = it.resp, pre = !r && it.pre;
@@ -399,6 +437,7 @@
     const nRev = nErr + nVenc;
     $("f-sessoes").innerHTML = `<button class="sess sess-dia" type="button" data-sess="dia"><b>▶ Flashcards do dia</b><span>${nRev ? `<em>${nRev} para revisar</em> · ` : ""}${nNov} novos${gVez() ? ` (${esc(GN[gVez()])} primeiro)` : ""}</span></button>
       ${fxa ? `<button class="sess sess-agora" type="button" data-ficha="${esc(fxa.id)}"><b>📖 Ficha do assunto de agora</b><span>${esc(fxa.id)} · ${esc(clip(fxa.t, 70))}</span></button>` : ""}
+      <button class="sess" type="button" data-edital><b>☑ Edital na mão</b><span>todos os assuntos: o que falta, o fraco e o firme</span></button>
       <button class="sess" type="button" data-sess="qs" ${qNov ? "" : "disabled"}><b>🎯 10 questões-espelho</b><span>${qNov} ainda sem resposta</span></button>
       <button class="sess" type="button" data-sess="par"><b>⇄ Pares confundíveis</b><span>os conceitos que a banca troca</span></button>
       <button class="sess" type="button" data-sess="rev" ${nErr ? "" : "disabled"}><b>🔁 Pilha “Para revisar”</b><span>${nErr} ${nErr === 1 ? "cartão errado" : "cartões errados"}</span></button>

@@ -8,7 +8,7 @@
     TABS.forEach(k => { $("view-" + k).hidden = k !== t; $("tab-" + k).setAttribute("aria-selected", String(k === t)); });
     $("cad-actions").hidden = t !== "caderno";
     try { localStorage.setItem("cad-tab2", t); } catch(e){}
-    if (t === "gerador"){ renderPicker(); renderVespera(); renderAtalhos(); }
+    if (t === "gerador"){ renderPicker(); renderVespera(); renderAtalhos(); if (!run && G.mode === "assunto") renderPlay(); gFecha(!G.abre && !run && G.mode === "assunto" && lsGet("v5-tudo") !== "1"); G.abre = false; }
     if (t !== "hoje" && $("nuc-ir")) $("nuc-ir").hidden = true;   // 08/12/2026: botão "Agora" só na aba Hoje
     if (t !== "caderno" && $("rev-prox")) $("rev-prox").hidden = true; else if (t === "caderno") revProxAtualiza();   // e o "Próxima" só no Caderno
     if (t === "hoje") renderHoje();
@@ -42,6 +42,13 @@
     }, {passive: true});
     document.addEventListener("touchcancel", () => { t0 = null; }, {passive: true});
   })();
+  // assunto da Sessão: 10 questões dele, já na primeira (60ª rodada)
+  function treinaBloco(x){ if (lsGet("g-monta") === "1" || (x.c && x.c !== alvo())){ trainTopic({concurso:x.c || alvo(), disciplina:x.disc, assunto:x.a}); return; } v5TreinaAss({dataset:{d:x.disc, v5ass:x.a}}); }
+  // 24/12/2026 (v433): do erro direto para a 1ª questão, no assunto do edital a que ele pertence (antes parava no formulário do Treino)
+  function treinaErro(it){
+    if (!it) return; if (it.concurso && it.concurso !== alvo()){ trainTopic(it); return; }
+    const o = [...asTabela().values()].find(x => x.err.some(e => e.id === it.id)); treinaBloco({disc:o ? o.d : it.disciplina, a:o ? o.a : it.assunto});
+  }
   function trainTopic(it){
     G.conc = CONC[it.concurso] && noPlano(it.concurso) ? it.concurso : alvo(); G.disc = it.disciplina; G.sel = new Set([it.assunto]); $("g-custom").value = ""; setMode("assunto");
     setTab("gerador");
@@ -182,9 +189,9 @@
       // 08/12/2026: como na Sessão: documento vazio ou sumido não zera as caixas dos flashcards; volta a cópia deste aparelho (est-espelho)
       if (!d || !d.cx || !Object.keys(d.cx).length){
         let e = null; try { e = JSON.parse(lsGet("est-espelho") || "null"); } catch(_){}
-        if (e && e.cx && Object.keys(e.cx).length && !(d && +d.at >= +e.at)){ est = {cx:e.cx, qa:e.qa || {}, lidas:e.lidas || {}, pm:e.pm || {}, en:e.en || []}; estLoaded = true; toast("Recuperei o progresso dos flashcards guardado neste aparelho."); estSalvar(); if (!folha) renderFichas(); return; }
+        if (e && e.cx && Object.keys(e.cx).length && !(d && +d.at >= +e.at)){ est = {cx:e.cx, qa:e.qa || {}, lidas:e.lidas || {}, pm:e.pm || {}, ar:e.ar || {}, ca:e.ca || {}, bz:e.bz || {}, bzm:e.bzm || {}, en:e.en || [], rt:e.rt || {}, ul:e.ul || {}, af:e.af || {}}; estLoaded = true; toast("Recuperei o progresso dos flashcards guardado neste aparelho."); estSalvar(); if (!folha) renderFichas(); return; }
       }
-      est = {cx:Object.assign({}, d && d.cx), qa:Object.assign({}, d && d.qa), lidas:Object.assign({}, d && d.lidas), pm:Object.assign({}, d && d.pm), en:(d && Array.isArray(d.en) ? d.en : []).slice()}; estLoaded = true; try { v5Tempo(); } catch(_){}
+      est = {cx:Object.assign({}, d && d.cx), qa:Object.assign({}, d && d.qa), lidas:Object.assign({}, d && d.lidas), pm:Object.assign({}, d && d.pm), ar:Object.assign({}, d && d.ar), ca:Object.assign({}, d && d.ca), bz:Object.assign({}, d && d.bz), bzm:Object.assign({}, d && d.bzm), en:(d && Array.isArray(d.en) ? d.en : []).slice(), rt:Object.assign({}, d && d.rt), ul:Object.assign({}, d && d.ul), af:Object.assign({}, d && d.af)}; estLoaded = true; try { v5Tempo(); } catch(_){}
       try { if (d) lsSet("est-espelho", JSON.stringify(Object.assign({at:+d.at || 0}, est))); } catch(_){}
       if (!folha) renderFichas();
     }, () => {});

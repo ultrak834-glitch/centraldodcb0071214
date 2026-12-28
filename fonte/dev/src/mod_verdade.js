@@ -20,6 +20,7 @@
       const mente = P[P.map((_, i) => i).find(i => !falas[i].v(sol[0]))];
       return {tb:`${vdCap(["duas", "três", "quatro", "cinco"][n - 2])} pessoas foram ouvidas para saber ${fato[1]}. Só uma delas fez isso, e ${umaV ? "apenas uma das falas é verdadeira" : "apenas uma das falas é falsa"}:\n${P.map((p, i) => `– ${p}: “${falas[i].t}.”`).join("\n")}`,
         en:`Nessas condições, quem ${fato[0]} foi`, ce:a => `quem ${fato[0]} foi ${a}`, ger:"vm:a",
+        ps:{m:"h", dica:`Suponha um culpado por vez e conte as falas verdadeiras. O enunciado quer ${umaV ? "1 verdadeira" : `${n - 1} verdadeiras e 1 falsa`}.`, l:P.map((p, c) => ({t:`Se foi ${p}:`, r:`${falas.map((f, i) => `${P[i]} ${f.v(c) ? "V" : "F"}`).join(", ")}. ${verd(c).length} verdadeira${verd(c).length === 1 ? "" : "s"}: ${c === sol[0] ? "bate com o enunciado." : "não serve."}`, ok:c === sol[0]}))},
         alts:P.map((p, c) => ({a:p, ok:c === sol[0], c:c === sol[0] ? `Certa: se foi ${p}, ${umaV ? frase(c) : `só a fala de ${mente} é falsa`}, como manda o enunciado.` : `Errada: se fosse ${p}, ${frase(c)}, e o enunciado exige ${umaV ? "exatamente 1" : `exatamente ${n - 1}`}.`})),
         rg:"Verdades e mentiras: suponha um culpado por vez e conte quantas falas ficam verdadeiras; serve o que bate com o enunciado.", gt:"“Apenas uma fala é verdadeira/falsa” → teste cada nome; duas falas que se contradizem têm sempre uma V e uma F."};
     }
@@ -37,6 +38,7 @@
       const porque = m => { const i = quebra(m)[0], v = bit(m, i); return `${P[i]} ${v ? "diria a verdade, mas a sua fala" : "mentiria, mas a sua fala"} (“${falas[i].t}”) seria ${v ? "falsa" : "verdadeira"}`; };
       return {tb:`Em um grupo, cada pessoa sempre diz a verdade ou sempre mente. Três delas disseram:\n${P.map((p, i) => `– ${p}: “${falas[i].t}.”`).join("\n")}`,
         en:"É correto concluir que diz a verdade", ce:a => `é correto concluir que quem diz a verdade: ${a}`, ger:"vm:b",
+        ps:{m:"h", dica:"Quem diz a verdade só pode ter fala verdadeira; quem mente, só fala falsa. Teste cada combinação.", l:todos.slice().sort((x, y) => (x === sol[0]) - (y === sol[0])).map(m => ({t:`Diz${m === 7 || (m & (m - 1)) ? "em" : ""} a verdade: ${m ? vdJunta([0, 1, 2].filter(i => bit(m, i)).map(i => P[i])) : "ninguém"}.`, r:m === sol[0] ? "Nenhuma fala briga com o tipo de quem falou: é esta." : `${porque(m)}. Contradição.`, ok:m === sol[0]}))},
         alts:[sol[0]].concat(vdSort(todos.filter(m => m !== sol[0])).slice(0, nA - 1)).map(m => ({a:nome(m), ok:m === sol[0], c:m === sol[0] ? `Certa: é a única hipótese em que toda fala de quem diz a verdade é verdadeira e toda fala de quem mente é falsa.` : `Errada: nessa hipótese, ${porque(m)}. Contradição.`})),
         rg:"Quem sempre diz a verdade só faz fala verdadeira; quem sempre mente só faz fala falsa. Suponha V para uma pessoa e siga as falas; deu contradição, ela mente.", gt:"“X mente” dito por Y → X e Y são de tipos opostos: exatamente um dos dois diz a verdade."};
     }
@@ -66,6 +68,7 @@
       const k = vdUm([1, 2, 2, 3]), certa = s.indexOf(k), ordem = s.map((x, i) => [x, P[i]]).sort((a, b) => a[0] - b[0]).map((x, i) => `${i + 1}º ${x[1]}`).join(", ");
       const alts = [certa].concat(vdSort([0, 1, 2, 3, 4].filter(i => i !== certa)).slice(0, nA - 1));
       return {tb:`${vdJunta(P)} ${cx.ab}. Sabe-se que:\n${usa.map(x => `– ${vdCap(x.t)}.`).join("\n")}`, en:cor ? `Quem chegou ${cx.pos[k]} foi` : `O ${["primeiro", "segundo", "terceiro", "quarto", "quinto"][k]} atendimento foi o de`, ce:a => cor ? `quem chegou ${cx.pos[k]} foi ${a}` : `o ${["primeiro", "segundo", "terceiro", "quarto", "quinto"][k]} atendimento foi o de ${a}`, ger:"or",
+        ps:vpPistas(orPerms, usa, q => q.map((x, i) => [x, P[i]]).sort((a, b) => a[0] - b[0]).map(x => x[1]), ["1º", "2º", "3º", "4º", "5º"], {uni:[5, 5, 5, 5, 5], col:5}),
         alts:alts.map(i => ({a:P[i], ok:i === certa, c:i === certa ? `Certa. Única ordem possível: ${ordem}.` : `Errada: na única ordem possível (${ordem}), ${P[i]} fica em ${s[i] + 1}º.`})),
         rg:"Ordenação: desenhe 5 lugares, encaixe primeiro as pistas de posição colada (“imediatamente”) e depois as de “antes/depois”.", gt:"“Imediatamente depois” cola o par; “antes de” só dá a ordem, sem dizer quantos há no meio."};
     }
@@ -76,6 +79,13 @@
   // modelo = máscara de 8 bits: quais combinações de pertencer (ou não) aos três grupos têm alguém
   const sgV = (f, m) => { let tem = false; for (let z = 0; z < 8; z++) if (m >> z & 1 && z >> f.x & 1 && ((z >> f.y & 1) === (f.k === "T" || f.k === "O" ? 0 : 1))) { tem = true; break; } return f.k === "T" || f.k === "N" ? !tem : tem; };
   const sgCheio = m => [0, 1, 2].every(g => { for (let z = 0; z < 8; z++) if (m >> z & 1 && z >> g & 1) return true; return false; });   // os três grupos têm alguém
+  // resolução: com "algum", segue-se uma pessoa X pelos grupos; sem "algum", os grupos entram um dentro do outro ou se separam
+  function sgPassos(prem, T, tx, c){
+    const s = prem.find(p => p.k === "S"), o = prem.find(p => p !== s), fim = {t:`Conclusão: ${tx(c).charAt(0).toLowerCase() + tx(c).slice(1)}.`, r:""};
+    if (s){ const z = [s.x, s.y].find(i => i === o.x || (o.k === "N" && i === o.y)); if (z == null) return null; const w = z === o.x ? o.y : o.x, a = s.x === z ? s.y : s.x;
+      return {m:"s", l:[{t:`${tx(s)}: chame essa pessoa de X.`, r:`X é ${T[a]} e também é ${T[z]}.`}, {t:`${tx(o)}.`, r:`X é ${T[z]}, então X ${o.k === "N" ? "não " : ""}é ${T[w]}.`}, Object.assign(fim, {r:`X é ${T[a]} e ${o.k === "N" ? "não é" : "é"} ${T[w]}. Isso vale para X, não para todos.`})]}; }
+    return {m:"s", l:prem.slice().sort((a, b) => (a.k === "N") - (b.k === "N")).map(p => ({t:`${tx(p)}.`, r:p.k === "T" ? `Desenhe o grupo ${T[p.x]} dentro do grupo ${T[p.y]}.` : `Desenhe ${T[p.x]} e ${T[p.y]} separados, sem ponto em comum.`})).concat(Object.assign(fim, {r:c.k === "N" ? "Quem está dentro de um grupo separado fica separado também." : "O grupo de dentro fica todo no maior; o contrário não vale."}))};
+  }
   function sgQuestao(nA){
     for (let t = 0; t < 60; t++){
       const T = vdSort(vdUm(SG_T)), tx = f => ({T:`Todo ${T[f.x]} é ${T[f.y]}`, N:`Nenhum ${T[f.x]} é ${T[f.y]}`, S:`Algum ${T[f.x]} é ${T[f.y]}`, O:`Algum ${T[f.x]} não é ${T[f.y]}`})[f.k];
@@ -90,6 +100,7 @@
       const min = x => x.charAt(0).toLowerCase() + x.slice(1), cm = f => { const nunca = cheios.every(m => !sgV(f, m)), [x, y] = [T[f.x], T[f.y]]; return nunca ? `Errada: contradiz as premissas; ${f.k === "T" ? `há ${x} que não é ${y}` : f.k === "N" ? `há ${x} que é ${y}` : f.k === "S" ? `nenhum ${x} é ${y}` : `todo ${x} é ${y}`}.`
         : `Errada: não decorre das premissas; elas permitem que ${f.k === "T" ? `algum ${x} não seja ${y}` : f.k === "N" ? `algum ${x} seja ${y}` : f.k === "S" ? `nenhum ${x} seja ${y}` : `todo ${x} seja ${y}`}.`; };
       return {tb:`Considere verdadeiras as afirmações:\n${prem.map(p => `– ${tx(p)}.`).join("\n")}`, en:"A partir dessas afirmações, é correto concluir que", ce:a => `é correto concluir que ${a}`, ger:"sg",
+        ps:sgPassos(prem, T, tx, certa),
         alts:[{a:min(tx(certa)), ok:true, c:"Certa: vale em todas as situações em que as duas premissas são verdadeiras."}].concat(er.map(f => ({a:min(tx(f)), ok:false, c:cm(f)}))),
         rg:"Silogismo: desenhe os conjuntos. “Todo A é B” põe A dentro de B; “algum” é só interseção; “nenhum” separa os dois.", gt:"“Todo A é B” NÃO dá “todo B é A”; conclusão com “todo” ou “nenhum” não sai de premissa com “algum”."};
     }
@@ -114,6 +125,7 @@
       const certa = vdUm(pares.filter(p => p.ok && !p.fato)); if (!certa) continue;
       const res = `${vdCap(tx(fi, fv))} (fato) → ${passos.join(" → ")}`;
       return {tb:`Considere verdadeiras as afirmações:\n${pr.map(p => `– ${p.t}.`).join("\n")}\n– ${vdCap(tx(fi, fv))}.`, en:"A partir dessas afirmações, é correto concluir que", ce:a => `é correto concluir que ${a}`, ger:"ar",
+        ps:{m:"s", l:[{t:`${vdCap(tx(fi, fv))}.`, r:"É o fato: comece por ele."}].concat(passos.map(x => { const y = /^(.*?) \((.*)\)$/.exec(x); return {t:`Logo, ${y[1]}.`, r:vdCap(y[2]) + "."}; }))},
         alts:[{a:certa.t, ok:true, c:`Certa. ${res}.`}].concat(vdSort(pares.filter(p => !p.ok)).slice(0, nA - 1).map(p => ({a:p.t, ok:false, c:`Errada: das premissas sai que ${p.er.join(" e ")}.`}))),
         rg:"Comece pelo fato isolado. Se p, então q: p verdadeiro obriga q; q falso obriga ~p. No “ou”, uma parte falsa obriga a outra.", gt:"“Se p, então q” com p falso ou com q verdadeiro não conclui nada: procure outra premissa."};
     }
@@ -127,11 +139,11 @@
     const alts = vdSort(g.alts), gab = L[alts.findIndex(x => x.ok)], k = g.ger.split(":")[0], a = String(slot.assunto || ""), ass = k === "vm" ? VM_ASS.test(a) : /^(or|mc|rf|a4)$/.test(k) ? AS_ASS.test(a) || (k === "rf" && VM_ASS.test(a)) : k === "vl" ? LG_ASS.test(a) : SG_ASS.test(a) || QT_ASS.test(a);
     return {base:null, prova:"", textoProva:"", check:{gabarito:gab, semIa:true}, checks:null, doutrina:false, ctxLei:"", banco:null, semIa:true, logica:true, ger:g.ger,
       disc:slot.disc, banca:r.cfg.banca, assunto:ass ? a : VD_DEF[k], pedido:a, inc:!a, texto_base:g.tb, enunciado:g.en, alternativas:Object.fromEntries(alts.map((x, i) => [L[i], x.a + "."])), gabarito:gab,
-      comentarios:Object.fromEntries(alts.map((x, i) => [L[i], x.c])), regra:g.rg, gatilho:g.gt, fonte:"Conferida pela Central em todos os casos possíveis", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
+      comentarios:Object.fromEntries(alts.map((x, i) => [L[i], x.c])), regra:g.rg, gatilho:g.gt, ps:g.ps || null, fonte:"Conferida pela Central em todos os casos possíveis", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
   }
   // o assunto "relações arbitrárias" cobre associação, ordenação e verdades e mentiras; "argumentação" e "diagramas", silogismo e condicionais
   const siArbit = (r, slot) => { const x = Math.random(); return x < 0.16 ? siAssoc(r, slot) : siVerdade(r, slot, x < 0.36 ? "a4" : x < 0.54 ? "or" : x < 0.68 ? "mc" : x < 0.84 ? "rf" : "vm"); };
-  const siArgum = (r, slot) => { const x = Math.random(), a = slot.assunto || ""; return SG_ASS.test(a) ? siVerdade(r, slot, x < 0.55 ? "ar" : "sg") : x < 0.5 ? siQuant(r, slot) : siVerdade(r, slot, "sg"); };
+  const siArgum = (r, slot) => { const x = Math.random(), a = slot.assunto || ""; if (/diagrama|conjunto/i.test(a) && Math.random() < 0.4) return siConta(r, slot, "cj"); return SG_ASS.test(a) ? siVerdade(r, slot, x < 0.55 ? "ar" : "sg") : x < 0.5 ? siQuant(r, slot) : siVerdade(r, slot, "sg"); };
   function siVerdadeCE(o, a, n, tipos){
     const out = [];
     for (let k = 0; k < n; k++){ const g = VD_G[vdTipo(tipos[k % tipos.length])](5); if (!g) continue; const certo = Math.random() < 0.45, alt = vdUm(g.alts.filter(x => x.ok === certo)), c = g.alts.find(x => x.ok), kk = g.ger.split(":")[0];

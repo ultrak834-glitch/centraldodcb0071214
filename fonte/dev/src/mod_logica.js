@@ -47,6 +47,16 @@
     const [rg, gt] = LG_REGRA[tipo][op];
     return {S, A, tipo, op, c, erradas, txS, porque, rg, gt};
   }
+  // resolução em passos: conectivo e partes, regra, partes trocadas, frase montada (conferida na mesma tabela-verdade)
+  const LG_NOME = {se:"se… então", e:"e", ou:"ou", sse:"se, e somente se"};
+  function lgPassos(g){
+    const {S, A, tipo, op, c} = g, nao = x => ({op:"at", i:x.i, n:!x.n}), l = x => A[x.i][x.n ? 1 : 0], a = S.a, b = S.b;
+    const f = tipo === "neg" ? {se:{op:"e", a, b:nao(b)}, e:{op:"ou", a:nao(a), b:nao(b)}, ou:{op:"e", a:nao(a), b:nao(b)}, sse:{op:"sse", a, b:nao(b)}}[op] : {se:{op:"se", a:nao(b), b:nao(a)}, e:{op:"e", a:b, b:a}, ou:{op:"se", a:nao(a), b}, sse:{op:"sse", a:nao(a), b:nao(b)}}[op];
+    if (lgTab(f) !== lgTab(c)) return null; const t1 = lgTxt(f, A), t2 = lgTxt(c, A), usa = [f.a, f.b].filter(x => x.n !== (x.i === a.i ? a.n : b.n));
+    return {m:"s", l:[{t:`Ache o conectivo: “${LG_NOME[op]}”.`, r:`A = ${l(a)}. B = ${l(b)}.`}, {t:`${tipo === "neg" ? "Pediu a negação" : "Pediu a equivalente"}: ${g.rg.split(" ≡ ").slice(0, 2).join(" vira ")}.`, r:g.gt},
+      {t:usa.length ? `Negue só o que a regra manda: ${usa.map(x => `~${x.i === a.i ? "A" : "B"} = ${l(x)}`).join("; ")}.` : "Nenhuma parte é negada.", r:""},
+      {t:`Monte: ${t1}.`, r:t1 === t2 ? "É a alternativa certa." : `Na alternativa certa veio em outra forma, com a mesma tabela-verdade: ${t2}.`}]};
+  }
   function siLogica(r, slot, ger){
     const gp = String(ger || "").split(":"), L = LETTERS.slice(0, r.cfg.alts), g = lgQuestao(L.length, gp[2] || null, gp[1] || null); if (!g) return null;
     const alts = [{f:g.c, ok:true}].concat(g.erradas.map(f => ({f, ok:false}))).sort(() => Math.random() - 0.5), gab = L[alts.findIndex(a => a.ok)];
@@ -55,7 +65,7 @@
       disc:slot.disc, banca:r.cfg.banca, assunto:slot.assunto && LG_ASS.test(slot.assunto) ? String(slot.assunto) : "Estruturas lógicas: proposições, conectivos, negação e equivalência", pedido:String(slot.assunto || ""), inc:!slot.assunto,
       texto_base:"", enunciado:en, alternativas:Object.fromEntries(alts.map((a, i) => [L[i], lgCap(lgTxt(a.f, g.A)) + "."])), gabarito:gab,
       comentarios:Object.fromEntries(alts.map((a, i) => [L[i], a.ok ? `Certa: ${g.rg} — tem a mesma tabela-verdade ${g.tipo === "neg" ? "da negação" : "da afirmação"} nas 4 linhas.` : `Errada: ${g.porque(a.f)}`])),
-      regra:g.rg, gatilho:g.gt, fonte:"Tabela-verdade (conferida linha a linha pela Central)", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
+      regra:g.rg, gatilho:g.gt, ps:lgPassos(g), fonte:"Tabela-verdade (conferida linha a linha pela Central)", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
   }
   function siLogicaCE(o, a){
     const out = [];

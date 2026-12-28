@@ -166,9 +166,9 @@
       ["Muda a coluna e a linha.", 3, "Sem $ = relativa."]]]
   ];
   const PM_N = 12, PM_D = [1, 3, 7, 15], pmSem = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const pmFam = id => PM.find(f => f[0] === id), pmDias = n => { const d = new Date(today() + "T12:00:00"); d.setDate(d.getDate() + n); return iso(d); };
+  const pmFam = id => PM.find(f => f[0] === id) || ctFam(id), pmDias = n => { const d = new Date(today() + "T12:00:00"); d.setDate(d.getDate() + n); return iso(d); };
   const pmLista = () => { const ds = (CONC[alvo()] || {}).disc || {}; return PM.filter(f => ds[f[1]]); };
-  const pmVence = () => { const t = today(), l = new Set(pmLista().map(f => f[0])); return Object.entries((est && est.pm) || {}).filter(([k, v]) => v[1] <= t && l.has(k.split(".")[0]) && (pmFam(k.split(".")[0])[4] || [])[+k.split(".")[1]]).map(x => x[0]); };
+  const pmVence = () => { const t = today(), l = new Set([...pmLista(), ...ctLista()].map(f => f[0])); return Object.entries((est && est.pm) || {}).filter(([k, v]) => v[1] <= t && l.has(k.split(".")[0]) && (pmFam(k.split(".")[0])[4] || [])[+k.split(".")[1]]).map(x => x[0]); };
   // questão errada cujas alternativas trazem dois ou mais dos institutos parecidos → o par que confundiu
   function pmDaQuestao(q){
     const a = q && q.alternativas ? Object.values(q.alternativas).map(pmSem) : []; if (a.length < 2) return null;
@@ -179,14 +179,14 @@
   function pmBotao(q){ const f = pmDaQuestao(q); return f ? `<div class="row"><button type="button" class="btn sm" data-pares-abre="${f[0]}">⇄ ${esc(f[3].filter(o => Object.values(q.alternativas).some(t => pmSem(t).includes(pmSem(o)))).slice(0, 2).join(" ou "))}? Treinar a diferença</button></div>` : ""; }
   function pmPeso(f){ let w = 1; items.forEach(i => { if (i.dominada || errArq(i)) return; const t = pmSem([i.assunto, i.regra, i.gatilho].join(" ")); if (f[3].filter(o => o.length > 6 && t.includes(pmSem(o))).length) w += 1; }); return Math.min(6, w); }
   function pmMonta(fam){
-    if (fam) return shuffle(fam[4].map((_, i) => fam[0] + "." + i));
+    if (fam){ const v = new Set(pmVence()), l = shuffle(Object.keys(fam[4]).map(i => fam[0] + "." + i)); return fam[5] ? l.sort((a, b) => v.has(b) - v.has(a)).slice(0, PM_N) : l; }   // fam[5]: tabela de contraste
     const v = shuffle(pmVence()).slice(0, PM_N), l = pmLista().map(f => ({f, r:Math.pow(Math.random(), 1 / pmPeso(f))})).sort((a, b) => b.r - a.r).slice(0, 5).map(x => x.f);
     const novos = shuffle(l.flatMap(f => shuffle(f[4].map((_, i) => f[0] + "." + i)).slice(0, 3))).filter(k => !v.includes(k));
     const out = v.concat(novos).slice(0, PM_N), r = [];   // intercalado: dois do mesmo par só se tocam quando não há outro
     while (out.length){ const u = r.length ? r[r.length - 1].split(".")[0] : "", i = Math.max(0, out.findIndex(k => k.split(".")[0] !== u)); r.push(out.splice(i, 1)[0]); }
     return r;
   }
-  function paresAbre(id){ const f = id && pmFam(id); folhaAbrir({tipo:"pares", fam:f ? f[0] : "", fila:pmMonta(f), pos:0, esc:null, ok:0, no:[], volta:new Set(), t0:Date.now(), tt:[]}); }
+  function paresAbre(id, so){ const f = id && pmFam(id); folhaAbrir({tipo:"pares", fam:f ? f[0] : "", fila:so ? shuffle(pmVence()).slice(0, PM_N) : pmMonta(f), pos:0, esc:null, ok:0, no:[], volta:new Set(), t0:Date.now(), tt:[]}); }
   function pmResp(i){
     const p = folha, k = p.fila[p.pos], [id, n] = k.split("."), it = pmFam(id)[4][+n], certo = i === it[1], m = est.pm ||= {}, repe = p.volta.has(k); if (p.esc != null) return;
     p.esc = i; if (!repe) p.tt.push((Date.now() - p.t0) / 1000);
@@ -198,11 +198,11 @@
     const p = folha; t.textContent = "Pares que a banca troca";
     if (p.pos >= p.fila.length){
       const n = p.ok + p.no.length, md = p.tt.length ? p.tt.reduce((a, x) => a + x, 0) / p.tt.length : 0;
-      b.innerHTML = `<div class="pm pm-fim"><strong>${p.ok} de ${n} de primeira</strong><p>${md.toFixed(1).replace(".", ",")} s por decisão${md <= 10 ? "" : " (na prova, o par se decide em menos de 10 s)"}</p>${p.no.length ? `<h4>Voltam amanhã</h4><ul>${p.no.map(k => { const f = pmFam(k.split(".")[0]), it = f[4][+k.split(".")[1]]; return `<li><b>${esc(f[3][it[1]])}</b><span>${esc(it[2])}</span></li>`; }).join("")}</ul>` : ""}<div class="row"><button type="button" class="btn primary" data-pm-mais>Mais uma rodada</button><button type="button" class="btn" data-ouvido>De ouvido</button><button type="button" class="btn" data-pm-sai>Fechar</button></div></div>`; return; }
+      b.innerHTML = `<div class="pm pm-fim"><strong>${p.ok} de ${n} de primeira</strong><p>${md.toFixed(1).replace(".", ",")} s por decisão${md <= 10 ? "" : " (na prova, o par se decide em menos de 10 s)"}</p>${p.no.length ? `<h4>Voltam amanhã</h4><ul>${p.no.map(k => { const f = pmFam(k.split(".")[0]), it = f[4][+k.split(".")[1]]; return `<li><b>${esc(f[3][it[1]])}</b><span>${esc(it[2])}</span></li>`; }).join("")}</ul>` : ""}<div class="row"><button type="button" class="btn primary" data-pm-mais>Mais uma rodada</button>${CT.some(t => t[0] === p.fam) ? `<button type="button" class="btn" data-ct="${p.fam}">Ver a tabela</button>` : ""}<button type="button" class="btn" data-ouvido>De ouvido</button><button type="button" class="btn" data-pm-sai>Fechar</button></div></div>`; return; }
     const k = p.fila[p.pos], [id, n] = k.split("."), f = pmFam(id), it = f[4][+n], r = p.esc != null;
     b.innerHTML = `<div class="pm"><div class="pm-cab"><span>${esc(f[1])} · ${esc(f[2])}</span><span>${p.pos + 1} de ${p.fila.length}</span></div><p class="pm-sit">${esc(it[0])}</p>
       <div class="pm-op" role="group" aria-label="Escolha">${f[3].map((o, i) => `<button type="button" data-pm="${i}" class="${r ? i === it[1] ? "certa" : i === p.esc ? "errada" : "apaga" : ""}"${r ? " disabled" : ""}>${esc(o)}${r && i === it[1] ? " ✓" : r && i === p.esc ? " ✗" : ""}</button>`).join("")}</div>
-      ${r ? `<div class="pm-pq" role="status">${esc(it[2])}</div><button type="button" class="btn big primary" data-pm-prox>${p.pos + 1 < p.fila.length ? "Próximo" : "Ver resultado"}</button>` : ""}</div>`;
+      ${r ? `<div class="pm-pq" role="status">${esc(it[2])}</div><button type="button" class="btn big primary" data-pm-prox>${p.pos + 1 < p.fila.length ? "Próximo" : "Ver resultado"}</button>${f[5] ? `<button type="button" class="btn ghost" data-ct="${f[0]}">Ver a tabela</button>` : ""}` : ""}</div>`;
   }
   $("sheet-body").addEventListener("click", e => {
     if (!folha || folha.tipo !== "pares") return; const x = e.target.closest("button"); if (!x) return;
@@ -210,5 +210,5 @@
     else if (x.dataset.pmProx != null){ folha.pos++; folha.esc = null; folha.t0 = Date.now(); folhaRender(); }
     else if (x.dataset.pmMais != null) paresAbre(folha.fam); else if (x.dataset.pmSai != null) folhaFechar();
   });
-  document.addEventListener("keydown", e => { if (!folha || folha.tipo !== "pares" || folha.esc != null || e.ctrlKey || e.metaKey || e.altKey) return; const b = /^[1-4]$/.test(e.key) && document.querySelector(`#sheet-body [data-pm="${e.key - 1}"]`); if (b){ e.preventDefault(); b.click(); } });
+  document.addEventListener("keydown", e => { if (!folha || folha.tipo !== "pares" || folha.esc != null || e.ctrlKey || e.metaKey || e.altKey) return; const b = /^[1-5]$/.test(e.key) && document.querySelector(`#sheet-body [data-pm="${e.key - 1}"]`); if (b){ e.preventDefault(); b.click(); } });
   document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-pares-abre]"); if (x){ e.preventDefault(); paresAbre(x.dataset.paresAbre); } });
