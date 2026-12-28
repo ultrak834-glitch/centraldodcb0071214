@@ -161,7 +161,7 @@
     const arts = b.querySelector(".arts"); if (!arts) return;
     arts.classList.add("mem");
     const w = document.createTreeWalker(arts, NodeFilter.SHOW_TEXT), nos = [];
-    while (w.nextNode()) if (!w.currentNode.parentElement.closest("h4, .nota, b.k, button")) nos.push(w.currentNode);
+    while (w.nextNode()) if (!w.currentNode.parentElement.closest("h4, .nota, b.k, button, .bz-na-lei")) nos.push(w.currentNode);
     nos.forEach(n => {
       const t = n.nodeValue; RE_CLOZE.lastIndex = 0; if (!RE_CLOZE.test(t)) return;
       RE_CLOZE.lastIndex = 0; const frag = document.createDocumentFragment(); let i = 0, m;
@@ -178,7 +178,7 @@
   function fichaRender(t, b){
     const id = folha.id, f = fById(id), idx = fichaById(id);
     t.textContent = fichaRot(id);
-    const nav = folha.lista ? `<div class="fnav"><button class="btn sm" type="button" data-fnav="-1" ${folha.lista.indexOf(id) <= 0 ? "disabled" : ""}>← anterior</button><span class="hint">${folha.lista.indexOf(id) + 1} de ${folha.lista.length}${folha.lista.length <= 8 ? " · " + folha.lista.map(x => `<button type="button" class="lnk${x === id ? " cur" : ""}" data-fir="${esc(x)}">${esc(x)}</button>`).join(" ") : ""}</span><button class="btn sm" type="button" data-fnav="1" ${folha.lista.indexOf(id) >= folha.lista.length - 1 ? "disabled" : ""}>próxima →</button></div>` : "";
+    const nav = (folha.bzVolta ? `<div class="row bz-volta"><button type="button" class="btn sm" data-bz-volta>← Voltar aos bizus</button></div>` : "") + (folha.lista ? `<div class="fnav"><button class="btn sm" type="button" data-fnav="-1" ${folha.lista.indexOf(id) <= 0 ? "disabled" : ""}>← anterior</button><span class="hint">${folha.lista.indexOf(id) + 1} de ${folha.lista.length}${folha.lista.length <= 8 ? " · " + folha.lista.map(x => `<button type="button" class="lnk${x === id ? " cur" : ""}" data-fir="${esc(x)}">${esc(x)}</button>`).join(" ") : ""}</span><button class="btn sm" type="button" data-fnav="1" ${folha.lista.indexOf(id) >= folha.lista.length - 1 ? "disabled" : ""}>próxima →</button></div>` : "");
     if (!f){
       b.innerHTML = nav + (idx ? `<h3 class="ftit">${esc(idx[1])}</h3><p class="ftxt">${esc(idx[2] || "")}</p><p class="notice">Não deu para abrir a ficha completa agora (sem internet ou o arquivo não carregou). Este é o resumo curto.</p>` : `<p class="notice">Ficha ${esc(id)} não encontrada.</p>`)
         + (FD ? "" : `<div class="row"><button type="button" class="btn" data-fd-retry>↻ Tentar de novo</button></div>`);
@@ -194,13 +194,13 @@
         + (nc || nq ? `<div class="row facts">${nc ? `<button class="btn primary" type="button" data-fflash="${esc(id)}">Flashcards desta lei (${nc})</button>` : ""}${nq ? `<button class="btn" type="button" data-fteste="${esc(id)}">Teste rápido (${nq} quest${nq > 1 ? "ões" : "ão"})</button>` : ""}</div>` : "");
       return;
     }
-    if (f.lei) corpo = (f.arts.length > 12 ? `<div class="lsrch"><input type="search" id="lei-busca" placeholder="Procurar: art. 9, deserção, 30 dias…" autocomplete="off" aria-label="Procurar nesta lei seca"><span class="hint" id="lei-res" aria-live="polite"></span></div>` : "") + `<div class="arts">${f.arts.map(([lab, ls]) => `<section class="art"><h4>${esc(lab)}</h4>${ls.map(([tx, n]) => `<p>${esc(tx)}${n ? ` <span class="nota">(${esc(n)})</span>` : ""}</p>`).join("")}</section>`).join("")}</div><p class="hint">Texto literal. ${esc(f.fonte || "")}${f.url ? ` · <a class="lnk" href="${esc(f.url)}" target="_blank" rel="noopener">abrir a fonte ↗</a>` : ""}</p>`;
+    if (f.lei) corpo = (f.arts.length > 12 ? `<div class="lsrch"><input type="search" id="lei-busca" placeholder="Procurar: art. 9, deserção, 30 dias…" autocomplete="off" aria-label="Procurar nesta lei seca"><span class="hint" id="lei-res" aria-live="polite"></span></div>` : "") + `<div class="arts">${f.arts.map(([lab, ls]) => `<section class="art"><h4>${esc(lab)}</h4>${typeof bzNaLei === "function" ? bzNaLei(id, lab) : ""}${ls.map(([tx, n]) => `<p>${esc(tx)}${n ? ` <span class="nota">(${esc(n)})</span>` : ""}</p>`).join("")}</section>`).join("")}</div><p class="hint">Texto literal. ${esc(f.fonte || "")}${f.url ? ` · <a class="lnk" href="${esc(f.url)}" target="_blank" rel="noopener">abrir a fonte ↗</a>` : ""}</p>`;
     else corpo = `<ul class="flist${memo ? " mem" : ""}">${(f.l || []).map(l => `<li>${kBold(l)}</li>`).join("")}</ul>${f.inc ? `<p class="hint">${esc(f.inc)}</p>` : ""}`;
     // 09/12/2026 (Ficha 2.0): barra de leitura no alto, ações grudadas embaixo (antes só no fim do texto; na lei seca, a 260 mil px).
     // Veio do passo "ler só o erro" da Sessão (folha.ses): o botão principal marca a leitura e volta ao painel do dia.
     const ses = folha.ses;
     const bar = `<div class="fx-bar">${ses ? `<button class="btn primary" type="button" data-fses="${esc(id)}">✓ Li: próximo passo</button>` : nc ? `<button class="btn primary" type="button" data-fflash="${esc(id)}">⚡ Flashcards (${nc})</button>` : ""}${nq ? `<button class="btn" type="button" data-fteste="${esc(id)}">🎯 Teste (${nq} quest${nq > 1 ? "ões" : "ão"})</button>` : ""}${ses ? "" : `<button class="btn ghost" type="button" data-flida="${esc(id)}"${lida ? ' title="Toque para desmarcar"' : ""}>${lida ? "✓ Lida" : "Marcar como lida"}</button>`}</div>`;
-    b.innerHTML = `<div class="fx-prog" aria-hidden="true"><i></i></div>` + nav + `<div class="meta"><span>${esc(f.d)}</span>${tags}</div><h3 class="ftit">${esc(f.t)}</h3>
+    b.innerHTML = `<div class="fx-prog" aria-hidden="true"><i></i></div>` + nav + `<div class="meta"><span>${esc(f.d)}</span>${tags}</div><h3 class="ftit">${esc(f.t)}</h3>${f.lei && typeof bzDaLeiTopo === "function" ? bzDaLeiTopo(id) : ""}
       ${f.lei ? `<label class="check"><input type="checkbox" id="cloze-t" ${cloze ? "checked" : ""}><span><b>Modo lacunas</b> (jogo dos 7 erros): esconde prazos, números e as palavras que a banca troca (pode/deve, salvo, vedado, somente…); toque em cada lacuna para conferir.</span></label>` : `<label class="check"><input type="checkbox" id="memo-t" ${memo ? "checked" : ""}><span><b>Modo memória</b>: esconde os termos-chave; toque em cada lacuna para conferir. Leia, cubra e escreva.</span></label>`}
       ${corpo}
       <div class="row facts">${ses && nc ? `<button class="btn" type="button" data-fflash="${esc(id)}">Flashcards desta ficha (${nc})</button>` : ""}<button class="btn ghost" type="button" data-fcopy="${esc(id)}">Copiar</button></div>${bar}`;

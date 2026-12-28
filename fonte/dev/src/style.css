@@ -3137,3 +3137,21 @@ html.v4:not(#v4) .v108-pill{background:var(--primary-soft)!important;color:var(-
 .bz-ag{margin-top:8px;font-size:12.5px;color:var(--muted,#666);font-variant-numeric:tabular-nums}
 .bz-ord{gap:6px;align-items:center;margin-top:6px}
 @media (pointer:coarse){.bz-teclas{display:none}}.bz-teclas{margin-top:8px;font-size:12px}
+/* 25/12/2026 (v567): seletor de assunto do edital na lista dos bizus */
+.bz-ass{display:block;margin:8px 0 2px}.bz-ass .hint{display:block;margin:0 0 4px}.bz-ass select{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.3));background:var(--card,transparent);color:inherit;text-overflow:ellipsis}
+.bz-prog{margin:8px 0 4px}.bz-prog .hint{margin:4px 0 0}
+/* 25/12/2026 (v599): sigla longa (mais de 70 letras) em letra menor, para não ocupar a tela inteira no celular; o texto é o mesmo */
+.bz-s.bz-s-l{font-size:clamp(15px,4.2vw,19px);letter-spacing:0;line-height:1.3}
+/* 25/12/2026 (v599): na lista, sigla longa não espreme o título: no PC ela tem largura máxima; no celular vai numa linha própria, acima do título */
+.bz-li>summary{grid-template-columns:minmax(0,max-content) minmax(0,1fr) auto}.bz-li>summary b{max-width:22em;overflow-wrap:anywhere;line-height:1.3}
+@media (max-width:600px){.bz-li>summary{grid-template-columns:minmax(0,1fr) auto}.bz-li>summary b{grid-column:1/-1;max-width:none;font-size:13px}}
+/* 25/12/2026 (v641): lei seca aberta a partir de um bizu */
+.bz-volta{margin:0 0 8px}
+.bz-lei-l{margin:6px 0 0}
+.bz-na-lei{margin:4px 0 8px;border:1px dashed var(--line,#ccc);border-radius:10px;padding:4px 10px}
+.bz-na-lei>summary{cursor:pointer;font-size:.92em;color:var(--muted,#555)}
+.bz-na-lei[open]>summary{margin-bottom:6px}
+.bz-as-h{margin:14px 2px 4px;font-size:.82em;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+.bz-df{margin:-2px 0 6px;font-size:.8em}
+.bz-lei-topo{margin:4px 0 10px;align-items:center;gap:8px;flex-wrap:wrap}
+.bz-dica,.bz-dica-b{margin:6px 0}
