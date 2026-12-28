@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101116"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 98b775da21ac26c8). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101116"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 346895481ee3216f). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
 (function(){
   var nativo = window.fetch ? window.fetch.bind(window) : null, mapa = null;
   var base = new URL(".", location.href).href;
@@ -3254,8 +3254,8 @@ html:not(.leit-on) .lt-bt{display:none!important}
 .lt-pag{max-width:760px;margin:0 auto;font-size:17px;line-height:1.62}.lt-pag p{margin:0 0 .85em;overflow-wrap:anywhere}
 #leitor .lt-pag h3{font-size:23px;line-height:1.25;margin:1.3em 0 .6em}#leitor .lt-pag h4{font-size:19px;line-height:1.3;margin:1.2em 0 .5em}#leitor .lt-pag h5{font-size:17px;margin:1.1em 0 .4em}
 .lt-p{position:relative;padding:4px 0 6px;border-bottom:1px dashed var(--line);margin-bottom:14px;content-visibility:auto;contain-intrinsic-size:auto 900px}.lt-n{float:right;margin:0 0 4px 12px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.lt-pag .b{font-weight:700}.lt-pag .m{color:var(--primary)}.lt-pag .r{font-weight:700;color:var(--red)}.lt-pag .i{font-style:italic}.lt-pag .sb,.lt-pag .sp{font-size:.72em;position:relative;line-height:0}.lt-pag .sb{top:.3em}.lt-pag .sp{top:-.45em}
-.lt-pag .lt-li{position:relative;padding-left:22px;margin-bottom:.5em}.lt-pag .lt-li::before{content:"";position:absolute;left:6px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--muted)}.lt-pag .lt-li.n2{margin-left:22px}
+:is(.lt-pag,.eb-st,.eb-ct) .b{font-weight:700}:is(.lt-pag,.eb-st,.eb-ct) .m{color:var(--primary)}:is(.lt-pag,.eb-st,.eb-ct) .r{font-weight:700;color:var(--red)}:is(.lt-pag,.eb-st,.eb-ct) .i{font-style:italic}:is(.lt-pag,.eb-st,.eb-ct) .sb,:is(.lt-pag,.eb-st,.eb-ct) .sp{font-size:.72em;position:relative;line-height:0}:is(.lt-pag,.eb-st,.eb-ct) .sb{top:.3em}:is(.lt-pag,.eb-st,.eb-ct) .sp{top:-.45em}
+:is(.lt-pag,.eb-st,.eb-ct) .lt-li{position:relative;padding-left:22px;margin-bottom:.5em}:is(.lt-pag,.eb-st,.eb-ct) .lt-li::before{content:"";position:absolute;left:6px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--muted)}:is(.lt-pag,.eb-st,.eb-ct) .lt-li.n2{margin-left:22px}
 .lt-cx{background:var(--surface);border-radius:12px;padding:14px 16px 4px;margin:0 0 1em}
 .lt-tb{overflow-x:auto;margin:0 0 1.1em}.lt-tb table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}.lt-tb th,.lt-tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;min-width:70px}.lt-tb th{background:var(--surface);font-weight:600}
 .lt-im{display:block;max-width:100%;height:auto;margin:0 0 1em;background:#fff;border-radius:6px}.lt-im.falta{outline:1px dashed var(--line);background:var(--surface)}.lt-alt .lt-im{margin:0}
@@ -3949,6 +3949,8 @@ html.v5:not(#v4):not(#v5):not(#c5) .g-at.g-circ{grid-column:1/-1}
 @media (min-width:1100px){.v5 .gen-grid .g-at-row:not(.g-fer){grid-template-columns:repeat(4,minmax(0,1fr))!important}.v5 body:not(.v5-play):not(.v5-foco) .gen-grid{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr)!important}.v5 .gen-grid .g-at-row.g-fer{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .cs-l{margin:0;padding:0 0 0 4px;list-style:none;display:grid;gap:0}.cs-l li{position:relative;padding:3px 0 9px 20px;font-size:14.5px;line-height:1.35;color:var(--muted)}.cs-l li::before{content:"";position:absolute;left:1px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--green)}.cs-l li.ruim::before{background:var(--red)}.cs-l li:not(:last-child)::after{content:"";position:absolute;left:5px;top:20px;bottom:-5px;width:1px;background:var(--line)}.cs .cs-c{margin:0;color:var(--muted);font-size:15px;line-height:1.5}.cs .cs-f{margin:0;font-size:16.5px;line-height:1.45}.cs .cs-q{margin:0;font-size:17px;font-weight:600;line-height:1.35}
 .lc-t{display:grid;gap:10px}.lc-t p,.lc-d p{margin:0;font-size:17px;line-height:1.7;max-width:68ch}.lc-d p{font-size:15.5px;margin-top:8px}.lc-ok{position:sticky;bottom:10px}.lc-m{display:flex;gap:10px;flex-wrap:wrap}.lc-m span{flex:1 1 140px;padding:10px 12px;border-radius:12px;background:var(--sunken);font-size:13px;color:var(--muted)}.lc-m b{display:block;font-size:22px;color:var(--ink)}.lc-d summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+/* 28/12/2026 (v697): questões da VUNESP das aulas no Treino (mod_estbanco.js) */
+.eb-st{white-space:normal}.eb-st p,.eb-ct p{margin:0 0 .75em}.eb-st>:last-child,.eb-ct>:last-child{margin-bottom:0}.eb-ct{line-height:1.6}.eb-c .row{margin-top:8px}.eb-n{margin:0 0 10px}
 </style>
 
 
@@ -5217,7 +5219,7 @@ html.v5:not(#v4):not(#v5):not(#c5) .g-at.g-circ{grid-column:1/-1}
         h += bzHtmlErro(it, r.acertou === false);   // 22/12 (71ª): bizu do erro (mod_bizu.js)
         if (!it.regra && it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>A original ainda está sem Regra e Gatilho</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;
         { const fl = artCitado(it) ? "" : fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
-        if (typeof teoriaDoErroHtml === "function") h += rvTeoria(teoriaDoErroHtml(it, r.acertou === false), r.acertou === false);   // 19/11/2026: teoria deste erro (mod_teoria.js)
+        if (typeof teoriaDoErroHtml === "function") h += rvTeoria(teoriaDoErroHtml(it, r.acertou === false), r.acertou === false) + ebComentario(ebLe(it.est));   // 19/11/2026: teoria deste erro (mod_teoria.js)
         h += baseHtml(mq);
         if (mq.check){
           h += `<div class="box">${checkBox(mq)}${anulada(mq) && mq.check.gabarito === r.picked && !r.acertou ? `<div class="row"><button class="btn sm" type="button" data-mfix>Contar como acerto</button><span class="hint">Confira na lei antes.</span></div>` : ""}</div>`;
@@ -5264,7 +5266,7 @@ html.v5:not(#v4):not(#v5):not(#c5) .g-at.g-circ{grid-column:1/-1}
       if (r.acertou === false) h += pmBotao(it);
       h += bzHtmlErro(it, r.acertou === false);   // 22/12 (71ª): bizu do erro (mod_bizu.js)
       { const fl = artCitado(it) ? "" : fichaLink(it); if (fl) h += `<div>${fl}</div>`; }
-      if (typeof teoriaDoErroHtml === "function") h += rvTeoria(teoriaDoErroHtml(it, r.acertou === false), r.acertou === false);   // 19/11/2026: aula e páginas da teoria deste erro (mod_teoria.js)
+      if (typeof teoriaDoErroHtml === "function") h += rvTeoria(teoriaDoErroHtml(it, r.acertou === false), r.acertou === false) + ebComentario(ebLe(it.est), r.acertou === false);   // 19/11/2026: aula e páginas da teoria deste erro (mod_teoria.js)
       if (it.explicacao) h += `<div class="explain">${esc(it.explicacao)}</div>`;
       if (it.fonte) h += `<div class="hint">Base: ${fonteHtml(it.fonte)}</div>`;
       if (r.acertou === false){
@@ -5551,7 +5553,7 @@ html.v5:not(#v4):not(#v5):not(#c5) .g-at.g-circ{grid-column:1/-1}
     const so = status(it);
     return `${so.k === "off" ? `<div class="hint it-off">${esc(so.text)}</div>` : ""}${it.enunciado?`<div class="stem">${figTx(it.enunciado)}</div>${figDe(it.enunciado)}`:""}
           ${alts}
-          <div class="hint">${it.marcada ? `Você marcou <b>${esc(gabTxt({alternativas:it.alternativas, gabarito:it.marcada}))}</b> · gabarito` : "Gabarito"} <b>${esc(gabTxt(it))}</b>${it.qid?` · Qconcursos ${esc(it.qid)}`:""}</div>
+          <div class="hint">${it.marcada ? `Você marcou <b>${esc(gabTxt({alternativas:it.alternativas, gabarito:it.marcada}))}</b> · gabarito` : "Gabarito"} <b>${esc(gabTxt(it))}</b>${it.qid && !/^est/.test(it.qid)?` · Qconcursos ${esc(it.qid)}`:""}</div>
           ${it.regra?`<div class="rule">${esc(it.regra)}</div>`:""}
           ${it.gatilho?`<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>`:""}
           ${it.explicacao?`<div class="explain">${esc(it.explicacao)}</div>`:""}
@@ -5560,7 +5562,7 @@ html.v5:not(#v4):not(#v5):not(#c5) .g-at.g-circ{grid-column:1/-1}
           ${hist?`<div class="hist">Revisões: ${hist}</div>`:""}
           ${espStats(it)}
           ${fichaLink(it) ? `<div>${fichaLink(it)}</div>` : ""}
-          <div class="it-acts"><button class="btn sm" type="button" data-train>Treinar 10 deste assunto</button>${readOnly ? "" : `<span class="it-fsel" data-fsel-row><button class="btn ghost sm" type="button" data-fsel>${it.ficha || fichaFor(it) ? "Trocar a ficha" : "Ligar a uma ficha"}</button></span><span class="it-del" data-del-row><button class="btn ghost sm" type="button" data-del>Excluir</button></span>`}</div>`;
+          ${ebComentario(ebLe(it.est))}<div class="it-acts">${it.est ? "" : ebBtErro(it.id)}<button class="btn sm" type="button" data-train>Treinar 10 deste assunto</button>${readOnly ? "" : `<span class="it-fsel" data-fsel-row><button class="btn ghost sm" type="button" data-fsel>${it.ficha || fichaFor(it) ? "Trocar a ficha" : "Ligar a uma ficha"}</button></span><span class="it-del" data-del-row><button class="btn ghost sm" type="button" data-del>Excluir</button></span>`}</div>`;
   }
   // 09/12/2026 (Lista do Caderno 2.0): cada erro numa linha dupla com a cor da situação (antes 272 px no celular: a folhinha A–E
   // pegava o estilo da folha de leitura .sheet e saía em coluna); busca por texto, situação em toques com contagem e, no celular,
@@ -6412,7 +6414,7 @@ html.v5:not(#v4):not(#v5):not(#c5) .g-at.g-circ{grid-column:1/-1}
       if (pre && !slot.rep) delete r.pre[i];
       // 21/11/2026: depois da 1ª questão (que sai sozinha, para começar logo), as vagas sem questão pronta saem em lote
       // 09/12/2026 (Modo sem IA): banco de questões prontas e lei seca literal; nada é escrito por modelo
-      const q = pre || (r.cfg.prazos ? await prazoTirar(r, slot) : null) || (r.cfg.rel ? await relTirar(r, slot, i) : null) || estTirar(r, slot) || (r.cfg.loc && !si ? await semIaTirar(r, slot).catch(e => { if (e && e.code === "cancelled") throw e; return null; }) : null) || (si ? await semIaTirar(r, slot) : bancoTirar(r, slot) || localTirar(r, slot) || (i > 0 && await genLote(r, i, r.ctl.signal)) || await genOne(r, slot, r.ctl.signal));
+      const q = pre || (r.cfg.prazos ? await prazoTirar(r, slot) : null) || (r.cfg.rel ? await relTirar(r, slot, i) : null) || await ebTirar(r, slot) || estTirar(r, slot) || (r.cfg.loc && !si ? await semIaTirar(r, slot).catch(e => { if (e && e.code === "cancelled") throw e; return null; }) : null) || (si ? await semIaTirar(r, slot) : bancoTirar(r, slot) || localTirar(r, slot) || (i > 0 && await genLote(r, i, r.ctl.signal)) || await genOne(r, slot, r.ctl.signal));
       if (run === r && !r.finished){ r.qs.push(q); if (!q.banco && !q.semIa && !q.rep && !semIa()) checkGabarito(q, true); }
     }
     catch(e){ if (run===r && !r.finished && e && e.code !== "cancelled" && !(!si && semIa() && !r.semIaAuto && (r.semIaAuto = true))) r.err = e; }   // o limite estourou agora: segue sem IA, sem parar o treino
@@ -6511,12 +6513,12 @@ html.v5:not(#v4):not(#v5):not(#c5) .g-at.g-circ{grid-column:1/-1}
       return;
     }
     const rev = sim ? r.finished : !!q.picked;
-    let h = `<div class="meta"><span class="chip">${esc(r.cfg.conc)} · ${esc(r.cfg.banca)}</span><span>${esc(q.disc)}</span>${!sim || rev ? `<span>·</span><span>${esc(q.assunto)}</span>` : ""}<span class="chip ex">${q.banco ? "pronta da Central" : q.atalho ? "tabela oficial de atalhos" : q.logica ? (/^(vm|or|sg|ar)/.test(q.ger || "") ? "conferida em todos os casos" : q.ger === "as" ? "solução única conferida" : q.ger === "qt" ? "conferida em todos os cenários" : "tabela-verdade") : q.excel || q.conta ? "conta refeita na página" : q.email ? "regra do e-mail (Para/Cc/Cco)" : q.ptpar ? "norma-padrão · banco fechado" : q.prazo ? "prazo da lei seca" : q.semIa ? "lei seca literal" : "gerada"}</span>${baseChip(q)}${checkChip(q)}</div>`;
+    let h = `<div class="meta"><span class="chip">${esc(r.cfg.conc)} · ${esc(r.cfg.banca)}</span><span>${esc(q.disc)}</span>${!sim || rev ? `<span>·</span><span>${esc(q.assunto)}</span>` : ""}<span class="chip ex">${q.est ? esc(ebSelo(q)) : q.banco ? "pronta da Central" : q.atalho ? "tabela oficial de atalhos" : q.logica ? (/^(vm|or|sg|ar)/.test(q.ger || "") ? "conferida em todos os casos" : q.ger === "as" ? "solução única conferida" : q.ger === "qt" ? "conferida em todos os cenários" : "tabela-verdade") : q.excel || q.conta ? "conta refeita na página" : q.email ? "regra do e-mail (Para/Cc/Cco)" : q.ptpar ? "norma-padrão · banco fechado" : q.prazo ? "prazo da lei seca" : q.semIa ? "lei seca literal" : "gerada"}</span>${baseChip(q)}${checkChip(q)}</div>`;
     if ((sim || r.corr) && rev){ const es = simErros(r), pos = es.indexOf(r.idx), sv = es.filter(j => r.qs[j].saved).length; h = `<div class="sim-cor"><b>${pos >= 0 ? `Erro ${pos + 1} de ${es.length}` : anulada(q) ? `Questão ${r.idx + 1}: anulada` : `Questão ${r.idx + 1}: acertou`}</b><span>${sv} de ${es.length} no caderno</span><i style="--p:${es.length ? Math.round(sv / es.length * 100) : 100}%"></i></div>` + h; }
     if (q.rep) h = `<div class="rep-top"><b>Repescagem</b><span>${q.novo ? "outra questão, a mesma regra que você errou" : "você errou esta há pouco; a ordem das alternativas mudou"}</span></div>` + h;
     if (q.aviso && (!sim || rev)) h += `<div class="notice">${esc(q.aviso)}</div>`;
     if (q.texto_base) h += `<div class="textbase">${pvTexto(q.texto_base, q, rev)}</div>`;
-    h += `<div class="stem">${figTx(q.enunciado)}</div>${figDe(q.enunciado)}<div class="alts">`;
+    h += (q.est ? ebStem(q) : `<div class="stem">${figTx(q.enunciado)}</div>${figDe(q.enunciado)}`) + `<div class="alts">`;
     h += Object.keys(q.alternativas).map(l => {
       let cls = "";
       if (rev){ if (l===q.gabarito) cls = "right"; else if (l===q.picked) cls = "wrong"; }
@@ -6540,13 +6542,14 @@ html.v5:not(#v4):not(#v5):not(#c5) .g-at.g-circ{grid-column:1/-1}
       if (nul) h += `<div class="notice">Questão anulada: a conferência independente não chegou ao mesmo gabarito, então ela fica fora da nota. Veja a justificativa abaixo e confira na lei.</div>`;
       if (sim && q.time) h += `<div class="hint">Tempo nesta questão: ${fmt(q.time)}</div>`;
       const extra = sim ? `${ok && !q.saved && !q.wantSave ? `<button class="btn ghost sm" type="button" data-gchute>Acertei no chute</button>` : ""}${!q.check && !q.checking ? `<button class="btn ghost sm" type="button" data-gcheck>Conferir gabarito</button>` : ""}` : "";
-      if (!q.showAll || extra) h += `<div class="row">${!q.showAll ? `<button class="btn ghost sm" type="button" data-gall>Ver comentário de todas as alternativas</button>` : ""}${extra}</div>`;
+      if ((!q.showAll && !q.est) || extra) h += `<div class="row">${!q.showAll && !q.est ? `<button class="btn ghost sm" type="button" data-gall>Ver comentário de todas as alternativas</button>` : ""}${extra}</div>`;
       h += miraAviso(q, ok);
       if (q.regra) h += `<div class="rule">${esc(q.regra)}</div>`;
       h += vpHtml(q.ps, !ok) + blLink(q) + (ok ? "" : rtLink(q));
       if (!q.base) h += artDoErro({fonte:q.banco ? "" : q.fonte, regra:q.regra, assunto:q.assunto, disciplina:q.disc, concurso:r.cfg.conc}, !ok);
       if (!ok) h += pmBotao(q);
       if (!nul) h += bzHtmlErro({id:q.erroId || "", disciplina:q.disc, assunto:q.assunto, regra:q.regra, gatilho:q.gatilho, fonte:q.banco ? "" : q.fonte, concurso:r.cfg.conc}, !ok);   // 22/12: o bizu do assunto também no Treino
+      if (!q.est && !ok) h += `<div class="row">${ebBtErro("treino")}</div>`;   // v697
       h += baseHtml(q) || `<div class="hint">A questão veio sem base legal indicada. Confira antes de fixar a regra.</div>`;
       if (q.check){
         h += `<div class="box">${checkBox(q)}${nul && q.check.gabarito ? `<div class="row"><button class="btn sm" type="button" data-gfix="${esc(q.check.gabarito)}">Usar ${esc(q.check.gabarito)} como gabarito</button><span class="hint">Confira na lei antes de fixar.</span></div>` : ""}</div>`;
@@ -6739,7 +6742,7 @@ html.v5:not(#v4):not(#v5):not(#c5) .g-at.g-circ{grid-column:1/-1}
     if (n && n.enunciado + JSON.stringify(n.alternativas) === q.enunciado + JSON.stringify(q.alternativas)) n = null;
     if (n) n = Object.assign({base:null, prova:"", textoProva:"", ctxLei:"", texto_base:"", comentarios:{}, fonte:"", aviso:""}, n, {disc:q.disc, banca:q.banca, assunto:q.assunto, novo:true});
     else {
-      const L = Object.keys(q.alternativas), fixo = L.length < 3 || L.some(l => /\balternativas?\b|\b[A-E] e [A-E]\b|anteriores/.test(q.alternativas[l])), m = fixo ? L.slice() : shuffle(L.slice()); if (!fixo && m.every((l, i) => l === L[i])) m.push(m.shift());   // nunca a mesma ordem
+      const L = Object.keys(q.alternativas), fixo = !!q.est || L.length < 3 || L.some(l => /\balternativas?\b|\b[A-E] e [A-E]\b|anteriores/.test(q.alternativas[l])), m = fixo ? L.slice() : shuffle(L.slice()); if (!fixo && m.every((l, i) => l === L[i])) m.push(m.shift());   // nunca a mesma ordem
       n = Object.assign({}, q, {alternativas:Object.fromEntries(L.map((l, i) => [l, q.alternativas[m[i]]])), comentarios:Object.fromEntries(L.map((l, i) => [l, (q.comentarios || {})[m[i]] || ""])), gabarito:L[m.indexOf(q.gabarito)]});
       if (!fixo && n.regra && /\b(alternativa|letra) [A-E]\b/i.test(n.regra)) n.regra = q.regra.replace(/\b(alternativa|letra) ([A-E])\b/gi, (t, a, l) => a + " " + (L[m.indexOf(l)] || l));
       if (q.check) n.check = Object.assign({}, q.check, {gabarito:n.gabarito, justificativa:""});
@@ -6762,7 +6765,7 @@ html.v5:not(#v4):not(#v5):not(#c5) .g-at.g-circ{grid-column:1/-1}
       marcada:q.picked || null, gabarito:q.gabarito, ...(auto ? {causa:q.conf === "x" ? "chute" : "conteudo", certeza:q.conf === "c", regra:q.regra || "", gatilho:q.gatilho || ""}
         : {causa:$("g-causa").value, certeza:!!($("g-certeza") && $("g-certeza").checked), regra:$("g-regra").value.trim() || q.regra, gatilho:($("g-gatilho") ? $("g-gatilho").value.trim() : "")}),
       explicacao:Object.keys(q.comentarios).filter(l => q.comentarios[l]).map(l => `${l}) ${q.comentarios[l]}`).join("\n"),
-      fonte:baseFonte(q), qid:"", origem:c.mode === "sim" ? "simulado" : "gerador", ...(q.ger ? {ger:q.ger} : {}),
+      fonte:baseFonte(q), qid:q.est ? "est" + q.est.id : "", origem:c.mode === "sim" ? "simulado" : "gerador", ...(q.est ? {est:ebRef(q)} : {}), ...(q.est && !(auto ? q.regra : $("g-regra").value.trim()) ? {explicar:true} : {}), ...(q.ger ? {ger:q.ger} : {}),
       etapa:0, dominada:false, proxima_revisao:addDays(t,1), historico:[]
     };
     try { const ref = await db.collection("erros").add(doc); q.saved = true; q.wantSave = false; q.erroId = ref && ref.id || ""; q.causaSal = doc.causa; if (!auto) toast("Salvo no caderno. Primeira revisão amanhã."); if (!auto || (run && run.qs[run.idx] === q)) renderPlay(); }
@@ -11227,6 +11230,82 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
     db.collection("meu_banco").onSnapshot(snap => { entGuardar(snap.docs.map(d => Object.assign({}, dbCopia(d.data()), {id:d.id}))); try { if (!$("view-fichas").hidden && typeof renderFichas === "function") renderFichas(); } catch(_){} }, () => {});
   }
 
+  // ---------- 28/12/2026 (v697): questões da VUNESP das aulas do Estratégia na Sessão de hoje e no Treino, e cada erro abrindo a aula ----------
+  // Pedido dele ("Óbvio", à ligação proposta): as questões reais que vieram nas aulas entram no Treino do assunto, e o erro abre a aula na página.
+  // O conteúdo fica só no banco, na coleção "estrategia" (regra owner; ver mod_leitor.js). Nada dele entra em arquivo, repositório ou app:
+  //   estrategia/vidx    {v, a:{"Disciplina|Assunto do edital":[doc, [ids]]}}
+  //   estrategia/vq~N    {z} gzip em base64 de [{id, k curso, n aula, i nº da questão na aula, pg, m [meta], e [blocos], a [[blocos] por alternativa], g, c [comentário], im {figura: parte}}]
+  // O COMENTÁRIO do professor é material pago: aparece na tela, mas nunca vai para `erros` nem `treinos` (o Caderno guarda só a questão e a
+  // referência `est` = "CURSO|aula|página|doc|id"). A questão da prova é pública, como as do QConcursos.
+  let ebIdx = null; const ebCache = new Map(), EB_TJ = "TJ-SP Escrevente";
+  async function ebLigar(){
+    for (let i = 0; i < 90 && !leitIdx; i++) await new Promise(r => setTimeout(r, 500));   // sem o índice das aulas (app, link de outra pessoa) nada muda
+    if (!leitIdx || ebIdx) return;
+    try { const j = await leitGet("vidx"); if (j && j.a){ ebIdx = dbCopia(j.a); renderHojeLogo(); } } catch(_){}
+  }
+  function ebDoc(id){
+    if (!/^vq~\d+$/.test(id)) return Promise.reject(new Error("doc"));
+    if (!ebCache.has(id)){ const p = leitGet(id).then(x => { if (!x) throw new Error("falta"); return leitAbrirZ(x.z); }).then(b => JSON.parse(new TextDecoder().decode(b))); ebCache.set(id, p); p.catch(() => ebCache.delete(id)); }
+    return ebCache.get(id);
+  }
+  // o assunto do plano pode juntar partes do edital ("arts. 312 a 327")
+  const ebPartes = (d, a) => ebIdx ? partesDe(EB_TJ, d, a).map(p => ebIdx[d + "|" + p]).filter(Boolean) : [];
+  const ebFeitas = () => { const s = new Set(Object.keys(est.qa || {}).filter(k => k.startsWith("est"))); items.forEach(i => { if (/^est\d/.test(i.qid || "")) s.add(i.qid); }); return s; };
+  function ebConta(d, a){ const f = ebFeitas(), ids = ebPartes(d, a).flatMap(p => p[1]); return {n:ids.length, novas:ids.filter(x => !f.has("est" + x)).length}; }
+  const ebTx = b => { const t = leitSeco(leitTexto(b)); return Array.isArray(b) && b[0] === "i" ? "[figura]" : t; };
+  const ebAno = q => +((q.m || []).find(x => /^\d{4}$/.test(x)) || 0), ebBase = q => { const t = q.e.map(ebTx).find(x => x.length > 220); return t ? t.slice(0, 120) : ""; };
+  // a próxima questão real do assunto que ele ainda não respondeu; prova do TJ-SP e ano recente primeiro; mesmo texto sai em sequência
+  async function ebTirar(r, slot){
+    const c = r.cfg; if (!ebIdx || !slot || !slot.assunto || c.conc !== EB_TJ || c.mode !== "assunto" || c.alts !== 5 || c.prazos || c.rel || (c.fx || []).length || !/vunesp/i.test(c.banca || "") || slot.disc === "Atualidades") return null;
+    const ps = ebPartes(slot.disc, slot.assunto); if (!ps.length) return null;
+    const f = ebFeitas(), usadas = new Set(r.qs.map(q => q.banco).filter(Boolean)), livre = x => !f.has("est" + x) && !usadas.has("est" + x), docs = ps.filter(p => p[1].some(livre)); if (!docs.length) return null;
+    let pool; try { pool = (await Promise.all(docs.map(async p => (await ebDoc(p[0])).map(q => ({q, doc:p[0]}))))).flat().filter(x => livre(x.q.id)); } catch(_){ return null; }   // sem conexão: segue com as da Central
+    if (!pool.length) return null;
+    const fim = r.qs[r.qs.length - 1], b0 = fim && fim.est && fim.est.b, mesmo = b0 && r.qs.slice(-3).filter(q => q.est && q.est.b === b0).length < 3 ? pool.filter(x => ebBase(x.q) === b0) : [];
+    const nota = x => (/Tribunal de Justiça d[eo] (Estado de )?São Paulo|TJ[ -]?SP/i.test(x.q.m.join(" ")) ? 6 : 0) + Math.max(0, ebAno(x.q) - 2012) + Math.random() * 5;
+    const {q, doc} = (mesmo.length ? mesmo : pool.map(x => [nota(x), x]).sort((a, b) => b[0] - a[0]).map(x => x[1]))[0], ass = partesDe(EB_TJ, slot.disc, slot.assunto).find(p => (ebIdx[slot.disc + "|" + p] || [])[0] === doc) || slot.assunto;
+    return {base:null, prova:"", textoProva:"", check:null, checks:null, doutrina:false, ctxLei:"", banco:"est" + q.id, disc:slot.disc, banca:c.banca, assunto:ass, pedido:slot.inc ? "" : slot.assunto, inc:!!slot.inc, texto_base:"",
+      enunciado:q.e.map(ebTx).filter(Boolean).join("\n"), alternativas:Object.fromEntries(q.a.map((x, i) => [LETTERS[i], x.map(ebTx).join(" ").trim()])), gabarito:q.g, comentarios:Object.fromEntries(q.a.map((_, i) => [LETTERS[i], ""])),
+      regra:"", fonte:q.m.join(" · "), aviso:"", est:{k:q.k, n:q.n, pg:q.pg, doc, id:q.id, b:ebBase(q), e:q.e, im:q.im || {}, m:q.m}, picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
+  }
+  const ebRef = q => [q.est.k, q.est.n, q.est.pg, q.est.doc, q.est.id].join("|");
+  const ebLe = s => { const p = String(s || "").split("|"); return p.length === 5 && p[0] && +p[1] > 0 ? {k:p[0], n:+p[1], pg:+p[2] || 1, doc:p[3], id:p[4]} : null; };
+  const ebStem = q => `<div class="stem eb-st" data-eb-im="${esc(q.est.k + "|" + q.est.n)}" data-eb-p="${esc(JSON.stringify(q.est.im))}">${q.est.e.map(b => leitBloco(b)).join("")}</div>`;
+  const ebSelo = q => "VUNESP real" + (ebAno(q.est) ? " · " + ebAno(q.est) : "");
+  // depois de responder: o comentário do professor (vem do banco, só para o dono) e a aula na página da questão
+  const ebComentario = (e, abre) => !e || !leitIdx ? "" : `<div class="lbase eb-c"><div class="lb-h"><b>Questão da aula do Estratégia</b><span>aula ${e.n}, página ${e.pg}</span></div>${e.m ? `<p class="hint">${esc(e.m.filter(x => x && !/^vunesp$/i.test(x)).join(" · "))}</p>` : ""}<details class="lt-cm" data-eb-c="${esc(e.doc + "|" + e.id)}"${abre ? " open" : ""}><summary>Comentário do professor</summary><p class="hint" role="status">Abrindo…</p></details><div class="row">${leitBt(e.k, e.n, e.pg, "Abrir a aula nesta página")}</div></div>`;
+  async function ebPoe(d){
+    if (d.dataset.ebOk || !d.open) return; d.dataset.ebOk = "1"; const [doc, id] = d.dataset.ebC.split("|"), sm = d.querySelector("summary");
+    try { const q = (await ebDoc(doc)).find(x => x.id === id); if (!q) throw new Error("falta");
+      while (sm.nextSibling) sm.nextSibling.remove(); sm.insertAdjacentHTML("afterend", `<div class="eb-ct" data-eb-im="${esc(q.k + "|" + q.n)}" data-eb-p="${esc(JSON.stringify(q.im || {}))}">${q.c.length ? q.c.map(b => leitBloco(b)).join("") : "<p>A aula não comenta esta questão.</p>"}</div>`); ebFigs(d); }
+    catch(_){ delete d.dataset.ebOk; const p = d.querySelector("[role=status]"); if (p) p.textContent = "Não deu para abrir o comentário agora. Feche e abra de novo."; }
+  }
+  function ebFigs(raiz){
+    raiz.querySelectorAll("[data-eb-im]").forEach(z => { const im = [...z.querySelectorAll("img[data-lt-im]:not([src])")]; if (!im.length) return; const [k, n] = z.dataset.ebIm.split("|"); let P = {}; try { P = JSON.parse(z.dataset.ebP); } catch(_){}
+      im.forEach(async i => { const h = i.dataset.ltIm; if (P[h] == null || i.dataset.eb) return; i.dataset.eb = "1"; try { const m = await leitFig({k, n}, P[h]); if (m[h] && /^[A-Za-z0-9+/=]+$/.test(m[h])) i.src = "data:image/webp;base64," + m[h]; else i.classList.add("falta"); } catch(_){ i.classList.add("falta"); } }); });
+  }
+  const ebOlha = () => ["g-play", "review", "list"].forEach(id => { const e = $(id); if (!e) return; e.querySelectorAll("details[data-eb-c][open]:not([data-eb-ok])").forEach(ebPoe); ebFigs(e); });
+  document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("details[data-eb-c]")) ebPoe(e.target); }, true);
+  ["g-play", "review", "list"].forEach(id => { const e = $(id); if (e) new MutationObserver(ebOlha).observe(e, {childList:true, subtree:true}); });
+
+  // ---------- cada erro → a aula do assunto ----------
+  // Erro que veio da aula: a página da própria questão. Os outros (QConcursos, NotebookLM, Treino): a mesma conta da Teoria dirigida, que cruza o texto do erro com o das aulas.
+  function ebAula(it){
+    const e = ebLe(it.est); if (e) return leitAcha(e.k, e.n) ? {k:e.k, n:e.n, p:e.pg} : null;
+    if (!TI){ if (!tiP) tiCarregar(); return null; }
+    const d = grupoFila(it); if (!d || d === "Atualidades" || !(EDITAL[alvo()] || {})[d]) return null; const k = tiAssuntoDe(it, d); if (!k) return null; const s = NUC_POR_K.get(k);
+    const rec = tiRecomendar({k, disc:d, a:s ? s.a : "", err:[it]}, 1), r = [rec.main, rec.sec].find(x => x && leitAcha(x.cur, x.n)); return r ? {k:r.cur, n:r.n, p:r.p0} : null;
+  }
+  const ebBtErro = (id, forte) => `<button type="button" class="btn sm lt-bt${forte ? " primary" : ""}" data-eb-err="${esc(id || "")}">Abrir a aula do assunto</button>`;
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-eb-err]"); if (!b) return; ev.preventDefault(); const id = b.dataset.ebErr;
+    let it = id === "treino" ? null : items.find(i => i.id === id); if (id === "treino" && run && run.qs[run.idx]){ const q = run.qs[run.idx]; it = {id:"treino-" + (q.banco || q.erroId || run.idx), concurso:run.cfg.conc, disciplina:q.disc, assunto:q.assunto, regra:q.regra || "", gatilho:q.gatilho || "", est:q.est ? ebRef(q) : ""}; }
+    const a = it && ebAula(it); if (a) leitAbre(a.k, a.n, a.p); else toast(TI ? "Nenhuma das suas aulas trata deste assunto." : "O índice das aulas ainda está carregando. Tente de novo em alguns segundos.");
+  });
+  const ebNota = (d, a) => { if (!ebIdx || alvo() !== EB_TJ) return ""; const c = ebConta(d, a); return c.n ? `<p class="hint eb-n">${c.novas ? `${c.novas} quest${c.novas > 1 ? "ões reais" : "ão real"} da VUNESP das suas aulas ${c.novas > 1 ? "esperam" : "espera"} neste assunto: o Treino começa por ${c.novas > 1 ? "elas" : "ela"}.` : `Você já respondeu as ${c.n} questões da VUNESP das suas aulas neste assunto.`}</p>` : ""; };
+  setTimeout(ebLigar, 0);   // mod_leitor.js entra depois deste
+  if (window.__SEED) window.__eb = {idx:() => ebIdx, conta:ebConta, aula:ebAula, tirar:ebTirar, run:() => run, treina:(d, a) => v5TreinaAss({dataset:{d, v5ass:a}})};
+
   // 10/12/2026 (v232): Excel sem IA — "valor retornado pela fórmula" (Excel: células, fórmulas e funções = 18,3% de Informática no
   // TJ-SP). A planilha é sorteada e a Central calcula a fórmula; as erradas são as armadilhas da banca (";" no lugar de ":", intervalo
   // a mais ou a menos, MAIOR × MENOR, CONT.SE × SOMASE, precedência), cada uma com a conta que dá aquele número.
@@ -13110,6 +13189,7 @@ Responda somente com JSON: {"fonte":"...","trecho":"..."}`;
   }
   function baseHtml(q){
     let h = "";
+    if (q.est) return ebComentario(q.est, q.picked !== q.gabarito);   // v697: questão da aula do Estratégia
     if (q.banco) return `<div class="lbase"><div class="lb-h"><b>Questão pronta da Central</b><span>ficha ${esc(q.fichaBanco || "")}</span></div><p class="hint" style="margin:0">Feita junto com a ficha, com o comentário acima. <button type="button" class="lnk" data-ficha="${esc(q.fichaBanco || "")}">Abrir a ficha</button></p></div>`;
     if (q.base){
       const b = q.base, tit = b.tipo === "lei" ? "Base legal conferida" : b.tipo === "regra" ? "Regra da base conferida" : "Fonte oficial conferida";
@@ -14393,7 +14473,7 @@ Responda somente com JSON: {"fonte":"...","trecho":"..."}`;
         : [`<b>10 questões</b> do assunto, <b>sem reler antes</b>.`, `<b>Corrigir:</b> erros e chutes para o Caderno, com a causa e 1 alerta.`, `<b>Abaixo de 80%:</b> releia só o que errou. Com 80% ou mais, só marque e siga.`];
       const a = nucPsGet(T, k);
       const ps = passos.map((t, j) => `<li class="${a[j] ? "ok" : ""}${ag === k + ":" + j ? " agora" : ""}"><label><input type="checkbox" data-nuc-ps="${esc(k)}" data-j="${j}"${a[j] ? " checked" : ""}><span>${t}</span></label>${nucSelo(ag === k + ":" + j)}</li>`).join("");
-      corpo = `${u ? `<p class="hint">Última vez: ${u[1] ? `${u[2]} de ${u[1]} (${nucPct(u[2], u[1])})` : "sem questões"} em ${br(u[0])}. Meta: 80%.</p>` : ""}${typeof teoriaNoBlocoHtml === "function" ? teoriaNoBlocoHtml(k) : ""}<ol class="nuc-ps">${ps}<li class="${ag === k + ":f" ? "agora" : ""}"><span class="nuc-ps4" title="Abaixo de 60% volta em 1 ou 2 dias; de 60 a 79% em 3; com 80% ou mais em 7 ou mais (nunca depois de 1/4 do tempo que falta para a prova)."><b>Registrar</b> quantas fez e acertou, aqui embaixo. O assunto volta sozinho na data certa.</span>${nucSelo(ag === k + ":f")}</li></ol>
+      corpo = `${u ? `<p class="hint">Última vez: ${u[1] ? `${u[2]} de ${u[1]} (${nucPct(u[2], u[1])})` : "sem questões"} em ${br(u[0])}. Meta: 80%.</p>` : ""}${typeof teoriaNoBlocoHtml === "function" ? teoriaNoBlocoHtml(k) : ""}${ebNota(x.disc, x.a)}<ol class="nuc-ps">${ps}<li class="${ag === k + ":f" ? "agora" : ""}"><span class="nuc-ps4" title="Abaixo de 60% volta em 1 ou 2 dias; de 60 a 79% em 3; com 80% ou mais em 7 ou mais (nunca depois de 1/4 do tempo que falta para a prova)."><b>Registrar</b> quantas fez e acertou, aqui embaixo. O assunto volta sozinho na data certa.</span>${nucSelo(ag === k + ":f")}</li></ol>
         <div class="row nuc-res"><button type="button" class="btn sm" data-nuc-tr="${esc(k)}">Questões no Treino</button>${DISC_LEGAL.test(x.disc) ? `<button type="button" class="btn sm" data-lacuna data-lac-k="${esc(k)}">Lei em lacunas</button>` : ""}${x.fx && x.fx[0] ? `<button type="button" class="btn sm" data-nuc-fx="${esc(x.fx[0])}">Ficha (${esc(x.fx[0])})</button>` : ""}${typeof nucPonteBtns === "function" ? nucPonteBtns(x) : ""}<button type="button" class="lnk" data-nuc-skip="${esc(k)}">trocar por outro</button></div>
         <form class="nuc-f" data-nuc-f="${esc(k)}" data-nuc-d="${T}" novalidate><label>Fiz <input type="number" inputmode="numeric" min="0" max="200" name="n" aria-label="Questões feitas"${nucPre.has(k) ? ` value="${nucPre.get(k)[0]}"` : ""}></label><label>acertei <input type="number" inputmode="numeric" min="0" max="200" name="ok" aria-label="Acertos"${nucPre.has(k) ? ` value="${nucPre.get(k)[1]}"` : ""}></label><button type="submit" class="btn sm primary">Registrar</button><span class="nuc-e" role="alert"></span></form>`;
     }
@@ -14474,7 +14554,7 @@ Responda somente com JSON: {"fonte":"...","trecho":"..."}`;
       const qcA = qc ? `<a class="btn big primary" data-qc-launch="${esc(qc.cod)}" data-qc-nome="${esc(qc.n)}" data-qc-k="${esc(x.k)}" data-qc-conc="${esc(conc)}" data-qc-disc="${esc(x.disc)}" data-qc-assunto="${esc(x.a)}" href="${esc(qc.u)}" target="_blank" rel="noopener" title="${esc(qc.n)} (${qc.q} questões)">▶ Questões no QConcursos ↗</a>` : "";
       if (j === "0"){
         tit = esc(x.a); meta = `${nq} questões de ${x.a}, sem consultar nada antes`;
-        sub = `${nq} questões Vunesp só deste assunto, sem consultar nada antes · ${esc(nucCurto(x.disc))} · ≈ ${min} min.`;
+        sub = `${nq} questões Vunesp só deste assunto, sem consultar nada antes · ${esc(nucCurto(x.disc))} · ≈ ${min} min.${ebNota(x.disc, x.a).replace(/<[^>]+>/g, " ")}`;
         acts = (qcA ? qcA + `<button type="button" class="btn" data-nuc-tr="${esc(k)}">Treino</button>` : `<button type="button" class="btn big primary" data-nuc-tr="${esc(k)}">▶ Questões no Treino</button>`) + feito(k + ":0", "Fiz as questões");
       } else if (j === "1"){
         tit = "Corrigir no Caderno"; meta = `Corrigir no Caderno os erros de ${x.a}, com causa e alerta`;
