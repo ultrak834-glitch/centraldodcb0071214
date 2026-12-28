@@ -16,13 +16,14 @@
     $("sheet-t").textContent = "🎧 Áudios da revisão";
     $("sheet-body").innerHTML = `<div class="gen-wait"><span class="dot" aria-hidden="true"></span><div class="hint">Buscando os áudios.</div></div>`;
     if (typeof folhaAbrir === "function") folhaAbrir({tipo:"audios"}); else $("sheet").hidden = false;
-    await auCarregar(); if (!auSel && auLista.length) auSel = auLista[0].d; auRender();
+    await Promise.all([auCarregar(), extLigar()]); if (!auSel && auLista.length) auSel = auLista[0].d; auRender();
   }
   function auRender(){
     const b = $("sheet-body"); if (!b || $("sheet").hidden) return;
-    if (!auLista.length){ b.innerHTML = AU_OUVIDO + `<p class="hint">${auErr ? "Não consegui abrir a lista de áudios. Os áudios ficam na Central do claude.ai; confira a conexão e abra de novo." : "Ainda não há áudios. O primeiro chega amanhã cedo, junto com a revisão do dia."}</p>`; return; }
+    if (extOn && extTem()){ extRender(); return; }   // 28/12/2026: áudios do Drive (mod_externos.js)
+    if (!auLista.length){ b.innerHTML = extSeg() + AU_OUVIDO + `<p class="hint">${auErr ? "Não consegui abrir a lista de áudios. Os áudios ficam na Central do claude.ai; confira a conexão e abra de novo." : "Ainda não há áudios. O primeiro chega amanhã cedo, junto com a revisão do dia."}</p>`; return; }
     const ouv = auLer(AU_OUV), vel = +(lsGet(AU_VEL) || 1), A = auLista.find(a => a.d === auSel) || auLista[0];
-    b.innerHTML = `<div class="au">${AU_OUVIDO}
+    b.innerHTML = `<div class="au">${extSeg()}${AU_OUVIDO}
       <div class="au-play"><div class="au-tit"><b>Revisão de ${esc(auData(A.d))}</b><span class="hint">${A.n || (A.it || []).length} erros${A.min ? " · " + A.min + " min" : ""}${(A.disc || []).length ? " · " + esc(A.disc.join(", ")) : ""}</span></div>
         <audio id="au-el" controls preload="metadata" src="${esc(A.f)}"></audio>
         <div class="row au-vel" role="group" aria-label="Velocidade">${[1, 1.25, 1.5, 1.75, 2].map(v => `<button type="button" class="btn sm${v === vel ? " primary" : ""}" data-au-vel="${v}">${String(v).replace(".", ",")}x</button>`).join("")}</div>
@@ -40,4 +41,4 @@
     const v = e.target.closest("[data-au-vel]"); if (v){ try { localStorage.setItem(AU_VEL, v.dataset.auVel); } catch(_){} const el = $("au-el"); if (el) el.playbackRate = +v.dataset.auVel; $("sheet-body").querySelectorAll("[data-au-vel]").forEach(x => x.classList.toggle("primary", x === v)); }
   });
   // fechar a folha para o áudio
-  new MutationObserver(() => { if ($("sheet").hidden){ const el = $("au-el"); if (el) el.pause(); } }).observe($("sheet"), {attributes:true, attributeFilter:["hidden"]});
+  new MutationObserver(() => { if ($("sheet").hidden){ const el = $("au-el"); if (el) el.pause(); extOn = false; extSolta(); } }).observe($("sheet"), {attributes:true, attributeFilter:["hidden"]});

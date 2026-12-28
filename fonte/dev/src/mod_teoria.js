@@ -200,7 +200,7 @@
     const cab = r.tipo === "mapa" ? `${esc(r.g)} · ${esc(r.nome)}, <b class="ti-pg">${tiPags(r)}</b> <span class="hint">de ${r.tot}${r.rot ? ` · ramo “${esc(clip(r.rot, 55))}”` : ""}</span>`
       : `${esc(r.g)} · ${esc(r.nome)}, <b>aula ${r.n}</b> (${esc(r.tit)}), <b class="ti-pg">${tiPags(r)}</b> <span class="hint">de ${r.tot}${r.rot ? ` · o trecho começa em “${esc(clip(r.rot, 55))}”` : ""}</span>`;
     return `<div class="ti-aula"><div><b>${esc(rot)}:</b> ${cab}</div>
-      <div class="row"><button type="button" class="btn sm" data-ti-copia="${esc(tiCaminho(r))}" data-ti-pg="${r.p0}">Copiar o caminho do PDF</button>${r.url ? `<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">videoaula e PDF no site ↗</a>` : ""}</div></div>`;
+      <div class="row">${r.tipo === "mapa" ? "" : leitBt(r.cur, r.n, r.p0)}<button type="button" class="btn sm" data-ti-copia="${esc(tiCaminho(r))}" data-ti-pg="${r.p0}">Copiar o caminho do PDF</button>${r.url ? `<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">videoaula e PDF no site ↗</a>` : ""}</div></div>`;
   }
   function tiProva(o){
     const p = [];

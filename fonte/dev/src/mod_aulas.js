@@ -22,11 +22,12 @@
   // no cartão Agora: a lista com o título e a pasta de cada PDF
   function aulasBox(x){
     const l = aulasDe(x.tr); if (!l.length) return "";
-    return `<details class="aulbox"><summary>Aulas do Estratégia para este assunto (${l.length})</summary><ul>${l.map(o => `<li><a class="lnk" href="${esc(aulaUrl(o.c))}" target="_blank" rel="noopener">${esc(o.c.g)} · ${esc(o.c.n)}, aula ${o.n} ↗</a><span>${esc(o.t)}</span><small>${o.ok ? `PDF em ${esc(aulaPasta(o.c))}` : "ainda não baixada"}</small></li>`).join("")}</ul></details>`;
+    return `<details class="aulbox"><summary>Aulas do Estratégia para este assunto (${l.length})</summary><ul>${l.map(o => `<li><a class="lnk" href="${esc(aulaUrl(o.c))}" target="_blank" rel="noopener">${esc(o.c.g)} · ${esc(o.c.n)}, aula ${o.n} ↗</a><span>${esc(o.t)}</span><small>${o.ok ? `PDF em ${esc(aulaPasta(o.c))}` : "ainda não baixada"}</small>${o.ok ? leitBt(o.k, o.n) : ""}</li>`).join("")}</ul></details>`;
   }
   // aba Fichas: índice de todos os cursos, por concurso e por grupo
   function renderAulasIdx(){
     const v = $("view-fichas"); if (!v || !AULAS.cursos || $("f-aulas")) return;
+    const chave = new Map(Object.entries(AULAS.cursos).map(([k, c]) => [c, k]));
     const todos = Object.values(AULAS.cursos), nPdf = l => l.reduce((a, c) => a + (c.b || []).length, 0);
     // 09/11/2026: curso de prova arquivada (PM SC) vai para o fim, marcado, e não abre sozinho
     const arqC = cc => !!cc && (provaDe(cc) || {}).status === "arquivada";
@@ -38,11 +39,11 @@
       const grupos = ["Pós-edital", "Passo Estratégico", "Bizu Estratégico", "Pré-edital"].map(g => {
         const l = cs.filter(c => c.g === g).sort((a, b) => a.n.localeCompare(b.n, "pt"));
         if (!l.length) return "";
-        return `<div class="tgroup"><div class="tlabel">${esc(g)} · ${nPdf(l)} PDFs</div>${l.map(c => {
+        return `<div class="tgroup"><div class="tlabel">${esc(g)} · ${nPdf(l)} PDFs</div>${l.map(c => { const k = c.c === "TJ-SP Escrevente" ? chave.get(c) : "";
           const falta = c.a.length - (c.b || []).length;
           return `<details class="aulc"><summary><b>${esc(c.n)}</b><span>${(c.b || []).length} de ${c.a.length} em PDF${falta ? ` · ${falta} ainda não` : ""}</span></summary>
             <p class="hint"><a class="lnk" href="${esc(aulaUrl(c))}" target="_blank" rel="noopener">abrir o curso no Estratégia ↗</a> · pasta: <code>${esc(aulaPasta(c))}</code>${c.o ? ` · ${esc(c.o)}` : ""}</p>
-            <ol>${c.a.map((t, i) => `<li class="${(c.b || []).includes(i + 1) ? "" : "nao"}">${esc(t)}</li>`).join("")}</ol></details>`;
+            <ol>${c.a.map((t, i) => `<li class="${(c.b || []).includes(i + 1) ? "" : "nao"}">${esc(t)}${(c.b || []).includes(i + 1) && k ? " " + leitBt(k, i + 1, 0, "Ler") : ""}</li>`).join("")}</ol></details>`;
         }).join("")}</div>`;
       }).join("");
       return `<details class="aulbox"${concs.length === 1 ? " open" : ""}><summary>${esc(cc || "Outros")}${arqC(cc) ? " (arquivada)" : ""} · ${nPdf(cs)} PDFs em ${cs.length} cursos</summary>${grupos}</details>`;
@@ -52,7 +53,7 @@
     const sec = document.createElement("section");
     sec.className = "panel"; sec.id = "f-aulas"; sec.setAttribute("aria-label", "Aulas do Estratégia");
     sec.innerHTML = `<div class="panel-head"><h2>Aulas do Estratégia</h2><span class="hint">${nPdf(todos)} PDFs em ${esc(AULAS.raiz)}, por concurso e disciplina</span></div>
-      <p class="hint" style="margin:0">Cada bloco do plano já mostra a aula do assunto (Pós, Passo e Bizu). Aqui fica só a prova da vez; as outras estão na gaveta Arquivo / Biblioteca. Aula riscada ainda não foi baixada.</p>${blocos}`;
+      <p class="hint" style="margin:0">Cada bloco do plano já mostra a aula do assunto (Pós, Passo e Bizu). Aqui fica só a prova da vez; as outras estão na gaveta Arquivo / Biblioteca. Aula riscada ainda não foi baixada.</p><button type="button" class="btn primary lt-bt" data-lt="">Abrir as aulas na Central</button>${blocos}`;
     const fichas = v.querySelector('section[aria-label="Fichas"]');
     v.insertBefore(sec, fichas || null);
   }
