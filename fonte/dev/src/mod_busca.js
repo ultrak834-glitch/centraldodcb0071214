@@ -55,6 +55,9 @@
     // 22/12 (v376): os bizus também aparecem na busca (título, sigla e assunto pesam mais; regra, gatilho e itens, menos)
     if (!a && ps.length){ let bz = []; try { bz = top(bzTodos().map(b => ({b, s:buNota(ps, normTxt([b.t, b.s, b.a].join(" ")), normTxt([b.r, b.g, (b.it || []).map(x => x.join(" ")).join(" ")].join(" ")))})), 8); } catch(_){}
       if (bz.length) g.push(["Bizus", bz.map(({b}) => ({t:(b.s ? b.s + " · " : "") + b.t, sub:clip(b.r || "", 110), k:"lembrar", attr:`data-cmdk-act="bizu:${esc(b.id)}"`}))]); }
+    // 25/12/2026 (v642): procurou um artigo ("art. 1.001 CPC")? os bizus conferidos nesse artigo aparecem também
+    if (a){ let bz = []; try { const k = a.n + (a.s || ""); bz = bzTodos().filter(b => (b.la || (b.l ? [b.l] : [])).some(z => z.split("|")[1] === k && (!a.lei || z.split("|")[0] === a.lei))).slice(0, 6); } catch(_){}
+      if (bz.length) g.push(["Bizus deste artigo", bz.map(b => ({t:(b.s ? b.s + " · " : "") + b.t, sub:clip(b.r || "", 110), k:"lembrar", attr:`data-cmdk-act="bizu:${esc(b.id)}"`}))]); }
     if (!a){
       const ds = new Set(Object.keys((CONC[c] || {}).disc || {})), sg = c === "TJ-SP Escrevente" ? /TJ-?SP/i : new RegExp((c || "").split(" ")[0], "i");
       const fi = top(FICHAS.map(f => ({f, s:buNota(ps, normTxt(f[0] + " " + f[1]), normTxt(f[2])) * (/^(TJ|LP|RLM)/.test(f[0]) && c === "TJ-SP Escrevente" ? 1.5 : 1)})), 10);
