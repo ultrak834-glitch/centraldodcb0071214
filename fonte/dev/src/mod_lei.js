@@ -523,6 +523,7 @@ Responda somente com JSON: {"fonte":"...","trecho":"..."}`;
   }
   function baseHtml(q){
     let h = "";
+    if (q.est) return ebComentario(q.est, q.picked !== q.gabarito);   // v697: questão da aula do Estratégia
     if (q.banco) return `<div class="lbase"><div class="lb-h"><b>Questão pronta da Central</b><span>ficha ${esc(q.fichaBanco || "")}</span></div><p class="hint" style="margin:0">Feita junto com a ficha, com o comentário acima. <button type="button" class="lnk" data-ficha="${esc(q.fichaBanco || "")}">Abrir a ficha</button></p></div>`;
     if (q.base){
       const b = q.base, tit = b.tipo === "lei" ? "Base legal conferida" : b.tipo === "regra" ? "Regra da base conferida" : "Fonte oficial conferida";
