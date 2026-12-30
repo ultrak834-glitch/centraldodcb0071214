@@ -347,7 +347,7 @@
   // v254 (10/12/2026): backup com TUDO. Além do que já ia, leva a Teoria dirigida que a tarefa diária grava no banco (teoria/meta e as
   // partes p0, p1…; lida quando a folha abre, para o Baixar e o Copiar não esperarem a rede) e os ajustes deste aparelho (localStorage),
   // menos as cópias de segurança do próprio aparelho e o que só vale aqui.
-  const BK_LOCAL_FORA = /^(pp-provas$|cad_v108_db_|nuc-espelho$|est-espelho$|foco-pend$|foco-pend-f$|hl-ext$|hl-acc$|hl-oc$|ia-fora$|cad-bk-ult$|v5-run$|v5-rev$|ponte-env-|__sync_)/;   // v255: + controle da troca e da nuvem, que são de cada aparelho
+  const BK_LOCAL_FORA = /^(pp-provas$|cad_v108_db_|nuc-espelho$|est-espelho$|foco-pend$|foco-pend-f$|hl-ext$|hl-acc$|hl-oc$|hl-of$|hl-seg$|hl-dbg$|hl-dev$|hl-ult$|ia-fora$|cad-bk-ult$|v5-run$|v5-rev$|ponte-env-|__sync_)/;   // v255: + controle da troca e da nuvem, que são de cada aparelho
   function bkLocal(){
     const o = {};
     try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (!k || BK_LOCAL_FORA.test(k)) continue; const v = localStorage.getItem(k); if (v != null && v.length <= 200000) o[k] = v; } } catch(_){}
@@ -1025,6 +1025,7 @@
     if (!a) return;
     const cod = a.dataset.qcLaunch || "";
     const k = a.dataset.qcK || ((a.dataset.qcDisc && a.dataset.qcAssunto) ? `${a.dataset.qcDisc}|${a.dataset.qcAssunto}` : "");
+    const ant = lerQcPending();   // 30/12/2026 (v700): reabriu o mesmo caderno antes do placar: o tempo segue do 1º toque
     salvarQcPending({
       cod,
       nome: a.dataset.qcNome || "",
@@ -1032,7 +1033,7 @@
       conc: a.dataset.qcConc || alvo(),
       disc: a.dataset.qcDisc || "",
       assunto: a.dataset.qcAssunto || "",
-      ts: Date.now()
+      ts: ant && ant.cod === cod && ant.ts && Date.now() - ant.ts < 12 * 36e5 ? ant.ts : Date.now()
     });
     // v253: o link já abre o próprio caderno; não precisa mais copiar o código (e não apaga o que você tinha copiado)
     if (cod) toast(`🎯 Abrindo o caderno ${cod} no QConcursos. Ao voltar, lance seu placar no dock.`);
@@ -1090,6 +1091,7 @@
     const pct = Math.round(ok / n * 100);
     inp.value = "";
     salvarQcPending(null);
+    if (typeof hlPlacar === "function") hlPlacar(n, p.ts);   // 30/12/2026 (v700): horas do QConcursos = do toque no caderno até este placar
     toast(`✅ Bateria ${p.cod || "QC"} registrada: ${ok}/${n} (${pct}%)${registrouNucleo ? " · Retorno espaçado agendado na Sessão de Hoje!" : "!"}`);
   });
 
