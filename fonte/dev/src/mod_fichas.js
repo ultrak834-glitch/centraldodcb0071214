@@ -114,6 +114,7 @@
     if (folha.tipo === "conta"){ kpRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_contagem.js
     if (folha.tipo === "quem"){ qrRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_quem.js
     if (folha.tipo === "dia"){ dgRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_diagrama.js
+    if (folha.tipo === "copia"){ const b = $("sheet-body"); cpmRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 31/12: mod_copia.js
     if (folha.tipo === "faz"){ qfRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Quem faz?
     if (folha.tipo === "circ"){ ciRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_circuito.js
     if (folha.tipo === "rev"){ rzRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Revise o texto

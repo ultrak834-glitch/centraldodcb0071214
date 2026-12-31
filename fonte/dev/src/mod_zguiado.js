@@ -1,4 +1,4 @@
-  // ===== 31/12/2026 (v702): Raciocínio Lógico por passos, dentro da revisão =====
+  // ===== 31/12/2026 (v703): Raciocínio Lógico por passos, dentro da revisão =====
   // Nos dados dele, argumento e "a fala só é verdadeira se citar a própria rua" voltavam errados dezenas de vezes: a revisão mostrava outra questão,
   // ele marcava de 25 a 90 s depois e errava de novo. Reler a regra antes (preEstudoHtml) não mudou isso. Aqui ele MONTA a resolução antes de ver as alternativas.
   // Erro travado (2 seguidos, ou 4 no total e o último errado) → questão com passos; acertou → no dia seguinte, outra do mesmo tipo SEM os passos, e só essa conta para o domínio.
