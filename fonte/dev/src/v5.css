@@ -751,3 +751,6 @@ V5 .g-at.g-circ{grid-column:1/-1}
 .eb-st{white-space:normal}.eb-st p,.eb-ct p{margin:0 0 .75em}.eb-st>:last-child,.eb-ct>:last-child{margin-bottom:0}.eb-ct{line-height:1.6}.eb-c .row{margin-top:8px}.eb-n{margin:0 0 10px}
 /* 28/12/2026 (v699): relógio das horas líquidas (mod_horas.js): no PC na barra de cima; no celular embaixo do título (.hl-v5t) */
 V5 .hl-v5t{display:inline-flex;align-items:center;gap:4px;margin:6px 0 0;padding:5px 11px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font:600 13.5px/1.1 var(--body);cursor:pointer}V5 .hl-v5t .hl-roda{margin-left:4px}
+/* 31/12/2026 (v702): lógica por passos (mod_zguiado.js) */
+.gd{display:grid;gap:12px;margin:14px 0;padding:16px;border-radius:14px;background:var(--sf2,rgba(128,128,128,.1))}.gd ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}.gd li{display:grid;gap:3px;padding-left:12px;border-left:3px solid var(--ok,#2e9e5b)}.gd li.no{border-color:var(--bad,#d0473f)}.gd p{margin:0}.gd li p:first-child{font-size:14px;color:var(--muted)}.gd li s{color:var(--muted);font-weight:400}.gd .gd-e{font-size:15px;line-height:1.45}.gd-q{font-size:18px;line-height:1.4;font-weight:600;outline:none;text-wrap:pretty}
+.pm .chip[data-guiado].on{background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary)}

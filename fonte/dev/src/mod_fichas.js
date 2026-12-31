@@ -117,6 +117,7 @@
     if (folha.tipo === "faz"){ qfRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Quem faz?
     if (folha.tipo === "circ"){ ciRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_circuito.js
     if (folha.tipo === "rev"){ rzRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Revise o texto
+    if (folha.tipo === "gui"){ gdRender($("sheet-t"), $("sheet-body")); return; }   // 31/12: mod_zguiado.js
     if (folha.tipo === "sup"){ hpRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Suponha e confira
     if (folha.tipo === "ana"){ anRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Redação por dentro
     if (folha.tipo === "evi"){ evRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Ache a prova

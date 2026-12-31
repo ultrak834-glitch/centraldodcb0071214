@@ -133,17 +133,17 @@
   }
   const VD_G = {"vm:a":n => vmCulpado(n), "vm:b":n => vmTipos(n), or:n => orQuestao(n), sg:n => sgQuestao(n), ar:n => arQuestao(n)};
   const VD_DEF = {vm:"Verdades e mentiras", or:"Relações arbitrárias: associação e ordenação de pessoas, lugares e eventos", sg:"Lógica de argumentação", ar:"Lógica de argumentação"};
-  const vdTipo = t => t === "vm" ? (Math.random() < 0.6 ? "vm:a" : "vm:b") : t;
+  const vdTipo = t => t === "vm" ? (x => x < 0.4 ? "vm:a" : x < 0.65 ? "vm:b" : "ci")(Math.random()) : t;
   function siVerdade(r, slot, t){
-    const L = LETTERS.slice(0, r.cfg.alts), g = (VD_G[vdTipo(t)] || (() => null))(L.length); if (!g || g.alts.length !== L.length) return null;
-    const alts = vdSort(g.alts), gab = L[alts.findIndex(x => x.ok)], k = g.ger.split(":")[0], a = String(slot.assunto || ""), ass = k === "vm" ? VM_ASS.test(a) : /^(or|mc|rf|a4)$/.test(k) ? AS_ASS.test(a) || (k === "rf" && VM_ASS.test(a)) : k === "vl" ? LG_ASS.test(a) : SG_ASS.test(a) || QT_ASS.test(a);
+    const L = LETTERS.slice(0, r.cfg.alts), g = gdSorteia(() => (VD_G[vdTipo(t)] || (() => null))(L.length)); if (!g || g.alts.length !== L.length) return null;
+    const alts = vdSort(g.alts), gab = L[alts.findIndex(x => x.ok)], k = g.ger.split(":")[0], a = String(slot.assunto || ""), ass = k === "vm" || k === "ci" ? VM_ASS.test(a) : /^(or|mc|rf|a4)$/.test(k) ? AS_ASS.test(a) || (k === "rf" && VM_ASS.test(a)) : k === "vl" ? LG_ASS.test(a) : SG_ASS.test(a) || QT_ASS.test(a);
     return {base:null, prova:"", textoProva:"", check:{gabarito:gab, semIa:true}, checks:null, doutrina:false, ctxLei:"", banco:null, semIa:true, logica:true, ger:g.ger,
       disc:slot.disc, banca:r.cfg.banca, assunto:ass ? a : VD_DEF[k], pedido:a, inc:!a, texto_base:g.tb, enunciado:g.en, alternativas:Object.fromEntries(alts.map((x, i) => [L[i], x.a + "."])), gabarito:gab,
-      comentarios:Object.fromEntries(alts.map((x, i) => [L[i], x.c])), regra:g.rg, gatilho:g.gt, ps:g.ps || null, fonte:"Conferida pela Central em todos os casos possíveis", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
+      comentarios:Object.fromEntries(alts.map((x, i) => [L[i], x.c])), regra:g.rg, gatilho:g.gt, ps:g.ps || null, gp:g.gp || null, fim:g.fim || "", fonte:"Conferida pela Central em todos os casos possíveis", aviso:"", picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
   }
   // o assunto "relações arbitrárias" cobre associação, ordenação e verdades e mentiras; "argumentação" e "diagramas", silogismo e condicionais
   const siArbit = (r, slot) => { const x = Math.random(); return x < 0.16 ? siAssoc(r, slot) : siVerdade(r, slot, x < 0.36 ? "a4" : x < 0.54 ? "or" : x < 0.68 ? "mc" : x < 0.84 ? "rf" : "vm"); };
-  const siArgum = (r, slot) => { const x = Math.random(), a = slot.assunto || ""; if (/diagrama|conjunto/i.test(a) && Math.random() < 0.4) return siConta(r, slot, "cj"); return SG_ASS.test(a) ? siVerdade(r, slot, x < 0.55 ? "ar" : "sg") : x < 0.5 ? siQuant(r, slot) : siVerdade(r, slot, "sg"); };
+  const siArgum = (r, slot) => { const x = Math.random(), a = slot.assunto || ""; if (/diagrama|conjunto/i.test(a) && Math.random() < 0.4) return siConta(r, slot, "cj"); return SG_ASS.test(a) ? siVerdade(r, slot, x < 0.35 ? "cd" : x < 0.7 ? "ar" : "sg") : x < 0.5 ? siQuant(r, slot) : siVerdade(r, slot, "sg"); };
   function siVerdadeCE(o, a, n, tipos){
     const out = [];
     for (let k = 0; k < n; k++){ const g = VD_G[vdTipo(tipos[k % tipos.length])](5); if (!g) continue; const certo = Math.random() < 0.45, alt = vdUm(g.alts.filter(x => x.ok === certo)), c = g.alts.find(x => x.ok), kk = g.ger.split(":")[0];
