@@ -4,7 +4,7 @@
   // Erro travado (2 seguidos, ou 4 no total e o último errado) → questão com passos; acertou → no dia seguinte, outra do mesmo tipo SEM os passos, e só essa conta para o domínio.
   //   cd → se P, então Q + um fato; ci → fala verdadeira só se citar o próprio lugar; oc → "P ou Q" vira "se não P, então Q"; vc → um culpado (vm:a).
   // gp = [{q: pergunta, o: opções, c: índice da certa, e: por quê}]; dados simples, porque a revisão aberta é guardada no aparelho.
-  const GD_FAM = {cd:"Se… então + um fato", ci:"Fala que cita o próprio lugar", oc:"“Ou” que vira “se… então”", vc:"Um culpado: conte as verdades"};
+  const GD_FAM = {cd:"Se… então + um fato", ci:"Fala que cita o próprio lugar", oc:"“Ou” que vira “se… então”", vc:"Um culpado: conte as verdades", rf:"Uma só afirmação falsa", as:"Quem é o quê", or:"Ordem de chegada", a4:"Pessoa, setor e andar", mc:"Mesa redonda"};
   let gdNeg = false;   // comando "NÃO pode ser concluída / incorreto": nos dados dele, 1 acerto em 8
   const gdSorteia = f => { gdNeg = Math.random() < 0.35; try { return f(); } finally { gdNeg = false; } };
   const gdPs = (gp, fim) => ({m:"s", l:gp.map(s => ({t:`${s.q} ${s.o[s.c]}.`, r:s.e})).concat(fim ? [{t:"Nas alternativas:", r:fim}] : [])});
@@ -78,19 +78,32 @@
   }
   Object.assign(VD_G, {cd:n => { for (let t = 0; t < 40; t++){ const q = cdQuestao(n); if (q) return q; } return null; }, ci:n => ciQuestao(n), oc:n => ocQuestao(n), vc:n => vcQuestao(n)});
   Object.assign(VD_DEF, {cd:"Lógica de argumentação", ci:"Verdades e mentiras", oc:"Equivalência lógica", vc:"Verdades e mentiras"});
+  // ---------- 31/12/2026 (v704): associação e ordenação. Os passos saem da resolução por pistas (vpPistas): cada um fecha uma casa do quadro ----------
+  // Pista que não fecha nada pergunta o que ela risca; se não risca um nome só, junta-se à seguinte. s.v = passo de ps.l cujo quadro aparece na correção do passo.
+  function gdDePs(ps){
+    if (!ps || ps.m !== "q" || !ps.ini) return null; const gp = []; let ant = ps.ini, pend = [];
+    ps.l.forEach((s, i) => { pend.push(`“${s.t}”`); const j = s.k.findIndex((k, j) => k === 2 && ant[j].length > 1);
+      if (j >= 0){ const o = ant[j].slice(), mais = ps.cab.map((h, x) => x !== j && s.k[x] === 2 ? `${h}: ${s.c[x][0]}` : "").filter(Boolean);
+        gp.push({q:`${gp.length ? "Agora junte" : "Comece por"} ${vdJunta(pend)}. O que fecha em “${ps.cab[j]}”?`, o, c:o.indexOf(s.c[j][0]), e:`${mais.length ? `Fecha também ${vdJunta(mais)}. ` : ""}${s.q > 1 ? `Ainda cabem ${s.q} arranjos.` : "Só sobra um arranjo."}`, v:i}); pend = []; }
+      else { const x = ant.findIndex((c, x) => c.length - s.c[x].length === 1 && c.length > 2), fora = x >= 0 && ant[x].find(n => !s.c[x].includes(n));   // não fecha, mas risca um nome só: é o passo
+        if (x >= 0){ gp.push({q:`${gp.length ? "Agora junte" : "Comece por"} ${vdJunta(pend)}. O que sai de “${ps.cab[x]}”?`, o:ant[x].slice(), c:ant[x].indexOf(fora), e:`Ainda não fecha nenhuma casa, mas risca. Cabem ${s.q} arranjos.`, v:i}); pend = []; } }
+      ant = s.c; });
+    return gp.length ? gp : null;
+  }
   // ---------- que erro usa qual tipo ----------
   function gdFam(it){
-    if (!it || !/racioc|l[óo]gic/i.test(it.disciplina || it.disc || "")) return ""; const g = String(it.ger || "").split(":")[0]; if (/^(cd|ci|oc)$/.test(g)) return g;
+    if (!it || !/racioc|l[óo]gic/i.test(it.disciplina || it.disc || "")) return ""; const g = String(it.ger || "").split(":")[0]; if (/^(cd|ci|oc|rf|as|or|a4|mc)$/.test(g)) return g;
     const a = String(it.assunto || ""), r = [it.regra, it.gatilho].join(" ");
-    if (/verdades?\b.*mentira/i.test(a)) return /cita[çc]|refer[êe]ncia/i.test(a) || /s[óo] se citar|s[óo] é verdadeira se citar/i.test(r) ? "ci" : it.ger === "vm:a" || /culpado/i.test(r) ? "vc" : "";
+    if (/verdades?\b.*mentira/i.test(a)) return /cita[çc]|refer[êe]ncia/i.test(a) || /s[óo] se citar|s[óo] é verdadeira se citar/i.test(r) ? "ci" : it.ger === "vm:a" || /culpado/i.test(r) ? "vc" : /(s[óo]|apenas) (1|uma) (etiqueta |afirma[çc][ãa]o )?(é )?fals/i.test(r) ? "rf" : "";
     if (/argumenta/i.test(a) && /antecedente|consequente|v[áa]lid|premissa|p→q/i.test(r)) return "cd";
+    if (/associa|ordena[çc]/i.test(a) && !/condiciona|contagem/i.test(a)) return /\bmente|contradiz/i.test(r) ? "vc" : /circular|mesa/i.test(a + " " + r) ? "mc" : /andar|posi[çc]|rela[çc][õo]es de ordem/i.test(r) ? "a4" : /ordena[çc]/i.test(a) && !/associa/i.test(a) ? "or" : /estado|parentesco/i.test(r) ? "" : "as";
     return /equival/i.test(a) && /disjun|\bou\b/i.test(a) ? "oc" : "";
   }
-  function gdQuestao(fam, it){ const r = {cfg:{alts:5, banca:it.banca || "VUNESP", conc:it.concurso || alvo()}}, q = siVerdade(r, {disc:it.disciplina || "Raciocínio Lógico", assunto:it.assunto || "", inc:false}, fam); if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; }
+  function gdQuestao(fam, it){ const r = {cfg:{alts:5, banca:it.banca || "VUNESP", conc:it.concurso || alvo()}}, slot = {disc:it.disciplina || "Raciocínio Lógico", assunto:it.assunto || "", inc:false}; let q = null; for (let t = 0; t < 12 && !(q && q.gp); t++){ q = fam === "as" ? siAssoc(r, slot) : siVerdade(r, slot, fam); if (q && !q.gp){ q.gp = gdDePs(q.ps); q.fim = "leia a resposta no quadro pronto."; } } if (q && !q.gp) return null; if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; }
   // "passos" quando o erro está travado; "so" no dia seguinte ao acerto com passos
   function gdModo(it, pratica){
     if (!gdFam(it) || it.dominada) return ""; const h = it.historico || [], n = errosSeguidos(it), u = h[h.length - 1];
-    return pratica || n >= 2 || n && (h.some(x => x.guiado) || h.filter(x => !x.acertou).length >= 4) ? "passos" : u && u.guiado && u.acertou ? "so" : "";
+    return pratica || n >= (/^(as|or|a4|mc)$/.test(gdFam(it)) ? 1 : 2) || n && (h.some(x => x.guiado) || h.filter(x => !x.acertou).length >= 4) ? "passos" : u && u.guiado && u.acertou ? "so" : "";
   }
   function gdEntra(r){
     if (r.revealed || r.mq || r.gd === "") return; const m = gdModo(r.it, r.pratica); if (!m){ r.gd = ""; return; }
@@ -100,7 +113,7 @@
   const gdFalta = (q, gr) => !!(q && q.gp && gr.length < q.gp.length);
   function gdHtml(q, gr){
     if (!q || !q.gp) return ""; const n = q.gp.length, i = gr.length, s = q.gp[i];
-    const L = q.gp.slice(0, i).map((x, j) => { const ok = gr[j] === x.c; return `<li class="${ok ? "ok" : "no"}"><p>${esc(x.q)}</p><p><b>${ok ? "✓" : "✕"} ${esc(x.o[x.c])}</b>${ok ? "" : ` <s>${esc(x.o[gr[j]])}</s>`}</p><p class="gd-e">${esc(x.e)}</p></li>`; }).join("");
+    const L = q.gp.slice(0, i).map((x, j) => { const ok = gr[j] === x.c; return `<li class="${ok ? "ok" : "no"}"><p>${esc(x.q)}</p><p><b>${ok ? "✓" : "✕"} ${esc(x.o[x.c])}</b>${ok ? "" : ` <s>${esc(x.o[gr[j]])}</s>`}</p><p class="gd-e">${esc(x.e)}</p>${x.v != null && j === i - 1 ? vpQuadro(q.ps, q.ps.l[x.v]) : ""}</li>`; }).join("");
     return `<div class="gd" role="group" aria-label="Resolver por passos"><div class="pm-cab"><span>${s ? "Monte antes de ver as alternativas" : "Resolução montada"}</span><span>${s ? `passo ${i + 1} de ${n}` : `${gr.filter((g, j) => g === q.gp[j].c).length} de ${n}`}</span></div>${L ? `<ol>${L}</ol>` : ""}${s ? `<p class="gd-q" tabindex="-1">${esc(s.q)}</p><div class="pm-op">${s.o.map((o, j) => `<button type="button" data-gd-o="${j}">${esc(o)}</button>`).join("")}</div>` : `<div class="pm-pq"><b>Nas alternativas:</b> ${esc(q.fim)}</div>`}</div>`;
   }
   const gdFoco = raiz => { const p = document.querySelector(raiz + " .gd-q") || document.querySelector(raiz + " .gd .pm-pq"); if (!p) return; p.focus({preventScroll:true}); p.scrollIntoView({block:"center", behavior:"auto"}); };
@@ -110,7 +123,7 @@
   function guiadoAbre(fam){ const f = GD_FAM[fam] ? fam : gdMais(), novo = () => gdQuestao(f, {}); folhaAbrir({tipo:"gui", fam:f, fila:[1, 1, 0, 0, 0].map(g => ({q:novo(), g})), total:5, pos:0, gr:[], p:null, ok:0}); }
   function gdRender(t, b){
     const p = folha, o = p.fila[p.pos]; t.textContent = "Lógica por passos";
-    const chips = `<div class="chips" role="group" aria-label="Tipo">${Object.entries(GD_FAM).map(([k, n]) => `<button type="button" class="chip${k === p.fam ? " on" : ""}" aria-pressed="${k === p.fam}" data-guiado="${k}">${esc(n)}</button>`).join("")}</div>`;
+    const chips = `<details class="gd-tp"${o ? "" : " open"}><summary>Tipo: ${esc(GD_FAM[p.fam])}</summary><div class="chips" role="group" aria-label="Tipo">${Object.entries(GD_FAM).map(([k, n]) => `<button type="button" class="chip${k === p.fam ? " on" : ""}" aria-pressed="${k === p.fam}" data-guiado="${k}">${esc(n)}</button>`).join("")}</div></details>`;
     if (!o){ const S = p.fila.filter(x => !x.g), c = S.filter(x => x.p === x.q.gabarito).length; b.innerHTML = `<div class="pm pm-fim"><strong>${c} de ${S.length} sem os passos</strong><p>${c === S.length ? "Este tipo saiu sozinho. Troque de tipo ou siga para a revisão." : "Faça mais uma rodada: os passos voltam nas duas primeiras."}</p><div class="row"><button type="button" class="btn primary" data-guiado="${p.fam}">Mais 5</button></div>${chips}</div>`; return; }
     const q = o.q, falta = o.g && gdFalta(q, p.gr), rev = p.p != null;
     b.innerHTML = `<div class="pm">${p.pos || p.gr.length || rev ? "" : chips}<div class="pm-cab"><span>${o.g ? "com passos" : "sem passos"}</span><span>${p.pos + 1} de ${p.fila.length}</span></div><div class="textbase">${esc(q.texto_base).replace(/\n/g, "<br>")}</div><div class="stem">${esc(q.enunciado)}</div>${o.g ? gdHtml(q, p.gr) : ""}
@@ -123,4 +136,4 @@
     else if (d.gdPx != null){ p.pos++; p.gr = []; p.p = null; p.manter = false; folhaRender(); } });
   document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-guiado]"); if (x){ e.preventDefault(); guiadoAbre(x.dataset.guiado); } });
   const gdLink = it => { const f = gdFam(it); return f ? `<button type="button" class="btn sm" data-guiado="${f}">Fazer 5 destas por passos</button>` : ""; };
-  if (window.__SEED) window.__gd = {VD_G, gdSorteia, gdFam, gdModo, gdQuestao, GD_FAM, r:() => reviewing, f:() => folha, items:() => items};   // só no teste
+  if (window.__SEED) window.__gd = {gdDePs, VD_G, gdSorteia, gdFam, gdModo, gdQuestao, GD_FAM, r:() => reviewing, f:() => folha, items:() => items};   // só no teste

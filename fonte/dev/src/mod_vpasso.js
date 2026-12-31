@@ -5,7 +5,7 @@
   // todas = arranjos possíveis; pistas = [{t, ok}]; cel(arranjo) = o que fica em cada casa; cab = nome das casas; col = casas por linha do quadro
   function vpPistas(todas, pistas, cel, cab, extra){
     const nC = cab.length, cand = W => { const s = Array.from({length:nC}, () => new Set()); W.forEach(w => cel(w).forEach((v, i) => s[i].add(v))); return s.map(x => [...x].sort()); };
-    let W = todas, C = cand(W), resta = pistas.map((p, i) => ({p, i})); const passos = [];
+    const ini = cand(todas); let W = todas, C = ini, resta = pistas.map((p, i) => ({p, i})); const passos = [];
     while (resta.length){
       const opc = resta.map(x => { const w = W.filter(x.p.ok), c = cand(w), f = c.filter((v, i) => v.length === 1 && C[i].length > 1).length; return {x, w, c, f}; }).filter(o => o.w.length < W.length);
       if (!opc.length) break;
@@ -13,7 +13,7 @@
       passos.push({t:vdCap(o.x.p.t), n:o.x.i + 1, c:o.c, k:o.c.map((v, i) => v.length === 1 && C[i].length > 1 ? 2 : v.length < C[i].length ? 1 : 0), q:o.w.length});
       W = o.w; C = o.c; resta = resta.filter(x => x !== o.x);
     }
-    return W.length === 1 ? Object.assign({m:"q", cab, tot:todas.length, l:passos}, extra || {}) : null;
+    return W.length === 1 ? Object.assign({m:"q", cab, ini, tot:todas.length, l:passos}, extra || {}) : null;
   }
   function vpQuadro(ps, s){
     const nomes = ps.cab.map((h, i) => { const c = s.c[i], k = s.k[i]; return `<div class="vp-c${c.length === 1 ? " f" : ""}${k ? " n" : ""}"><small>${esc(h)}</small><b>${c.length === 1 ? esc(c[0]) : c.length >= ((ps.uni || [])[i] || 99) ? "?" : c.map(esc).join(" / ")}</b></div>`; });
