@@ -308,6 +308,7 @@
     const T = today(); if (!nuc.ses[T]) nucFixar(T);
     nuc.ses[T].av = nucAvHoje(T).concat([[disc, n, ok]]); const at = nucAvTot(); nuc.avTot = [at[0] + n, at[1] + ok]; nucGravar();
     toast(`Registrado: ${ok} de ${n} em ${disc}. O dia conta.`);
+    if (typeof hlPlacar === "function") hlPlacar(n, 0);   // 30/12/2026 (v700): questões do QConcursos lançadas aqui fecham o tempo de lá
   }
   // 09/12/2026 (horas líquidas): minutos de foco por dia (ses[T].foco), do Pomodoro (sozinho, no fim de cada foco) e lançados à
   // mão (+15/+30/+60 em "Sua semana"); acumulado em nuc.focoTot, que não some com a limpeza de 30 dias.
@@ -318,11 +319,13 @@
   // que não entra na limpeza de 30 dias (o Painel desenha 12 semanas). O total do dia segue em ses[T].foco.
   // 28/12/2026 (v699): registro do dia em nuc.hlog[T] = [[fonte, início, fim, min], …] (30 dias). ini = hora em que o trecho
   // começou (link aberto); sem ini, o trecho termina agora. O tempo ativo na Central emenda no trecho anterior (até 5 min de folga).
-  function nucFocoLog(T, fonte, dl, ini){
-    const L = nuc.hlog || (nuc.hlog = {}), l = L[T] || (L[T] = []), t1 = Date.now();
+  // 30/12/2026 (v700): fim = hora em que o trecho acabou (padrão: agora); solto = lançado no botão (+15/+30/+60), sem horário de
+  // verdade: fica marcado com 1 no 5º campo e não conta como "tempo já ocupado" quando outro trecho cai no mesmo horário.
+  function nucFocoLog(T, fonte, dl, ini, fim, solto){
+    const L = nuc.hlog || (nuc.hlog = {}), l = L[T] || (L[T] = []), t1 = fim || Date.now();
     if (dl > 0){ const u = l[l.length - 1];
-      if (!ini && fonte === "cen" && u && u[0] === "cen" && t1 - u[2] < 5 * 60000){ u[2] = t1; u[3] += dl; }
-      else l.push([fonte, ini || t1 - dl * 60000, t1, dl]); }
+      if (!ini && !solto && fonte === "cen" && u && u[0] === "cen" && t1 - u[2] < 5 * 60000){ u[2] = t1; u[3] += dl; }
+      else l.push(solto ? [fonte, t1 - dl * 60000, t1, dl, 1] : [fonte, ini || t1 - dl * 60000, t1, dl]); }
     else if (dl < 0){ let r = -dl; for (let i = l.length - 1; i >= 0 && r > 0; i--) if (l[i][0] === fonte){ const c = Math.min(r, l[i][3]); l[i][3] -= c; r -= c; if (!l[i][3]) l.splice(i, 1); } }
     if (!l.length) delete L[T];
   }
@@ -333,12 +336,12 @@
     const h = (nuc.hd || {})[T]; if (h){ h[f] = Math.max(0, (+h[f] || 0) - m); if (!h[f]) delete h[f]; if (!Object.keys(h).length) delete nuc.hd[T]; }
     nuc.focoTot = Math.max(0, nucFocoTot() - m); nucFocoUlt = null; nucGravar(); return true;
   }
-  function nucFocoAdd(min, manual, fonte, ini){
+  function nucFocoAdd(min, manual, fonte, ini, fim){
     fonte = fonte || (manual ? "man" : "pomo");
     if (!nucLoaded && (db || !manual)){ if (!manual && min > 0){ lsSet("foco-pend", String((+lsGet("foco-pend") || 0) + min)); let pf = {}; try { pf = JSON.parse(lsGet("foco-pend-f") || "{}") || {}; } catch(_){} pf[fonte] = (+pf[fonte] || 0) + min; lsSet("foco-pend-f", JSON.stringify(pf)); } return false; }   // foco que terminou com o app fechado: entra quando a Sessão carregar
     const T = today(), tot = nucFocoTot(); if (!nuc.ses[T]) nucFixar(T);
     const s = nuc.ses[T], novo = Math.max(0, (+s.foco || 0) + min), dl = novo - (+s.foco || 0); s.foco = novo; nuc.focoTot = Math.max(0, tot + dl);
-    if (dl){ const hd = nuc.hd || (nuc.hd = {}), h = hd[T] || (hd[T] = {}); h[fonte] = Math.max(0, (+h[fonte] || 0) + dl); if (!h[fonte]) delete h[fonte]; if (!Object.keys(h).length) delete hd[T]; nucFocoLog(T, fonte, dl, ini); }
+    if (dl){ const hd = nuc.hd || (nuc.hd = {}), h = hd[T] || (hd[T] = {}); h[fonte] = Math.max(0, (+h[fonte] || 0) + dl); if (!h[fonte]) delete h[fonte]; if (!Object.keys(h).length) delete hd[T]; nucFocoLog(T, fonte, dl, ini, fim, manual && !ini); }
     nucFocoUlt = manual && min > 0 ? {T, min, fonte} : null; nucGravar(); return true;
   }
   // 09/12/2026 (Questões do dia 2.0): cartão sempre à vista, disciplina em toques (o select escondido segue como fonte),

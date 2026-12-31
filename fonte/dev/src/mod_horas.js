@@ -32,12 +32,32 @@
   const hlPainelAberto = () => !$("sheet").hidden && $("sheet").classList.contains("hl-sh");
 
   // ---- crédito (com fila quando a Sessão ainda não carregou) ----
-  function hlCredita(f, min, ini){
+  // 30/12/2026 (v700): trecho com horário (ini, fim) desconta o que já foi contado no mesmo intervalo (nada conta duas vezes:
+  // Central + QConcursos, pergunta de "ficou fora" + placar…). Os botões +15/+30 (sem horário, 5º campo = 1) não descontam.
+  function hlOcupado(a, b){
+    let m = 0; (((((typeof nuc !== "undefined" && nuc && nuc.hlog) || {})[today()]) || [])).forEach(x => {
+      if (x[4]) return; const i = Math.max(a, +x[1]), f = Math.min(b, +x[2]), d = +x[2] - +x[1];
+      if (f > i && d > 0) m += (+x[3] || 0) * Math.min(1, (f - i) / d); });
+    return m;
+  }
+  function hlCredita(f, min, ini, fim){
     min = Math.round(min); if (!(min > 0)) return false;
+    if (ini){ min = Math.round(min - hlOcupado(+ini, fim || Date.now())); if (!(min > 0)){ hlDbg("= " + f); return false; } }
     if (typeof nucFocoAdd !== "function") return false;
-    const ok = nucFocoAdd(min, false, f, ini);
+    hlDbg("C " + f + " " + min);
+    try { if (typeof nuc !== "undefined" && nuc){ const g = nuc.hdbg || (nuc.hdbg = {}); g[hlDev] = hlJ("hl-dbg"); } } catch(_){}
+    const ok = nucFocoAdd(min, false, f, ini, fim);
     hlPill(); if (hlPainelAberto()) hlPainelRender();
-    return ok !== false;
+    return ok !== false ? min : false;
+  }
+  // diário dos sinais de hoje (link, saída, volta, crédito, pergunta, placar): vai para o banco junto do próximo crédito
+  // (nuc.hdbg[aparelho]), para achar o buraco se a contagem falhar de novo
+  const hlDev = (() => { let d = lsGet("hl-dev"); if (!d){ d = (window.innerWidth <= 640 ? "cel" : "pc") + Math.random().toString(36).slice(2, 6); lsSet("hl-dev", d); } return d; })();
+  function hlDbg(c){
+    try { const T = today(); let g = hlJ("hl-dbg"); if (!g || g.T !== T) g = {T, e:[]};
+      const h = new Date(), x = `${String(h.getHours()).padStart(2, "0")}:${String(h.getMinutes()).padStart(2, "0")}:${String(h.getSeconds()).padStart(2, "0")} ${c}`;
+      if (g.e[g.e.length - 1] && g.e[g.e.length - 1].slice(9) === c && /^[SVO]/.test(c)) return;
+      g.e.push(x); if (g.e.length > 90) g.e.splice(0, g.e.length - 90); hlSet("hl-dbg", g); } catch(_){}
   }
   // segundos ativos aqui dentro: somam em hl-acc e viram minuto inteiro
   function hlAcumula(f, s){
@@ -55,7 +75,16 @@
   //  • a volta é o 1º sinal depois disso: foco, aba visível, carga da página ou toque/tecla na Central. Conta do toque no link até ela;
   //  • sem sinal de saída, um toque na Central entre 20 s e 3 min depois do link quer dizer que você não saiu (cancela);
   //  • cada trecho contado vai para o registro do dia (nuc.hlog), que o Painel mostra com hora de início e fim e um ✕.
-  const HL_FICOU_MS = 180000, HL_AFINA_MS = 20000;
+  // 30/12/2026 (v700, queixa dele: "qconcursos nem contou", "quero que melhore tudo"): o placar 20/20 de Concordância foi lançado
+  // no retorno do QC às 19h59 e nada entrou como QConcursos (a marca do link tinha caído antes). Agora:
+  //  • QConcursos: o tempo vai do toque no caderno até o placar no retorno (dock ou Questões do dia), com ou sem sinal de saída;
+  //    o que já foi contado nesse intervalo (Central, link) é descontado. Acima de 3 h, pergunta;
+  //  • voltou à Central e saiu de novo em até 3 min (uma olhada): o mesmo estudo continua contando (trecho novo, mesma fonte;
+  //    até 20 min entra sozinho, acima disso pergunta);
+  //  • fora da Central 10 min ou mais sem link (aba escondida, outra janela ou 10 min sem mexer): pergunta onde estudou, com 1 toque
+  //    por fonte (QConcursos, PDF/aula, NotebookLM, outro estudo) ou "Não estudei";
+  //  • trecho com horário nunca conta duas vezes (hlOcupado).
+  const HL_FICOU_MS = 180000, HL_AFINA_MS = 20000, HL_SEG_MAX = 20, HL_PLACAR_MAX = 180;
   const hlHora = t => { const d = new Date(t); return d.getHours() + "h" + String(d.getMinutes()).padStart(2, "0"); };
   function hlPend(){   // pendente: o mais novo entre o do aparelho e o do banco
     const a = hlJ("hl-ext"), b = (typeof nuc !== "undefined" && nuc && nuc.hext && nuc.hext.t0) ? nuc.hext : null;
@@ -75,43 +104,105 @@
     const p = hlPend();
     if (p && String(p.u) === String(url).slice(0, 200) && Date.now() - p.t0 < 5000) return;   // o mesmo toque (pointerdown + click)
     if (p) hlVolta("outro");   // abriu outro link sem voltar antes: fecha o anterior
-    hlPendGrava({f, t0:Date.now(), sai:0, u:String(url).slice(0, 200)}); hlPill();
+    lsSet("hl-oc", ""); lsSet("hl-seg", ""); lsSet("hl-ult", f); hlForaAb = null;
+    hlPendGrava({f, t0:Date.now(), sai:0, u:String(url).slice(0, 200)}); hlDbg("L " + f); hlPill();
   }
-  document.addEventListener("pointerdown", e => { hlVolta("toque"); if (e.button === 0 || e.pointerType !== "mouse"){ const a = hlLinkExt(e.target); if (a) hlSaida(a.href); } }, true);
+  document.addEventListener("pointerdown", e => { hlVolta("toque"); hlApareceu(); if (e.button === 0 || e.pointerType !== "mouse"){ const a = hlLinkExt(e.target); if (a) hlSaida(a.href); } }, true);
   document.addEventListener("click", e => { const a = hlLinkExt(e.target); if (a) hlSaida(a.href); }, true);
-  document.addEventListener("keydown", e => { const p = hlPend(); if (p && !(e.key === "Enter" && hlLinkExt(e.target))) hlVolta("toque"); }, true);
+  document.addEventListener("keydown", e => { const p = hlPend(); if (p && !(e.key === "Enter" && hlLinkExt(e.target))) hlVolta("toque"); hlApareceu(); }, true);
   { const wo = window.open; window.open = function(u){ try { if (u) hlSaida(u); } catch(_){} return wo.apply(window, arguments); }; }
-  function hlSaiu(){ const p = hlPend(); if (!p || p.sai) return; p.sai = Date.now(); hlSet("hl-ext", p); }
+  // saída (blur ou aba escondida): marca no link aberto; sem link, logo depois de uma volta (até 3 min), é o mesmo estudo que
+  // continua (trecho novo da mesma fonte); fora disso, começa um "fora da Central" (pergunta na volta se passar de 10 min)
+  function hlSaiu(tipo){
+    if (!hlLigado()) return;
+    const p = hlPend(), agora = Date.now();
+    if (p){ if (!p.sai){ p.sai = agora; hlSet("hl-ext", p); hlDbg("S" + tipo + " " + p.f); } return; }
+    if (hlPomoRoda()) return;
+    const sg = hlJ("hl-seg");
+    if (sg && agora < sg.ate && HL_F[sg.f]){ lsSet("hl-seg", ""); hlPendGrava({f:sg.f, t0:agora, sai:agora, u:"segue", seg:1}); hlDbg("S" + tipo + " segue " + sg.f); hlPill(); return; }
+    if (!lsGet("hl-oc")){ lsSet("hl-oc", String(agora)); hlDbg("O" + tipo); }
+  }
   function hlVolta(sinal){
     const p = hlPend(); if (!p) return;
     const agora = Date.now(), el = agora - p.t0;
     if (sinal === "toque" && !p.sai){
       if (el < HL_AFINA_MS) return;   // ainda é o próprio toque no link (ou o "Abrir" do aviso de link)
-      if (el < HL_FICOU_MS){ hlPendGrava(null); hlPill(); return; }   // mexeu na Central logo depois: não saiu
+      if (el < HL_FICOU_MS){ hlPendGrava(null); hlDbg("X " + p.f); hlPill(); return; }   // mexeu na Central logo depois: não saiu (o placar do QC ainda recupera)
     }
     if ((sinal === "foco" || sinal === "visivel") && !p.sai && el < HL_FICOU_MS) return;
-    hlPendGrava(null);
+    hlPendGrava(null); hlAtv = agora; lsSet("hl-oc", ""); lsSet("hl-ult", p.f);
+    hlDbg("V" + sinal.slice(0, 1) + " " + p.f);
+    if (sinal !== "outro" && sinal !== "placar") hlSet("hl-seg", {f:p.f, ate:agora + HL_FICOU_MS});
     const min = Math.round(el / 60000), nome = HL_F[p.f][0], quando = `das ${hlHora(p.t0)} às ${hlHora(agora)}`;
-    hlPill(); if (min < 1) return;
-    if (min > HL_AUTO_MAX){ hlAviso(`Você abriu ${nome} às ${hlHora(p.t0)} e voltou às ${hlHora(agora)} (${nucFmtH(min)}). Quanto disso foi estudo?`, [[`Tudo (${nucFmtH(min)})`, () => hlCredita(p.f, min, p.t0)], [`${nucFmtH(HL_AUTO_MAX)}`, () => hlCredita(p.f, HL_AUTO_MAX, p.t0)], ["2h", () => hlCredita(p.f, 120, p.t0)], ["1h", () => hlCredita(p.f, 60, p.t0)], ["Nada", () => {}]], true); return; }
-    if (hlCredita(p.f, min, p.t0)) hlAviso(`⏱ ${nome} ${quando}: +${nucFmtH(min)}. Hoje: ${nucFmtH(hlHoje())}.`, [["Desfazer", () => { if (hlTira(today(), p.t0)){ toast(`Desfeito: −${nucFmtH(min)}.`); } }]]);
+    hlPill(); if (min < 1 || sinal === "placar") return;
+    const teto = p.seg ? HL_SEG_MAX : HL_AUTO_MAX;
+    if (min > teto){ hlAviso(p.seg ? `Você voltou para ${nome} às ${hlHora(p.t0)} e só voltou aqui às ${hlHora(agora)} (${nucFmtH(min)}). Contar?` : `Você abriu ${nome} às ${hlHora(p.t0)} e voltou às ${hlHora(agora)} (${nucFmtH(min)}). Quanto disso foi estudo?`,
+      [[`Tudo (${nucFmtH(min)})`, () => hlCredita(p.f, min, p.t0, agora)]].concat(p.seg ? [] : [[`${nucFmtH(HL_AUTO_MAX)}`, () => hlCredita(p.f, HL_AUTO_MAX, p.t0, p.t0 + HL_AUTO_MAX * 60000)], ["2h", () => hlCredita(p.f, 120, p.t0, p.t0 + 72e5)], ["1h", () => hlCredita(p.f, 60, p.t0, p.t0 + 36e5)]], [["Nada", () => {}]]), true); return; }
+    const m = hlCredita(p.f, min, p.t0, agora);
+    if (m) hlAviso(`⏱ ${nome} ${quando}: +${nucFmtH(m)}${p.seg ? " (continuou depois de olhar a Central)" : ""}. Hoje: ${nucFmtH(hlHoje())}.`, [["Desfazer", () => { if (hlTira(today(), p.t0)){ toast(`Desfeito: −${nucFmtH(m)}.`); } }]]);
   }
-  // fora da Central sem link (abriu o site por conta própria): na volta, pergunta com 1 toque
-  const HL_FORA_MS = 20 * 60000;
-  function hlEscondeu(){ if (!hlPend()) lsSet("hl-oc", String(Date.now())); }
+  // fora da Central sem link (abriu o site por conta própria, outra janela, ou parado): na volta, pergunta onde estudou
+  const HL_FORA_MS = 10 * 60000;
+  let hlForaAb = null;   // pergunta na tela: {de, ate}
+  function hlEscondeu(){ hlSaiu("h"); }
   function hlApareceu(){
-    const t = +lsGet("hl-oc") || 0; lsSet("hl-oc", ""); if (!t || hlPend() || !hlLigado()) return;
-    const el = Date.now() - t; if (el < HL_FORA_MS || el > 12 * 36e5) return;
-    const min = Math.round(el / 60000);
-    hlAviso(`Você ficou ${nucFmtH(min)} fora da Central (das ${hlHora(t)} às ${hlHora(Date.now())}). Estava estudando?`, [[`Sim, contar ${nucFmtH(min)}`, () => { if (hlCredita("man", min, t)) toast(`+${nucFmtH(min)}. Hoje: ${nucFmtH(hlHoje())}.`); }], ["Não", () => {}]], true);
+    const t = +lsGet("hl-oc") || 0; if (!t) return; lsSet("hl-oc", "");
+    if (hlPend()) return;
+    const agora = Date.now(); hlAtv = agora; hlDbg("Vf " + Math.round((agora - t) / 60000));
+    hlForaPergunta(t, agora);
   }
-  window.addEventListener("blur", hlSaiu);
-  window.addEventListener("focus", () => hlVolta("foco"));
-  document.addEventListener("visibilitychange", () => { if (document.hidden){ hlSaiu(); hlEscondeu(); } else { hlVolta("visivel"); hlApareceu(); } });
+  function hlForaPergunta(de, ate){
+    if (ate - de >= 60000) hlSet("hl-of", {de, ate});
+    const el = ate - de; if (el < HL_FORA_MS || el > 12 * 36e5 || !hlLigado() || hlPomoRoda()) return;
+    const min = Math.round(el / 60000), u = lsGet("hl-ult"), ord = ["qc", "pdf", "nlm"].sort((a, b) => (b === u) - (a === u));
+    const rot = {qc:"QConcursos", pdf:"PDF/aula", nlm:"NotebookLM"};
+    hlForaAb = {de, ate}; hlDbg("A " + min);
+    hlAviso(`Você ficou ${nucFmtH(min)} fora da Central (das ${hlHora(de)} às ${hlHora(ate)}). Estava estudando onde?`,
+      ord.map(f => [rot[f], () => hlForaResp(f)]).concat([["Outro estudo", () => hlForaResp("man")], ["Não estudei", () => { hlForaAb = null; hlDbg("R -"); }]]), true);
+  }
+  function hlForaResp(f){
+    const o = hlForaAb; hlForaAb = null; if (!o) return; hlDbg("R " + f);
+    const m = hlCredita(f, Math.round((o.ate - o.de) / 60000), o.de, o.ate);
+    if (m) hlAviso(`⏱ ${HL_F[f][0]} das ${hlHora(o.de)} às ${hlHora(o.ate)}: +${nucFmtH(m)}. Hoje: ${nucFmtH(hlHoje())}.`, [["Desfazer", () => { if (hlTira(today(), o.de)) toast(`Desfeito: −${nucFmtH(m)}.`); }]]);
+  }
+  // placar do QConcursos lançado na Central (dock do retorno ou Questões do dia): o tempo do caderno vai do toque no link (t0)
+  // até agora, menos o que já contou nesse intervalo. Fecha o link do QC que ainda estiver aberto e responde a pergunta de "fora".
+  function hlPlacar(n, t0){
+    if (!hlLigado() || hlPomoRoda()) return;
+    const agora = Date.now(), p = hlPend(), o = hlForaAb, of = hlJ("hl-of");
+    t0 = +t0 || 0;
+    if (p && p.f === "qc"){ if (!t0 || p.t0 < t0) t0 = p.t0; hlVolta("placar"); }
+    if (o){ hlForaAb = null; const e = $("hl-av"); if (e) e.hidden = true; if (!t0 || o.de < t0) t0 = o.de; }
+    if (!t0 && of && agora - of.ate < 15 * 60000 && of.ate - of.de >= HL_FICOU_MS) t0 = of.de;
+    lsSet("hl-seg", ""); hlDbg("P " + n + (t0 ? " " + Math.round((agora - t0) / 60000) : " -"));
+    if (!t0 || agora - t0 > 12 * 36e5 || agora - t0 < 60000) return;
+    hlQcRotula(t0, agora);
+    const tot = Math.round((agora - t0) / 60000), q = n ? ` (${n} questões)` : "";
+    const vai = (min, fim) => { const m = hlCredita("qc", min, t0, fim); if (m) hlAviso(`⏱ QConcursos das ${hlHora(t0)} às ${hlHora(fim)}${q}: +${nucFmtH(m)}${m < min - 1 ? " (o resto desse horário já estava contado)" : ""}. Hoje: ${nucFmtH(hlHoje())}.`, [["Desfazer", () => { if (hlTira(today(), t0)) toast(`Desfeito: −${nucFmtH(m)}.`); }]]); else hlPill(); };
+    if (tot > HL_PLACAR_MAX){ const est = Math.max(15, Math.min(tot, (n || 10) * 3));
+      hlAviso(`Você abriu o caderno às ${hlHora(t0)} e lançou o placar às ${hlHora(agora)} (${nucFmtH(tot)}). Quanto foi QConcursos?`, [[`Tudo (${nucFmtH(tot)})`, () => vai(tot, agora)], [nucFmtH(est), () => vai(est, t0 + est * 60000)], ["Nada", () => {}]], true); return; }
+    vai(tot, agora);
+  }
+  // "Outro estudo" respondido dentro do intervalo do caderno era o QConcursos: passa para a fonte certa
+  function hlQcRotula(a, b){
+    const T = today(), l = ((nuc.hlog || {})[T]) || [], h = (nuc.hd || {})[T]; let n = 0;
+    l.forEach(x => { if (x[0] === "man" && !x[4] && +x[1] >= a - 60000 && +x[2] <= b + 60000 && h){ h.man = Math.max(0, (+h.man || 0) - x[3]); if (!h.man) delete h.man; h.qc = (+h.qc || 0) + x[3]; x[0] = "qc"; n++; } });
+    if (n){ nucSujo++; nucCache = null; nucGravar(); }
+  }
+  window.addEventListener("blur", () => hlSaiu("b"));
+  window.addEventListener("focus", () => { hlVolta("foco"); hlApareceu(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hlSaiu("h"); else { hlVolta("visivel"); hlApareceu(); } });
 
   // ---- tempo ativo aqui dentro ----
   let hlAtv = 0, hlUlt = Date.now();
-  ["pointerdown", "keydown", "wheel", "touchstart", "scroll", "input"].forEach(ev => document.addEventListener(ev, () => { hlAtv = Date.now(); }, {passive:true, capture:true}));
+  // v700: parado 10 min ou mais com a Central na tela (sem sinal de saída nenhum): no 1º toque ou tecla, pergunta como no "fora";
+  // rolar a Central (roda do mouse, dedo) também quer dizer que você voltou
+  function hlMexeu(e){
+    const a = hlAtv, agora = Date.now(), t = e.type; hlAtv = agora;
+    if (t === "wheel" || t === "touchstart") hlApareceu();
+    if ((t === "pointerdown" || t === "keydown" || t === "touchstart") && a && agora - a >= HL_FORA_MS && !document.hidden && !lsGet("hl-oc") && !hlPend() && !hlForaAb){ hlDbg("Vp " + Math.round((agora - a) / 60000)); hlForaPergunta(a, agora); }
+  }
+  ["pointerdown", "keydown", "wheel", "touchstart", "scroll", "input"].forEach(ev => document.addEventListener(ev, hlMexeu, {passive:true, capture:true}));
   function hlTick(){
     const now = Date.now(), dt = Math.min(now - hlUlt, HL_TICK * 2); hlUlt = now;
     hlPill();
@@ -248,7 +339,7 @@
       <details class="hl-tb"><summary>Ver os números em tabela (14 dias)</summary><div class="hl-tw"><table><thead><tr><th>Dia</th><th>Horas</th><th>Fontes</th><th>Questões</th><th>Acerto</th></tr></thead><tbody>${linhasT}</tbody></table></div></details>
       <section class="hl-c hl-cfg">
         <label class="check"><input type="checkbox" id="hl-on"${hlLigado() ? " checked" : ""}><span><b>Contar as horas sozinho</b></span></label>
-        <p class="hint">Conta o tempo no QConcursos, NotebookLM, PDF e Gemini abertos pela Central (do toque no link até você voltar) e o tempo ativo aqui dentro (sem toque por 3 min, para). Com o Pomodoro rodando, só ele conta. Acima de ${nucFmtH(HL_AUTO_MAX)} fora, a Central pergunta.</p>
+        <p class="hint">QConcursos: do toque no caderno até o placar que você lança na volta. NotebookLM, PDF e Gemini abertos pela Central: do toque no link até você voltar (uma olhada rápida aqui não encerra). Tempo ativo aqui dentro também conta (sem toque por 3 min, para). Ficou 10 min ou mais fora sem link, a Central pergunta onde você estudou. Nada conta duas vezes no mesmo horário. Com o Pomodoro rodando, só ele conta.</p>
         <div class="row hl-man"><span class="hint">Estudou longe da Central (livro, aula no celular)? Lance:</span>${[15, 30, 60].map(v => `<button type="button" class="btn sm" data-hl-man="${v}">+${v}′</button>`).join("")}<button type="button" class="btn sm" data-hl-man="-15">−15′</button></div>
       </section>
     </div>`;
@@ -257,7 +348,7 @@
   function hlRegHtml(T, tot){
     const l = (((nuc.hlog || {})[T]) || []).slice().sort((x, y) => x[1] - y[1]), p = hlPend();
     let soma = 0; l.forEach(x => soma += +x[3] || 0);
-    const sem = Math.round(tot - soma), linhas = l.map(x => `<li><span class="hl-rh">${x[3] >= 2 || x[0] !== "man" ? `${hlHora(x[1])}–${hlHora(x[2])}` : hlHora(x[2])}</span><i class="hl-sw" style="background:${hlCor(x[0])}"></i><span class="hl-rf">${esc(HL_F[x[0]] ? HL_F[x[0]][0] : x[0])}</span><b>${nucFmtH(x[3])}</b><button type="button" class="lnk" data-hl-tira="${+x[1]}" aria-label="Tirar este trecho (${nucFmtH(x[3])})" title="Não foi estudo: tirar">✕</button></li>`);
+    const sem = Math.round(tot - soma), linhas = l.map(x => `<li><span class="hl-rh">${x[4] || (x[0] === "man" && x[3] < 2) ? hlHora(x[2]) : `${hlHora(x[1])}–${hlHora(x[2])}`}</span><i class="hl-sw" style="background:${hlCor(x[0])}"></i><span class="hl-rf">${esc(HL_F[x[0]] ? HL_F[x[0]][0] : x[0])}</span><b>${nucFmtH(x[3])}</b><button type="button" class="lnk" data-hl-tira="${+x[1]}" aria-label="Tirar este trecho (${nucFmtH(x[3])})" title="Não foi estudo: tirar">✕</button></li>`);
     if (p) linhas.push(`<li class="roda"><span class="hl-rh">${hlHora(p.t0)}–agora</span><i class="hl-sw" style="background:${hlCor(p.f)}"></i><span class="hl-rf">${esc(HL_F[p.f][0])}</span><b>contando</b><span></span></li>`);
     return `<section class="hl-c hl-reg"><div class="hl-ch"><h3>Registro de hoje</h3><span class="hint">trecho por trecho · ✕ tira o que não foi estudo</span></div>
       ${linhas.length ? `<ul>${linhas.join("")}</ul>` : `<p class="hint">Nada ainda hoje. Abra o QConcursos, o NotebookLM ou um PDF pela Central: o relógio começa no toque e para quando você volta.</p>`}
@@ -289,4 +380,4 @@
   setTimeout(hlCarga, 1500);
   window.addEventListener("resize", () => { clearTimeout(hlCarga._r); hlCarga._r = setTimeout(hlPill, 200); });
   { let n = 0; const iv = setInterval(() => { n++; try { if (nucLoaded){ clearInterval(iv); hlCarga(); } } catch(_){} if (n > 40) clearInterval(iv); }, 500); }
-  window.__hl = {fonte:hlFonte, dia:d => hlDia(d), volta:hlVolta, saiu:hlSaiu, tick:hlTick, painel:hlPainel, atv:() => { hlAtv = Date.now(); }, pend:() => hlPend(), escondeu:hlEscondeu, apareceu:hlApareceu};
+  window.__hl = {placar:(n, t0) => hlPlacar(n, t0), ocupado:hlOcupado, dbg:() => hlJ("hl-dbg"), fonte:hlFonte, dia:d => hlDia(d), volta:hlVolta, saiu:hlSaiu, tick:hlTick, painel:hlPainel, atv:() => { hlAtv = Date.now(); }, pend:() => hlPend(), escondeu:hlEscondeu, apareceu:hlApareceu};

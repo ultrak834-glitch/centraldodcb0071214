@@ -173,7 +173,7 @@
       let d = snap.exists ? dbCopia(snap.data()) : null;
       if (!d || !d.tp || !Object.keys(d.tp).length){
         let e = null; try { e = JSON.parse(lsGet("nuc-espelho") || "null"); } catch(_){}
-        if (e && e.tp && Object.keys(e.tp).length && !(d && +d.at >= +e.at)){ nuc = {tp:e.tp, ses:e.ses || {}, ult:e.ult || "", teo:e.teo || {}}; if (Array.isArray(e.avTot)) nuc.avTot = e.avTot; if (typeof e.focoTot === "number") nuc.focoTot = e.focoTot; if (e.plano && typeof e.plano === "object") nuc.plano = e.plano; if (e.hd && typeof e.hd === "object") nuc.hd = e.hd; if (e.hlog && typeof e.hlog === "object") nuc.hlog = e.hlog; if (e.hext && e.hext.t0) nuc.hext = e.hext; nucLoaded = true; nucCache = null; toast("Recuperei o histórico da Sessão guardado neste aparelho."); nucGravar(); return; }
+        if (e && e.tp && Object.keys(e.tp).length && !(d && +d.at >= +e.at)){ nuc = {tp:e.tp, ses:e.ses || {}, ult:e.ult || "", teo:e.teo || {}}; if (Array.isArray(e.avTot)) nuc.avTot = e.avTot; if (typeof e.focoTot === "number") nuc.focoTot = e.focoTot; if (e.plano && typeof e.plano === "object") nuc.plano = e.plano; if (e.hd && typeof e.hd === "object") nuc.hd = e.hd; if (e.hlog && typeof e.hlog === "object") nuc.hlog = e.hlog; if (e.hext && e.hext.t0) nuc.hext = e.hext; if (e.hdbg && typeof e.hdbg === "object") nuc.hdbg = e.hdbg; nucLoaded = true; nucCache = null; toast("Recuperei o histórico da Sessão guardado neste aparelho."); nucGravar(); return; }
       }
       nuc = {tp:Object.assign({}, d && d.tp), ses:Object.assign({}, d && d.ses), ult:(d && d.ult) || "", teo:Object.assign({}, d && d.teo)}; nucLoaded = true; nucCache = null;   // teo: teoria dirigida lida (mod_teoria.js)
       if (d && Array.isArray(d.avTot)) nuc.avTot = d.avTot.slice();
@@ -181,6 +181,7 @@
       if (d && d.hd && typeof d.hd === "object") nuc.hd = JSON.parse(JSON.stringify(d.hd));   // 17/12/2026 (v272): horas por fonte
       if (d && d.hlog && typeof d.hlog === "object") nuc.hlog = JSON.parse(JSON.stringify(d.hlog));   // 28/12/2026 (v699): trechos do dia
       if (d && d.hext && d.hext.t0) nuc.hext = Object.assign({}, d.hext);   // link aberto, ainda sem volta (outro aparelho ou página recarregada)
+      if (d && d.hdbg && typeof d.hdbg === "object") nuc.hdbg = JSON.parse(JSON.stringify(d.hdbg));   // 30/12/2026 (v700): diário dos sinais de hoje, por aparelho
       if (d && typeof d.focoTot === "number") nuc.focoTot = d.focoTot;   // horas líquidas acumuladas (v212)   // 09/12/2026: total acumulado do QConcursos (v208) sumia na leitura e voltava a ser só a soma dos últimos 30 dias
       try { if (d) lsSet("nuc-espelho", JSON.stringify(Object.assign({at:+d.at || 0}, d))); } catch(_){}
       renderHojeLogo();
