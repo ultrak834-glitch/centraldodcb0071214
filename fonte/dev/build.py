@@ -13,6 +13,10 @@ js = js.replace('\ufe0f', '')   # 21/12/2026: sem o seletor de emoji colorido; a
 from collections import Counter
 dup = [k for k, n in Counter(re.findall(r'^  (?:async )?(?:function|const|let) +([A-Za-z0-9_$]+)', js, re.M)).items() if n > 1]
 assert not dup, 'nome repetido entre módulos: ' + ', '.join(dup)
+# 31/12/2026 (v701): questão de comando solto não entra ("Assinale a correta.", "termos da lógica" sem dizer qual regra): quem responde tem de adivinhar o que é cobrado
+solta = re.compile(r'^(assinale|indique|marque|aponte)( a| o)?( (alternativa|op[çc][ãa]o|frase|afirmativa|afirma[çc][ãa]o|item))?( que emprega corretamente os termos.{0,20}| com emprego adequado| (in)?corret[ao]| adequad[ao])?\W*$', re.I)
+ruins = [q['id'] for q in json.load(open('../fichas.json', encoding='utf8'))['questoes'] if solta.match(q['e'].strip()) and not q.get('tx')] if os.path.exists('../fichas.json') else []
+assert not ruins, 'questão de comando solto: ' + ', '.join(ruins)
 inj = {
   'FICHAS': rd('src/fichas_idx.json'),
   'INCID': json.dumps(json.load(open('src/incid.json', encoding='utf8')), ensure_ascii=False, separators=(',', ':')),
