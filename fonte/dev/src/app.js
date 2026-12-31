@@ -88,7 +88,7 @@
     if (DISC_FORA_ESTUDO.has(it.disciplina)) return true;
     // 21/11/2026 (pedido dele: "o que não for relevante pra prova deve ser arquivado"): erro marcado fora_edital sai de toda revisão,
     // de qualquer prova; continua guardado no Caderno (apagar o campo no banco traz de volta)
-    if (it.fora_edital) return true;
+    if (it.fora_edital || semContexto(it)) return true;
     if (!it.concurso) return false;
     const p = provaDe(it.concurso);
     if (!p || p.status !== "arquivada") return false;
@@ -291,7 +291,7 @@
     if (it.dominada){ const m = manutDia(it); if (m && m <= today() && !errArq(it) && naVez(it)) return {k:"due", text:"Manutenção: 30 dias depois do domínio"}; return {k:"done", text:"Dominado"}; }
     // 28/11/2026: o Estatuto da Pessoa com Deficiência fica dentro de Atualidades no edital, mas é lei seca: a orientação certa é o grupo
     // de flashcards PCD (aba Fichas, desde 22/11), não "acompanhe pelas notícias"
-    if (errArq(it)) return {k:"off", text:DISC_FORA_ESTUDO.has(it.disciplina) ? (/pessoa com defici|13\.146/i.test((it.assunto || "") + " " + (it.fonte || "")) ? "Estatuto da Pessoa com Deficiência: fora do Caderno; revise pelos flashcards do grupo Pessoa com Deficiência (aba Fichas)" : "Atualidades: fora das revisões (acompanhe pelas notícias)") : it.fora_edital ? "Fora do edital do TJ-SP: arquivado" : "Prova arquivada: fora da revisão"};
+    if (errArq(it)) return {k:"off", text:DISC_FORA_ESTUDO.has(it.disciplina) ? (/pessoa com defici|13\.146/i.test((it.assunto || "") + " " + (it.fonte || "")) ? "Estatuto da Pessoa com Deficiência: fora do Caderno; revise pelos flashcards do grupo Pessoa com Deficiência (aba Fichas)" : "Atualidades: fora das revisões (acompanhe pelas notícias)") : semContexto(it) || /incompleta/.test(it.fora_edital || "") ? "Questão incompleta (falta o texto, a tira ou a figura): fora da revisão" : it.fora_edital ? "Fora do edital do TJ-SP: arquivado" : "Prova arquivada: fora da revisão"};
     if (!naVez(it)) return {k:"off", text:"Fora da prova da vez"};
     const d = diffDays(today(), it.proxima_revisao || today());
     if (d <= 0) return {k:"due", text:"Revisar hoje"};
@@ -312,6 +312,17 @@
     const lk = url ? fonteHtml(url) : "";
     return `${fig ? "A figura desta questão" : "Parte desta questão (fórmula ou expressão)"} não veio com o texto. ${lk ? `Abra a original antes de responder: ${lk}` : "Se não lembrar dela, responda pela regra."}`;
   }
+  // 31/12/2026 (v701, pedido dele: "some com esse tipo de questão que espera que eu adivinhe"): erro que só se responde com um texto, uma tira ou
+  // uma figura que não veio junto sai de toda revisão, sem precisar de toque; continua guardado no Caderno. Fica a questão que traz no enunciado o trecho a reescrever.
+  const semCtx = new WeakMap();
+  function semContexto(it){
+    if (semCtx.has(it)) return semCtx.get(it);
+    const e = String(it.enunciado || ""), pt = /Portugu/i.test(it.disciplina || "");
+    const v = !!faltaParte(it) || /texto(-base)?[^.\]]{0,80} n[ãa]o aparece/i.test(e) || (pt && e.length < 300 && (/^\s*\[Texto: [^\]]*\]/.test(e)
+      || /\b(quadrinhos?|charge|tirinha)\b|(^|[^\wÀ-ÿ])(o autor|a autora|do autor|da autora)(?![\wÀ-ÿ])|\b(no|do|ao|pelo) texto\b|(º|°|o|\b(primeiro|segundo|terceiro|quarto|quinto|último)) par[áa]grafo/i.test(e)) && !/substitu[ií]|reescrit/i.test(e));
+    semCtx.set(it, v); return v;
+  }
+  if (window.__SEED) window.__semctx = () => Object.fromEntries(items.map(i => [i.id, status(i).k]));   // só no teste
   function hasAlts(it){ return it.alternativas && LETTERS.some(l => it.alternativas[l]); }
   // item sem alternativas com gabarito C/E (alternativa dissecada, 19/11/2026) é de Certo ou Errado
   const gabTxt = it => !hasAlts(it) && /^[CE]$/.test(it.gabarito || "") ? (it.gabarito === "C" ? "Certo" : "Errado") : (it.gabarito || "");
@@ -1438,7 +1449,7 @@
   };
   // Banca sem estilo descrito acima (prova cadastrada pela aba Provas): pede o padrão dela sem inventar.
   // 20/11/2026: comentário curto (o que mais pesava na resposta); cada um ainda diz a regra e o porquê
-  const COMENT_CURTO = `Nos comentários, explique cada alternativa sem se referir às outras pela letra, em 1 ou 2 frases curtas (até 200 caracteres): na certa, a regra que a torna certa; nas erradas, o ponto exato do erro e como seria o certo. Sem repetir o enunciado nem a alternativa.`;
+  const COMENT_CURTO = `Nos comentários, explique cada alternativa sem se referir às outras pela letra, em 1 ou 2 frases curtas (até 200 caracteres): na certa, a regra que a torna certa; nas erradas, o ponto exato do erro e como seria o certo. Sem repetir o enunciado nem a alternativa.\nA questão se basta: o enunciado diz qual regra, texto ou situação julgar e traz tudo o que é preciso para responder. Proibido comando solto ("assinale a correta", "assinale a que emprega corretamente os termos") e menção a texto, tira ou figura que não esteja na própria questão.`;
   const estiloDe = b => STYLE[b] || `Imite o padrão de enunciado, comando e distratores que a banca ${b} usa em provas de nível médio para carreiras de segurança pública. Na dúvida sobre o padrão dela, use enunciados diretos, cobrança da letra da lei com pequenas trocas de palavras e distratores que trocam conceitos vizinhos.`;
   const NIVEL = {prova:"no nível real da prova", dificil:"difícil, com pegadinhas finas típicas da banca", facil:"de fixação, cobrando o conceito central sem armadilhas"};
   const GERR = {
@@ -1727,7 +1738,7 @@
         errs.forEach(i => lines.push(`- ${i.assunto} | marcou ${i.marcada||"?"}, gabarito ${i.gabarito} | causa: ${(CAUSES[i.causa]||{label:i.causa}).label} | regra que ele precisa fixar: ${clip(i.regra,260)} | enunciado original: ${clip(i.enunciado,200)}`));
       }
     }
-    const ex = shuffle(items.filter(i => (BANCA[i.concurso]||i.banca)===c.banca && i.disciplina===disc && hasAlts(i) && i.enunciado)).slice(0,2);
+    const ex = shuffle(items.filter(i => (BANCA[i.concurso]||i.banca)===c.banca && i.disciplina===disc && hasAlts(i) && i.enunciado && !semContexto(i))).slice(0,2);
     if (ex.length){
       lines.push(`\nQuestões reais da banca que o candidato já resolveu (use só para imitar o estilo de enunciado e de distratores, não copie):`);
       ex.forEach((i,k) => { lines.push(`Exemplo ${k+1}: ${clip(i.enunciado,300)}`); LETTERS.forEach(l => { if (i.alternativas[l]) lines.push(`  ${l}) ${clip(i.alternativas[l],120)}`); }); });
@@ -1803,7 +1814,7 @@
         errs.forEach(i => lines.push(`- ${i.disciplina} · ${i.assunto} | causa: ${(CAUSES[i.causa]||{label:i.causa}).label} | regra: ${clip(i.regra,200)}`));
       }
     }
-    const ex = shuffle(items.filter(i => (BANCA[i.concurso]||i.banca)===c.banca && discs.includes(i.disciplina) && hasAlts(i) && i.enunciado)).slice(0,1);
+    const ex = shuffle(items.filter(i => (BANCA[i.concurso]||i.banca)===c.banca && discs.includes(i.disciplina) && hasAlts(i) && i.enunciado && !semContexto(i))).slice(0,1);
     if (ex.length){ lines.push(`\nQuestão real da banca (só para imitar o estilo, não copie): ${clip(ex[0].enunciado,300)}`); LETTERS.forEach(l => { if (ex[0].alternativas[l]) lines.push(`  ${l}) ${clip(ex[0].alternativas[l],120)}`); }); }
     const prev = r.qs.concat(Object.values(r.pre || {})).filter(q => q && discs.includes(q.disc));
     if (prev.length){ lines.push(`\nNão repita nenhuma destas questões já geradas nesta sessão:`); prev.forEach(q => lines.push(`- ${q.disc} · ${q.assunto}: ${clip(q.enunciado,110)}`)); }
