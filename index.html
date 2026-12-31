@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101116"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 41065c145f93959e). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101116"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Central"><script src="sync-config.js"></script><script src="sync.js"></script><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script><script>/* Central de Estudos · cópia offline (index.html sha256 244b319c017adc90). Atende fetch() de fichas.json, teoria_idx.json e lei/*.json com o conteúdo embutido no fim deste arquivo. */
 (function(){
   var nativo = window.fetch ? window.fetch.bind(window) : null, mapa = null;
   var base = new URL(".", location.href).href;
@@ -3976,6 +3976,7 @@ html.v5:not(#v4):not(#v5):not(#c5) .hl-v5t{display:inline-flex;align-items:cente
 /* 31/12/2026 (v703): lógica por passos (mod_zguiado.js) */
 .gd{display:grid;gap:12px;margin:14px 0;padding:16px;border-radius:14px;background:var(--sf2,rgba(128,128,128,.1))}.gd ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}.gd li{display:grid;gap:3px;padding-left:12px;border-left:3px solid var(--ok,#2e9e5b)}.gd li.no{border-color:var(--bad,#d0473f)}.gd p{margin:0}.gd li p:first-child{font-size:14px;color:var(--muted)}.gd li s{color:var(--muted);font-weight:400}.gd .gd-e{font-size:15px;line-height:1.45}.gd-q{font-size:18px;line-height:1.4;font-weight:600;outline:none;text-wrap:pretty}
 .pm .chip[data-guiado].on{background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary)}
+.gd-tp summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--forte-t,var(--primary))}.gd-tp summary::after{content:"trocar";margin-left:auto;font-weight:400;font-size:14px}.gd li .vp-q{margin-top:8px}
 </style>
 
 
@@ -20853,7 +20854,12 @@ Responda somente com JSON:
       const sol = orPerms.filter(q => R.filter(x => !x.ok(q)).length === 1); if (sol.length !== 1) continue;
       const q = sol[0], falsa = R.findIndex(x => !x.ok(q)), k = vdUm([1, 2, 2, 3]), certa = q.indexOf(k), ordem = Y.map((y, i) => `${y} ${N[q.indexOf(i)]}`).join(", "), pfx = Math.random() < 0.6;
       const alv = pfx ? certa : falsa, L = [alv].concat(vdSort([0, 1, 2, 3, 4].filter(i => i !== alv)).slice(0, nA - 1));
-      return {tb:`Há ${cx.s} ${pl} em ${vdJunta(Y.map(String))}, ${cx.g === "a" ? "uma" : "um"} em cada ano, não necessariamente nessa ordem. Cada etiqueta traz uma afirmação, e apenas uma das cinco é FALSA:\n${R.map((x, i) => `– Etiqueta ${N[i]}: ${x.t}.`).join("\n")}`,
+      // v704: os passos usam o atalho da prova: as afirmações que não cabem juntas contêm a falsa (as outras quatro cabem)
+      const bg = vpBriga(orPerms, R), et = l => vdJunta(l.map(i => N[i])), bi = bg && bg.map(x => R.indexOf(x)).sort(), cabe = l => orPerms.some(p => l.every(i => R[i].ok(p))), sub = m => { const o = []; for (let k = 1; k < 32; k++){ const l = [0, 1, 2, 3, 4].filter(i => k >> i & 1); if (l.length === m) o.push(l); } return o; };
+      const outros = bi && bi.length < 4 ? vdSort(sub(bi.length).filter(cabe)).slice(0, 3) : [], op = vdSort([bi].concat(outros));
+      const gp = outros.length < 2 ? null : [{q:"Quais etiquetas não podem ser todas verdadeiras ao mesmo tempo?", o:op.map(et), c:op.indexOf(bi), e:`${bi.map(i => `“${R[i].t}”`).join(" e ")} não cabem juntas. Como só há uma falsa, ela está aí, e as outras são verdadeiras.`},
+        {q:"Tire uma delas por vez e tente montar a ordem com as outras quatro. Qual é a falsa?", o:bi.map(i => N[i]), c:bi.indexOf(falsa), e:`Sem a ${N[falsa]}, as outras quatro cabem: ${ordem}. Tirando qualquer outra, não cabem.`}];
+      return {gp, fim:"use a ordem montada para responder o que o enunciado pede.", tb:`Há ${cx.s} ${pl} em ${vdJunta(Y.map(String))}, ${cx.g === "a" ? "uma" : "um"} em cada ano, não necessariamente nessa ordem. Cada etiqueta traz uma afirmação, e apenas uma das cinco é FALSA:\n${R.map((x, i) => `– Etiqueta ${N[i]}: ${x.t}.`).join("\n")}`,
         en:pfx ? `${vdCap(cx.o)} de ${Y[k]} é` : "A afirmação falsa está na etiqueta", ce:a => pfx ? `${cx.o} de ${Y[k]} é ${a}` : `a afirmação falsa está na etiqueta ${a}`, ger:"rf",
         ps:{m:"h", dica:"Suponha que cada etiqueta, uma por vez, seja a falsa. As outras quatro têm de caber juntas.", l:N.map((_, i) => i).sort((x, y) => (x === falsa) - (y === falsa)).map(i => { const b = i === falsa ? null : vpBriga(orPerms, R.filter((_, j) => j !== i)); return {t:`Se a falsa for a da etiqueta ${N[i]}:`, r:i === falsa ? `As outras quatro cabem: ${ordem}.` : `${b ? b.map(x => `“${x.t}”`).join(" e ") : "As outras quatro"} não cabem juntas.`, ok:i === falsa}; })},
         alts:L.map(i => ({a:N[i], ok:i === alv, c:`${i === alv ? "Certa" : "Errada"}. A falsa é a da etiqueta ${N[falsa]}; com as outras quatro verdadeiras, a ordem é ${ordem}.${i === alv ? "" : pfx ? ` ${N[i]} é de ${Y[q[i]]}.` : ` Se a falsa fosse a ${N[i]}, as outras quatro não caberiam em ordem nenhuma.`}`})),
@@ -21300,7 +21306,7 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
   // todas = arranjos possíveis; pistas = [{t, ok}]; cel(arranjo) = o que fica em cada casa; cab = nome das casas; col = casas por linha do quadro
   function vpPistas(todas, pistas, cel, cab, extra){
     const nC = cab.length, cand = W => { const s = Array.from({length:nC}, () => new Set()); W.forEach(w => cel(w).forEach((v, i) => s[i].add(v))); return s.map(x => [...x].sort()); };
-    let W = todas, C = cand(W), resta = pistas.map((p, i) => ({p, i})); const passos = [];
+    const ini = cand(todas); let W = todas, C = ini, resta = pistas.map((p, i) => ({p, i})); const passos = [];
     while (resta.length){
       const opc = resta.map(x => { const w = W.filter(x.p.ok), c = cand(w), f = c.filter((v, i) => v.length === 1 && C[i].length > 1).length; return {x, w, c, f}; }).filter(o => o.w.length < W.length);
       if (!opc.length) break;
@@ -21308,7 +21314,7 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
       passos.push({t:vdCap(o.x.p.t), n:o.x.i + 1, c:o.c, k:o.c.map((v, i) => v.length === 1 && C[i].length > 1 ? 2 : v.length < C[i].length ? 1 : 0), q:o.w.length});
       W = o.w; C = o.c; resta = resta.filter(x => x !== o.x);
     }
-    return W.length === 1 ? Object.assign({m:"q", cab, tot:todas.length, l:passos}, extra || {}) : null;
+    return W.length === 1 ? Object.assign({m:"q", cab, ini, tot:todas.length, l:passos}, extra || {}) : null;
   }
   function vpQuadro(ps, s){
     const nomes = ps.cab.map((h, i) => { const c = s.c[i], k = s.k[i]; return `<div class="vp-c${c.length === 1 ? " f" : ""}${k ? " n" : ""}"><small>${esc(h)}</small><b>${c.length === 1 ? esc(c[0]) : c.length >= ((ps.uni || [])[i] || 99) ? "?" : c.map(esc).join(" / ")}</b></div>`; });
@@ -22852,7 +22858,7 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
   // Erro travado (2 seguidos, ou 4 no total e o último errado) → questão com passos; acertou → no dia seguinte, outra do mesmo tipo SEM os passos, e só essa conta para o domínio.
   //   cd → se P, então Q + um fato; ci → fala verdadeira só se citar o próprio lugar; oc → "P ou Q" vira "se não P, então Q"; vc → um culpado (vm:a).
   // gp = [{q: pergunta, o: opções, c: índice da certa, e: por quê}]; dados simples, porque a revisão aberta é guardada no aparelho.
-  const GD_FAM = {cd:"Se… então + um fato", ci:"Fala que cita o próprio lugar", oc:"“Ou” que vira “se… então”", vc:"Um culpado: conte as verdades"};
+  const GD_FAM = {cd:"Se… então + um fato", ci:"Fala que cita o próprio lugar", oc:"“Ou” que vira “se… então”", vc:"Um culpado: conte as verdades", rf:"Uma só afirmação falsa", as:"Quem é o quê", or:"Ordem de chegada", a4:"Pessoa, setor e andar", mc:"Mesa redonda"};
   let gdNeg = false;   // comando "NÃO pode ser concluída / incorreto": nos dados dele, 1 acerto em 8
   const gdSorteia = f => { gdNeg = Math.random() < 0.35; try { return f(); } finally { gdNeg = false; } };
   const gdPs = (gp, fim) => ({m:"s", l:gp.map(s => ({t:`${s.q} ${s.o[s.c]}.`, r:s.e})).concat(fim ? [{t:"Nas alternativas:", r:fim}] : [])});
@@ -22926,19 +22932,32 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
   }
   Object.assign(VD_G, {cd:n => { for (let t = 0; t < 40; t++){ const q = cdQuestao(n); if (q) return q; } return null; }, ci:n => ciQuestao(n), oc:n => ocQuestao(n), vc:n => vcQuestao(n)});
   Object.assign(VD_DEF, {cd:"Lógica de argumentação", ci:"Verdades e mentiras", oc:"Equivalência lógica", vc:"Verdades e mentiras"});
+  // ---------- 31/12/2026 (v704): associação e ordenação. Os passos saem da resolução por pistas (vpPistas): cada um fecha uma casa do quadro ----------
+  // Pista que não fecha nada pergunta o que ela risca; se não risca um nome só, junta-se à seguinte. s.v = passo de ps.l cujo quadro aparece na correção do passo.
+  function gdDePs(ps){
+    if (!ps || ps.m !== "q" || !ps.ini) return null; const gp = []; let ant = ps.ini, pend = [];
+    ps.l.forEach((s, i) => { pend.push(`“${s.t}”`); const j = s.k.findIndex((k, j) => k === 2 && ant[j].length > 1);
+      if (j >= 0){ const o = ant[j].slice(), mais = ps.cab.map((h, x) => x !== j && s.k[x] === 2 ? `${h}: ${s.c[x][0]}` : "").filter(Boolean);
+        gp.push({q:`${gp.length ? "Agora junte" : "Comece por"} ${vdJunta(pend)}. O que fecha em “${ps.cab[j]}”?`, o, c:o.indexOf(s.c[j][0]), e:`${mais.length ? `Fecha também ${vdJunta(mais)}. ` : ""}${s.q > 1 ? `Ainda cabem ${s.q} arranjos.` : "Só sobra um arranjo."}`, v:i}); pend = []; }
+      else { const x = ant.findIndex((c, x) => c.length - s.c[x].length === 1 && c.length > 2), fora = x >= 0 && ant[x].find(n => !s.c[x].includes(n));   // não fecha, mas risca um nome só: é o passo
+        if (x >= 0){ gp.push({q:`${gp.length ? "Agora junte" : "Comece por"} ${vdJunta(pend)}. O que sai de “${ps.cab[x]}”?`, o:ant[x].slice(), c:ant[x].indexOf(fora), e:`Ainda não fecha nenhuma casa, mas risca. Cabem ${s.q} arranjos.`, v:i}); pend = []; } }
+      ant = s.c; });
+    return gp.length ? gp : null;
+  }
   // ---------- que erro usa qual tipo ----------
   function gdFam(it){
-    if (!it || !/racioc|l[óo]gic/i.test(it.disciplina || it.disc || "")) return ""; const g = String(it.ger || "").split(":")[0]; if (/^(cd|ci|oc)$/.test(g)) return g;
+    if (!it || !/racioc|l[óo]gic/i.test(it.disciplina || it.disc || "")) return ""; const g = String(it.ger || "").split(":")[0]; if (/^(cd|ci|oc|rf|as|or|a4|mc)$/.test(g)) return g;
     const a = String(it.assunto || ""), r = [it.regra, it.gatilho].join(" ");
-    if (/verdades?\b.*mentira/i.test(a)) return /cita[çc]|refer[êe]ncia/i.test(a) || /s[óo] se citar|s[óo] é verdadeira se citar/i.test(r) ? "ci" : it.ger === "vm:a" || /culpado/i.test(r) ? "vc" : "";
+    if (/verdades?\b.*mentira/i.test(a)) return /cita[çc]|refer[êe]ncia/i.test(a) || /s[óo] se citar|s[óo] é verdadeira se citar/i.test(r) ? "ci" : it.ger === "vm:a" || /culpado/i.test(r) ? "vc" : /(s[óo]|apenas) (1|uma) (etiqueta |afirma[çc][ãa]o )?(é )?fals/i.test(r) ? "rf" : "";
     if (/argumenta/i.test(a) && /antecedente|consequente|v[áa]lid|premissa|p→q/i.test(r)) return "cd";
+    if (/associa|ordena[çc]/i.test(a) && !/condiciona|contagem/i.test(a)) return /\bmente|contradiz/i.test(r) ? "vc" : /circular|mesa/i.test(a + " " + r) ? "mc" : /andar|posi[çc]|rela[çc][õo]es de ordem/i.test(r) ? "a4" : /ordena[çc]/i.test(a) && !/associa/i.test(a) ? "or" : /estado|parentesco/i.test(r) ? "" : "as";
     return /equival/i.test(a) && /disjun|\bou\b/i.test(a) ? "oc" : "";
   }
-  function gdQuestao(fam, it){ const r = {cfg:{alts:5, banca:it.banca || "VUNESP", conc:it.concurso || alvo()}}, q = siVerdade(r, {disc:it.disciplina || "Raciocínio Lógico", assunto:it.assunto || "", inc:false}, fam); if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; }
+  function gdQuestao(fam, it){ const r = {cfg:{alts:5, banca:it.banca || "VUNESP", conc:it.concurso || alvo()}}, slot = {disc:it.disciplina || "Raciocínio Lógico", assunto:it.assunto || "", inc:false}; let q = null; for (let t = 0; t < 12 && !(q && q.gp); t++){ q = fam === "as" ? siAssoc(r, slot) : siVerdade(r, slot, fam); if (q && !q.gp){ q.gp = gdDePs(q.ps); q.fim = "leia a resposta no quadro pronto."; } } if (q && !q.gp) return null; if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; }
   // "passos" quando o erro está travado; "so" no dia seguinte ao acerto com passos
   function gdModo(it, pratica){
     if (!gdFam(it) || it.dominada) return ""; const h = it.historico || [], n = errosSeguidos(it), u = h[h.length - 1];
-    return pratica || n >= 2 || n && (h.some(x => x.guiado) || h.filter(x => !x.acertou).length >= 4) ? "passos" : u && u.guiado && u.acertou ? "so" : "";
+    return pratica || n >= (/^(as|or|a4|mc)$/.test(gdFam(it)) ? 1 : 2) || n && (h.some(x => x.guiado) || h.filter(x => !x.acertou).length >= 4) ? "passos" : u && u.guiado && u.acertou ? "so" : "";
   }
   function gdEntra(r){
     if (r.revealed || r.mq || r.gd === "") return; const m = gdModo(r.it, r.pratica); if (!m){ r.gd = ""; return; }
@@ -22948,7 +22967,7 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
   const gdFalta = (q, gr) => !!(q && q.gp && gr.length < q.gp.length);
   function gdHtml(q, gr){
     if (!q || !q.gp) return ""; const n = q.gp.length, i = gr.length, s = q.gp[i];
-    const L = q.gp.slice(0, i).map((x, j) => { const ok = gr[j] === x.c; return `<li class="${ok ? "ok" : "no"}"><p>${esc(x.q)}</p><p><b>${ok ? "✓" : "✕"} ${esc(x.o[x.c])}</b>${ok ? "" : ` <s>${esc(x.o[gr[j]])}</s>`}</p><p class="gd-e">${esc(x.e)}</p></li>`; }).join("");
+    const L = q.gp.slice(0, i).map((x, j) => { const ok = gr[j] === x.c; return `<li class="${ok ? "ok" : "no"}"><p>${esc(x.q)}</p><p><b>${ok ? "✓" : "✕"} ${esc(x.o[x.c])}</b>${ok ? "" : ` <s>${esc(x.o[gr[j]])}</s>`}</p><p class="gd-e">${esc(x.e)}</p>${x.v != null && j === i - 1 ? vpQuadro(q.ps, q.ps.l[x.v]) : ""}</li>`; }).join("");
     return `<div class="gd" role="group" aria-label="Resolver por passos"><div class="pm-cab"><span>${s ? "Monte antes de ver as alternativas" : "Resolução montada"}</span><span>${s ? `passo ${i + 1} de ${n}` : `${gr.filter((g, j) => g === q.gp[j].c).length} de ${n}`}</span></div>${L ? `<ol>${L}</ol>` : ""}${s ? `<p class="gd-q" tabindex="-1">${esc(s.q)}</p><div class="pm-op">${s.o.map((o, j) => `<button type="button" data-gd-o="${j}">${esc(o)}</button>`).join("")}</div>` : `<div class="pm-pq"><b>Nas alternativas:</b> ${esc(q.fim)}</div>`}</div>`;
   }
   const gdFoco = raiz => { const p = document.querySelector(raiz + " .gd-q") || document.querySelector(raiz + " .gd .pm-pq"); if (!p) return; p.focus({preventScroll:true}); p.scrollIntoView({block:"center", behavior:"auto"}); };
@@ -22958,7 +22977,7 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
   function guiadoAbre(fam){ const f = GD_FAM[fam] ? fam : gdMais(), novo = () => gdQuestao(f, {}); folhaAbrir({tipo:"gui", fam:f, fila:[1, 1, 0, 0, 0].map(g => ({q:novo(), g})), total:5, pos:0, gr:[], p:null, ok:0}); }
   function gdRender(t, b){
     const p = folha, o = p.fila[p.pos]; t.textContent = "Lógica por passos";
-    const chips = `<div class="chips" role="group" aria-label="Tipo">${Object.entries(GD_FAM).map(([k, n]) => `<button type="button" class="chip${k === p.fam ? " on" : ""}" aria-pressed="${k === p.fam}" data-guiado="${k}">${esc(n)}</button>`).join("")}</div>`;
+    const chips = `<details class="gd-tp"${o ? "" : " open"}><summary>Tipo: ${esc(GD_FAM[p.fam])}</summary><div class="chips" role="group" aria-label="Tipo">${Object.entries(GD_FAM).map(([k, n]) => `<button type="button" class="chip${k === p.fam ? " on" : ""}" aria-pressed="${k === p.fam}" data-guiado="${k}">${esc(n)}</button>`).join("")}</div></details>`;
     if (!o){ const S = p.fila.filter(x => !x.g), c = S.filter(x => x.p === x.q.gabarito).length; b.innerHTML = `<div class="pm pm-fim"><strong>${c} de ${S.length} sem os passos</strong><p>${c === S.length ? "Este tipo saiu sozinho. Troque de tipo ou siga para a revisão." : "Faça mais uma rodada: os passos voltam nas duas primeiras."}</p><div class="row"><button type="button" class="btn primary" data-guiado="${p.fam}">Mais 5</button></div>${chips}</div>`; return; }
     const q = o.q, falta = o.g && gdFalta(q, p.gr), rev = p.p != null;
     b.innerHTML = `<div class="pm">${p.pos || p.gr.length || rev ? "" : chips}<div class="pm-cab"><span>${o.g ? "com passos" : "sem passos"}</span><span>${p.pos + 1} de ${p.fila.length}</span></div><div class="textbase">${esc(q.texto_base).replace(/\n/g, "<br>")}</div><div class="stem">${esc(q.enunciado)}</div>${o.g ? gdHtml(q, p.gr) : ""}
@@ -22971,7 +22990,7 @@ A alternativa correta tem de ser a única que bate com a verificação. Não use
     else if (d.gdPx != null){ p.pos++; p.gr = []; p.p = null; p.manter = false; folhaRender(); } });
   document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-guiado]"); if (x){ e.preventDefault(); guiadoAbre(x.dataset.guiado); } });
   const gdLink = it => { const f = gdFam(it); return f ? `<button type="button" class="btn sm" data-guiado="${f}">Fazer 5 destas por passos</button>` : ""; };
-  if (window.__SEED) window.__gd = {VD_G, gdSorteia, gdFam, gdModo, gdQuestao, GD_FAM, r:() => reviewing, f:() => folha, items:() => items};   // só no teste
+  if (window.__SEED) window.__gd = {gdDePs, VD_G, gdSorteia, gdFam, gdModo, gdQuestao, GD_FAM, r:() => reviewing, f:() => folha, items:() => items};   // só no teste
 
   // ==========================================================================
   // 21/12/2026 · CENTRAL 5 (pedido dele: "melhora a central ao máximo… quero que ela fique irreconhecível de tão melhor").
