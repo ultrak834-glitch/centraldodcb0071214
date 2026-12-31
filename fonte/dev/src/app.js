@@ -662,10 +662,10 @@
   let espDuro = false;   // v243: erro reincidente → espelho mais difícil (lógica com partes negadas; Português "em desacordo")
   function espLocal(it, so){
     const g = String(it.ger || ""), k = g.split(":")[0];
-    if (!/^(lg|xl|mat|seq|pt|lei|at|prz|em|cx|cl|qt|as|vm|or|sg|ar|vl|mc|rf|a4|cj|gu)$/.test(k)) return null; if (so) return true; if (k === "lei" || k === "at" || k === "prz") return null;
+    if (!/^(lg|xl|mat|seq|pt|lei|at|prz|em|cx|cl|qt|as|vm|or|sg|ar|vl|mc|rf|a4|cj|gu|cd|ci|oc)$/.test(k)) return null; if (so) return true; if (k === "lei" || k === "at" || k === "prz") return null;
     const r = {cfg:{alts:Math.max(2, Object.keys(it.alternativas || {}).length || 5), banca:arqv(it) ? bancaEsp(it) : it.banca || BANCA[it.concurso] || "", conc:it.concurso}}, slot = {disc:it.disciplina, assunto:it.assunto, inc:false};
     espDuro = isReincidente(it);
-    try { const q = /^(vm|or|sg|ar|vl|mc|rf|a4)$/.test(k) ? siVerdade(r, slot, g) : k === "qt" ? siQuant(r, slot) : k === "as" ? siAssoc(r, slot) : k === "cx" ? siConect(r, slot, g) : k === "cl" ? siClasse(r, slot, g) : k === "em" ? siEmail(r, slot) : k === "lg" ? siLogica(r, slot, g) : k === "xl" ? siExcel(r, slot, g) : k === "gu" ? siGuia(r, slot) : k === "pt" ? siPortugues(r, slot, g) : siConta(r, slot, k === "cj" ? "cj" : k === "seq", g);
+    try { const q = /^(vm|or|sg|ar|vl|mc|rf|a4|cd|ci|oc)$/.test(k) ? siVerdade(r, slot, g) : k === "qt" ? siQuant(r, slot) : k === "as" ? siAssoc(r, slot) : k === "cx" ? siConect(r, slot, g) : k === "cl" ? siClasse(r, slot, g) : k === "em" ? siEmail(r, slot) : k === "lg" ? siLogica(r, slot, g) : k === "xl" ? siExcel(r, slot, g) : k === "gu" ? siGuia(r, slot) : k === "pt" ? siPortugues(r, slot, g) : siConta(r, slot, k === "cj" ? "cj" : k === "seq", g);
       if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } return q; } catch(e){ return null; } finally { espDuro = false; }
   }
   // 16/12/2026: erro sem gerador (QConcursos, prova antiga) no modo sem IA (o app no celular não tem IA): espelho do mesmo assunto,
@@ -808,7 +808,8 @@
     if (!r.mode) r.mode = wantsMirror(it) && !(semIa() && !espPronto(it)) ? "espelho" : "original";   // sem IA: espelho só se já houver um guardado
     // 25/12: o banco de questões ainda não tinha carregado: se em seguida aparecer a questão irmã do erro de lei, ela entra no lugar (só nos primeiros segundos, antes de qualquer toque)
     if (r.mode === "original" && !r.espFd && typeof FD !== "undefined" && !FD && wantsMirror(it)){ r.espFd = 1; const t0 = Date.now(); fdLoad().then(() => { if (reviewing === r && !r.revealed && !r.pre && Date.now() - t0 < 4000 && espIrma(it, true)){ r.mode = null; renderReview(); } }, () => {}); }
-    const esp = r.mode === "espelho";
+    gdEntra(r);   // 31/12/2026 (v703): erro travado de RLM vem com a resolução por passos (mod_zguiado.js)
+    const esp = r.mode === "espelho", gdP = r.gd === "passos" && !!(r.mq && r.mq.gp), gdF = gdP && !r.revealed && gdFalta(r.mq, r.gr || []);
     const _fh = feitasHoje(), _totLote = Math.max(1, _fh + q.length), _pctLote = Math.min(100, Math.round((_fh / _totLote) * 100));
     let h = `<div class="duo-prog-wrap" title="Progresso do lote de revisão de hoje (${_fh} concluídas de ${_totLote})">
       <div class="duo-prog-track"><div class="duo-prog-fill" style="width:${Math.max(6, _pctLote)}%"></div></div>
@@ -818,12 +819,12 @@
     h += `<div class="hint${it.dominada ? "" : " rv-etapa"}">${it.dominada ? "Manutenção, 30 dias depois do domínio: acertou, fica dominado de vez" : `Revisão ${Math.min(st+1, nIv(it))} de ${nIv(it)}${it.certeza ? " (errou com certeza: uma revisão a mais)" : ""}`} · errou em ${brA(it.criado_em)}${it.marcada ? ` marcando ${esc(it.marcada)}` : ""}${esp ? ` · mesma regra, outra questão: você já passou ${passes(it)} vezes pela original` : ""}</div>`;
     // 11/12/2026 (pedido dele: "As duas"): 3 erros seguidos na mesma regra → regra, gatilho e o contraste da última escolha errada
     // ANTES da questão; ela só aparece depois de "Li a regra". Errar de novo sem rever a regra só repetia o erro.
-    if (!r.revealed && !r.preOk && !r.pratica && errosSeguidos(it) >= 3 && (it.regra || it.gatilho)){
+    if (!gdP && !r.revealed && !r.preOk && !r.pratica && errosSeguidos(it) >= 3 && (it.regra || it.gatilho)){
       if (r.mode === "espelho" && !r.mq) ensureMirror(it);   // a questão já vai sendo montada enquanto ele lê
       h += preEstudoHtml(it);
       box.innerHTML = h; revProxAtualiza(); return;
     }
-    if (!r.revealed && (it.gatilho || it.regra)){
+    if (!gdP && !r.revealed && (it.gatilho || it.regra)){
       h += `<div class="flash-strip"><span><b>⚡ Recuperação ativa:</b> lembre o gatilho antes de marcar <span class="hint kb-h">(<kbd>Espaço</kbd> dica · <kbd>A-E</kbd> responde)</span></span><button type="button" class="btn sm ghost" data-flash-peek>${r.peekGatilho ? "Ocultar dica" : "👁️ Dica"}</button></div>`;
       if (r.peekGatilho) h += `<div class="gat-pill"><b>⚡ Pista (&lt;10s):</b> ${esc(it.gatilho || clip(it.regra, 95))}</div>`;
     }
@@ -845,11 +846,13 @@
       }
       r.mq = mq;
       const prevR = (mq.resultados || []).filter(x => x.data !== today()), lastR = prevR.slice(-1)[0];
-      const cc = (mq.irma ? `<span class="chip ex">mesma regra, outra questão</span>` : mq.espAss ? `<span class="chip ex" title="Sem IA: questão nova do mesmo assunto, montada e conferida na página">espelho do assunto · sem IA</span>` : "") + baseChip(mq) + checkChip(mq) + (lastR ? `<span class="chip today">espelho guardado · errou em ${br(lastR.data)}</span>` : mq.dbId && mq.criado_em && mq.criado_em !== today() ? `<span class="chip">espelho guardado de ${br(mq.criado_em)}</span>` : "");
+      const cc = (r.gd ? `<span class="chip ex">${gdP ? "com passos" : "mesmo tipo, agora sem os passos"}</span>` : "") + (mq.irma ? `<span class="chip ex">mesma regra, outra questão</span>` : mq.espAss ? `<span class="chip ex" title="Sem IA: questão nova do mesmo assunto, montada e conferida na página">espelho do assunto · sem IA</span>` : "") + baseChip(mq) + checkChip(mq) + (lastR ? `<span class="chip today">espelho guardado · errou em ${br(lastR.data)}</span>` : mq.dbId && mq.criado_em && mq.criado_em !== today() ? `<span class="chip">espelho guardado de ${br(mq.criado_em)}</span>` : "");
       if (cc) h += `<div class="meta">${cc}</div>`;
       if (mq.aviso) h += `<div class="notice">${esc(mq.aviso)}</div>`;
       if (mq.texto_base) h += `<div class="textbase">${pvTexto(mq.texto_base, Object.assign({disc:it.disciplina}, mq), r.revealed)}</div>`;
-      h += `<div class="stem">${figTx(mq.enunciado)}</div>${figDe(mq.enunciado)}<div class="alts">` + Object.keys(mq.alternativas).map(l => {
+      h += `<div class="stem">${figTx(mq.enunciado)}</div>${figDe(mq.enunciado)}` + (gdP ? gdHtml(mq, r.gr || []) : "");
+      if (gdF){ box.innerHTML = h; revProxAtualiza(); return; }
+      h += `<div class="alts">` + Object.keys(mq.alternativas).map(l => {
         let cls = "";
         if (r.revealed){ if (l===mq.gabarito) cls="right"; else if (l===r.picked) cls="wrong"; } else if (l === r.pre) cls = "sel";
         const com = r.revealed && mq.comentarios[l] && (l===mq.gabarito || l===r.picked || r.showAll) ? `<span class="acom">${esc(mq.comentarios[l])}</span>` : "";
@@ -857,12 +860,12 @@
         return `<button class="alt ${cls}" data-pick="${l}" type="button" ${r.revealed||readOnly?"disabled":""}><span class="let">${l}</span><span class="abody"><span>${dfAlt(mq.alternativas, l, r.picked, mq.gabarito, r.revealed)}</span>${com}${disBtn}</span></button>`;
       }).join("") + `</div>` + rvConfHtml(r);
       if (r.revealed){
-        h += `<div class="row" style="justify-content:space-between;align-items:center"><div class="verdict ${r.acertou?"ok":"no"}">${r.acertou?"Acertou":r.pratica?"Errou":"Errou de novo"}</div>${paceBadgeHtml(r.tempoSeg, it.disciplina)}</div><div class="hint">${r.pratica ? `Treino da mesma regra${r.acertou ? "" : ": releia a regra abaixo antes de seguir"}. A revisão deste erro não muda: ele volta amanhã.` : r.acertou ? (r.nextDone ? (r.manut ? "Manutenção feita: segue dominado." : "Erro dominado. Sai da fila.") : `Próxima revisão em ${br(r.nextDate)}, com outra questão espelho.`) : "Volta para amanhã (D+1), com outra questão espelho."}</div>`;
+        h += `<div class="row" style="justify-content:space-between;align-items:center"><div class="verdict ${r.acertou?"ok":"no"}">${r.acertou?"Acertou":r.pratica?"Errou":"Errou de novo"}</div>${paceBadgeHtml(r.tempoSeg, it.disciplina)}</div><div class="hint">${r.pratica ? `Treino da mesma regra${r.acertou ? "" : ": releia a regra abaixo antes de seguir"}. A revisão deste erro não muda: ele volta amanhã.` : r.gui ? "Acertou com os passos. Amanhã vem outra do mesmo tipo, sem os passos: é essa que conta para o domínio." : r.acertou ? (r.nextDone ? (r.manut ? "Manutenção feita: segue dominado." : "Erro dominado. Sai da fila.") : `Próxima revisão em ${br(r.nextDate)}, com outra questão espelho.`) : "Volta para amanhã (D+1), com outra questão espelho."}</div>`;
         h += rvCmsg(r);
         if (!r.showAll) h += `<div><button class="btn ghost sm" type="button" data-mall>Ver comentário de todas as alternativas</button></div>`;
         h += `<div class="rule">${esc(it.regra || mq.regra)}</div>${it.gatilho ? `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>` : ""}`;
         // 16/12/2026: erro trazido sem explicação que cai no espelho (sem IA, o espelho do assunto): o pedido ao Gemini continua à mão
-        h += vpHtml(mq.ps, r.acertou === false) + artDoErro(it, r.acertou === false && !mq.base) + rvLinks(it, Object.assign({disc:it.disciplina}, mq)) + rgIrmaos(r);
+        h += (gdP ? "" : vpHtml(mq.ps, r.acertou === false)) + artDoErro(it, r.acertou === false && !mq.base) + rvLinks(it, Object.assign({disc:it.disciplina}, mq)) + rgIrmaos(r);
         if (r.acertou === false) h += pmBotao(mq);
         h += bzHtmlErro(it, r.acertou === false);   // 22/12 (71ª): bizu do erro (mod_bizu.js)
         if (!it.regra && it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>A original ainda está sem Regra e Gatilho</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;
@@ -992,7 +995,7 @@
   const RV_CONF = {okc:"Certeza e acertou: conta para o domínio.", okd:"Acertou na dúvida: conta, mas releia a regra.", okx:"<b>Acertou no chute:</b> não conta para o domínio. Volta amanhã.",
     noc:"<b>Errou com certeza.</b> Leia a regra devagar: é o erro que mais se corrige (hipercorreção). Ganha 1 revisão a mais.", nod:"Errou na dúvida: a regra abaixo é o que faltava.", nox:"Errou no chute: releia a regra e o gatilho."};
   const rvConfHtml = r => !r.revealed && r.pre && !readOnly ? `<div class="g-conf g-acts rv-conf" role="group" aria-label="Quanta certeza?"><span class="gc-t">Antes do gabarito: quanta certeza na <b>${esc(r.pre)}</b>?</span><div class="gc-b"><button class="btn primary" type="button" data-rconf="c">✔ Certeza</button><button class="btn" type="button" data-rconf="d">≈ Dúvida</button><button class="btn" type="button" data-rconf="x">🎲 Chute</button></div></div>` : "";
-  const rvCmsg = r => { if (!r.conf || r.pratica) return ""; const ok = r.acertou || r.chute, m = RV_CONF[(ok ? "ok" : "no") + r.conf]; return m ? `<div class="g-cmsg ${ok && r.conf !== "x" ? "" : "no"}${r.conf === "c" && !ok ? " hiper" : ""}">${m}</div>` : ""; };
+  const rvCmsg = r => { if (!r.conf || r.pratica || r.gui) return ""; const ok = r.acertou || r.chute, m = RV_CONF[(ok ? "ok" : "no") + r.conf]; return m ? `<div class="g-cmsg ${ok && r.conf !== "x" ? "" : "no"}${r.conf === "c" && !ok ? " hiper" : ""}">${m}</div>` : ""; };
   async function grade(acertou, picked, conf){
     const r = reviewing, it = r.it, t = today(), esp = r.mode === "espelho" && r.mq;
     const tempoSeg = r.startedAt ? Math.max(1, Math.min(900, Math.round((Date.now() - r.startedAt) / 1000))) : null;
@@ -1003,7 +1006,8 @@
       return;
     }
     const chute = acertou && conf === "x" && !it.dominada; r.conf = conf || null; r.chute = chute;
-    if (chute) acertou = false;
+    const gui = acertou && !chute && r.gd === "passos" && !it.dominada; r.gui = gui;   // v703: acerto com os passos à vista não avança nem recomeça
+    if (chute || gui) acertou = false;
     const IV = ivDe(it), manut = !!it.dominada;
     let etapa = it.etapa||0, dominada = false, prox;
     const eraReinc = isReincidente(it);
@@ -1017,24 +1021,25 @@
       } else {
         prox = limiteProva(it, addDays(t, IV[etapa]));
       }
-    } else if (chute){
+    } else if (chute || gui){
       prox = addDays(t, 1);   // não avança nem recomeça
     } else {
       etapa = 0; prox = addDays(t, 1);
     }
-    r.revealed = true; r.acertou = acertou || chute; r.picked = picked; r.nextDate = prox; r.nextDone = dominada; r.manut = manut;
+    r.revealed = true; r.acertou = acertou || chute || gui; r.picked = picked; r.nextDate = prox; r.nextDone = dominada; r.manut = manut;
     renderReview();
     if (esp){ const res = (r.mq.resultados || []).concat([{data:t, acertou, marcada: picked || null, tempo_s: tempoSeg}]); r.mq.resultados = res; persistMirror(r.mq, {resultados: res}); }
     if (readOnly) return;
-    const entry = {data:t, acertou:acertou || chute, marcada: picked || null};
+    const entry = {data:t, acertou:acertou || chute || gui, marcada: picked || null};
+    if (r.gd === "passos") entry.guiado = true;
     if (conf) entry.certeza = {c:"alta", d:"media", x:"chute"}[conf];
     if (tempoSeg) entry.tempo_s = tempoSeg;
     if (esp){ entry.tipo = "espelho"; entry.enunciado = clip(r.mq.enunciado, 160); }
     const historico = (it.historico||[]).concat([entry]);
     const patch = {etapa, dominada, proxima_revisao: prox, historico};
     if (manut && acertou) patch.manut_ok = t;
-    if (conf === "c" && !acertou && !chute && !it.certeza) patch.certeza = true;
-    if (!acertou && !chute) patch.reincidente = true;
+    if (conf === "c" && !acertou && !chute && !gui && !it.certeza) patch.certeza = true;
+    if (!acertou && !chute && !gui) patch.reincidente = true;
     else if (etapa >= 2 && it.reincidente) patch.reincidente = false;
     try { await db.collection("erros").doc(it.id).update(patch); }
     catch(e){ handleWriteError(e); }
@@ -1059,7 +1064,7 @@
     // Antes ela reabria a revisão: o 2º grade() regravava o histórico a partir do erro antigo (o erro de agora sumia) e, se acertasse,
     // a etapa subia; ou a próxima atualização do banco (erro já fora da fila) fechava a revisão no meio. E, se a revisão já era
     // espelho, voltava a MESMA questão (r.mq não era limpo).
-    else if (b.hasAttribute("data-force-mirror")){ r.mode = "espelho"; r.pratica = true; r.revealed = false; r.picked = null; r.acertou = undefined; r.mq = null; r.showAll = false; r.showOrig = false; r.startedAt = Date.now(); delete mirrors[r.id]; renderReview(); }
+    else if (b.hasAttribute("data-force-mirror")){ r.mode = "espelho"; r.pratica = true; r.revealed = false; r.picked = null; r.acertou = undefined; r.mq = null; r.gd = null; r.gr = []; r.gui = false; r.showAll = false; r.showOrig = false; r.startedAt = Date.now(); delete mirrors[r.id]; renderReview(); }
     else if (b.hasAttribute("data-orig")){ r.mode = "original"; renderReview(); }
     else if (b.hasAttribute("data-mretry")){ delete mirrors[r.id]; renderReview(); }
     else if (b.hasAttribute("data-mall")){ r.showAll = true; renderReview(); }
@@ -1631,7 +1636,7 @@
     at.push(`<button type="button" class="g-at" data-gat="mix"><b>🔀 Misturadas · 10</b><span>só do que você já estudou</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="sim"><b>⏱ Simulado · 20</b><span>na proporção da prova, cronometrado</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="ce"><b>✅ Certo ou Errado · 10</b><span>${esc(G.disc || "da disciplina escolhida")}, rápido</span></button>`);
-    if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => /Racioc|L[óo]gic/i.test(d))) at.push(`<button type="button" class="g-at" data-bancada><b>⇄ Bancada de lógica</b><span>cole a frase da questão: negação, equivalentes e cada alternativa conferida</span></button>`, `<button type="button" class="g-at" data-monta><b>¬ Monte a frase</b><span>monte a negação e a equivalente, peça por peça</span></button>`, `<button type="button" class="g-at" data-associa><b>▦ Quadro de associação</b><span>quem mora onde: toque, elimine e o resto se fecha sozinho</span></button>`, `<button type="button" class="g-at" data-suponha><b>⊨ Suponha e confira</b><span>verdades e mentiras: teste cada suspeito</span></button>`, `<button type="button" class="g-at" data-diagrama><b>◯ Diagrama do argumento</b><span>todo, algum, nenhum: apague, marque e veja o que é certo</span></button>`, `<button type="button" class="g-at" data-argum><b>⊢ Vale ou não vale?</b><span>argumento válido ou inválido, com o caso que derruba</span></button>`);
+    if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => /Racioc|L[óo]gic/i.test(d))) at.push(`<button type="button" class="g-at" data-bancada><b>⇄ Bancada de lógica</b><span>cole a frase da questão: negação, equivalentes e cada alternativa conferida</span></button>`, `<button type="button" class="g-at" data-monta><b>¬ Monte a frase</b><span>monte a negação e a equivalente, peça por peça</span></button>`, `<button type="button" class="g-at" data-associa><b>▦ Quadro de associação</b><span>quem mora onde: toque, elimine e o resto se fecha sozinho</span></button>`, `<button type="button" class="g-at" data-guiado><b>➊ Lógica por passos</b><span>monte a resolução, depois faça sem ajuda</span></button>`, `<button type="button" class="g-at" data-suponha><b>⊨ Suponha e confira</b><span>verdades e mentiras: teste cada suspeito</span></button>`, `<button type="button" class="g-at" data-diagrama><b>◯ Diagrama do argumento</b><span>todo, algum, nenhum: apague, marque e veja o que é certo</span></button>`, `<button type="button" class="g-at" data-argum><b>⊢ Vale ou não vale?</b><span>argumento válido ou inválido, com o caso que derruba</span></button>`);
     if (Object.keys((CONC[G.conc] || {}).disc || {}).some(d => DISC_LEGAL.test(d))) at.push(`<button type="button" class="g-at" data-mapalei=""><b>▦ Mapa da lei</b><span>cada artigo do edital: certo, errado ou falta ver</span></button>`, `<button type="button" class="g-at" data-ct=""><b>▤ Tabelas de contraste</b><span>institutos parecidos lado a lado: cubra e diga de quem é</span></button>`, `<button type="button" class="g-at" data-caso><b>▸ Processo do começo ao fim</b><span>um processo inteiro, cinco decisões em sequência</span></button>`, `<button type="button" class="g-at" data-ordem=""><b>⇅ Ordem do processo</b><span>audiência, júri, apelação, PAD: ponha as etapas na ordem</span></button>`, `<button type="button" class="g-at" data-prazos><b>◷ Quadro de prazos</b><span>24 horas, 5 dias, 15 dias: o que é de cada número</span></button>`, `<button type="button" class="g-at" data-fazquem><b>⚖ Quem faz?</b><span>juiz, escrivão, oficial, MP ou parte: ato por ato, só da lei</span></button>`, `<button type="button" class="g-at" data-contagem><b>▥ Conta o prazo</b><span>do Diário ao vencimento: toque no dia certo do calendário</span></button>`, `<button type="button" class="g-at" data-mapalei="##regras"><b>☰ Regras de 1 linha</b><span>lei, Português, Informática e RLM com as palavras-chave cobertas</span></button>`, `<button type="button" class="g-at" data-lacuna><b>▢ Lei em lacunas</b><span>os artigos que você errou, sem as palavras que a banca troca</span></button>`);   // 22/12: mod_lacuna.js
     at.push(`<button type="button" class="g-at" data-cpm=""><b>✍ Cópia à mão</b><span>prazos, regras e gatilhos para o caderno de papel, uma linha por vez</span></button>`);   // 31/12: mod_copia.js
     if (items.some(i => !i.dominada && !errArq(i))) at.push(`<button type="button" class="g-at" data-rgerro><b>⌗ Regras que você mais erra</b><span>seus erros juntos pela regra, com outras questões de cada uma</span></button>`);   // 25/12: mod_irma3.js
