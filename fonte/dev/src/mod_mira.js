@@ -20,8 +20,8 @@
     r.soMira = true; try { return r.cfg.rel === "ms" ? bancoTirar(r, Object.assign({}, slot, {assunto:"", inc:true}), true) : bancoTirar(r, slot, true, !!(slot.assunto && !slot.inc)); } finally { r.soMira = false; }
   }
   function bancoEscolhe(lista, r){
-    const sorteia = l => l[Math.floor(Math.random() * l.length)]; if (lista.length < 2 || !miVale(r)) return sorteia(lista);
-    const qs = r.qs || [], M = miraMapa(), ja = miraJa(r), alvo = lista.filter(q => M.has(q.id) && !ja.has(M.get(q.id)[0]));
+    const sorteia = l => l[Math.floor(Math.random() * l.length)]; if (lista.length < 2 || !(miVale(r) || r.cfg.mix)) return sorteia(lista);   // v714: as misturadas pegam o artigo menos respondido, sem mirar o erro (a revisão do dia já faz isso)
+    const qs = r.qs || [], M = miVale(r) ? miraMapa() : new Map(), ja = miraJa(r), alvo = lista.filter(q => M.has(q.id) && !ja.has(M.get(q.id)[0]));
     if (alvo.length && ja.size * 2 <= qs.length) return sorteia(alvo);
     const C = miraFeitas(), aqui = new Map(); qs.forEach(q => { const b = q.banco && FD.questoes.find(x => x.id === q.banco); if (b){ const k = miChave(b); aqui.set(k, (aqui.get(k) || 0) + 1); } });
     const n = q => { const k = miChave(q); return (C.get(k) || 0) + 3 * (aqui.get(k) || 0); }, min = Math.min(...lista.map(n)); return sorteia(lista.filter(q => n(q) === min));

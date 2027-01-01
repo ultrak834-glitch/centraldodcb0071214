@@ -225,7 +225,7 @@
     if (typeof s.min === "number" && s.min <= 30 && tiLida(o.k) !== T) return "";
     const rec = tiRecomendar(o); if (!rec.main) return "";
     const lida = tiLida(o.k) === T;
-    return `<li class="nuc-b nuc-ti${lida ? " ti-ok" : ""}"><div class="nuc-bh"><span class="chip warn">${o.mat ? "Matéria em alerta" : "Ponto crítico"}</span><span class="nuc-t">${esc(o.disc)}</span><span class="hint">≈ ${tiMin(rec)} min</span></div>
+    return `<li class="nuc-b nuc-ti${lida ? " ti-ok" : ""}"><div class="nuc-bh"><span class="chip warn">${o.mat ? "Matéria em alerta" : "Ponto crítico"}</span><span class="nuc-t">${esc(o.disc)}</span><span class="hint">≈ ${tiMin(rec)} min a mais</span></div>
       <div class="nuc-a">Teoria dirigida: ${esc(o.a)}</div>
       ${lida ? `<p class="nuc-ok">Teoria lida hoje. Nos próximos blocos e revisões deste assunto, escreva a regra de cabeça antes de responder.</p>` : `
       <p class="hint">Você continua errando aqui mesmo praticando (${esc(tiProva(o))}). Antes de mais questões deste assunto, leia a teoria só nestas páginas.</p>

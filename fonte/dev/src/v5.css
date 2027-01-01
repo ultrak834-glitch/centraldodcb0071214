@@ -882,3 +882,11 @@ V5 .mu-op button{font-weight:500;font-size:16px;line-height:1.45;align-self:stre
 .av-lei{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--amber) 14%,transparent);font-size:14.5px;line-height:1.45}.av-lei b{margin-right:8px;color:var(--amber)}V5 .art-c .av-lei{font-size:14.5px;line-height:1.45;padding:8px 12px}[data-fora="1"]{opacity:.62;text-decoration:line-through;text-decoration-thickness:1px}
 .mu-av{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--amber) 14%,transparent)}.mu-av p{margin:0;font-size:15px;line-height:1.45}.mu-av b{color:var(--amber)}.mu-av .btn{min-height:44px}@media (max-width:640px){.mu-av{grid-template-columns:minmax(0,1fr)}.mu-av .btn{justify-self:start}}
 .ml-g button.mu-pt{position:relative}.ml-g button.mu-pt::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--amber)}.ml-lg i.mu-pt{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+
+/* V5 v714: a teoria do ponto crítico é um extra, fora do tempo da Sessão: os números da lista são os mesmos do painel */
+.nuc-b.nuc-ti{counter-increment:none}.nuc-b.nuc-ti .nuc-bh::before{content:"+"}
+/* V5 v714: nome do passo inteiro, em até 2 linhas, em vez de cortado com reticências */
+.nuc-tri button span{white-space:normal;text-overflow:clip;text-wrap:balance}V5 .nuc-hero .nuc-tri button span{font-size:12.5px!important}
+@media (max-width:640px){V5 .nuc-hero .nuc-tri button span[data-c]{font-size:0!important}.nuc-tri button span[data-c]::after{content:attr(data-c);font-size:12.5px}.nuc-tri.mts{margin-inline:-8px}.nuc-tri.mts li{min-width:40px}.nuc-tri.mts button{padding:0}V5 .nuc-hero .nuc-tri.mts button span:not([data-c]),V5 .nuc-hero .nuc-tri.mts button span[data-c]::after{font-size:12px!important}}
+/* V5 v714: o cartão do bloco "na meta" herdava a classe geral .meta (centralizado, apagado e sem a barra) */
+V5 .sb.meta{flex-wrap:nowrap;align-items:stretch;color:inherit;font-size:inherit}

@@ -711,16 +711,23 @@
   // Em cima, o passo de agora com o botão que já faz a ação e, quando é bloco de assunto, o registro ali mesmo (ele se perdia
   // depois das questões); embaixo, a trilha do dia (cada passo leva ao seu bloco). Os blocos continuam abaixo.
   const NUC_CURTO = {"Língua Portuguesa":"Português", "Raciocínio Lógico":"RLM", "Direito Processual Civil":"Proc. Civil", "Direito Processual Penal":"Proc. Penal", "Legislação Interna do TJSP":"Leg. TJSP", "Direito Constitucional":"Constitucional", "Direito Administrativo":"Administrativo", "Direito Penal":"Penal"};
+  const NUC_TRI = {"Constitucional":"Const.", "Administrativo":"Adm.", "Informática":"Inform.", "Matemática":"Mat.", "Português":"Port."};   // v714: na trilha do celular o nome tem de caber inteiro
+  const nucTriNome = (n, tot) => `<span${NUC_TRI[n] && (tot > 5 || n.length > 9) ? ` data-c="${NUC_TRI[n]}"` : ""}>${esc(n)}</span>`;
   const nucCurto = d => NUC_CURTO[d] || String(d || "").replace(/^Direito /, "");
   const nucKAg = ag => { const i = ag ? ag.lastIndexOf(":") : -1; return i > 0 ? [ag.slice(0, i), ag.slice(i + 1)] : ["", ""]; };
+  // 01/01/2027 (v714): as misturadas são um passo da Sessão. Antes ficavam só na lista, e o painel ia dos blocos direto para o fecho.
+  // Feito = um simulado ou umas misturadas de hoje com 5 respostas ou mais (vale em qualquer aparelho), ou o "Já fiz".
+  const nucMixTem = (P, s) => !!P.mixQ && s.keys.length > 0 && NUC_S.filter(x => nucVisto(x.k) && !s.keys.includes(x.k)).length >= 2;
+  const nucMixOk = T => !!nucPsGet(T, "__mix")[0] || treinos.filter(t => t.criado_em === T && t.origem === "simulado" && t.marcada).length >= 5;
   function nucTrilha(T, s, P, ag, due, lt, sim, rh){
-    const ka = nucKAg(ag)[0], st = [], todos = s.keys.length && s.keys.every(k => s.done[k]), fok = !!nucPsGet(T, "__fecho")[0];
+    const ka = nucKAg(ag)[0], st = [], todos = s.keys.length && s.keys.every(k => s.done[k]), fok = !!nucPsGet(T, "__fecho")[0], mix = !sim && nucMixTem(P, s), mixOk = !mix || nucMixOk(T);
     if (due) st.push({k:"__rev", n:"Revisão", ok:!lt || !!nucPsGet(T, "__rev")[0], ag:ka === "__rev"});
     if (sim){ if (sim.passos) sim.passos.forEach(p => st.push({k:"__cal", n:p.n, ok:p.ok, ag:p.ag && ka !== "__rev"})); else st.push({k:"__cal", n:"Simulado", ok:false, ag:ka !== "__rev"}); }
     else s.keys.forEach(k => { const x = NUC_POR_K.get(k); if (x) st.push({k, n:nucCurto(x.disc), t:x.disc + ": " + x.a, ok:!!s.done[k], ag:ka === k}); });
     const redOk = !rh || rh.feito;
-    if (!sim && rh) st.push({k:"__red", n:"Redação", ok:rh.feito, ag:!ag && (todos || !s.keys.length) && !rh.feito});
-    if (!sim && P.fecho && s.keys.length) st.push({k:"__fecho", n:"Fecho", ok:fok, ag:!ag && todos && !fok && redOk});
+    if (mix) st.push({k:"__mix", n:"Mistas", t:"Questões misturadas do que você já estudou", ok:mixOk, ag:!ag && todos && !mixOk});
+    if (!sim && rh) st.push({k:"__red", n:"Redação", ok:rh.feito, ag:!ag && (todos || !s.keys.length) && mixOk && !rh.feito});
+    if (!sim && P.fecho && s.keys.length) st.push({k:"__fecho", n:"Fecho", ok:fok, ag:!ag && todos && mixOk && !fok && redOk});
     return st;
   }
   const nucRedProp = x => { const t = String(x.w || "").replace(/^Redação[^:]*:\s*/, ""); return t ? t[0].toUpperCase() + t.slice(1) : ""; };
@@ -795,6 +802,10 @@
         sub = "Quantas fez e quantas acertou. O assunto volta sozinho na data certa.";
       }
       form = `<form class="nuc-f nuc-hf" data-nuc-hf="${esc(k)}" data-nuc-d="${T}" novalidate><span class="nuc-hfl">${j === "f" ? "Registrar" : "Já fez as questões?"}</span><label>Fiz <input type="number" inputmode="numeric" min="0" max="200" name="n" aria-label="Questões feitas"${nucPre.has(k) ? ` value="${nucPre.get(k)[0]}"` : ""}></label><label>acertei <input type="number" inputmode="numeric" min="0" max="200" name="ok" aria-label="Acertos"${nucPre.has(k) ? ` value="${nucPre.get(k)[1]}"` : ""}></label><button type="submit" class="btn sm primary">Registrar</button><span class="nuc-e" role="alert"></span></form>`;
+    } else if (todos && st.some(e => e.k === "__mix" && !e.ok)){
+      tit = `${P.mixQ} questões misturadas`; meta = `${P.mixQ} questões misturadas, só de assuntos já estudados`;
+      sub = `≈ ${P.mixMin} min · só do que você já estudou, com as matérias alternadas. Treina descobrir qual regra a questão pede.`;
+      acts = `<button type="button" class="btn big primary" data-nuc-mix>▶ Começar as ${P.mixQ}</button>${feito("__mix:0", "Já fiz")}`;
     } else if (o.rh && !o.rh.feito && (todos || !s.keys.length)){
       tit = "Redação da semana"; meta = "Redação: " + (nucRedProp(o.rh.x) || "proposta da semana");
       sub = `${esc(nucRedProp(o.rh.x))}. Eliminatória: precisa de ${o.rh.min} de 40. À mão, com cronômetro${o.rh.t ? `, ≈ ${o.rh.t} min` : ""}.`;
@@ -813,7 +824,7 @@
       sub = "Nenhum assunto novo e nada para reaprender. Treine com questões misturadas do que você já viu.";
       acts = `<button type="button" class="btn big primary" data-nuc-mix>▶ Questões misturadas</button>`;
     }
-    const tri = st.length > 1 ? `<ol class="nuc-tri" aria-label="Passos de hoje">${st.map((e, i) => `<li class="${e.ok ? "ok" : e.ag ? "ag" : ""}"><button type="button" data-nuc-vai="${esc(e.k)}" title="${esc(e.t || e.n)}"><i>${e.ok ? "✓" : i + 1}</i><span>${esc(e.n)}</span></button></li>`).join("")}</ol>` : "";
+    const tri = st.length > 1 ? `<ol class="nuc-tri${st.length > 5 ? " mts" : ""}" aria-label="Passos de hoje">${st.map((e, i) => `<li class="${e.ok ? "ok" : e.ag ? "ag" : ""}"><button type="button" data-nuc-vai="${esc(e.k)}" title="${esc(e.t || e.n)}"><i>${e.ok ? "✓" : i + 1}</i>${nucTriNome(e.n, st.length)}</button></li>`).join("")}</ol>` : "";
     return `<div class="nuc-hero${fim ? " fim" : ""}${o.sh && sim && k !== "__rev" ? " sd" : ""}" aria-live="polite" data-pomo-meta="${esc(meta)}">
         <div class="nuc-hk"><span class="nuc-hr">${rot}</span>${st.length > 1 ? `<span class="nuc-hn">${nOk} de ${st.length} passos</span>` : ""}</div>
         <h2 class="nuc-ht">${tit}</h2>${sub ? `<p class="nuc-hs">${sub}</p>` : ""}
@@ -855,9 +866,10 @@
         const nm = [...new Set(hk.map(k => nucCurto(NUC_POR_K.get(k).disc)))], lista = nm.length > 1 ? nm.slice(0, -1).join(", ") + " e " + nm[nm.length - 1] : nm[0], fora = hz.ks.length - dentro.length;
         resto = `<li class="nuc-herda" role="note">↻ ${q} ficou por fazer: <b>${esc(lista)}</b>. ${hk.length > 1 ? "Abrem" : "Abre"} a Sessão de hoje, sem pular nada.${fora > 0 ? ` ${fora > 1 ? `Os outros ${fora} assuntos entram` : "O outro assunto entra"} na próxima Sessão.` : ""}</li>` + resto; } }
     if (!s.keys.length) resto += `<li class="nuc-b vazio"><p class="hint">A fila acabou por hoje: nenhum assunto novo e nada para reaprender. Faça um simulado no Treino.</p></li>`;
-    if (P.mixQ && vistos.length >= 2) resto += `<li class="nuc-b"><div class="nuc-bh"><span class="chip">Misturadas</span><span class="nuc-t">${P.mixQ} questões de assuntos já vistos</span><span class="hint">≈ ${P.mixMin} min</span></div><p class="hint">Disciplinas diferentes, só do que você já estudou: misturar treina reconhecer a regra, como na prova.</p><div class="row"><button type="button" class="btn sm" data-nuc-mix>Começar as ${P.mixQ}</button></div></li>`;
+    const fim = !s.keys.length || s.keys.every(k => s.done[k]), mix = nucMixTem(P, s), mok = nucMixOk(T), mag = mix && !(especial && !feitosHoje) && !ag && fim && !mok;
+    if (P.mixQ && vistos.length >= 2) resto += `<li class="nuc-b${mix && mok ? " done" : ""}${mag ? " cur" : ""}"${mix ? ` data-nb="__mix"` : ""}><div class="nuc-bh"><span class="chip">Misturadas</span><span class="nuc-t">${P.mixQ} questões de assuntos já vistos</span><span class="hint">≈ ${P.mixMin} min</span></div><p class="hint">Disciplinas diferentes, só do que você já estudou: misturar treina reconhecer a regra, como na prova.</p><div class="row"><button type="button" class="btn sm" data-nuc-mix>${mix && mok ? `Mais ${P.mixQ}` : `Começar as ${P.mixQ}`}</button>${mix ? `<label class="nuc-rk${mag ? " agora" : ""}"><input type="checkbox" data-nuc-ps="__mix" data-j="0"${mok ? " checked" : ""}> Misturadas feitas</label>${nucSelo(mag)}` : ""}</div></li>`;
     const rh = !especial && typeof redHoje === "function" ? redHoje(T) : null;
-    if (rh) resto += nucRedLi(rh, !ag && !rh.feito && (!s.keys.length || s.keys.every(k => s.done[k])));
+    if (rh) resto += nucRedLi(rh, !ag && !rh.feito && fim && (!mix || mok));
     if (P.fecho){ const fok = !!nucPsGet(T, "__fecho")[0];
       resto += `<li class="nuc-b${fok ? " done" : ""}" data-nb="__fecho"><div class="nuc-bh"><span class="chip">Fecho</span><span class="nuc-t">De cabeça, sem olhar</span><span class="hint">≈ ${P.fecho} min</span></div><p class="hint">Escreva as 3 regras que você errou hoje. Depois confira. É a última recuperação do dia.</p><label class="nuc-rk"><input type="checkbox" data-nuc-ps="__fecho" data-j="0"${fok ? " checked" : ""}> Fiz o fecho</label></li>`; }
     // 19/11/2026: em dia de simulado ou de prova, o dia é o do calendário; os blocos da Sessão ficam fechados, como "se sobrar tempo"

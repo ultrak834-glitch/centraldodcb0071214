@@ -1568,6 +1568,7 @@
   const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return (h ? h + ":" + pad(m) : String(m)) + ":" + pad(x); };
   const fmtMin = m => m >= 60 ? `${Math.floor(m/60)} h${m%60 ? " " + (m%60) + " min" : ""}` : `${m} min`;
   const budget = r => r.plan.length * (r.cfg.tempo || 3) * 60;
+  const relogio = r => fmt(r.elapsed) + (r.cfg.mix ? "" : " de " + fmt(budget(r)));   // v714: nas misturadas o tempo só conta, sem limite de prova
 
   function renderSummary(){
     if (G.mode === "sim"){
@@ -1651,7 +1652,7 @@
     if (k === "mix" || k === "sim"){
       if (G.conc !== alvo()){ G.conc = alvo(); G.sel.clear(); renderPicker(); }
       setOpt($("g-sqtd"), k === "mix" ? G.mixN || 10 : 20); G.mixN = 0; $("g-cum").checked = k === "mix"; $("g-banco").checked = true;
-      $("g-stempo").value = tempoProva(G.conc); setMode("sim"); irGo();
+      $("g-stempo").value = tempoProva(G.conc); setMode("sim"); G.mix = k === "mix"; irGo();
       if (lsGet("g-monta") === "1") toast(k === "mix" ? "Misturadas montadas: 10 questões só dos assuntos que você já estudou." : "Simulado montado: 20 questões na proporção da prova."); return;
     }
     if (k === "pz"){ G.prazos = true; setMode("assunto"); startRun(); return; }
@@ -1963,6 +1964,7 @@
       comentarios:Object.fromEntries(L.map(l => [l, String((q.p || {})[l] || "")])), regra:String(q.c || ""), fonte:`Questão pronta da Central (ficha ${q.fi})`, aviso:"",
       picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
   }
+  if (window.__SEED) window.__mx = {mistasPlano, estudados, run:() => run};   // só no teste
   if (window.__SEED) window.__bcoFora = () => { const T = "TJ-SP Escrevente", as = Object.keys(EDITAL[T]).flatMap(d => incDe(T, d).map(([a]) => bancoDoAssunto(a))).filter(Boolean); return FD.questoes.filter(q => !q.arq && q.a.length === 5 && !/^ls-dp|^vj-j/.test(q.id) && !as.some(f => f(q))).map(q => [q.id, q.fi, q.as || ""]); };
   if (window.__SEED) window.__bco = async (disc, assunto, n) => { await fdLoad(); const r = {cfg:{conc:"TJ-SP Escrevente", mode:"assunto", alts:5, banca:"VUNESP"}, qs:[]}; for (let i = 0; i < n; i++){ const q = bancoTirar(r, {disc, assunto}, true, true); if (q) r.qs.push(q); } return r.qs.map(q => ({id:q.banco, assunto:q.assunto, as:(FD.questoes.find(x => x.id === q.banco) || {}).as || ""})); };   // só no teste
   // 22/12/2026 (Central 5, 7ª rodada): Treino certeiro. Um toque monta 10 questões: a disciplina entra pelos pontos em risco na prova
@@ -1988,9 +1990,19 @@
     for (let k = 0; k < n && c.length; k++){ const l = c.filter(x => x.v < Math.max(3, Math.ceil(n / c.length))); if (!l.length) break; l.sort((a, b) => b.r / (b.v + 1) - a.r / (a.v + 1))[0].v++; }
     return c.filter(x => x.v).sort((a, b) => b.v - a.v || b.r - a.r);
   }
-  function certeiroPlano(n){
-    const out = [], fila = certeiroDist(n).map(x => ({d:x.d, k:x.v, bag:certeiroPeso(x.d)}));
-    while (out.length < n){   // intercalado: nunca a mesma disciplina duas vezes seguidas, enquanto houver outra
+  const certeiroPlano = n => intercala(certeiroDist(n).map(x => ({d:x.d, k:x.v, bag:certeiroPeso(x.d)})), n);
+  // 01/01/2027 (v714): Misturadas de verdade. As questões vinham agrupadas por matéria, escritas uma a uma pela IA, e Atualidades podia entrar.
+  // Agora: só o que ele já estudou, uma matéria depois da outra, o assunto pelo que cai × os erros abertos, e tudo sai da própria página.
+  function mistasPlano(conc, n){
+    const est = estudados(conc); Object.keys(est).forEach(d => { if (DISC_FORA_ESTUDO.has(d)) delete est[d]; });
+    const dc = makeDistCum(conc, n, est); if (!dc) return null;
+    return intercala(dc.map(x => { const inc = incDe(conc, x.d), pe = conc === alvo() ? certeiroPeso(x.d) : [], bag = new Map();
+      est[x.d].forEach(a => { const e = inc.some(([y]) => y === a) ? a : erroAss(x.d, a, inc) || a; if (!bag.has(e)) bag.set(e, {a:e, w:(pe.find(p => p.a === e) || {w:3}).w, ok:inc.some(([y]) => y === e) || !!bancoDoAssunto(e)}); });
+      const l = [...bag.values()], bons = l.filter(b => b.ok); return {d:x.d, k:x.k, bag:bons.length ? bons : l}; }), n);
+  }
+  function intercala(fila, n){
+    const out = [];
+    while (out.length < n){   // nunca a mesma disciplina duas vezes seguidas, enquanto houver outra
       const ult = out.length ? out[out.length - 1].disc : "", x = fila.filter(f => f.k > 0).sort((a, b) => (a.d === ult) - (b.d === ult) || b.k - a.k || Math.random() - 0.5)[0]; if (!x) break; x.k--;
       let a = ""; if (x.bag.length){ let v = Math.random() * x.bag.reduce((t, b) => t + b.w, 0), i = 0; while (i < x.bag.length - 1 && (v -= x.bag[i].w) > 0) i++; a = x.bag[i].a; if (x.bag.length > 1) x.bag.splice(i, 1); }
       out.push({disc:x.d, assunto:a, inc:false});
@@ -2025,6 +2037,8 @@
       const pool = shuffle(assuntos.slice()), sx = sorteador(cfg.conc, cfg.disc);
       plan = Array.from({length:cfg.n}, (_,i) => { if (pool.length) return {disc:cfg.disc, assunto:pool[i % pool.length]}; const a = sx(); return {disc:cfg.disc, assunto:a, inc:!!a}; });
     }
+    if (G.mix){ G.mix = false; if (cfg.mode === "sim" && cfg.cum && !G.ens) cfg.mix = true; }
+    if (cfg.mix){ const mp = mistasPlano(cfg.conc, cfg.n); if (mp && mp.length) plan = mp; }
     if (cfg.mode === "sim" && G.ens){ cfg.ens = true; G.ens = false; }
     if (cfg.ens){ const mn = ensMin(cfg.conc); cfg.tempo = mn / cfg.n; plan = ensOrdem(plan, cfg.conc); }
     if (cfg.prazos){ const ds = Object.keys((CONC[cfg.conc] || {}).disc || {}).filter(d => DISC_LEGAL.test(d)).sort(() => Math.random() - 0.5);
@@ -2044,7 +2058,7 @@
   async function pump(){
     const r = run;
     if (!r || r.gen || r.err || r.finished || r.qs.length >= r.plan.length || r.qs.length > r.idx + (r.cfg.mode === "sim" ? 2 : 1)) return;
-    const si = semIa() || !!r.cfg.prazos || !!r.cfg.rel;
+    const si = semIa() || !!r.cfg.prazos || !!r.cfg.rel || !!r.cfg.cum;   // v714: só do que já estudou sai do banco e dos geradores da página
     if (!sample && !si){ r.err = {code: sampleChecked ? "sampling_disabled" : "loading"}; renderPlay(); return; }
     r.gen = true; r.ctl = new AbortController(); renderHead();
     try {
@@ -2068,10 +2082,10 @@
     $("g-stop").hidden = !(r && r.gen && !r.finished && r.cfg.mode !== "sim");
     if (!r){ el.textContent = ""; return; }
     const total = r.plan.length, sim = r.cfg.mode === "sim";
-    if (r.idx >= total){ el.textContent = sim ? "Simulado corrigido" : "Treino concluído"; return; }
-    const base = r.plan.filter(s => !s.rep).length; let t = r.idx >= base ? `Repescagem ${r.idx - base + 1} de ${total - base}` : `${sim ? "Simulado · " : ""}Questão ${r.idx+1} de ${base}`;
+    if (r.idx >= total){ el.textContent = r.cfg.mix ? "Misturadas corrigidas" : sim ? "Simulado corrigido" : "Treino concluído"; return; }
+    const base = r.plan.filter(s => !s.rep).length; let t = r.idx >= base ? `Repescagem ${r.idx - base + 1} de ${total - base}` : `${r.cfg.mix ? "Misturadas · " : sim ? "Simulado · " : ""}Questão ${r.idx+1} de ${base}`;
     if (r.gen && r.qs.length > r.idx) t += ` · preparando a ${r.qs.length+1}ª`;
-    el.innerHTML = esc(t) + (sim && !r.finished ? ` · <span class="clock${r.elapsed > budget(r) ? " over" : ""}" id="g-clock">${fmt(r.elapsed)} de ${fmt(budget(r))}</span>` : "");
+    el.innerHTML = esc(t) + (sim && !r.finished ? ` · <span class="clock${!r.cfg.mix && r.elapsed > budget(r) ? " over" : ""}" id="g-clock">${relogio(r)}</span>` : "");
   }
   function renderNav(){
     const r = run, nav = $("g-nav");
@@ -2093,7 +2107,7 @@
     if ($("view-gerador").hidden || document.hidden) return;
     r.elapsed++; r.qs[r.idx].time++;
     const c = $("g-clock");
-    if (c){ c.textContent = `${fmt(r.elapsed)} de ${fmt(budget(r))}`; c.classList.toggle("over", r.elapsed > budget(r)); }
+    if (c){ c.textContent = relogio(r); c.classList.toggle("over", !r.cfg.mix && r.elapsed > budget(r)); }
   }, 1000);
 
   function saveDraft(){
@@ -2302,7 +2316,7 @@
         // 09/12/2026 (Simulado 2.0): o veredito vem primeiro (eliminaria / abaixo da meta / meta batida), os blocos da meta em cartões,
         // um botão só para corrigir os erros um por um, e as disciplinas (piores primeiro) numa gaveta
         const pct = valid.length ? Math.round(ok / valid.length * 100) : 0;
-        const mt = metaDe(r.cfg.conc), comMeta = !!mt && valid.length >= 10;
+        const mt = metaDe(r.cfg.conc), comMeta = !!mt && !r.cfg.mix && valid.length >= 10;   // v714: 10 misturadas não dizem se a prova eliminaria
         const blocos = comMeta ? mt.blocos.map(b => {
           let bo = 0, bn = 0; b.discs.forEach(d => { if (by[d]){ bo += by[d].ok; bn += by[d].n; } });
           const q = qBloco(r.cfg.conc, b), cod = !bn || !q ? "" : b.min && bo / bn < b.min / q ? "elim" : bo / bn >= b.meta / q - 1e-9 ? "meta" : "abaixo";
@@ -2310,12 +2324,14 @@
         }).filter(x => x.bn) : [];
         const elim = blocos.filter(x => x.cod === "elim"), alvoQ = comMeta ? metaQ(valid.length, mt.pct) : 0, falta = alvoQ - ok;
         const ver = elim.length ? ["no", `Eliminaria em ${elim.map(x => x.b.nome).join(" e ")}`, elim.map(x => `${x.b.nome}: ${x.bo} de ${x.bn}; o mínimo seria ${metaQ(x.bn, x.b.min / x.q * 100)}.`).join(" ")]
+          : r.cfg.mix && answered ? (pct >= 80 ? ["ok", "80% ou mais, sem saber o assunto antes", "É assim que a prova cobra."] : ["mid", "Misturado, o acerto cai durante o treino", "É esperado. O que fixa é corrigir cada erro agora."])
           : !comMeta ? ["", "Simulado corrigido", ""]
           : falta > 0 ? ["mid", `Passaria, mas abaixo da meta de ${mt.pct}%`, `Faltaram ${falta} acerto${falta > 1 ? "s" : ""}: a meta era ${alvoQ} de ${valid.length}.`]
           : ["ok", `Meta de ${mt.pct}% batida`, `A meta era ${alvoQ} de ${valid.length}.`];
-        h += `<div class="sim-ver ${ver[0]}"><div class="sv-num"><span class="score">${ok}/${valid.length}</span><span class="sv-pct">${pct}%</span></div><div class="sv-txt"><b>${esc(ver[1])}</b>${ver[2] ? `<span>${esc(ver[2])}</span>` : ""}<small>${blank} em branco${nul ? ` · ${nul} anulada${nul>1?"s":""}` : ""} · ${fmt(r.elapsed)} de ${fmt(budget(r))}${answered ? ` · média ${fmt(r.elapsed/answered)} por questão` : ""}</small></div></div>`;
+        h += `<div class="sim-ver ${ver[0]}"><div class="sv-num"><span class="score">${ok}/${valid.length}</span><span class="sv-pct">${pct}%</span></div><div class="sv-txt"><b>${esc(ver[1])}</b>${ver[2] ? `<span>${esc(ver[2])}</span>` : ""}<small>${blank} em branco${nul ? ` · ${nul} anulada${nul>1?"s":""}` : ""} · ${relogio(r)}${answered ? ` · média ${fmt(r.elapsed/answered)} por questão` : ""}</small></div></div>`;
         h += pendNote;
         if (r.cal) h += `<div class="tr-ses"><span class="nuc-lbl">Plano de hoje</span><b>✓ Simulado lançado no calendário: ${r.cal.ok} de ${r.cal.n}</b><span class="hint">Próximo passo: corrigir os erros, um por um (botão abaixo). O painel do dia já está na correção.</span><button class="btn sm" type="button" data-volta-ses="">Voltar à Sessão de hoje</button></div>`;
+        else if (r.mix) h += `<div class="tr-ses"><span class="nuc-lbl">Sessão de hoje</span><b>✓ Misturadas feitas</b><span class="hint">O passo já está marcado no painel do dia.</span><button class="btn sm" type="button" data-volta-ses="">Voltar à Sessão de hoje</button></div>`;
         if (blocos.length) h += `<div class="sim-blocos">${blocos.map(x => `<div class="sb ${x.cod}"><span class="sb-n">${esc(x.b.nome)}</span><b class="sb-v">${x.bo}/${x.bn}</b><div class="track"><div class="fill" style="width:${Math.max(4, x.bo / x.bn * 100)}%"></div></div><span class="sb-s">${x.cod === "elim" ? "eliminaria" : x.cod === "meta" ? "na meta" : "abaixo da meta"}</span><small>meta ${metaQ(x.bn, x.b.meta / x.q * 100)}${x.b.min ? ` · mín. ${metaQ(x.bn, x.b.min / x.q * 100)}` : ""}</small></div>`).join("")}</div>`;
         const es = simErros(r), pend = es.filter(i => !r.qs[i].saved);
         h += pend.length ? `<div class="row g-acts sim-cta"><button class="btn primary" type="button" data-gjump="${pend[0]}">${pend.length > 1 ? `Corrigir os ${pend.length} erros, um por um` : "Corrigir o erro"}</button><button class="btn" type="button" data-gtodos>${pend.length > 1 ? `Mandar os ${pend.length} para o Caderno` : "Mandar para o Caderno"}</button></div>`
@@ -2325,7 +2341,7 @@
         h += `<details class="sim-disc eco-det"${window.innerWidth > 640 ? " open" : ""}><summary><span class="eco-st"><b>Por disciplina</b><small class="hint">${ord.length} disciplina${ord.length > 1 ? "s" : ""}, as piores primeiro</small></span><span class="eco-ab" aria-hidden="true"></span></summary><div class="bars">` + ord.map(([d,b]) => `<div class="bar-row"><span class="name" title="${esc(d)}">${esc(d)}</span><span class="val">${b.ok}/${b.n}${b.nul ? ` · ${b.nul} anul.` : ""}${w && w[d] ? ` · peso ${w[d]}` : ""}</span><div class="track"><div class="fill" style="width:${b.n ? Math.max(4, b.ok/b.n*100) : 0}%"></div></div></div>`).join("") + `</div></details>`;
         h += gabTelHtml(r.qs, true);   // 22/12 (v366)
         h += `<p class="hint" style="margin:0">Os números lá em cima abrem cada questão, com a correção e os comentários.</p>`;
-        h += `<div class="row"><button class="btn${pend.length ? "" : " primary"}" type="button" data-gagain>Novo simulado igual</button><button class="btn ghost" type="button" data-gnew>Voltar à montagem</button></div>`;
+        h += `<div class="row"><button class="btn${pend.length ? "" : " primary"}" type="button" data-gagain>${r.cfg.mix ? `Mais ${r.cfg.n} misturadas` : "Novo simulado igual"}</button><button class="btn ghost" type="button" data-gnew>Voltar à montagem</button></div>`;
       }
       if (!r.qs.length) h += `<div class="row"><button class="btn primary" type="button" data-gagain>Começar de novo</button><button class="btn ghost" type="button" data-gnew>Voltar à montagem</button></div>`;
       $("g-play").innerHTML = h + `</div>`;
@@ -2356,6 +2372,8 @@
     r.plan = r.plan.slice(0, r.qs.length); r.finished = true; r.confirmEnd = false; r.gen = false; r.err = null;
     r.idx = r.plan.length;
     r.qs.forEach(q => { if (q.picked && !q.av) logTreino(q); });
+    // 01/01/2027 (v714): as misturadas do dia viram passo feito na Sessão, venham do painel ou do Treino
+    if (r.cfg.mode === "sim" && r.cfg.cum && !r.cfg.ens && r.qs.filter(q => q.picked).length >= 5) try { const T = today(), s = nucSessao(T); if (nucMixTem(nucPlano(T), s) && !nucPsGet(T, "__mix")[0]){ nucPsSet(T, "__mix", 0, true); r.mix = true; setTimeout(renderHoje, 0); } } catch(_){}
     // 09/12/2026 (Dia de simulado 2.0): simulado montado pelo painel do dia entra sozinho no calendário de hoje
     if (simCal && r.cfg.mode === "sim"){ const o = achar(simCal); simCal = null;
       if (o && o.d === today() && !feitos(o.d)[o.ii]){ const val = r.qs.filter(q => !anulada(q)), ok = val.filter(q => q.picked && q.picked === q.gabarito).length;

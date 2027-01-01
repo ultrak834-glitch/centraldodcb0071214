@@ -516,7 +516,7 @@
       if (p && p.b && p.b.isConnected && !(b.dataset.v5passo && p.qc)) p.b.click(); else if (h) h.scrollIntoView({block:"start"}); }, true);   // depois de registrar, o QConcursos do assunto seguinte só abre com outro toque
     const passoTreino = () => { const res = document.querySelector("#g-play>.result"); if (!res || !run || res.querySelector("[data-v5passo]")) return; if (document.querySelector("#g-play [data-gcor],#g-play .sim-cta")) return;
       const vs = run.qs.filter(q => q.picked && !q.rep && !anulada(q)), ok = vs.filter(q => q.picked === q.gabarito).length, ses = res.querySelector(".tr-ses [data-volta-ses]"), k = ses && ses.dataset.voltaSes;
-      const ls = res.querySelectorAll(":scope>.row"), l = ls[ls.length - 1]; if (l && vs.length) passoBotao(l, k && ok / vs.length >= 0.8 ? {k, n:vs.length, ok} : null, run.cfg.mode === "sim" && !run.cal); };
+      const ls = res.querySelectorAll(":scope>.row"), l = ls[ls.length - 1]; if (l && vs.length) passoBotao(l, k && ok / vs.length >= 0.8 ? {k, n:vs.length, ok} : null, run.cfg.mode === "sim" && !run.cal && !run.mix); };
     const fr0 = folhaRender; folhaRender = function(){ const r = fr0.apply(this, arguments); try { passoBotao(document.querySelector(".fl-fim .fl-acts")); passoBotao(document.querySelector(".pm-fim>.row"), null, true); filaFim(); } catch(_){} return r; };
     const rb0 = renderBars; renderBars = function(){ const r = rb0.apply(this, arguments); v5RxFracos(); return r; };
     const rh0 = renderHoje; renderHoje = function(){ return comMemo(() => { const r = rh0.apply(this, arguments); if (!$("view-hoje").hidden) v5Mapa(); v5Topo(); regrasBotoes(); return r; }); };
