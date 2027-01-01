@@ -33,7 +33,7 @@
     l.forEach((qs, k) => { if (!mlTem(t, mlK(k))) return; r.arts++; if (qs.some(q => mlCerta(q) !== null)) r.vistos++; qs.forEach(q => { if (vis.has(q.id)) return; vis.add(q.id); const c = mlCerta(q); r.q++; if (c === null) r.novas.push(q); else { r.resp++; if (c) r.ok++; else r.erradas.push(q); } }); });
     er.forEach((v, k) => { const [lei, a] = k.split("|"); if (lei === t.lei && mlTem(t, mlK(a))) r.no += v.length; }); return r;
   }
-  function mapaLeiAbre(id, art, modo, asK){ folhaAbrir({tipo:"mapalei", id:id || "", art:art || "", modo:modo || "", asK:asK || "", dados:null}); fdLoad().then(() => { if (folha && folha.tipo === "mapalei"){ folha.manter = true; folhaRender(); } }, () => {}); }
+  function mapaLeiAbre(id, art, modo, asK, inc){ folhaAbrir({tipo:"mapalei", id:id || "", art:art || "", modo:modo || "", asK:asK || "", inc:inc || "", dados:null}); fdLoad().then(() => { if (folha && folha.tipo === "mapalei"){ folha.manter = true; folhaRender(); } }, () => {}); }
   function mlRender(t, b){
     const p = folha; t.textContent = "Mapa da lei"; if (!FD || !estLoaded){ b.innerHTML = `<p class="hint">Abrindo as leis do edital…</p>`; return; }
     const T = mlTrechos(true), er = mlErros(); if (!T.length){ b.innerHTML = `<p class="hint">A prova da vez não tem lei seca guardada na Central.</p>`; return; }
@@ -51,12 +51,13 @@
     const cod = o => o.k.n + (o.k.s || ""), est1 = o => mlEstado(l.get(cod(o)) || [], er.get(x.lei + "|" + cod(o)));
     const at = p.art && arts.find(o => cod(o) === p.art); let det = "";
     if (at){
-      const qs = l.get(p.art) || [], es = er.get(x.lei + "|" + p.art) || [], i = arts.indexOf(at), c = {lei:x.lei, k:{n:at.k.n, s:at.k.s || ""}, txt:""}, no = qs.filter(q => mlCerta(q) === false), nv = qs.filter(q => mlCerta(q) === null);
-      let tx = ""; try { tx = artHtml(p.dados, c, "", true).replace('data-lac-ver=""', 'data-lac-ver="ml-art"'); artPed.set("ml-art", {c:Object.assign(c, {txt:`art. ${p.art}`}), regra:""}); } catch(_){}
-      det = `<div class="ml-d" id="ml-d"><div class="ml-dh"><strong>Art. ${at.k.n.toLocaleString("pt-BR")}${at.k.n < 10 ? "º" : ""}${esc(at.k.s || "")}</strong><span>${[qs.length ? `${qs.length} questão${qs.length > 1 ? "ões" : ""}`.replace("questãoões", "questões") : "sem questão pronta", no.length ? `${no.length} errada${no.length > 1 ? "s" : ""}` : "", es.length ? `${es.length} erro${es.length > 1 ? "s" : ""} no Caderno` : ""].filter(Boolean).join(" · ")}</span></div>
-        ${qs.length ? `<button type="button" class="btn primary" data-ml-q="${nv.length ? "novas" : no.length ? "erradas" : "todas"}">${nv.length ? `Responder ${nv.length > 1 ? `as ${nv.length} novas` : "a questão"}` : no.length ? `Refazer ${no.length > 1 ? `as ${no.length} erradas` : "a errada"}` : "Refazer"}</button>` : ""}
-        <div class="art-c">${tx}</div>${es.length ? `<ul class="as-r">${es.slice(0, 4).map(i => `<li><button type="button" data-cmdk-act="erro:${esc(i.id)}"><span>${esc(i.regra || i.assunto)}</span></button></li>`).join("")}</ul>` : ""}
-        <div class="row">${i > 0 ? `<button type="button" class="btn ghost sm" data-ml-a="${cod(arts[i - 1])}">← Art. ${arts[i - 1].k.n}</button>` : ""}${i < arts.length - 1 ? `<button type="button" class="btn ghost sm" data-ml-a="${cod(arts[i + 1])}">Art. ${arts[i + 1].k.n} →</button>` : ""}</div></div>`;
+      const qA = l.get(p.art) || [], eA = er.get(x.lei + "|" + p.art) || [], g = izGrade(at.a, p.art, qA, eA), sel = g && p.inc ? g.itens.find(y => y.k === p.inc) : null, qs = sel ? sel.qs : qA, es = sel ? sel.es : eA, i = arts.indexOf(at), c = {lei:x.lei, k:{n:at.k.n, s:at.k.s || ""}, txt:""}, no = qs.filter(q => mlCerta(q) === false), nv = qs.filter(q => mlCerta(q) === null);   // v715: artigo em lista abre por inciso
+      let tx = ""; try { tx = artHtml(p.dados, c, "", true).replace('data-lac-ver=""', 'data-lac-ver="ml-art"'); artPed.set("ml-art", {c:Object.assign(c, {txt:`art. ${p.art}${sel && sel.k !== "caput" ? ", " + izNome(sel.k).replace("p. único", "parágrafo único") : ""}`}), regra:""}); if (sel) tx = izTexto(at.a, sel) + (/<div class="row">[\s\S]*$/.exec(tx) || [""])[0]; else if (g && at.a[1].length > 14) tx = `<details class="ml-itx"><summary>Artigo inteiro</summary>${tx}</details>`; } catch(_){}
+      const iS = sel ? g.itens.indexOf(sel) : -1, nT = k => izNome(k);
+      det = `<div class="ml-d" id="ml-d"><div class="ml-dh"><strong>Art. ${at.k.n.toLocaleString("pt-BR")}${at.k.n < 10 ? "º" : ""}${esc(at.k.s || "")}${sel ? ", " + esc(nT(sel.k)) : ""}</strong><span>${[qs.length ? `${qs.length} questão${qs.length > 1 ? "ões" : ""}`.replace("questãoões", "questões") : "sem questão pronta", no.length ? `${no.length} errada${no.length > 1 ? "s" : ""}` : "", es.length ? `${es.length} erro${es.length > 1 ? "s" : ""} no Caderno` : ""].filter(Boolean).join(" · ")}</span></div>
+        ${qs.length ? `<button type="button" class="btn primary" data-ml-q="${nv.length ? "novas" : no.length ? "erradas" : "todas"}">${nv.length ? `Responder ${nv.length > 10 ? `10 das ${nv.length} novas` : nv.length > 1 ? `as ${nv.length} novas` : "a questão"}` : no.length ? `Refazer ${no.length > 15 ? `15 das ${no.length} erradas` : no.length > 1 ? `as ${no.length} erradas` : "a errada"}` : "Refazer"}</button>` : ""}
+        ${g && !sel ? izHtml(g, "") : ""}<div class="art-c">${tx}</div>${es.length ? `<ul class="as-r">${es.slice(0, 4).map(i => `<li><button type="button" data-cmdk-act="erro:${esc(i.id)}"><span>${esc(i.regra || i.assunto)}</span></button></li>`).join("")}</ul>` : ""}
+        <div class="row">${sel ? `${iS > 0 ? `<button type="button" class="btn ghost sm" data-ml-i="${esc(g.itens[iS - 1].k)}">← ${esc(nT(g.itens[iS - 1].k))}</button>` : ""}${iS < g.itens.length - 1 ? `<button type="button" class="btn ghost sm" data-ml-i="${esc(g.itens[iS + 1].k)}">${esc(nT(g.itens[iS + 1].k))} →</button>` : ""}<button type="button" class="btn ghost sm" data-ml-i="">Artigo todo</button>` : `${i > 0 ? `<button type="button" class="btn ghost sm" data-ml-a="${cod(arts[i - 1])}">← Art. ${arts[i - 1].k.n}</button>` : ""}${i < arts.length - 1 ? `<button type="button" class="btn ghost sm" data-ml-a="${cod(arts[i + 1])}">Art. ${arts[i + 1].k.n} →</button>` : ""}`}</div>${sel ? izHtml(g, sel.k) : ""}</div>`;
     }
     const RT = {ok:"certo", no:"com erro", meio:"em parte", novo:"falta responder", sem:"só o texto"}, n10 = Math.min(10, r.novas.length), nE = Math.min(15, r.erradas.length);
     b.innerHTML = `<div class="ml">${p.asK ? `<button type="button" class="lnk" data-as-k="${esc(p.asK)}">← Voltar ao assunto</button>` : `<button type="button" class="lnk" data-ml-t="">← Todas as leis</button>`}<h3>${esc(x.a)}</h3>${ulModo(x)}
@@ -74,16 +75,17 @@
   }
   $("sheet-body").addEventListener("click", e => {
     const p = folha; if (!p || p.tipo !== "mapalei") return; const z = e.target.closest("button"); if (!z) return; const d = z.dataset;
-    if (d.mlT != null){ p.id = d.mlT; p.art = ""; p.tudo = false; p.dados = p.dados || null; folhaRender(); return; }
+    if (d.mlT != null){ p.id = d.mlT; p.art = ""; p.inc = ""; p.tudo = false; p.dados = p.dados || null; folhaRender(); return; }
     const x = mlTrechos(true).find(t => t.id === p.id); if (!x) return;
-    if (d.mlA != null){ p.art = p.art === d.mlA && z.closest(".ml-g") ? "" : d.mlA; p.manter = true; folhaRender(); return; }
+    if (d.mlI != null){ p.inc = p.inc === d.mlI ? "" : d.mlI; p.manter = true; p.manterY = true; folhaRender(); p.manterY = false; const e = $("ml-d"); if (e) e.scrollIntoView({block:"start"}); return; }
+    if (d.mlA != null){ p.art = p.art === d.mlA && z.closest(".ml-g") ? "" : d.mlA; p.inc = ""; p.manter = true; folhaRender(); return; }
     if (d.mlTudo != null){ p.tudo = true; p.manter = true; folhaRender(); return; }
     let qs = null, nome = x.a.split(" — ")[0];
-    if (d.mlL) qs = mlLote(x, d.mlL); else if (d.mlQ){ const t = (mlQuestoes().get(x.lei) || new Map()).get(p.art) || []; qs = d.mlQ === "todas" ? t : t.filter(q => mlCerta(q) === (d.mlQ === "novas" ? null : false)); nome = `${nome.split(",")[0]}, art. ${p.art}`; }
-    if (qs && qs.length) abrirTeste({ids:qs.map(q => q.id), nome, volta:{id:p.id, art:p.art, asK:p.asK || ""}});
+    if (d.mlL) qs = mlLote(x, d.mlL); else if (d.mlQ){ const t = ((mlQuestoes().get(x.lei) || new Map()).get(p.art) || []).filter(q => !p.inc || izDaQ(q, p.art).includes(p.inc)); qs = d.mlQ === "todas" ? t : t.filter(q => mlCerta(q) === (d.mlQ === "novas" ? null : false)); if (d.mlQ === "novas" && qs.length > 10) qs = izLote(qs, t, p.art, 10); else if (d.mlQ === "erradas") qs = qs.slice().sort((a, b) => est.qa[b.id][1] < est.qa[a.id][1] ? -1 : 1).slice(0, 15); nome = `${nome.split(",")[0]}, art. ${p.art}${p.inc ? ", " + izNome(p.inc) : ""}`; }
+    if (qs && qs.length) abrirTeste({ids:qs.map(q => q.id), nome, volta:{id:p.id, art:p.art, inc:p.inc || "", asK:p.asK || ""}});
   });
   document.addEventListener("click", e => {
     const x = e.target.closest && e.target.closest("[data-mapalei]"); if (!x) return; e.preventDefault();
-    const [id, art, modo] = (x.dataset.mapalei || "").split("#"); mapaLeiAbre(id, art, modo, x.dataset.mlVolta);
+    const [id, art, modo, inc] = (x.dataset.mapalei || "").split("#"); mapaLeiAbre(id, art, modo, x.dataset.mlVolta, inc);
   });
-  if (window.__SEED) window.__ml = {mlTrechos, mlQuestoes, mlResumo, mlErros, mlLote, est:() => est, sem:async () => { const out = []; for (const t of mlTrechos(true)){ const v = mlVivos(t, await leiDados(t.lei)), l = mlQuestoes().get(t.lei) || new Map(); out.push([t.d, t.a, t.lei, v.length, v.map(o => o.k.n + (o.k.s || "")).filter(k => !l.has(k))]); } return out; }};   // só no teste
+  if (window.__SEED) window.__ml = {mlTem, mlK, leiDados, mlTrechos, mlQuestoes, mlResumo, mlErros, mlLote, est:() => est, sem:async () => { const out = []; for (const t of mlTrechos(true)){ const v = mlVivos(t, await leiDados(t.lei)), l = mlQuestoes().get(t.lei) || new Map(); out.push([t.d, t.a, t.lei, v.length, v.map(o => o.k.n + (o.k.s || "")).filter(k => !l.has(k))]); } return out; }};   // só no teste

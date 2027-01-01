@@ -12,6 +12,7 @@ Os scripts supõem a árvore do app em `/root/w/b` (a pasta `fonte/` mais o que 
 
 ## Questões
 - `cob.py`: artigos do recorte sem questão. `lista.py LEI-CPC 144-155`: as que já existem. `art.py LEI-CPC 144,145` e `arttj.py LEI-850 2,6`: o texto.
+- `incisos.py LEI-CF "5,6,7" [--tudo]`: inciso e parágrafo do recorte sem nenhuma questão. Só conta o que vem logo depois de "art. N" na citação, como a tela (mod_incisos.js). Artigo com muitas questões ainda pode ter inciso sem nenhuma.
 - `novas.py arquivo.txt [--grava]`: formato curto (`# id ficha assunto`, enunciado, `* certa`, `- errada :: motivo`, `= comentário`). Confere citação literal, tamanho da certa, repetição e distribuição do gabarito.
 - `maior.py arquivo.txt`: questões em que a certa é a alternativa mais longa.
 - `enun.py LEI-RI [larg]`: enunciado e certa das questões de uma ficha, para não repetir.

@@ -2,13 +2,13 @@ cf-portal: zd-cf-07
 cf-servicos: zd-cf-08
 cf-vitima: zd-cf-04
 cf-pena: zd-cf-05
-cf-faccao: zd-cf-06
+cf-faccao: zd-cf-06 zf-c5-27
 cf-pensao: zd-cf-13
 cf-descanso: zd-cf-01
 cf-jornada: zd-cf-02
-cf-compensa: zd-cf-03
+cf-compensa: zd-cf-03 zf-c7-40
 cf-acs: zd-cf-12
-cf-professor: zd-cf-09 vd-cf3-1
+cf-professor: zd-cf-09 vd-cf3-1 zf-c37-03
 cf-teto: zd-cf-10
 cf-rju: zd-cf-11
 cf-nacionalidade: zd-cf-14 m208 vd-cf-5 vd-cf8-7 vz-cf-4

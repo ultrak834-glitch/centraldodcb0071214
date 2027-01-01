@@ -19,14 +19,14 @@
     return null;
   }
   function artMarcas(c){   // incisos, parágrafos e alíneas citados logo depois do número do artigo
-    const n = String(c.k.n).replace(/\B(?=(\d{3})+$)/g, "\\.?"), m = new RegExp(`arts?\\.?\\s*${n}\\s*[º°o]?(?:-[A-Z])?((?:\\s*(?:,|e|c\\/c)?\\s*(?:§+\\s*\\d+\\s*[º°o]?|par[áa]grafo [úu]nico|incisos?|inc\\.|[IVXLC]+\\b|al[íi]neas?|["“']?[a-z]["”']?\\)?(?=[\\s,.;:)]|$)))*)`, "i").exec(c.txt), s = m ? m[1] : "";
+    const n = String(c.k.n).replace(/\B(?=(\d{3})+$)/g, "\\.?"), m = new RegExp(`arts?\\.?\\s*${n}\\s*[º°o]?(?:-[A-Z])?((?:\\s*(?:,|e|c\\/c)?\\s*(?:§+\\s*\\d+\\s*[º°o]?|par[áa]grafo [úu]nico|incisos?|inc\\.|[IVXLC]+(?:-[A-Z])?\\b|al[íi]neas?|["“']?[a-z]["”']?\\)?(?=[\\s,.;:)]|$)))*)`, "i").exec(c.txt), s = m ? m[1] : "";
     const m2 = /§§/.test(s) && /§§\s*(\d+)\s*[º°o]?\s*(?:e|,)\s*(\d+)/.exec(c.txt);   // "§§ 13 e 14"
-    return {par:(s.match(/§+\s*(\d+)/g) || []).map(x => +x.replace(/\D/g, "")).concat(m2 ? [+m2[2]] : []), un:/[úu]nico/i.test(s), al:(/["“']([a-z])["”']/.exec(s) || /,\s*([a-df-z])\s*(?=[,.:;)]|$)/.exec(s) || [])[1] || "", inc:s.replace(/par[áa]grafo [úu]nico|incisos?|inc\.|al[íi]neas?/gi, " ").match(/\b[IVXLC]+\b/g) || []};
+    return {par:(s.match(/§+\s*(\d+)/g) || []).map(x => +x.replace(/\D/g, "")).concat(m2 ? [+m2[2]] : []), un:/[úu]nico/i.test(s), al:(/["“']([a-z])["”']/.exec(s) || /,\s*([a-df-z])\s*(?=[,.:;)]|$)/.exec(s) || [])[1] || "", inc:s.replace(/par[áa]grafo [úu]nico|incisos?|inc\.|al[íi]neas?/gi, " ").match(/\b[IVXLC]+(?:-[A-Z])?\b/g) || []};
   }
   function artHtml(f, c, regra, tudo){
     const a = f.arts.find(([rot]) => { const k = rotKey(rot); return k && !k.p && k.n === c.k.n && (k.s || "") === (c.k.s || ""); }); if (!a) return "";
     const ls = a[1].map(x => x[0]), mk = artMarcas(c), pal = new Set(toks(regra || "")); let par = 0, iP = -1, iI = -1;
-    const L = ls.map((t, i) => { const p = /^§\s*(\d+)/.exec(t), pu = /^Par[áa]grafo [úu]nico/i.test(t), inc = /^([IVXLC]+)(?:\s*[-–—.)]|\s)/.exec(t); if (p) par = +p[1]; else if (pu) par = -1; if (p || pu){ iP = i; iI = -1; } else if (inc) iI = i; const al = /^[a-z]\)/.test(t), pai = al ? (iI >= 0 ? iI : iP) : inc && iP >= 0 ? iP : -1;
+    const L = ls.map((t, i) => { const p = /^§\s*(\d+)/.exec(t), pu = /^Par[áa]grafo [úu]nico/i.test(t), inc = /^([IVXLC]+(?:-[A-Z](?=\s*[-–—]))?)(?:\s*[-–—.)]|\s)/.exec(t); if (p) par = +p[1]; else if (pu) par = -1; if (p || pu){ iP = i; iI = -1; } else if (inc) iI = i; const al = /^[a-z]\)/.test(t), pai = al ? (iI >= 0 ? iI : iP) : inc && iP >= 0 ? iP : -1;
       const noPar = mk.par.length ? mk.par.includes(par) : mk.un ? par === -1 : par === 0, hit = inc ? mk.inc.includes(inc[1]) && noPar : p ? mk.par.includes(par) && !mk.inc.length : pu && mk.un && !mk.inc.length;
       const cab = p && mk.par.includes(par) && mk.inc.length > 0; return {t, i, hit, pai, v:i === 0 || hit || cab, n:toks(t).reduce((s, w) => s + pal.has(w), 0)}; });
     const curtoL = L.length <= ART_MAX || tudo, outroPar = (String(regra).match(/§/g) || []).length > mk.par.length;

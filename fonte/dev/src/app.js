@@ -1926,7 +1926,7 @@
     for (const m of t.matchAll(/(\d+)[ºo]?(-[A-Z])?(?: a (\d+))?/g)) l.push([+m[1], +(m[3] || m[1])]);
     return l;
   }
-  function artsDaQ(q){ const arts = t => [...String(t || "").matchAll(/\barts?\. ?(\d[\d.]*)/g)].map(m => +m[1].replace(/\./g, "")); return arts(q.e).length ? arts(q.e) : arts(q.c).slice(0, 1); }
+  function artsDaQ(q){ const arts = t => [...String(t || "").matchAll(/\b[Aa]rts?\. ?(\d[\d.]*)/g)].map(m => +m[1].replace(/\./g, "")); return arts(q.e).length ? arts(q.e) : arts(q.c).slice(0, 1); }
   // questão tirada do texto de um código → o assunto do edital em que o artigo está (é o nome que vai para o Caderno se ele errar)
   function assDaLei(q, conc, disc){ if (!/^LEI-(CF|CP|CPP|CPC)$/.test(q.fi || "")) return ""; const ns = artsDaQ(q); if (!ns.length) return ""; const x = incDe(conc, disc).find(([a]) => { const F = faixaAss(a); return F.length && ns.every(n => F.some(([i, j]) => n >= i && n <= j)); }); return x ? x[0] : ""; }
   // Matemática e Lógica do TJ-SP: contagem, juros compostos e desvio padrão são de outras provas
@@ -1959,12 +1959,12 @@
     const lista = mesmo.length ? mesmo : pool, q = bancoEscolhe(lista, r), mt = q.tx ? /^(Leia o texto[^\n]*)\n\n([\s\S]+)\n\n([^\n]+)$/.exec(q.e) : null, f = FD.fichas.find(x => x.id === q.fi) || {};
     vistas.add(q.id); lsSet(BANCO_K, JSON.stringify([...vistas].slice(-600)));
     return {base:null, prova:"", textoProva:"", check:null, checks:null, doutrina:false, ctxLei:"", banco:q.id, fichaBanco:q.fi, tx:q.tx || "", mira:miVale(r) && miraMapa().get(q.id) || null,
-      disc:slot.disc, banca:r.cfg.banca, assunto:q.as && BANCO_AS[q.as] || (r.cfg.conc === "TJ-SP Escrevente" && BANCO_FI(q.fi)) || assDaLei(q, r.cfg.conc, slot.disc) || String(f.t || slot.disc).replace(/\s*\((?:o que cai|lei seca)[^)]*\)\s*$/i, ""), pedido:doBloco || (doAss && doAss(q) && !slot.inc) ? String(slot.assunto || "") : "", inc:!doBloco && !(doAss && doAss(q) && !slot.inc),
+      disc:slot.disc, banca:r.cfg.banca, assunto:q.as && BANCO_AS[q.as] || (r.cfg.conc === "TJ-SP Escrevente" && BANCO_FI(q.fi)) || assDaLei(q, r.cfg.conc, slot.disc) || (doAss && doAss(q) && !slot.inc && slot.assunto) || String(f.t || slot.disc).replace(/\s*\((?:o que cai|lei seca)[^)]*\)\s*$/i, ""), pedido:doBloco || (doAss && doAss(q) && !slot.inc) ? String(slot.assunto || "") : "", inc:!doBloco && !(doAss && doAss(q) && !slot.inc),
       texto_base:mt ? mt[2] : "", enunciado:mt ? mt[3] : q.e, alternativas:Object.fromEntries(L.map((l, i) => [l, String(q.a[i])])), gabarito:q.gab,
       comentarios:Object.fromEntries(L.map(l => [l, String((q.p || {})[l] || "")])), regra:String(q.c || ""), fonte:`Questão pronta da Central (ficha ${q.fi})`, aviso:"",
       picked:null, saved:false, treinoId:null, checking:false, time:0, ctx:""};
   }
-  if (window.__SEED) window.__mx = {mistasPlano, estudados, run:() => run};   // só no teste
+  if (window.__SEED) window.__mx = {mistasPlano, estudados, run:() => run, inc:INCID_TJ, perf, peso:certeiroPeso};   // só no teste
   if (window.__SEED) window.__bcoFora = () => { const T = "TJ-SP Escrevente", as = Object.keys(EDITAL[T]).flatMap(d => incDe(T, d).map(([a]) => bancoDoAssunto(a))).filter(Boolean); return FD.questoes.filter(q => !q.arq && q.a.length === 5 && !/^ls-dp|^vj-j/.test(q.id) && !as.some(f => f(q))).map(q => [q.id, q.fi, q.as || ""]); };
   if (window.__SEED) window.__bco = async (disc, assunto, n) => { await fdLoad(); const r = {cfg:{conc:"TJ-SP Escrevente", mode:"assunto", alts:5, banca:"VUNESP"}, qs:[]}; for (let i = 0; i < n; i++){ const q = bancoTirar(r, {disc, assunto}, true, true); if (q) r.qs.push(q); } return r.qs.map(q => ({id:q.banco, assunto:q.assunto, as:(FD.questoes.find(x => x.id === q.banco) || {}).as || ""})); };   // só no teste
   // 22/12/2026 (Central 5, 7ª rodada): Treino certeiro. Um toque monta 10 questões: a disciplina entra pelos pontos em risco na prova

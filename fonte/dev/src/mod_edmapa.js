@@ -16,7 +16,7 @@
     const t = f && {id:"", d:o.d, a:o.a, lei:f.lei, fx:f.faixas}, r = t && mlResumo(t, mlErros()), v = r && r.arts ? [t, r] : null; edX.x.set(k, v); return v;
   }
   const edN = r => r.vistos ? `${r.vistos} de ${r.arts} artigos` : `${r.arts} artigos`;
-  const edArtTx = o => { const x = edDe(o); return x && x[1].arts > 1 ? edN(x[1]) : ""; };
+  const edArtTx = o => { const x = edDe(o); return !x ? "" : x[1].arts > 1 ? edN(x[1]) : izTx(o, x[0]); };   // um artigo só: conta os incisos (v715)
   function edTopo(){   // total da lei seca do edital, com o caminho para o Mapa
     const l = [...edArts().values()]; if (!l.length) return ""; const v = l.reduce((s, x) => s + x[1].vistos, 0), n = l.reduce((s, x) => s + x[1].arts, 0), N = x => x.toLocaleString("pt-BR");
     return `<button type="button" class="ed-ml" data-mapalei=""><span><b>${v ? `${N(v)} de ${N(n)}` : N(n)}</b> ${v ? "artigos do edital já têm resposta sua" : "artigos do edital têm questão pronta"}</span>${v ? `<i aria-hidden="true"><em style="width:${Math.round(v / n * 100)}%"></em></i>` : ""}</button>`;
@@ -34,7 +34,7 @@
   }
   const ED_MAX = 48;   // acima disso a página do assunto ficaria comprida demais: vai para o Mapa
   function edMapa(o){
-    const x = edDe(o); if (!x || x[1].arts < 2) return ""; const [t, r] = x, T = mlTrechos(), casa = k => (T.find(y => y.lei === t.lei && mlTem(y, mlK(k))) || t).id, l = mlQuestoes().get(t.lei) || new Map(), er = mlErros(), ks = [...l.keys()].filter(k => mlTem(t, mlK(k))).sort((a, b) => cmpK(mlK(a), mlK(b)));
+    const x = edDe(o); if (!x) return ""; if (x[1].arts < 2) return izMapa(o, x[0]); const [t, r] = x, T = mlTrechos(), casa = k => (T.find(y => y.lei === t.lei && mlTem(y, mlK(k))) || t).id, l = mlQuestoes().get(t.lei) || new Map(), er = mlErros(), ks = [...l.keys()].filter(k => mlTem(t, mlK(k))).sort((a, b) => cmpK(mlK(a), mlK(b)));
     const RT = {ok:"certo", no:"com erro", meio:"em parte", novo:"falta responder"}, st = k => mlEstado(l.get(k), er.get(t.lei + "|" + k)), volta = `data-ml-volta="${esc(o.k)}"`;
     return `<div class="ml as-ml"><h4>Artigo por artigo<span>${r.vistos} de ${r.arts}</span></h4>${ks.length <= ED_MAX ? `<div class="ml-g" role="group" aria-label="Artigos">${ks.map(k => { const s = st(k), a = mlK(k); return `<button type="button" class="ml-${s}" data-mapalei="${esc(casa(k) + "#" + k)}" ${volta} aria-label="Artigo ${k}, ${RT[s]}">${a.n.toLocaleString("pt-BR")}${esc(a.s)}</button>`; }).join("")}</div><p class="ml-lg" aria-hidden="true">${["ok", "meio", "no", "novo"].map(s => `<span><i class="ml-${s}"></i>${RT[s]}</span>`).join("")}</p>` : `<button type="button" class="btn" data-mapalei="${esc(t.id || casa(ks[0]))}" ${volta}>Ver os ${ks.length} artigos no Mapa da lei</button>`}${r.vistos < r.arts ? `<p class="hint">As 10 questões dão preferência aos que faltam.</p>` : ""}</div>`;
   }

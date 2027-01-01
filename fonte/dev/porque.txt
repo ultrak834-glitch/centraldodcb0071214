@@ -4489,3 +4489,196 @@ ze-ri-66||A OAB não está entre os legitimados.|Qualquer desembargador pode pro
 ze-ri-67|O Conselho propõe; quem vota é o Órgão Especial.|São dois terços.|Maioria simples não basta: são dois terços.|Quem vota é o Órgão Especial.|
 ze-ri-68|A exigência é ser titular da entrância final.|A entrância exigida é a final.||A exigência é ser titular da entrância final.|A exigência é ser titular da entrância final.
 ze-ri-69|Quem resolve é o Órgão Especial.||É o contrário: a Comissão é ouvida, o Órgão Especial resolve.|Quem resolve é o Órgão Especial.|Quem resolve é o Órgão Especial.
+zf-c5-01||A ordem por escrito não supre a falta de lei.|Sem lei, a obrigação nem chega a existir.|Costume não obriga: só a LEI.|Nenhuma autoridade substitui a lei.
+zf-c5-02|“NINGUÉM”: o estrangeiro também está protegido.|Nem o juiz pode autorizar.||A guerra só excepciona a pena de MORTE (XLVII, “a”).|O condenado também está protegido.
+zf-c5-03|O texto não limita o culto a local fechado.||O exercício do culto não depende de autorização.|Os LOCAIS de culto também são protegidos.|O texto não exige reconhecimento da religião.
+zf-c5-04|O texto não traz essa ressalva.|O texto não exige registro.|INDEPENDENTEMENTE de licença.||Abrange a intelectual, a artística, a científica e a de comunicação.
+zf-c5-05|O interesse público na informação não afasta o sigilo da fonte.|O anonimato vedado é o da MANIFESTAÇÃO do pensamento (IV).|O texto não distingue quem é a fonte.|O sigilo da fonte não depende de juiz.|
+zf-c5-06|A pessoa sai COM seus bens.|QUALQUER pessoa, nos termos da lei.||Só em tempo de PAZ.|Aviso prévio é da REUNIÃO (XVI).
+zf-c5-07|O juiz não pode autorizar o que a Constituição veda.|O caráter PARAMILITAR é vedado mesmo com fim lícito.|Prévio aviso é da REUNIÃO (XVI).||O texto não prevê essa autorização.
+zf-c5-08||O aviso prévio é só da REUNIÃO (XVI).|Associação INDEPENDE de autorização.|Lei específica é para entidade da administração indireta (art. 37, XIX).|A interferência estatal é VEDADA.
+zf-c5-09|O registro não muda nada.|É livre ENTRAR e também SAIR.|O estatuto não afasta a garantia da Constituição.|O débito pode ser cobrado, mas não prende o associado.|
+zf-c5-10|O texto não prevê esse registro.||A legitimidade não depende de decisão judicial.|UM ANO é requisito do mandado de segurança coletivo (LXX, “b”).|A autorização exigida é dos filiados, não da lei.
+zf-c5-11||O caput inclui os estrangeiros residentes no País.|A propriedade tem de atender à FUNÇÃO SOCIAL.|O texto não faz essa distinção.|“ATENDERÁ”: é dever, não escolha.
+zf-c5-12|O texto não traz essa ressalva.||É justamente a dívida da ATIVIDADE PRODUTIVA que não permite a penhora.|Não há penhora parcial no texto.|O juiz não pode afastar a garantia.
+zf-c5-13|Passa aos HERDEIROS, não ao Estado.|Há limite: o TEMPO que a lei fixar.|Passa aos HERDEIROS.||É TRANSMISSÍVEL aos herdeiros.
+zf-c5-14|É INCLUSIVE, e não exceto.|Protege também as participações em obras COLETIVAS.||As participações individuais em obras COLETIVAS são protegidas.|O texto não limita a proteção a artistas.
+zf-c5-15|O privilégio tem prazo: é TEMPORÁRIO.|Não dura a vida toda: é TEMPORÁRIO.|Imprescritíveis são o racismo e a ação de grupos armados.|Aos herdeiros passa o direito de AUTOR (XXVII).|
+zf-c5-16|A lei brasileira cede quando a do falecido é MAIS FAVORÁVEL.|Só quando for MAIS favorável.||O critério é a lei mais favorável, não a escolha do juiz.|O texto traz ressalva em favor da família brasileira.
+zf-c5-17|Depende de LEI, não de emenda.|Quem promove é o ESTADO.|NA FORMA DA LEI.|O texto diz ESTADO, em sentido amplo.|
+zf-c5-18|A AMEAÇA a direito também é protegida.||O acesso vem da própria Constituição.|Nenhuma LEI pode excluir essa apreciação.|A via administrativa não pode fechar a judicial.
+zf-c5-19|Expectativa de direito não está no texto.|O ato jurídico perfeito também é protegido.|O texto não traz essa ressalva.||O texto não traz essa ressalva.
+zf-c5-20||Nem a lei pode criar tribunal de exceção.|A ampla defesa não valida o tribunal de exceção.|A gravidade do crime não abre exceção.|O texto não traz essa ressalva.
+zf-c5-21|Não está entre as quatro garantias do júri.||O texto não exige unanimidade.|É o SIGILO das votações.|Só os DOLOSOS contra a vida.
+zf-c5-22|Só os DOLOSOS.|O resultado morte não basta: é preciso DOLO.|O critério é ser DOLOSO CONTRA A VIDA.||A competência não depende da escolha do acusado.
+zf-c5-23|Sem lei anterior, não há pena de nenhum tipo.|A lei penal só retroage para BENEFICIAR o réu (XL).|A gravidade não substitui a lei ANTERIOR.|O que conta é a data do FATO.|
+zf-c5-24||QUALQUER discriminação atentatória.|Imprescritíveis são o RACISMO (XLII) e a ação de grupos armados (XLIV).|Isso vale para tortura, tráfico, terrorismo e hediondos (XLIII).|O texto manda a lei PUNIR.
+zf-c5-25|BANIMENTO é pena vedada (XLVII, “d”).|TRABALHOS FORÇADOS são vedados (XLVII, “c”).||Pena de caráter PERPÉTUO é vedada (XLVII, “b”).|Castigo físico é pena CRUEL, vedada (XLVII, “e”).
+zf-c5-26||A remuneração não torna a pena válida.|A vedação não depende do crime.|A vedação vale para todos.|A guerra só excepciona a pena de MORTE.
+zf-c5-27|O destino é FUNDO ESPECIAL com finalidade específica.||Indenização prévia é da DESAPROPRIAÇÃO (XXIV).|Indenização ulterior é da REQUISIÇÃO (XXV).|O destino é FUNDO ESPECIAL com finalidade específica.
+zf-c5-28|RENDA não está no texto; falta o SEXO.|ESCOLARIDADE não está no texto; é o SEXO.|O primeiro critério é a NATUREZA DO DELITO.|O primeiro critério é a NATUREZA DO DELITO.|
+zf-c5-29|O texto não distingue o crime.|A garantia não tem condição.|Vale para TODOS os presos.||FÍSICA E MORAL.
+zf-c5-30|Tratado não afasta a vedação.|Crime de OPINIÃO também impede a extradição.||A data do crime não importa aqui.|O estrangeiro também é protegido nesses dois crimes.
+zf-c5-31|O caso não trata de prova (LVI).|O caso é de sentença, e não de prisão (LXI).||O caso não trata de prisão (LXV).|O caso não trata de sigilo do processo (LX).
+zf-c5-32|Os BENS também estão protegidos.|A confissão não dispensa o processo.|O inciso fala em LIBERDADE e BENS.|A LIBERDADE também está protegida.|
+zf-c5-33|A confissão não antecipa a culpa.||Só com o TRÂNSITO EM JULGADO.|A segunda instância não basta se ainda cabe recurso.|Estar solto ou preso não muda a regra.
+zf-c5-34||Há ressalva: as hipóteses previstas em LEI.|Conveniência não basta: é preciso hipótese LEGAL.|O texto remete à LEI, e não à fiança.|Identificado civilmente NÃO passa pela criminal, em regra.
+zf-c5-35|Injunção supre falta de norma (LXXI).|A demora não absolve ninguém.|O texto abre a ação à iniciativa PRIVADA.||Ação popular anula ato lesivo ao patrimônio público (LXXIII).
+zf-c5-36|O direito é do PRESO, também na delegacia.|A gravidade do crime não importa.|A assistência da FAMÍLIA e de ADVOGADO também é assegurada.|O direito não depende de orientação do advogado.|
+zf-c5-37||O INTERROGATÓRIO policial também está no texto.|O texto não exige esperar a condenação.|O direito é saber quem PRENDEU e quem INTERROGOU.|O direito não depende de autorização.
+zf-c5-38|É INTEGRAL, não parcial.||É GRATUITA, sem custo nenhum.|O texto não limita a matéria.|Só a quem COMPROVAR insuficiência de recursos.
+zf-c5-39|O texto prevê INDENIZAÇÃO.|O texto não exige dolo.||São duas hipóteses SEPARADAS.|O excesso de prisão também gera indenização.
+zf-c5-40|Vale também no JUDICIAL.|Vale também no ADMINISTRATIVO.|“A TODOS”, sem limite de idade.||“A TODOS”, e não só aos presos.
+zf-c5-41|O texto não traz limite de idade.||Está no art. 5º, LXXIX.|É INCLUSIVE, e não exceto.|O texto não limita quem guarda os dados.
+zf-c5-42||Não esperam lei: a aplicação é IMEDIATA.|O texto não traz esse limite.|A aplicação não é opção do administrador.|O texto diz IMEDIATA.
+zf-c5-43|Os TRATADOS estão entre as fontes admitidas.|As fontes são o regime, os princípios e os tratados.|A lista é ABERTA.||O texto não exige emenda.
+zf-c5-44|São TRÊS QUINTOS.|São DOIS turnos.|São TRÊS QUINTOS.|É em CADA CASA, e não em sessão conjunta.|
+zf-c5-45|O quórum é de TRÊS QUINTOS; o que falta é o tema.|O quórum não basta: o tema tem de ser DIREITOS HUMANOS.||Falta o requisito do TEMA.|O tratado de DIREITOS HUMANOS pode ter.
+zf-c5-46|O texto não faz essa distinção.|O texto não traz essa condição.|Não há escolha do acusado.||É preciso que o Brasil tenha aderido à CRIAÇÃO.
+zf-c5-47|A reunião exige prévio AVISO.|Reunião: aviso SIM, autorização NÃO.||Está invertido: o aviso é da REUNIÃO (XVI).|Associação não exige aviso nem autorização (XVIII).
+zf-c7-01||Pedir demissão é desemprego VOLUNTÁRIO.|O texto diz INVOLUNTÁRIO.|O texto diz INVOLUNTÁRIO e não fixa esse prazo.|Só o desemprego INVOLUNTÁRIO.
+zf-c7-02|O lucro aparece em outro inciso: participação nos lucros (XI).||O critério é o TRABALHO, não o diploma.|A idade não pode servir de critério de salário (XXX).|O salário mínimo é nacionalmente unificado (IV).
+zf-c7-03|Com remuneração VARIÁVEL, o mínimo continua garantido.|O texto garante o mínimo inteiro.|O direito não depende de filiação.|O direito não depende de acordo.|
+zf-c7-04|A base é a REMUNERAÇÃO INTEGRAL.|A base é a remuneração INTEGRAL.||O valor da APOSENTADORIA também é base.|É a REMUNERAÇÃO INTEGRAL, e não o salário mínimo.
+zf-c7-05|É SUPERIOR; o texto não fala em folga compensatória.|Cinquenta por cento é da HORA EXTRA (XVI).|A remuneração superior não depende de acordo.||Um terço é das FÉRIAS (XVII).
+zf-c7-06|A devolução não afasta a proteção do texto.|O texto diz que é CRIME.|O texto diz que é CRIME.|Imprescritíveis são o racismo e a ação de grupos armados (art. 5º).|
+zf-c7-07|Lucros: DESVINCULADA. Gestão: EXCEPCIONAL.||O texto não traz essa vedação.|Lucros: DESVINCULADA, conforme definido em LEI.|Está invertido: excepcional é a GESTÃO.
+zf-c7-08||O art. 7º vale para urbanos E RURAIS.|O texto não exige filiação.|O critério é a RENDA, não o número de filhos.|Só o de BAIXA RENDA.
+zf-c7-09|Só a NEGOCIAÇÃO COLETIVA pode mudar.||São SEIS horas.|Há ressalva: NEGOCIAÇÃO COLETIVA.|Oito horas é a jornada NORMAL (XIII); no revezamento são SEIS.
+zf-c7-10|UM TERÇO é das férias (XVII).|Cem por cento não está no texto.|O texto fixa CINQUENTA por cento.||O texto fixa CINQUENTA por cento.
+zf-c7-11|A base é o salário NORMAL.|Há acréscimo de UM TERÇO.|METADE (50%) é da hora extra (XVI).|É UM TERÇO.|
+zf-c7-12||Está invertido: os 120 dias são da GESTANTE.|A gestante tem 120 dias.|O texto fixa 120 dias para a gestante e deixa a paternidade à LEI.|O art. 7º deixa a paternidade para a LEI.
+zf-c7-13|A diferença de salário por sexo é PROIBIDA (XXX).|O texto não reduz a jornada da mulher.||NOS TERMOS DA LEI.|O texto fala em INCENTIVOS, e não em cota.
+zf-c7-14|Trinta dias é o MÍNIMO, e não o máximo.|O mínimo é TRINTA dias.|Trinta dias é o MÍNIMO; cresce com o tempo de serviço.||É proporcional ao TEMPO DE SERVIÇO.
+zf-c7-15|As INSALUBRES também estão no texto.|As PENOSAS também estão no texto.||O NOTURNO tem inciso próprio (IX).|As EXTERNAS não estão no texto; são as penosas.
+zf-c7-16|O texto fixa CINCO anos.||O texto fixa CINCO anos.|O texto fixa CINCO anos.|O texto fixa CINCO anos.
+zf-c7-17|O texto não prevê indenização.|O texto fala em PROTEÇÃO, e não em proibição.|O texto não cria estabilidade.|O texto não reduz a jornada.|
+zf-c7-18||O aceite não afasta a indenização.|Basta a CULPA.|O texto exige DOLO OU CULPA.|O seguro NÃO exclui a indenização por dolo ou culpa.
+zf-c7-19||O tempo de serviço não está entre os motivos proibidos.|A escolaridade não está entre os motivos proibidos.|O desempenho não está entre os motivos proibidos.|O ESTADO CIVIL está no texto.
+zf-c7-20|Alcança o SALÁRIO e a ADMISSÃO.|A adaptação não autoriza salário menor.|Vale para todo trabalhador urbano e rural.||Duzentos empregados é do representante (art. 11).
+zf-c7-21|O texto PROÍBE a distinção.|Nem a lei pode distinguir.|A proibição não tem ressalva.|O texto não traz essa ressalva.|
+zf-c7-22|A igualdade vem da própria Constituição.|O texto fala em IGUALDADE.||O texto fala em IGUALDADE de direitos.|O texto não exclui nenhum direito.
+zf-c7-23|Já são asseguradas (inciso XVII), sem depender de condições.||Já é assegurado (inciso XV), sem depender de condições.|Já é assegurado (inciso VIII), sem depender de condições.|Já é assegurado (inciso XXI), sem depender de condições.
+zf-c7-24|O texto não exige filiação.|Duzentos empregados é do representante (art. 11).||“ALÉM DE OUTROS”: a lista é aberta.|URBANOS E RURAIS, em igualdade.
+zf-c7-25|É do SERVIDOR efetivo (art. 41).|Só em desemprego INVOLUNTÁRIO (II).|A vinculação do mínimo é VEDADA (IV).||A participação na gestão é EXCEPCIONAL (XI).
+zf-c8-01|Abrange os COLETIVOS também.||Abrange os INDIVIDUAIS também.|INCLUSIVE em questões JUDICIAIS.|A defesa não depende de lei específica.
+zf-c8-02|Quem fixa é a ASSEMBLEIA GERAL.|Quem fixa é a ASSEMBLEIA GERAL.|O Poder Público não pode interferir no sindicato (I).|Quem fixa é a ASSEMBLEIA GERAL.|
+zf-c8-03||Alcançam os DOIS.|O parágrafo único inclui as COLÔNIAS.|O Estado não autoriza a fundação de sindicato (I).|Alcançam sindicatos RURAIS e COLÔNIAS DE PESCADORES.
+zf-c9-01|Respondem na forma da LEI.||O texto não prevê essa consequência.|O texto remete às PENAS DA LEI.|O direito de greve não cobre os ABUSOS.
+zf-c11-01|O critério é o NÚMERO de empregados.|Só com MAIS DE DUZENTOS empregados.||O número é MAIS DE DUZENTOS.|O número é MAIS DE DUZENTOS.
+zf-c12-01|A própria Constituição prevê casos, como os cargos do § 3º.|A lei NÃO pode criar distinção nova.|A lei NÃO pode criar distinção nova.|Nenhuma lei pode: só a CONSTITUIÇÃO.|
+zf-c12-02||GOVERNADOR não está na lista.|Entre os Ministros de Estado, só o da DEFESA.|SENADOR não está na lista; só o PRESIDENTE do Senado.|Entre os Ministros de tribunal, só os do STF.
+zf-c12-03|O texto não traz esse prazo para o mandato.|O mandato de Deputado não está na lista do § 3º.|O texto não traz essa limitação.||PRESIDENTE da Câmara é privativo de nato.
+zf-c12-04||São MAIS DE QUINZE anos.|Um ano e idoneidade é para países de LÍNGUA PORTUGUESA.|São mais de QUINZE, e ININTERRUPTOS.|O texto não exige casamento.
+zf-c13-01|Os MUNICÍPIOS também podem.||O texto não faz essa distinção.|Estados, Distrito Federal e MUNICÍPIOS também podem.|O texto não exige autorização.
+zf-c37-01|A reserva não depende da vontade do órgão.|Quem reserva é a LEI, e não o decreto.|A reserva vem da LEI, e não de decisão caso a caso.||A LEI também define os critérios.
+zf-c37-02|O parâmetro é o Poder EXECUTIVO.|O parâmetro é o Poder EXECUTIVO.|O parâmetro é o Poder EXECUTIVO.|O Supremo é o parâmetro do TETO (XI).|
+zf-c37-03|O texto não prevê essa hipótese.|São no máximo DOIS cargos de professor.||Não há acumulação de dois cargos TÉCNICOS.|Na saúde, os DOIS têm de ser privativos da área.
+zf-c37-04|A regra alcança todos os entes.|Dois cargos de professor são admitidos.||O que falta é o horário, e não a renúncia.|Não basta serem dois de professor: os HORÁRIOS têm de ser compatíveis.
+zf-c37-05|O texto não trata de remuneração.|O texto diz PRECEDÊNCIA, e não autonomia.|É sobre os demais setores ADMINISTRATIVOS.||O texto não traz essa condição.
+zf-c37-06|Concurso é para a investidura em cargo (II).||A regra é a LICITAÇÃO.|A licitação assegura IGUALDADE a todos.|O texto não exige essa autorização.
+zf-c37-07|A licitação assegura IGUALDADE a todos os concorrentes.|O texto não traz esse critério.|Só as INDISPENSÁVEIS, e não as convenientes.|O limite está no próprio texto: INDISPENSÁVEIS.|
+zf-c37-08||Cada ente tem a sua; elas ATUAM integradas.|São servidores de CARREIRAS ESPECÍFICAS.|Os recursos são PRIORITÁRIOS.|É de forma INTEGRADA, com compartilhamento.
+zf-c37-09|É a LEI que disciplina.|É a LEI que disciplina.||O texto não dá essa função ao Ministério Público.|Alcança a administração DIRETA E INDIRETA.
+zf-c37-10|É a LEI que estabelece.|É a LEI que estabelece.|Alcança QUALQUER agente, servidor ou não.|As ações de RESSARCIMENTO estão ressalvadas.|
+zf-c37-11|É a LEI que dispõe.||É a LEI que dispõe.|Alcança a DIRETA E A INDIRETA.|É a LEI que dispõe.
+zf-c37-12|O contrato é com o PODER PÚBLICO.|O instrumento é o CONTRATO.|O instrumento é o CONTRATO, sem mudar a natureza do órgão.||O texto já autoriza, por CONTRATO.
+zf-c37-13||É o contrário: a de receita própria fica fora.|Só às que recebem RECURSOS PÚBLICOS para pessoal ou custeio.|O texto não traz essa limitação.|O § 9º alcança as que recebem recursos públicos.
+zf-c37-14|O limite ÚNICO é o dos DESEMBARGADORES.|O subsídio do Prefeito é o limite nos MUNICÍPIOS (XI).|Os Deputados Estaduais ficam FORA desse limite único.|O limite ÚNICO é o dos DESEMBARGADORES.|
+zf-c37-15|Há limite: 90,25%.||O percentual é 90,25%.|O percentual é 90,25%.|O percentual é 90,25%.
+zf-c37-16|INDIVIDUAL ou conjuntamente, entre órgãos públicos.|O texto não fixa esse momento.|O dever não depende de recomendação.||INCLUSIVE com DIVULGAÇÃO dos resultados.
+zf-c37-17||O segundo é IMPESSOALIDADE.|O quinto é EFICIÊNCIA.|RAZOABILIDADE não está no caput; é MORALIDADE.|O primeiro é LEGALIDADE.
+zf-c37-18|Limitação física é READAPTAÇÃO.|RECONDUÇÃO é do atual ocupante da vaga.||DISPONIBILIDADE é quando o cargo é extinto.|Limitação física é READAPTAÇÃO; demissão anulada é REINTEGRAÇÃO.
+zf-c38-01|PERMANECE no regime próprio de origem.|O texto não dá escolha de regime.|A filiação é mantida.|PERMANECE no do ente de ORIGEM.|
+zf-c38-02|Quem pode acumular é o VEREADOR.|Mandato federal: fica AFASTADO.||No mandato federal, estadual ou distrital não há OPÇÃO no texto.|Com horário COMPATÍVEL, ele acumula os dois.
+zf-c39-01|Quem designa são os respectivos PODERES.|O texto não traz essas exigências.|São DESIGNADOS pelos Poderes, e não eleitos.||O texto fala em SERVIDORES designados.
+zf-c39-02|Não é critério do § 1º.||Os critérios são do CARGO, e não da pessoa.|Os critérios são do CARGO, e não da pessoa.|Não são critérios do § 1º.
+zf-c39-03||O texto fala em União, Estados e DISTRITO FEDERAL.|O texto liga o curso à PROMOÇÃO.|É requisito para a PROMOÇÃO.|Os CONVÊNIOS são facultados.
+zf-c39-04|O TETO (37, XI) vale em qualquer caso.|É por LEI.|O texto AUTORIZA a relação.|Cada ente tem a SUA lei.|
+zf-c39-05|O PRÊMIO de produtividade é admitido.||O destino são programas de QUALIDADE e PRODUTIVIDADE.|O destino está no texto e depende de LEI.|Subsídio é parcela única, fixada em lei específica.
+zf-c39-06|Para os membros de PODER é obrigatório.|Está invertido: o obrigatório é o dos membros de PODER.|O § 8º permite: “PODERÁ”.||Para os de CARREIRA é facultativo (“poderá”).
+zf-c39-07||A participação nos lucros (XI) não está na lista do § 3º.|O FGTS (III) não está na lista do § 3º.|O aviso prévio (XXI) não está na lista do § 3º.|O seguro-desemprego (II) não está na lista do § 3º.
+zf-c40-01|A proporção é ao tempo de CONTRIBUIÇÃO.|O mínimo é só o piso (§ 2º).||Três anos é da ESTABILIDADE (art. 41).|São PROPORCIONAIS ao tempo de contribuição.
+zf-c40-02||Na compulsória não há diferença entre homem e mulher.|Os 75 dependem de lei COMPLEMENTAR.|Essas idades são da VOLUNTÁRIA, na União (III).|As idades são 70 ou 75.
+zf-c40-03|É por EMENDA à Constituição do Estado.|O Tribunal não fixa idade de aposentadoria.||É por EMENDA à Constituição do Estado.|62 e 65 é no âmbito da UNIÃO.
+zf-c40-04|A mulher se aposenta aos 62.|A idade da mulher é 62.|São 62 e 65.|Essas idades são do agente de SAÚDE e de ENDEMIAS (§ 5º-A).|
+zf-c40-05|As avaliações são OBRIGATÓRIAS.|São PERIÓDICAS, e não uma só.|As avaliações periódicas são OBRIGATÓRIAS.||São obrigatórias, sem denúncia.
+zf-c40-06|O limite é o do REGIME GERAL.||O limite é o do REGIME GERAL.|Esse é o teto da REMUNERAÇÃO (37, XI).|O limite é o do REGIME GERAL.
+zf-c40-07|O equilíbrio não autoriza critério diferenciado.|A regra é a VEDAÇÃO.|Há exceções: deficiência, polícia, agentes nocivos, professor.|O acordo não afasta a vedação.|
+zf-c40-08||É lei COMPLEMENTAR.|É lei complementar do RESPECTIVO ente.|É lei complementar, com equipe multiprofissional.|É preciso AVALIAÇÃO biopsicossocial.
+zf-c40-09|O texto não fixa esse prazo.||É preciso EFETIVA EXPOSIÇÃO.|A caracterização por CATEGORIA é vedada.|Basta a EXPOSIÇÃO a agente prejudicial.
+zf-c40-10|Cargos ACUMULÁVEIS são a ressalva do texto.|Só se os cargos forem ACUMULÁVEIS.||A vedação alcança todos os entes.|O teto não torna acumuláveis os cargos.
+zf-c40-11|O texto diz em caráter PERMANENTE.|O texto fala em VALOR REAL, e não em igualar aos ativos.|É o valor REAL, e não o nominal.||O salário mínimo não pode ser usado como índice (7º, IV).
+zf-c40-12|O texto não manda reduzir.||O tempo de SERVIÇO conta para a DISPONIBILIDADE.|Conta o tempo federal, estadual, distrital OU municipal.|Contagem em dobro é tempo FICTÍCIO, vedado (§ 10).
+zf-c40-13|O texto não traz ressalva.|Nem a LEI pode criar tempo fictício.|A vedação alcança qualquer forma.||O motivo não afasta a vedação.
+zf-c40-14|A iniciativa é do EXECUTIVO.|A iniciativa é do EXECUTIVO.|A iniciativa é do EXECUTIVO.|Cada ente institui o SEU.|
+zf-c40-15|A modalidade é contribuição DEFINIDA.|O texto só admite CONTRIBUIÇÃO definida.||É CONTRIBUIÇÃO definida.|É contribuição DEFINIDA.
+zf-c40-16||Pode, se ela OPTAR.|A opção é da SERVIDORA.|O silêncio não vale: a opção é EXPRESSA.|Quem já estava precisa OPTAR.
+zf-c40-17|Um terço é das FÉRIAS.||O limite é a CONTRIBUIÇÃO previdenciária.|O limite é a CONTRIBUIÇÃO previdenciária.|O limite é a CONTRIBUIÇÃO previdenciária.
+zf-c40-18|O regime é também SOLIDÁRIO.|Incide sobre APOSENTADORIAS E PENSÕES.|Só sobre o que SUPERA o limite.|O percentual é IGUAL ao dos ativos.|
+zf-c40-19|O regime ÚNICO abrange todos os Poderes.|O texto não traz essa ressalva.||O equilíbrio não afasta a vedação.|Também só pode haver UMA entidade gestora.
+zf-c40-20|A instituição de NOVOS regimes é vedada.|A lei complementar só trata dos que JÁ EXISTEM.|O texto VEDA novos regimes.||A instituição de NOVOS regimes é vedada.
+zf-c40-21||Cada ENTE contribui para o seu regime.|O ENTE federativo também contribui.|APOSENTADOS e PENSIONISTAS também contribuem.|Os PENSIONISTAS também contribuem.
+zf-c40-22|O § 11 manda somar.||O limite vale para a SOMA.|O limite vale para a SOMA.|O limite vale para a SOMA.
+zf-c41-01|Essa é outra hipótese, a do inciso I.|Essa avaliação é para ADQUIRIR a estabilidade (§ 4º).|O texto exige AMPLA DEFESA.|O texto exige AMPLA DEFESA.|
+zf-c41-02||Para ADQUIRIR é a ESPECIAL; a PERIÓDICA pode levar à perda.|É na forma de lei COMPLEMENTAR.|É feita por COMISSÃO instituída para isso.|A AMPLA DEFESA é assegurada.
+zf-c41-03|O prazo não basta: é preciso CARGO efetivo.|O concurso não basta: é preciso CARGO efetivo.|Alcança servidores de todos os entes.||São TRÊS anos.
+zf-c92-01|Todos os SUPERIORES e também o CNJ.|Os Tribunais de Justiça têm sede nos ESTADOS.||Os REGIONAIS não estão no § 1º; falta o CNJ.|Só os três citados no § 1º.
+zf-c92-02|O TRIBUNAL DE CONTAS não integra o Judiciário.|O MINISTÉRIO DA JUSTIÇA é do Poder Executivo.|A DEFENSORIA não integra o Judiciário.|O MINISTÉRIO PÚBLICO não integra o Judiciário.|
+zf-c92-03|Está na lista do Poder JUDICIÁRIO (art. 92, I-A).||A jurisdição do § 2º é do STF e dos Tribunais Superiores.|A sede é na CAPITAL FEDERAL.|Está na lista do Poder JUDICIÁRIO (art. 92, I-A).
+zf-cp-01|Ele FABRICOU o papel; não inseriu declaração falsa em papel verdadeiro.|A conduta foi FABRICAR, e não usar.||Não é SELO nem SINAL (art. 296).|A CAUTELA DE PENHOR está na lista do art. 293.
+zf-cp-02|Há crime próprio para o BILHETE: o art. 293.|Petrechos são os objetos usados para falsificar (art. 294).|O BILHETE de transporte público está na lista do art. 293.||Falsa identidade trata de quem a pessoa diz ser (art. 307).
+zf-cp-03||O que conta é o SELO falsificado.|Quem VENDE ou EXPÕE À VENDA também responde.|É a MESMA pena.|O Código Penal prevê a conduta como crime.
+zf-cp-04|O texto não exige frequência.|O texto não exige empregados.||O texto inclui VIAS, PRAÇAS e logradouros.|O comércio IRREGULAR ou CLANDESTINO também conta.
+zf-cp-05||Ser funcionário só AUMENTA a pena.|A conduta está no art. 296.|Basta o PROVEITO próprio ou alheio.|O uso INDEVIDO do selo verdadeiro também é crime.
+zf-cp-06|No art. 296, o aumento é de SEXTA PARTE.|No art. 296, o aumento é de SEXTA PARTE.|No art. 296, o aumento é de SEXTA PARTE.||No art. 296, o aumento é de SEXTA PARTE.
+zf-cp-07|A omissão na documentação da PREVIDÊNCIA está no art. 297, § 4º.||O § 4º do art. 297 usa as penas do documento PÚBLICO.|Nada foi destruído nem ocultado (art. 305).|A conduta foi OMITIR dados, e não usar documento de outro.
+zf-cp-08|O texto acrescenta MULTA, e não um terço.|Continua a detenção; acrescenta-se a MULTA.|O fim de lucro está previsto no próprio art. 301.|A multa SOMA-SE à prisão.|
+zf-cp-09||O USO para comércio também é crime.|O art. 303 protege a peça FILATÉLICA.|Há crime próprio no art. 303.|É a MESMA pena.
+zf-cp-10|O dano só torna a pena MAIOR (§ 2º).|Basta o fim de BENEFICIAR a si ou a outro.|São QUATRO: concurso, AVALIAÇÃO OU EXAME, ensino superior e exame previsto em lei.|Ser funcionário só AUMENTA a pena em um terço.|
+zf-cp-11|O interesse ILEGÍTIMO tem pena própria, maior.||“Advocacia” é patrocinar interesse; não exige ser advogado.|O crime não exige vantagem; com vantagem, pode haver corrupção.|LEGÍTIMO ou ILEGÍTIMO: os dois configuram.
+zf-cp-12|Prevaricação é retardar ou deixar de praticar ato de ofício (art. 319).|Ele não MODIFICOU o sistema (art. 313-B).|Ele CONSULTOU; não inseriu dado falso (art. 313-A).||Peculato é apropriação ou desvio de bem (art. 312).
+zf-cp-13|O aumento é de UM SEXTO A UM TERÇO.|O texto não exige esse resultado.||O suborno é causa de AUMENTO.|A RETRATAÇÃO antes da sentença continua valendo (§ 2º).
+zf-cp-14|Basta USAR a ameaça com esse fim.||O texto não exige esse lugar.|Esse aumento é do FALSO TESTEMUNHO (art. 342, § 1º).|Crime contra a DIGNIDADE SEXUAL aumenta a pena.
+zf-im-01|Ele RECEBEU vantagem: é art. 9º.|A lei não exige documento público.|Ele RECEBEU vantagem: é art. 9º.||O texto não exige esse resultado.
+zf-im-02|Basta INCORPORAR ao patrimônio.|A devolução não apaga o ato.||Quando o bem vai para o patrimônio DELE, é art. 9º.|INCORPORAR bem ao próprio patrimônio é art. 9º.
+zf-im-03|Proveito PRÓPRIO é enriquecimento ilícito.|Está invertido: PRÓPRIO é art. 9º; OUTRO é art. 10.|Facilitar para OUTRO é lesão ao erário.|Proveito PRÓPRIO é enriquecimento ilícito.|
+zf-im-04||A lei pune a DOAÇÃO irregular.|O prefeito não GANHOU nada: é art. 10.|“AINDA QUE de fins educativos”: o fim não salva.|Com PERDA patrimonial, é lesão ao erário.
+zf-im-05|Com DOLO e perda efetiva, é improbidade.|Garantia INSUFICIENTE ou INIDÔNEA configura o ato.||Aceitar garantia INSUFICIENTE está no art. 10.|O gestor não recebeu vantagem.
+zf-im-06|Benefício fiscal irregular está no art. 10.|A lei só pune conduta DOLOSA.|A lei não traz essa condição.||Quem ganhou foi a EMPRESA, e não a autoridade.
+zf-im-07||A lei não traz essa restrição.|A conduta está na lista do art. 10.|Sem vantagem para o agente, não é art. 9º.|A lei pune a conduta do AGENTE.
+zf-im-08|A lei não traz essa condição.||A lesão ao erário não exige ganho do agente.|Só se ele tivesse RECEBIDO para intermediar a liberação (art. 9º, IX).|LIBERAR verba sem as normas está no art. 10.
+zf-im-09|O enriquecimento é do TERCEIRO: art. 10, XII.|A conduta está na Lei de Improbidade.|Permitir que TERCEIRO enriqueça está no art. 10.|PERMITIR já é ato de improbidade.|
+zf-im-10|Ninguém do órgão recebeu vantagem.||O contrato de RATEIO está na lista do art. 10.|A lei não traz essa ressalva.|A dotação tem de ser PRÉVIA.
+zf-im-11|Está invertido: LIBERAR recursos é art. 10; descumprir normas sobre CONTAS é art. 11.|O segundo não recebeu vantagem.|O primeiro não recebeu vantagem.||Nenhum dos dois recebeu vantagem.
+zf-im-12|O que falta é ato DOLOSO com essa finalidade.|A lei só pune conduta DOLOSA.||A MERA perda da atividade econômica não basta.|O valor não substitui o DOLO.
+zf-im-13|Não basta agir: é preciso o FIM de obter proveito indevido.|O fim exigido é PROVEITO ou BENEFÍCIO indevido.|O benefício de OUTRA PESSOA também serve.|O dano ao erário não é exigido no art. 11 (§ 4º).|
+zf-im-14||O § 2º estende a exigência a QUAISQUER atos.|O § 2º estende a exigência a QUAISQUER atos.|A lei não traz essa distinção.|Alcança também as LEIS ESPECIAIS.
+zf-im-15||A lei não traz essa exigência.|A lei não traz essa exigência.|A lei não traz essa exigência.|O art. 11 INDEPENDE de dano e de enriquecimento (§ 4º).
+zf-im-16|É para MANTER as atividades.|A lei não prevê essa finalidade.||A lei não prevê essa troca.|O RESSARCIMENTO continua devido.
+zf-im-17|O valor é DEDUZIDO, e não devolvido.|A dedução é do que foi RESSARCIDO.|A lei manda DEDUZIR.|A dedução não depende de acordo.|
+zf-im-18|Improbidade não é crime; a sanção vai para o CEIS.||A lei manda registrar no CEIS.|É o CEIS, cadastro NACIONAL.|É o CEIS.
+zf-im-19|Na lesão ao erário são 12 anos.|Os 4 anos do art. 11 são para CONTRATAR, e não para os direitos políticos.|São os prazos da lei ANTIGA.||Está invertido: 14 é do ENRIQUECIMENTO.
+zf-c5-48|A Constituição pode trazer distinções, como a licença maior da gestante.|O texto diz nos termos DESTA CONSTITUIÇÃO.|São iguais em direitos E OBRIGAÇÕES.||A igualdade vale para direitos e obrigações, sem esse recorte.
+zf-c5-49|A liberdade é de todos.|A Constituição não exige licença para manifestar o pensamento.||O ANONIMATO é vedado.|A regra é a LIBERDADE.
+zf-c5-50|É ALÉM da indenização; não substitui.|A medida é o AGRAVO.|É PROPORCIONAL ao agravo, e o dano moral está incluído.|O texto não exige crime.|
+zf-c5-51|Os dois últimos são HONRA e IMAGEM.||Casa (XI) e correspondência (XII) têm incisos próprios.|Consciência e crença estão em outro inciso (VI), sem a regra da indenização.|O inciso fala em INTIMIDADE, VIDA PRIVADA, honra e imagem.
+zf-c5-52||Na DESAPROPRIAÇÃO, a indenização é PRÉVIA.|Essa é a regra da REQUISIÇÃO, no perigo público (inciso XXV).|A desapropriação exige INDENIZAÇÃO.|A regra é em DINHEIRO; títulos são exceção.
+zf-c5-53|Havendo DANO, o proprietário é indenizado depois.|No perigo público, a indenização é ULTERIOR e só se houver dano.|A desapropriação exige JUSTA e PRÉVIA indenização.||Está invertido: DESAPROPRIAÇÃO paga antes; PERIGO PÚBLICO, depois.
+zf-c5-54|O inciso garante a herança, sem esse recorte.|O texto não exige testamento.||A Constituição GARANTE a herança.|O direito está na própria Constituição.
+zf-c5-55|IMPRESCRITÍVEIS são o racismo e a ação de grupos armados.||São INSUSCETÍVEIS de graça ou anistia.|A Constituição não diz que são imprescritíveis.|Os crimes da lista são INAFIANÇÁVEIS.
+zf-c5-56||O texto não exige vantagem para o omisso responder.|O omisso só responde se PODIA EVITAR.|MANDANTES e OMISSOS também respondem.|Responde também quem podia EVITAR e se OMITIU.
+zf-c5-57|É também INAFIANÇÁVEL.|A Constituição diz que é IMPRESCRITÍVEL.|O inciso não fala em pena; morte só em guerra declarada (XLVII).|Essa é a regra de tortura, tráfico, terrorismo e hediondos (XLIII).|
+zf-c5-58|O tráfico não é IMPRESCRITÍVEL na Constituição.|O racismo também é INAFIANÇÁVEL.|Está invertido: IMPRESCRITÍVEL é o racismo.||O tráfico também é INAFIANÇÁVEL.
+zf-c5-59|O limite é o período de AMAMENTAÇÃO.|O texto não fixa idade: é o período de AMAMENTAÇÃO.|120 dias é a licença da gestante (art. 7º).|A garantia é PERMANECER com os filhos.|
+zf-c7-36||A lei preverá INDENIZAÇÃO COMPENSATÓRIA.|O instrumento é a lei COMPLEMENTAR.|O texto exige lei COMPLEMENTAR.|O instrumento é a lei COMPLEMENTAR.
+zf-c7-37|É fixado em LEI.||É VEDADA a vinculação para QUALQUER fim.|É NACIONALMENTE UNIFICADO.|É fixado em LEI, com reajustes PERIÓDICOS.
+zf-c7-38|Não é cultura: é LAZER.|Internet não está na lista: é TRANSPORTE.||Não é segurança: é PREVIDÊNCIA SOCIAL.|O seguro-desemprego é outro direito (inciso II).
+zf-c7-39|A ESTABILIDADE após três anos é do servidor (art. 41).|A DISPONIBILIDADE é do servidor estável (art. 41).||VITALICIEDADE não está entre os direitos do art. 7º.|A AVALIAÇÃO especial é condição da estabilidade do servidor (art. 41).
+zf-c7-40|O instrumento é a LEI, com limites.||A Constituição PERMITE que a lei disponha sobre eles.|Devem ser RESPEITADOS os limites dos incisos XIII, XIV e XV.|O instrumento é a LEI.
+zf-c9-04|Trabalhadores decidem a OPORTUNIDADE da greve; serviço essencial se define em LEI.|A lei dispõe sobre o ATENDIMENTO; não proíbe a greve.|É a LEI que define.||A Constituição manda a LEI definir.
+zf-c37-28|Para a greve, o texto exige lei ESPECÍFICA.|Essa vedação é do MILITAR, e não do servidor civil.|A associação é LIVRE, e a greve é permitida nos limites da lei.|A associação sindical é LIVRE ao servidor civil.|
+zf-c40-29||Para critério DIFERENCIADO, o texto exige lei COMPLEMENTAR.|O texto exige lei COMPLEMENTAR.|Basta lei COMPLEMENTAR do próprio ente.|O texto exige lei COMPLEMENTAR.
+zf-c40-30|Cada ENTE tem a sua lei.||O instrumento é a LEI do respectivo ente.|Os valores serão devidamente ATUALIZADOS (§ 17).|O instrumento é a LEI do ente.
+zf-c92-05|Os TRFs não têm sede na Capital por essa regra.|Os Tribunais de Justiça ficam nos ESTADOS.|O CNJ também tem SEDE na Capital Federal.||Os TRTs não estão na lista.
+zf-c92-06|Os TRFs não têm jurisdição nacional.|O CNJ tem SEDE na Capital, mas não aparece na regra da JURISDIÇÃO nacional.|O CNJ não está nessa regra, e os TJs atuam no seu ESTADO.|Os TRIBUNAIS SUPERIORES também.|

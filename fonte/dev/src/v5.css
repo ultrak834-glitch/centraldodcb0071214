@@ -890,3 +890,7 @@ V5 .mu-op button{font-weight:500;font-size:16px;line-height:1.45;align-self:stre
 @media (max-width:640px){V5 .nuc-hero .nuc-tri button span[data-c]{font-size:0!important}.nuc-tri button span[data-c]::after{content:attr(data-c);font-size:12.5px}.nuc-tri.mts{margin-inline:-8px}.nuc-tri.mts li{min-width:40px}.nuc-tri.mts button{padding:0}V5 .nuc-hero .nuc-tri.mts button span:not([data-c]),V5 .nuc-hero .nuc-tri.mts button span[data-c]::after{font-size:12px!important}}
 /* V5 v714: o cartão do bloco "na meta" herdava a classe geral .meta (centralizado, apagado e sem a barra) */
 V5 .sb.meta{flex-wrap:nowrap;align-items:stretch;color:inherit;font-size:inherit}
+/* V5 v715: incisos e parágrafos do artigo */
+.ml-in{display:grid;gap:8px}.ml-in h4,.as-ml h4{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0}.ml-in h4 span{font-weight:500;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ml-g.ml-gi{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}.ml-g.ml-gi button{font-size:13px;letter-spacing:0}
+.ml-itx>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--primary)}.ml-itx[open]>summary{margin-bottom:8px}
