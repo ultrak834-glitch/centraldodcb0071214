@@ -945,12 +945,14 @@
     const i = ag.lastIndexOf(":"), k = ag.slice(0, i), j = ag.slice(i + 1), x = NUC_POR_K.get(k);
     const nome = x && x.a ? (x.a.length > 24 ? x.a.slice(0, 23) + "…" : x.a) : "";
     const txt = k === "__sd" ? (j === "0" ? "simulado do dia" : "correção do simulado") : k === "__rev" ? "revisão do Caderno" : j === "f" ? "registrar o bloco" : j === "0" ? "questões" + (nome ? " de " + nome : "") : j === "1" ? "corrigir no Caderno" : "ler só o que errou";
+    // v724: o cartão “Agora” da Central 5 também conta. Com ele na tela, o flutuante repetia o mesmo botão e ficava por cima dele no celular
+    const vis = new Set(), ag5 = $("h-agora");
     nucIrObs = new IntersectionObserver(es => {
-      const e = es[es.length - 1];
-      b.hidden = e.isIntersecting || $("view-hoje").hidden;
+      es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target));
+      b.hidden = vis.size > 0 || $("view-hoje").hidden;
       b.textContent = "▶ Agora: " + txt;
     });
-    nucIrObs.observe(alvo);
+    nucIrObs.observe(alvo); if (ag5) nucIrObs.observe(ag5);
   }
   (function(){
     const el = $("h-nuc"); if (!el) return;
