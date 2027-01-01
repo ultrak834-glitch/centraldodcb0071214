@@ -1162,3 +1162,862 @@ vd-e2p-1|Todo funcionário responde.|Ele responde pelo dano que causou.||Culpa t
 vd-e2p-2|Nesses casos não se parcela.|Não espera a aposentadoria.||Nesses casos não se parcela.|Isso é para os outros casos (art. 248).
 wa-e2k8-1|Não há esse prazo.|Não espera condenação criminal.|Nesse caso não se parcela.|Isso é para os outros casos (art. 248).|
 vn-es-5|Avisar o colega não basta.|Vale para todo funcionário.|Fazer bem não afasta a falta.||Férias não mudam nada.
+vd-est3-13|Volta mesmo com o cargo ocupado.|Reintegração dispensa concurso.||A absolvição que nega o fato é a exceção.|Volta com todos os direitos e vantagens.
+vd-e2k-9|Não vira suspensão: ele volta ao cargo.|A absolvição que nega o fato é a exceção.||Recebe o que deixou de receber.|Reintegração dispensa concurso.
+vi-es-14|Não é automático.|Depende de despacho motivado, não do pedido.|Quem decide é a autoridade administrativa.||Tem de ser motivado, e de quem aplica a pena.
+vn-es-6||Imprensa e colegas não entram na conta.|O artigo traz três critérios, e esse não está lá.|Tempo de serviço e escolaridade não entram.|Idade e renda não entram.
+vi-es-15|Tem de trabalhar.||A jornada não muda.|Trabalha e paga 50% por dia.|Quem escolhe é a autoridade.
+xa-es-19|Precisa estar prevista em lei ou regulamento.|Não é substituta automática da suspensão.||Demissão não vira multa a pedido.|Não depende da repreensão.
+vd-est-1|Inassiduidade é caso de demissão.|Essa é a do rol do art. 257.|Passou de 15 dias: é demissão.|Passou de 15 dias: é demissão.|
+vd-est3-7|Intercaladas também contam, acima de 20 dias úteis.||É caso de demissão.|O limite é 20 dias úteis.|É caso de demissão.
+vn-es-7|O prazo de volta não vai no ato.|O estágio não entra no ato.|O dano não é exigido no ato.|As testemunhas ficam no processo.|
+vd-e2p-4||Suspende-se o pagamento, não o funcionário.|Não há desconto de um terço.|Não há repreensão nem desconto por dia.|Não é caso de demissão.
+vn-es-8||Todas as penas são registradas.|Não depende de reincidência.|Não depende da concordância.|O registro é obrigatório.
+vn-es-9|Não espera nova falta.|Vale saber por qualquer meio.|Sem apuração não há pena.|Tem de apurar, não só avisar.|
+vn-es-10|Não arquiva: busca a solução.|Remover sem apurar não está na lei.|Não há demissão sem processo.||Resolve-se na própria Administração.
+vd-est3-10|São mais de 5 anos, não 10.|É preciso não ter outro nos últimos 3 anos.||Não pode haver processo em curso.|Não pode ter agido com dolo.
+xa-es-17|A ampla defesa nunca é dispensada.|Sem contraditório e defesa, não vale.|A apuração é administrativa.||Inquérito policial apura crime, não falta.
+vd-e2p-6|A apuração preliminar não pune.|O MP não apura falta disciplinar.||Ação civil pública é outra coisa.|Processo é para demissão e cassação.
+vd-est-6|A preliminar não basta para demitir.|Com demissão em jogo, não há escolha.||Não espera a Justiça penal.|Não precisa de processo judicial.
+vy-es-45||A lei não pede vitalício do Judiciário.|Cargo em comissão não serve.|Função de confiança não basta.|Precisa estar confirmado na carreira.
+vy-es-46|Não está nos arts. 260 e 272.|Não está nos arts. 260 e 272.|Não está nos arts. 260 e 272.||Não está nos arts. 260 e 272.
+vd-e2k-12|Pode presidir normalmente.|Pode conduzir o processo todo.||Não há impedimento para afastar.|Só até o terceiro grau.
+vy-es-47|Impedido não pode concluir.|Não espera o acusado reclamar.|Quem designa outro é a autoridade.||O denunciante não decide isso.
+vd-e2k-15|Sem advogado, nomeia-se dativo.|O denunciante não decide isso.|Quem acompanha é o advogado.||Antes do interrogatório, pode conhecer as declarações.
+vd-est-17||Não se repete a citação.|O processo segue.|Sem defesa não: entra o dativo.|Revelia não prova os fatos.
+vy-es-48|O MP não faz defesa administrativa.|Tem de ser advogado.|O denunciante não escolhe a defesa.||Curador é do processo civil.
+vd-e2p-7|Sem defensor não prossegue.||Tem de ser advogado.|Recusar advogado não é confessar.|O processo não para.
+vd-e2k-16|Irmão do acusado pode se recusar.|Não depende do Governador.||Proibido é o parente do denunciante.|A lei não prevê isso para ele.
+vd-e2p-8|São ouvidas em audiência.|As do presidente falam primeiro.||A lei não exige isso.|A regra é vir sem notificação.
+vy-es-49||De ofício também.|Em qualquer fase.|Em qualquer fase.|Não depende do Governador.
+vn-es-11|Não depende do juiz.|Pode ser durante a instrução.||Basta simples solicitação.|O próprio acusado também pode ver.
+vn-es-12|Não saem da repartição.|Não saem da repartição.||Não vão para a Procuradoria.|Ainda não é hora de arquivar.
+vn-es-13|Não há suspensão por isso.|Prova sem interesse pode ser negada.|Tem de fundamentar.||Quem decide é o presidente.
+vd-e2p-10|Não arquiva.||Fato novo exige nova defesa.|Não anula o que já foi feito.|A defesa tem de ser reaberta.
+xa-es-18|O MP não julga falta disciplinar.|Vai a quem instaurou, seja quem for.|A defesa já teve a sua vez.|É processo administrativo, não judicial.|
+vn-es-21||O relatório já foi feito.|Não arquiva.|Não aplica o que escapa à sua alçada.|Não troca a pena para caber na alçada.
+vy-es-51|Não se ordena pela importância.|Não se ordena por nome.||Junta-se conforme chega.|Os autos são um só.
+vd-e2p-13|O processo continua.|O inquérito corre junto.||Não espera a sentença penal.|O inquérito corre junto.
+vn-es-24|Continuam separados.|Devem trocar informações.|Nenhum dos dois para.||Não depende de ordem judicial.
+vn-es-15|O assentamento não prova o crime.|Só a portaria não basta.|Os originais ficam na Administração.|Vão as peças essenciais, e sem esse prazo.|
+vn-es-16|O processo não volta atrás por isso.|Sem influência na decisão, o pedido não basta.|Sem influência na decisão, não se anula.||Nem o ato se anula, quanto mais o processo.
+vn-es-17|Depois da defesa continua proibido.|A regra é proibir.|Há exceção: o interesse da Administração.||Ninguém está liberado, nem o acusado.
+vy-es-52|Cabe ao superior imediato.|O sindicato não participa disso.||O faltoso não comunica a própria falta.|O MP não participa dessa comunicação.
+vd-est3-8||Não suspende: extingue.|Não vira sindicância.|Pedida a exoneração a tempo, acaba.|O pedido não é negado.
+vn-es-19||Aqui a defesa é limitada a três temas.|Nenhum deles está na lista.|Não estão na lista.|Não está na lista.
+vd-e2k-20|Precisa de advogado.|Injustiça, sozinha, não é fundamento.|A lei não fixa esse prazo.|Com a morte, a família pode pedir.|
+vd-e2p-15|Parente e amigo são impedidos.|O requerente não escolhe.||Quem já atuou no caso não pode.|Tem de ser servidor efetivo da carreira.
+we-imp-1|Não precisa ser servidor.|Privada com dinheiro público também entra.|Basta receber subvenção.||Valem também as sanções da lei.
+we-imp-2||Não precisa receber remuneração.|Responde também por improbidade.|Vale também para pessoa física.|Não precisa ser agente público.
+we-imp-3|Precisa de alguma forma de investidura.||Precisa de algum vínculo.|Precisa exercer uma delas.|Precisa ser em entidade alcançada pela lei.
+we-imp-4|Não espera o Tribunal de Contas.|Quem propõe a ação é o Ministério Público.|Quem afasta é o juiz.||Multa só com condenação.
+we-imp-5|Responde pela reparação.||É o contrário: só pela reparação.|Só pela reparação, até o patrimônio transferido.|Essa sanção não passa para ela.
+we-imp-7||Não há esse prazo.|Tem direito de provar a origem.|A prova cabe na própria ação.|Não há devolução automática.
+we-imp-8|Recebeu vantagem, e não há forma culposa.|O art. 9º não depende de dano.|Recebeu vantagem: é o art. 9º.||Alcança qualquer agente público.
+we-imp-10|Houve perda patrimonial: é o art. 10.|Ele nada recebeu.||As sanções são as do art. 12.|É improbidade, ainda que também seja crime.
+we-imp-11|Ele nada recebeu.|Basta revelar antes da hora.|Antes da divulgação, é proibido.|Não exige dano ao erário.|
+we-imp-12|Não exige dano.|O dever era dele.|Ele nada recebeu.|Com o fim de ocultar, é improbidade.|
+we-imp-15||Exigem dolo.|Independem de enriquecimento.|A norma violada tem de ser indicada (§ 3º).|Independem de dano.
+we-imp-16||Vale para parentes até o terceiro grau.|Proíbe nomear parente, não toda nomeação.|Vale em qualquer dos Poderes.|Não depende de lesão ao erário.
+we-imp-17|Não exige advogado.|Não precisa de sentença.|Tem de ser assinada e com qualificação.|Qualquer pessoa pode.|
+we-imp-18|Não há multa por isso.||Não há prazo de espera.|Pode ir ao Ministério Público.|O caminho é o Ministério Público.
+we-imp-19|Afastar não é perder o cargo.|É sem prejuízo da remuneração.|Admite uma prorrogação.||É uma única vez.
+we-imp-21|Não depende do Tribunal de Contas.|É o contrário: favorece o agente.|Negar a conduta é a exceção.||A lei não fala em reduzir a multa.
+we-imp-6|Recebeu dinheiro: é o art. 9º.|Recebeu dinheiro: é o art. 9º.||O art. 9º não depende de dano.|É improbidade, além da falta.
+we-imp-9|Não precisa receber nada.|Não depende de reincidência.||Ele nada recebeu.|Houve perda patrimonial: é o art. 10.
+we-imp-20|Enriquecimento ilícito não depende de dano.||A regra é não depender de dano.|Os princípios não dependem de dano.|Não dependem de dano.
+vn-es-22|Pode optar pelo provento.|Não acumula os dois.|Não há divisão pela metade.|Pode tomar posse.|
+ls-dp-02||Depois do recebimento já é tarde.|O limite é o recebimento da denúncia.|É o recebimento, não o oferecimento.|Depois do recebimento já é tarde.
+ls-dp-05|Se inevitável, isenta de pena.|Isso é erro de tipo (art. 20).||Só o inevitável isenta.|O desconhecimento da lei é inescusável.
+ls-dp-09|É de um sexto a um terço, e pode, não deve.|Não há troca por multa.|Isso é a cooperação dolosamente distinta (§ 2º).|O Código permite reduzir.|
+ls-dp-11|Tem efeito no peculato culposo.|Quem ajuda por culpa responde por peculato culposo.||Metade é para quem repara depois da sentença.|O colega agiu com dolo: não se beneficia.
+ls-dp-13|Vale também para cargo efetivo, emprego e função.|Precisa exercer a função.|Vale também para cargo, emprego e função.||Não precisa ser efetivo nem receber.
+ls-dp-01|Isso é arrependimento posterior (art. 16).||O que já fez é punido.|O crime não se consumou.|Não há tentativa: a pessoa parou porque quis.
+ls-dp-04|Isso é erro de proibição (art. 21).|Exclui o dolo.||Isso é erro de proibição, não de tipo.|A culpa continua punível, se prevista.
+ls-dp-06|Em fuga, já não há agressão.|Isso é estado de necessidade (art. 24).|A agressão tem de ser atual ou iminente.|Precisa de agressão ou risco a vítima refém.|
+ls-dp-08|Exclui (art. 26).|Exclui (art. 26).|Isenta de pena (§ 1º).|Exclui (art. 27).|
+ls-dp-14|Essa é a da desobediência (art. 330).|A violência não é absorvida: soma.|Essa é a da corrupção (arts. 317 e 333).||Essa é a do desacato (art. 331).
+vd-fp-1|Não exige lucro.|A boa-fé do começo reduz a pena.||Ele repassou já sabendo.|É crime, não contravenção.
+vd-cpk-1|Essa é a de quem falsifica o papel.|Suprimir documento é outro crime (art. 305).|O papel é verdadeiro.|Apagar o sinal de inutilização é crime.|
+vd-cpk-2|É crime, não contravenção.|Até em residência vale (§ 5º).|Comércio clandestino também conta.|Vender sem o selo já basta.|
+vd-fp-2|Guardar já consuma.|Não é tentativa: guardar é crime por si só.|Qualquer pessoa comete.||A lei fez desse preparo um crime.
+vd-cpk-4|Não há declaração falsa em documento.|Não há documento falsificado.|Qualquer pessoa comete.|É crime (§ 1º, III).|
+vd-fp-3|É sexta parte, não um terço.|É sexta parte, não o dobro.|É sexta parte, não metade.|Usar o cargo aumenta a pena.|
+vd-cpk-6|Cartão equipara-se ao particular.|Cartão equipara-se ao particular.|Contrato de locação é particular.|Recibo entre particulares é particular.|
+vz-cp-9|Recibo verdadeiro com omissão: ideológica.|Contrato verdadeiro com mentira: ideológica.||Cadastro verdadeiro com mentira: ideológica.|Escritura verdadeira com preço falso: ideológica.
+vd-fp-8|Isso é estelionato (art. 171).|Não exige lucro.|Vale para qualquer direito, não só o da Administração.|Isso é prevaricação (art. 319).|
+vd-fp-10||Ele não mexeu no papel: mentiu no conteúdo.|Prevaricar é deixar de agir por interesse pessoal.|O papel é verdadeiro; falso é o fato.|Esse é só do médico.
+vd-fp-11|Falsa identidade é sobre quem a pessoa é.|Esse é de quem atesta em razão da função.|Ela alterou o papel, não só declarou.||Essa fraude é sobre o sigilo do concurso.
+vd-cpk-9|Não aumenta a pena: soma multa.||A detenção continua.|O Código não prevê isso aqui.|Não aumenta a pena: soma multa.
+vz-cp-10|Isso é o art. 301.||Isso é o art. 301, § 1º.|Isso é uso de documento falso (art. 304).|Quem fabricou não é o médico.
+vd-fp-13|A pena muda conforme o papel usado.|Usar tem a mesma pena de falsificar.||Não há redução.|Não há aumento.
+vd-cpk-10||Isso é petrechos de falsificação (art. 294).|Documento verdadeiro de outro: art. 308.|Sem papel, é falsa identidade (art. 307).|Isso é supressão de documento (art. 305).
+vd-cpk-11||Ocultar já basta.|Não exige violência.|Ele escondeu o papel, não mentiu nele.|Vale também para o particular.
+vz-cp-12|Configura: o recibo era do credor.|Configura: ocultar também vale.|Configura: destruir em benefício próprio.|Configura: o contrato era dos dois.|
+vd-cp3-5|É detenção, e sem esse aumento.||É detenção ou multa, e com ressalva.|É detenção, não reclusão.|Prisão simples é de contravenção.
+vd-cpk-12|Basta o fim de obter vantagem.|Atribuir a terceiro também vale.||Não exige documento.|Vale qualquer vantagem.
+vz-cp-4|Não depende de representação.|Não importa quem pratica.|Não exige prejuízo em dinheiro.||No art. 308, o documento é verdadeiro.
+vd-cp-16||Ele não pôs declaração em documento.|O documento é verdadeiro.|Nada foi falsificado.|Usar documento alheio é crime.
+vd-fp-17|Ceder também é punido.|Mesmo verdadeiro, ceder é crime.|Nada foi adulterado.|Ela não declarou nada: cedeu.|
+vd-cp8-1|Não houve crime inventado.|O documento é verdadeiro.|Nada foi falsificado.|Não houve declaração em documento.|
+vz-cp-2|Ela cedeu, não destruiu nem escondeu.|O título é verdadeiro.||Ceder já basta.|Vale também o documento de terceiro.
+vd-cp-17|A internet não está no artigo.||O número de candidatos não está no artigo.|Dano é forma mais grave (§ 2º), com pena própria.|O lucro não está no artigo.
+vd-fp-19|O âmbito do certame não importa.||O número de pessoas não está no artigo.|Dano é forma mais grave (§ 2º), com pena própria.|A aprovação não importa.
+vd-cp3-4|Ela não declarou nada em documento.||Facilitar já é crime (§ 1º).|Ingresso no ensino superior está na lista.|Não precisa receber nada.
+vd-cp8-5|Só certame público ou previsto em lei.|Licitação tem crime próprio.|Sorteio não está na lista.||Trabalho escolar não está na lista.
+vd-cpk-13|Não há redução.||Responde também por crime.|Qualquer pessoa comete.|Vestibular também está na lista.
+vz-cp-6|Facilitar o acesso já basta.|É reclusão e multa.|Funcionário público tem aumento.|Não precisa de dano.|
+vd-cp-12|Reparar a tempo tem efeito.|Metade é para quem repara depois da sentença.|Descuido é culpa, não dolo.||Ele não quis furtar.
+vd-cp3-1||A facilidade do cargo muda o crime.|Vale o crime próprio do funcionário.|Ele quis subtrair: é dolo.|Ninguém lhe entregou nada por engano.
+vd-cpk-14|A facilidade do cargo muda o crime.|Ele não tinha a posse.|Ele quis levar: é dolo.|Ninguém lhe entregou nada por engano.|
+vd-cpk-15|Só se reparar antes.|Isso é arrependimento posterior (art. 16).||Não há troca por multa.|Ainda reduz a pena.
+vd-cp-10|Ele alterou dados, não revelou segredo.|Não recebeu nada por erro.|Para dados do sistema, há crime próprio.|Esse é de quem mexe no programa.|
+vd-cpk-16|É o contrário: exige o autorizado.|A pena mais grave é a do primeiro.|O segundo é punido com detenção.||Exige o fim de vantagem ou de dano.
+wg-cp-10|Mudaram os dados, não o programa.|Prevaricar é deixar de agir por interesse pessoal.||Nenhum segredo foi revelado.|Facilitar já é crime.
+vd-cp-11|O dano só aumenta a pena.|Nenhum documento sumiu.|Mexeu no programa, não nos dados.|Nada foi desviado.|
+vd-cp3-3|Dano ao administrado também conta.|Sem dano já há crime.|Não é em dobro.||É de um terço até a metade.
+vd-cp7-10||Quem tem a guarda pelo cargo cai no art. 314.|Esse é do particular (art. 337).|Isso é deixar de punir o subordinado.|O extravio tem crime próprio.
+vn-cp-39|Ele inutilizou, não ficou com nada.||Não exige vantagem.|Inutilizar em parte já basta.|Ele é funcionário e tem a guarda.
+vn-cp-37|O desvio não foi em proveito de ninguém.|Não precisa de proveito.|Não houve vantagem.|A verba mal aplicada tem crime próprio.|
+vd-cpk-21|Ativa é de quem oferece.|A lei alcança quem ainda vai assumir.|Exigir já consuma.||Exigiu em razão da função.
+vn-cp-32|É crime também.|Não houve violência física.||O meio vexatório torna a cobrança crime.|Cobrança de tributo tem crime próprio (§ 1º).
+vd-cpk-23|Exigir seria concussão.|O crime não depende do ato feito.|Aceitar a promessa já consuma.|Não precisa receber.|
+vn-cp-38|Não houve vantagem.||Há crime próprio para isso.|Esse é de quem traz a mercadoria.|Isso é deixar de punir o subordinado.
+vn-cp-2|As penas se somam.|O artigo não traz isso.|Não há multa nesse artigo.||O artigo não traz aumento.
+vn-cp-4|O tempo não está no artigo.|O tipo de cargo não está no artigo.||O tipo de cargo não está no artigo.|Falta disciplinar não está no artigo.
+vn-cp-5||Ele não defendeu interesse de ninguém.|Ele entrou cedo, não saiu.|Ele não se passou por outro.|Ele já tem ligação com a função: foi nomeado.
+vn-cp-6||Não há decisão judicial.|O crime é continuar na função.|Não depende do substituto.|Ele tinha ligação com a função.
+vd-cp7-8||Isso é deixar de punir o subordinado.|Nenhum dado foi inserido.|Ele não defendeu interesse na repartição.|O programa não foi alterado.
+vd-cp8-9|Nenhum dado foi inserido.|Ele é servidor, não tomou função alheia.||O programa não foi alterado.|Emprestar senha tem crime próprio.
+vn-cp-35||Ele não defendeu interesse na repartição.|Revelar segredo tem crime próprio.|O dano só aumenta a pena.|O segredo não era de concurso.
+vn-cp-36|O programa não foi alterado.|Nenhum dado foi inserido.||Isso é deixar de punir o subordinado.|Nada foi subtraído.
+vd-cp-23|Vale também na indireta.|Não precisa de cargo efetivo.||Vender não é atividade típica da Administração.|Sem remuneração também vale.
+vd-cp7-7|Ele exerceu a função, não só declarou.|Esse é crime de funcionário.||Esse exige nomeação ou cargo anterior.|Ele não exigiu vantagem.
+wg-cp-4|De folga, mas por causa do cargo.||Ofender pela função é desacato.|Resistir é se opor ao ato com violência ou ameaça.|Não houve ordem descumprida.
+vd-cp-9||Nesse, promete-se influir sobre o funcionário.|Oferecer já basta.|A oferta já consuma.|Quem recusa não comete crime.
+vn-cp-29|Ela não era testemunha.|Ela provocou um processo: vai além da calúnia.||Há pessoa determinada.|Infração disciplinar também conta.
+vd-cp-19|O crime é provocar a autoridade.|Ele não depôs como testemunha.|Falta apontar alguém.|Ele não se acusou.|
+vd-cp-20|Esse aumento é do suborno e da prova penal.|Vale até a sentença.||Não reduz: deixa de punir.|Antes da sentença, tem efeito.
+vd-cp8-14|Não reduz: deixa de punir.|Não reduz: deixa de punir.|Antes da sentença, tem efeito.|Vale até a sentença.|
+vd-cp7-2|Não depende de a testemunha mentir.|Vale para qualquer testemunha.|Com ameaça, seria outro crime.||A recusa não apaga o crime de quem oferece.
+vn-cp-19||Em dobro é na fraude processual (art. 347).|O aumento vem da prova penal, não da testemunha.|É de um sexto a um terço.|Não há redução.
+vd-cp8-13||Sem violência, só mediante queixa.|Sem violência também há crime.|O valor não importa.|Dívida legítima não afasta o crime.
+vn-cp-24||É queixa, não representação.|Sem violência, é ação privada.|Dívida legítima não afasta o crime.|Não há esse aumento.
+vn-cp-26|É em dobro, não um terço.||Não há redução.|Vale ainda que não iniciado.|É em dobro, não sexta parte.
+vn-cp-7|Ele não cobra direito com as próprias mãos.||Ele já tinha ligação com a função.|Não mudou prova nem lugar.|Esse é o da suspensão administrativa.
+p32|A Lei Maria da Penha afasta a 9.099 (art. 41).|O privilegiado não é hediondo.|São 4 ou mais pessoas.||A Súmula 600 do STJ dispensa a coabitação.
+l24|São 3 ou mais.|É inafiançável.||Também é hediondo.|A Lei 12.850 continua valendo.
+m217||Ceder o local também é crime.|Essa pena é a do art. 2º.|Também é hediondo (art. 4º).|Não exige vantagem.
+l27|Ele impediu o resultado por vontade própria.||A vítima não morreu.|O meio era capaz de matar.|Essa redução é para crime sem violência (art. 16).
+ls-dp-16||No CPP são 10 dias.|Trinta dias é para o indiciado solto.|No CPP são 10 dias.|No CPP são 10 dias.
+ls-dp-17|Quem representa é o ofendido ou quem responde por ele.|Nem a requisição dispensa a representação.|A gravidade não dispensa a representação.|A representação vem antes, não depois.|
+ls-dp-18|O recurso é administrativo, não ao juiz.|O CPP traz recurso próprio.|Cabe, sim (§ 2º).||Não é apelação, nem vai ao MP.
+ls-dp-20|Confessar não é flagrante.||Denúncia anônima não é flagrante.|No dia seguinte já não é logo depois.|Dias depois já não é logo depois.
+ls-dp-21|Flagrante dispensa mandado.|Não há limite de horas.|Não precisa de perseguição.|Dura enquanto a conduta durar.|
+ls-dp-22|São 24 horas.|A cópia vai também à Defensoria, sem advogado indicado.|São 24 horas.|São 24 horas.|
+ls-dp-23||Flagrante não vira prisão temporária.|Não impede.|Assinam testemunhas, não um advogado.|Não obriga a soltar.
+ls-dp-26|Não depende do delegado.|Precisa de fundada suspeita.||O limite de horário é da busca na casa.|Não depende de consentimento.
+ls-dp-27||Violência doméstica fica de fora (§ 2º, IV).|Quem propõe é o Ministério Público.|Não consta, salvo para barrar outro acordo.|Conta a pena mínima, e sem violência.
+p20|O delegado não arquiva.|Preso, são 10 dias.||De ofício não pode.|A confissão não supre o exame.
+vd-jec-2|Não é nula: só perde o excedente.||Só se houver conciliação.|O processo fica no Juizado.|Ao optar, renunciou ao excedente.
+vd-jec-3|Excluída (§ 2º).|Excluída (§ 2º).|Excluída (§ 2º).|Excluída (§ 2º).|
+vd-j18-1|Ter advogado não afasta a renúncia.|Não é nula: só perde o excedente.|Vinte é o limite sem advogado.|O processo fica no Juizado.|
+vd-j18-2|Cabe: está dentro de 40 salários.|Cabe: está dentro de 40 salários.|Cabe (art. 3º, III).|Cabe: está dentro de 40 salários.|
+vd-j1k-1|O teto não muda por acordo.||O processo fica no Juizado.|Ao optar, renunciou ao excedente.|Não há extinção nem multa.
+vd-j18-3||Também onde mora o autor ou o réu.|Também no local do fato e no foro do réu.|Também no local do fato e onde mora o autor.|O foro do réu vale sempre (par. único).
+xa-jz-1|Não há prova preferida.|O depoimento não tem valor especial.|O escrivão não presume nada.|A confissão não tem valor especial.|
+xa-jz-2|O artigo não fala em costumes.||O conciliador não dá parecer.|O valor não define a decisão.|A decisão não segue a vontade de uma parte.
+vd-j1p-2||Bacharel, de preferência, é o conciliador.|Dois anos é na Fazenda Pública.|Estudante não é juiz leigo.|Precisa ser advogado.
+vd-j1p-3|A lei só traz o impedimento.||O impedimento é nos Juizados, não contra o Estado.|Nos Juizados, não pode.|Só nos Juizados Especiais.
+vd-jec-1|Quarenta é o teto do Juizado, não o do advogado.|Advogado nunca é vedado.|Até vinte, é facultativa.||Acima de vinte, é obrigatória.
+vd-j18-5|Até vinte, advogado é facultativo.||A causa fica no Juizado.|Réu pessoa jurídica já dá direito à assistência.|Até vinte, advogado é facultativo.
+vd-j1k-2|O réu pode ter advogado.||Até vinte, advogado é facultativo.|Até vinte, pode seguir sozinho.|É se ele quiser.
+vd-jec-5|Nem com concordância.|É o contrário: só o litisconsórcio cabe.||O litisconsórcio é admitido.|A assistência também não cabe.
+vd-j1p-4||Não há motivo para extinguir.|Sem prejuízo, não há nulidade.|Sem prejuízo, o ato vale.|Não depende da outra parte.
+vd-j1p-5|Não precisa de advogado para isso.||Vale em qualquer causa do Juizado.|A Secretaria põe no papel.|A lei aceita o pedido oral.
+vd-j1p-7||É na hora.|O registro prévio é dispensado.|O caso fica no Juizado.|Registro e citação são dispensados.
+vd-jec-6|Nunca, no Juizado.||Ninguém pode autorizar.|Nem com curador.|Pessoa jurídica é citada na recepção.
+vd-j18-7|Basta o encarregado da recepção.|No Juizado não há edital.||Não precisa de procuração.|Não precisa de oficial.
+vd-j1k-4|No Juizado não há edital.||Nem esgotados os meios.|Pagar não muda a proibição.|Vale para qualquer valor.
+vd-j18-8||Vale no endereço antigo.|O risco é de quem não avisou.|Não depende do advogado.|No Juizado não há edital.
+xa-jz-3||São respeitadas.|Vale para toda infração de menor potencial.|Contravenção é de menor potencial.|Ser primário não define a competência.
+xa-jz-4|Não espera a sentença.|São observadas no próprio juízo.||A reunião não prejudica.|Jurado não decide isso.
+vd-j2p-1||O objetivo é evitar a prisão.|O termo é só o começo do caso.|A vítima não é substituída.|É pena não privativa.
+vd-jec-10|O termo pode ser lavrado em outro lugar.||O domicílio do autor do fato não conta.|O MP não escolhe.|O domicílio da vítima não conta.
+vd-j2p-2|Qualquer dia da semana serve.|Não depende do autor do fato.|Pode ser à noite.|Vale para qualquer ato.|
+vt-jr-2|Não precisa de mandado.|Carta de ordem vem do tribunal, e não é exigida.|Não precisa passar pelo tribunal.|A precatória é dispensada.|
+vd-j28-2||O caso sai do Juizado.|Não se extingue: muda de juízo.|Sem citação não se prossegue.|No Juizado não há edital.
+vt-jr-3|Não exige o representante legal.|O contador não está na lei.||Não exige o sócio.|Tem de ser o da recepção, identificado.
+vd-j2p-3||O processo segue com defensor.|Isso é do Juizado Cível.|Não há adiamento.|Faltar advogado não leva à condução.
+vd-jec-11|A fiança também não é exigida.|O termo substitui o inquérito.|Com o compromisso, não há flagrante.||Com o compromisso, não há auto de prisão.
+xa-jz-5||Os dois já saem cientes.|O direito continua.|A denúncia só vem depois, se não houver acordo.|O caso segue na nova data.
+vt-jr-4|O MP propõe a transação, não conduz a conciliação.||O delegado só lavra o termo.|O escrivão não conduz.|O defensor assiste a parte.
+vd-jec-12|Quem homologa é o juiz.|Isso é a suspensão do processo (art. 89).|A sentença é irrecorrível.|Em ação condicionada, tem efeito penal.|
+vd-j28-3|Isso é a suspensão do processo (art. 89).|Em ação condicionada, tem efeito penal.|A sentença é irrecorrível.||O cível só executa o título.
+vd-j28-4|O direito é da vítima.|Não representar ali não é decadência.|Não precisa de nova audiência.|Continua sendo representação.|
+vd-j28-5|Inquérito não impede.|Reparar antes não é condição da proposta.|Absolvição não impede.|Só impede a condenação por crime a pena de prisão.|
+vd-j2p-4|O boletim médico supre.|A lei não pede dois peritos.|O boletim já basta.|O termo circunstanciado já basta.|
+vt-jr-5|A ausência da vítima não absolve.|Não arquiva por isso.||Não extingue por isso.|Nenhum ato será adiado.
+vd-j2p-6|O interrogatório encerra a prova.|Antes, o defensor responde.||Vem depois do recebimento.|O debate é no fim.
+vd-j28-7|Obrigatória é só por crime ou dano não reparado.|Contravenção pode levar à revogação.|A lei não prevê essa prorrogação.||A lei não prevê troca por multa.
+vd-cpp-1||É impedimento, não suspeição.|Não atua em nada no processo.|Impedimento não depende das partes.|Não precisa de recusa.
+vd-cpp3-1|O perito está na lista.|Tem de se afastar.|Impedimento não depende de recusa.|Vale também para o parente afim.|
+vd-jui3-1|Autoridade policial também está na lista.|Impedimento não depende das partes.|Vale também o colateral até o terceiro grau.|É impedimento, não suspeição.|
+vd-jui3-4|Isso é suspeição (art. 254).|Isso é suspeição (art. 254).||Isso é suspeição (art. 254).|Isso é suspeição (art. 254).
+vz-pp-1|Ser sócio é suspeição.|Está invertido: amizade é suspeição.|Está invertido: conselho é suspeição.||As duas são de suspeição.
+vd-cpp2-3|Há vedação, até o terceiro grau.|As partes não decidem isso.||Primo é de quarto grau.|Só até o terceiro grau.
+vd-cpp3-2||As partes também podem recusar.|O Código chama isso de suspeição.|Não é questão de lugar nem de matéria.|Ser sócio é suspeição, não impedimento.
+vz-pp-3|Quem se afasta é o juiz.||É suspeição, não impedimento.|Não depende da outra parte.|Tutela está na lista da suspeição.
+vd-cpp3-3|Para o cunhado, não.|Cunhado é exceção, mesmo sem descendentes.||Não depende do MP.|Cunhado é exceção, mesmo sem descendentes.
+vd-jui3-6|É privativo do MP.||Isso é do juiz (art. 251).|Isso é do juiz (art. 263).|A ação privada é do ofendido.
+vz-pp-8|Advogado e testemunha não entram.||Vai além dos jurados.|Vai além dos peritos.|Os serventuários também entram (art. 274).
+vd-cpp8-9|Não se extingue: nomeia-se defensor.|O juiz não faz a defesa.||Nem foragido fica sem defensor.|O juiz nomeia, mesmo sem pedido.
+vd-cppb-2|Não depende do dativo.||Pode a todo tempo.|Não precisa provar falha.|Pode trocar a todo tempo.
+vd-def3-3|Quem não é pobre paga.|Quem fixa é o juiz.|O MP não paga.|Quem não é pobre paga do próprio bolso.|
+vd-cpp8-10|Precisa ter habilitação.|Com habilitação, pode.|Com habilitação, dispensa o dativo.|Vale em qualquer processo.|
+vd-def3-5|Não se extingue por isso.||Sem prova do motivo, não adia.|O juiz nomeia um substituto.|Sem prova do motivo, não adia.
+vd-def3-6|O processo segue com novo defensor.|Ele responde por infração, mas não volta.|Ninguém é julgado sem defensor.|O juiz não faz a defesa.|
+vd-cpp8-11|O ato vale, com o substituto.|Precisa de defensor.||A prova do motivo veio tarde.|Não há multa ao acusado.
+vz-pp-6|Não há perda imediata.|Essa multa saiu da lei em 2023.||O artigo não fala em custas.|Não há prisão por isso.
+vd-cppb-3|Não precisa juntar depois.|Pode ser no interrogatório.||O MP não ratifica.|Nesse caso, a procuração é dispensada.
+xa-pp-1||O nomeado pelo juiz pode atuar.|Não há exigência de tempo.|O artigo não trata disso.|O defensor público atua normalmente.
+vd-cpp2-4||Amizade íntima também conta.|Alcançam também os serventuários.|Alcançam também os serventuários.|Alcançam, ainda que não decidam.
+vd-cppm-2||A lei não pede testemunhas.|A pena não vai no mandado.|O nome do ofendido não substitui o do réu.|Faltaria identificar o réu.
+xa-pp-2|Antecedentes não vão na carta.||O dativo só vem depois, se preciso.|O rol é da defesa, na resposta.|Fiança não vai na carta.
+vd-cppm-3||Ele não atua na comarca de outro juiz.|Havendo tempo, a carta segue adiante.|A mesma carta segue, sem outra.|O lugar do réu é conhecido.
+vd-cppm-4|Ocultar-se não gera prisão automática.|Edital é para quem não é encontrado.|Volta ao juízo de origem.|É devolvida de imediato.|
+vd-cpp7-2|A lei não exige testemunhas.|Entrega-se a contrafé, não os autos.|O defensor não precisa estar lá.||Dia e hora têm de constar.
+vd-cit3-7|Vai pelo chefe do serviço.|Diário não serve para citar o militar.|O lugar dele é conhecido.||Precatória é para outra comarca.
+vd-cpp-5|Rogatória é para o estrangeiro.||Tem de seguir a forma da hora certa.|Edital é para quem não é encontrado.|Edital é para quem não é encontrado.
+vd-cit3-2|Isso é do citado por edital (art. 366).|A hora certa já vale.|Não se extingue.|Faltar não gera prisão automática.|
+vd-cppm-7|A certidão só prova a afixação.|O despacho não inicia o prazo.|O exemplar só prova a publicação.|Não depende de o réu saber.|
+vd-cpp-6|Isso é da citação com hora certa (art. 362).|A prescrição também para.||Só se for o caso, pelo art. 312.|Não se extingue: fica suspenso.
+vd-cpp-7||A prescrição para até o cumprimento.|O lugar é sabido.|O lugar é sabido: vai a rogatória.|Precatória é dentro do país.
+xa-pp-4||O juiz marca por conta própria.|O acusado já foi citado.|É na hora, não em cinco dias.|Os presentes já saem cientes.
+vd-cppk-1|Valem para todos os de primeiro grau.|Valem também nos especiais.||Valem ainda que fora do Código.|Só no primeiro grau.
+vd-cppb-5|Isso é absolvição sumária (art. 397).|O juiz nomeia defensor para responder.|Isso é absolvição sumária (art. 397).||Isso é absolvição sumária (art. 397).
+vd-cpp8-2||Isso é absolvição sumária (art. 397).|O juiz nomeia defensor para responder.|Isso é absolvição sumária (art. 397).|Isso é absolvição sumária (art. 397).
+vd-cpp8-4|O edital não inicia o prazo de defesa.|O recebimento vem antes da citação.|O edital não inicia o prazo de defesa.||O edital não inicia o prazo de defesa.
+vd-cppb-7|Isso é do citado por edital (art. 366).||Sem resposta não se avança.|São 10 dias de vista.|No processo penal não se presume culpa.
+vd-cpp-11|O caso já se resolve aqui.|Rejeitar é antes, no recebimento.|Impronúncia é do júri.||Quem decide é o próprio juiz.
+vd-cppb-6|Impronúncia é do júri.|Rejeitar é antes, no recebimento.|Medida de segurança exige instrução.|A inimputabilidade está ressalvada (II).|
+vd-cpp8-3|O MP não decide isso.|A inimputabilidade está ressalvada.|A ressalva vale nos dois procedimentos.|Doença mental atinge a culpabilidade, não a ilicitude.|
+vd-cppk-2|Não cabe nova denúncia: prescreveu.|Não há o que suspender.|Rejeitar é antes de receber.|O caso já se resolve aqui.|
+vd-cppm-8|O acusado também pode.|Não depende da acusação.|É antes das alegações.||O fato só apareceu na instrução.
+vd-cpp8-7|Em regra, são orais.|São 20 minutos, e prorrogáveis.|Escritas, só por exceção.|Está trocado: são 20 mais 10.|
+vd-cppk-5||A lei fixa o tempo.|São 20 minutos para cada um.|Não se divide.|Não se soma: é individual.
+vd-cpp8-8||A transcrição é dispensada.|As partes recebem a gravação.|A transcrição é dispensada.|A transcrição é dispensada.
+xa-pp-6||Vem antes do interrogatório.|Vem antes do interrogatório.|Vem antes do interrogatório.|É o primeiro ato.
+xa-pp-7||Não depende do acusado.|Alguém tem de requerer.|Quem decide é o próprio juiz.|Não há esse pagamento.
+vd-cppb-11|Revisão é para quem foi condenado.|Precisa de nova denúncia.||Impronúncia não faz coisa julgada.|A ação pública continua do MP.
+vd-cppm-12|Ninguém é citado sem acusação.|O juiz não acusa.||O processo não para por isso.|São 15 dias.
+vd-cppm-13||O caso não volta à polícia.|A classificação pode mudar.|Pode, ainda que a pena seja maior.|Há crime a julgar.
+vd-cppm-14|Jurado julga crime doloso contra a vida.|Há crime a julgar.|O caso deixou de ser do júri.||Há crime: só muda o juízo.
+vd-cpp-13|O defensor é intimado à parte.||Carta não está na regra.|Hora certa é para quem se oculta.|O processo segue.
+xa-pp-8|Não vai ao tribunal.|O procurador-geral não recebe.|O Conselho só se forma no plenário.||O inquérito já acabou.
+xa-pp-9|Nada se anula.||Antes, o MP se manifesta.|Há crime, e mais grave.|Fato novo muda, ainda que preclusa.
+xa-pp-13|Qualquer do povo pode reclamar.|Qualquer do povo pode reclamar.|Quem altera é o juiz presidente.||Qualquer do povo pode reclamar.
+xa-pp-14||Jurado antigo não acompanha.|Polícia e perito não acompanham.|Não estão na lista.|Não estão na lista.
+xa-pp-15|Não é só pela imprensa.||Não é por edital.|Precatória é para outra comarca.|Não precisa de oficial.
+xd-p-2|Fotografia não vai.|A denúncia não vai.||Endereço de testemunha não vai.|Antecedentes não vão.
+vd-cppm-22|O teto é dez.||Vai de um a dez.|Suspensão é para quem recusa o serviço alternativo.|É multa, não prisão.
+vd-cpp-15|Médico não está na lista.|Autarquia não está na lista.|Professor não está na lista.|É acima de 70 anos, e precisa requerer.|
+vd-cpp-16|Sobra o serviço alternativo.|Essa multa é da recusa injustificada.|É suspensão, e só enquanto não prestar.||A lei troca o júri por outro serviço.
+vd-cppm-23|Não está entre os direitos.|Ganha preferência no desempate, não isenção.|Faz todas as etapas; a preferência é no desempate.||Não há pagamento por sessão.
+vd-cppm-24|Não há compensação.|Nenhum desconto, nem parcial.||Nenhum desconto.|Não há reembolso: é serviço público.
+xa-pp-16|Vai de 1 a 10.|Isso é de quem recusa o serviço alternativo.|Não perde o cargo.||É multa, não prisão.
+xa-pp-18|É a mesma responsabilidade.|Vale desde a primeira sessão.|Não depende de remuneração.|Vale para qualquer crime da função.|
+vd-cppm-25|As partes não escolhem.|O juiz não escolhe.|A idade não importa.||Um deles serve.
+xa-pp-20||Não precisam ser os mesmos réus.|Depende das partes.|Pode, com duas condições.|O compromisso é novo.
+vd-cppm-28|Falta do MP não absolve.|O assistente não substitui o MP.|Sem acusação não há júri.|Não se nomeia acusador para o ato.|
+vd-cppm-29|Precisa de defensor.|É uma vez só.|É uma vez só.|Precisa de defensor.|
+xa-pp-21|Não podem ouvir umas às outras.||Cada uma é ouvida sozinha.|Depõem em plenário.|São ouvidas de novo, em plenário.
+vd-cppm-33|Nem ao juiz dão opinião.|Ficam sem contato com outras pessoas.|Cada um vota sozinho.||Não debatem entre si.
+xa-pp-22|Um só defensor pode.|Não depende da acusação.|Só se faltarem 7 jurados.||São permitidas.
+xa-pp-24|Não suspende.||Tem de constar da ata.|Não anula.|Não adia.
+xd-p-5|O júri decide, não o juiz sozinho.|O rito não muda.|São necessários 7 jurados.|Fica na mesma comarca.|
+xa-pp-25||Podem, pelo juiz.|Diretamente, só as partes.|É pelo juiz presidente.|É na hora do depoimento.
+vd-cppm-36|Jurado não decide isso.|A regra é não usar.|Não depende do MP.|Há exceção, por necessidade.|
+xa-pp-27|O libelo saiu do Código em 2008.|O inquérito não é o limite.|O depoimento não é o limite.||O que a pronúncia tirou não volta.
+vd-cpp7-5|Ainda assim, é proibido.|A sanção é a nulidade.||A presença não libera.|Uma vez já anula.
+xa-pp-29||Isso se vê antes do sorteio.|A prova já acabou.|Jurado não antecipa opinião.|Não se lê tudo.
+vd-cppm-38||Ele não decide pelo júri.|O Conselho se desfaz.|A dúvida tem de ser apurada.|O fato é essencial: precisa ser apurado.
+vd-cpp-18|Esse quesito vem quando a resposta é sim.|Negar a autoria não muda o crime.||O resultado vale.|Não há mais o que votar.
+xa-pp-30|A parte não explica quesito.|O escrivão não explica.|O oficial não explica.|A parte não explica quesito.|
+xa-pp-31||Não adia.|O público sai.|O acusado não escolhe.|Votam ali mesmo.
+vd-cppm-41|Quem decide são os jurados.|Não se escolhe a resposta.|O mesmo Conselho vota de novo.||Basta refazer os quesitos contraditórios.
+xa-pp-35|Faltam o presidente e as partes.||Eles não assinam.|Não há testemunhas.|Jurados e partes também assinam.
+xa-pp-36|É em plenário.|É pelo presidente, na sessão.||É na mesma sessão.|Quem lê é o presidente.
+vd-cppm-42||O oficial não lavra.|O MP não lavra.|O juiz assina, não lavra.|Faltam o presidente e as partes.
+xa-pp-37|Falta de defesa não absolve.||O MP acusa.|O caminho é nomear outro defensor.|O juiz tem de garantir a defesa.
+vd-cpp9-14||Vem antes do interrogatório.|Vem antes do interrogatório.|Vem antes do interrogatório.|É o primeiro ato.
+vd-cpp9-11|São 20 minutos.|São orais.|São orais.||São 20 minutos, prorrogáveis.
+vd-cpp2-10|O rito não muda.|Condução não é prisão.||A prova ainda vai ser feita.|Ela é imprescindível.
+vd-cpp9-12|A defesa será ouvida.|Quem veio é ouvido.||Ausência não é desistência.|Só se a prova for imprescindível.
+vd-cppm-43|Não depende do réu.|Vale como original.||Não precisa de nova denúncia.|Não precisa de testemunhas.
+xa-pp-39|O tribunal não faz perícia.|O juiz determina.|Escrivão não é perito.|É o contrário.|
+vd-cppm-45|Responde também criminalmente.|É em dobro.|Não há redução.||É em dobro, e sem essa multa.
+xd-p-6|Não se suspende.||Não se julga de novo.|O condenado continua preso.|A pena não muda.
+vd-cppm-46||Há recurso, e é obrigatório.|Não é agravo.|Quem recorre é o próprio juiz.|Não depende do MP.
+vd-cppm-47|Não há essa condição.||Não precisa repetir.|A culpa não foi da parte.|Continua sendo o mesmo recurso.
+xa-pp-42|Quem está preso também recorre.|Com dativo também recorre.|Faltar não tira o recurso.||Pode recorrer com defensor nomeado.
+vd-cpp-21|Não há multa.|Basta seguir o rito certo.|Sem má-fé, não se prejudica a parte.|Aproveita-se o mesmo recurso.|
+xa-pp-45|O tipo de crime não importa.||Não há fiança: foi absolvido.|A absolvição vale de imediato.|Sai na hora.
+xa-pp-49|A denúncia já foi julgada.||São caminhos diferentes.|Não pode agravar (art. 617).|Quem decide é o tribunal.
+vd-cppm-55|Prova nova de inocência é hipótese.||Não depende do MP.|Vale também depois da pena.|Não há prazo.
+xa-pp-50|Também depois da pena.|Também antes.|Não há prazo.|Não há prazo.|
+xa-pp-51|Com prova nova, pode.|O tempo não importa.|Só com prova nova.||Não depende do MP.
+vd-cpp7-9|O artigo não fala em quarto grau.|A família pode.|A morte não impede.|Ascendente e irmão também podem.|
+xa-pp-52|Quem já decidiu não relata.|A antiguidade não importa.|Quem já votou não relata.|O requerente não escolhe.|
+xa-pp-53|Custas não são exigidas.|A lei não pede isso.||A pena nem precisa ter sido cumprida.|Antecedentes não são exigidos.
+vd-cpp7-10|Pode: reduzir é permitido.||Pode absolver.|Pode anular.|Pode alterar.
+vd-cppm-56|Pode reconhecer, se pedirem (art. 630).|Não há essa exigência.||O próprio tribunal decide.|Reduzir pode.
+xd-p-7|Absolver é mais que reduzir.||Quem foi absolvido não paga.|O tribunal já absolveu.|O caso acabou.
+xa-pp-54|Não precisa dos herdeiros.|Não se arquiva.|Não se suspende.|A morte não encerra a revisão.|
+vd-hc3-2|Cabe (art. 648, VII).|Cabe (art. 648, I).|Cabe (art. 648, VI).|Cabe: a ameaça já basta (art. 647).|
+vd-cpp9-5|Ser primário não torna a prisão ilegal.||Confessar não torna a prisão ilegal.|Ilegal é a do juiz incompetente.|Isso só impede a fiança.
+xd-p-8|A comarca não é o critério.|Não se limita à militar.||Vale também para a de igual jurisdição.|Contra a inferior, o juiz é competente.
+vd-cppm-61|A denúncia continua.|O processo continua.|Soltar não é absolver.||O processo continua.
+vd-cpp9-7|O que é nulo tem de ser refeito.|Nulidade não absolve.|Fica no mesmo juízo.||Recomeça, não acaba.
+xa-pp-58|Só com má-fé ou abuso.||Erro de interpretação não basta.|Divergência não basta.|Não é esse o critério.
+vd-cpp-25|Não precisa de ratificação.|Não precisa de procuração.||Qualquer pessoa pode.|Não precisa ser advogado.
+vd-cpp9-1|Não precisa do MP.|Qualquer pessoa pode.|Não precisa ser advogado.||Não precisa de procuração.
+vd-cpp9-3|Não precisa de pedido.||Não precisa de pedido.|Ele mesmo pode conceder.|Ele mesmo pode conceder.
+vd-cpp9-8|Não exige advogado.|Não exige procuração.|A lei não pede.||Não há rol de testemunhas.
+vd-cppm-58|Qualquer pessoa pode.|Não precisa de procuração.||Não precisa de advogado.|Qualquer pessoa pode.
+xd-p-9|É em pessoa, e na hora.||Não depende do MP.|Primeiro o juiz examina.|É o próprio preso que vai.
+xa-pp-57|Não está nas exceções.|Não está nas exceções.|Não está nas exceções.|Desobedecer gera prisão do detentor.|
+vd-cppm-59|O pedido não é negado: perdeu a razão de ser.|A ação penal segue.|Já não há coação.||Não volta à polícia.
+vd-hc3-4|O presidente vota uma vez só.|O empate já resolve.||O empate favorece o paciente.|Não se convoca ninguém.
+e40|Os 90 dias são só da preventiva.||Exige crime punido com reclusão.|Só o juiz autoriza.|Atraso não solta sozinho.
+e41|Antes, verifica se procede.|Denúncia anônima não basta.||Serve para começar a verificação.|Busca na casa exige ordem do juiz.
+vd-jef-1|Competência absoluta não muda por acordo.||Onde há Juizado, a causa é dele.|O autor não escolhe.|Quarenta é no Juizado comum; aqui são sessenta.
+vd-jef-2|Cabe no Juizado, até 60 salários.|Cabe no Juizado, até 60 salários.||Cabe no Juizado, até 60 salários.|Cabe no Juizado, até 60 salários.
+vd-j38-2|Demissão está entre as causas excluídas.|Concordar não muda a competência.||O valor não importa: demissão fica fora.|Demissão fica fora, seja qual for o valor.
+vd-j38-3||Fora está a execução fiscal, não esta ação.|Onde há Juizado, a causa é dele.|O autor não escolhe.|O Município não escolhe.
+vd-j38-9|A cautelar é justamente a exceção.|Aqui não existe reexame (art. 11).|Fora a cautelar, só da sentença.|Da sentença também cabe.|
+vd-jef-5|ME e EPP também podem.|Empresa pública é ré, não autora.|Das empresas, só ME e EPP.|Estado e Município são réus.|
+vd-jef-3|Não há prazo maior para nenhum ato.|A contestação também não tem prazo maior.||A lei não traz essa exceção.|No Juizado, não tem.
+xa-fz-1|Podem, nos termos da lei do ente.|Podem as três coisas.||É faculdade, não dever.|Quem autoriza é a lei do ente.
+vd-j3p-4|O marco é a audiência de conciliação.|É antes: até a conciliação.||É antes: até a conciliação.|É na de conciliação, não na de instrução.
+vd-j3p-1|Não há, nem a pedido.||Não há em nenhuma.|Não há reexame a fazer.|O valor não importa.
+xa-fz-2||A lei prevê ofício, não penhora.|Precatório é para pagar quantia.|Requisição é para pagar quantia.|Vai à autoridade citada para a causa.
+vd-j38-6|A lei dispensa ouvir a Fazenda.|A lei manda sequestrar o dinheiro.||A lei não prevê essa multa.|Pequeno valor não vai a precatório.
+vd-j38-7|Acima do limite, só se renunciar ao excedente.||Precatório complementar é proibido (§ 4º).|Pode renunciar ao que passa do limite.|Fracionar é proibido (§ 4º).
+xa-fz-3|A lei exige advogado.|Esse é o perfil do conciliador.|Cinco anos é na Lei 9.099.||A lei exige advogado.
+xa-fz-4|Vale em todos, no país inteiro.|Só nos Juizados da Fazenda Pública.||Não se limita às causas dele.|Vale no país inteiro, não só no Estado.
+vd-j3p-6|A lei não dá esse poder.|Prova é com o juiz.|Isso é do juiz leigo, não do conciliador.||Instrução é com o juiz.
+xa-fz-6|As Turmas em conflito julgam juntas.||Turmas do mesmo Estado resolvem entre si.|Quem divergiu foram as Turmas.|STJ é para Estados diferentes (§ 3º).
+vd-cpc-2||O juiz fica proibido de atuar.|A ação já basta, e é impedimento.|Suspeição seria a inimizade, sem ação.|Basta promover a ação.
+vd-cpc-3||É impedimento, sem ressalva.|Vale para o processo todo.|Suspeito é o credor ou devedor.|Ouvir as partes não afasta o impedimento.
+vd-cpc8-2|Vínculo de emprego gera impedimento.|O horário não importa.|O vínculo já impede, sem outro requisito.||Concordar não afasta o impedimento.
+vd-cpc-5|Não precisa dizer as razões.|Ele mesmo pode se declarar.|Foro íntimo é suspeição.|Não depende de autorização.|
+vd-cpcm-1|Não depende de pedido: ele se escusa.||Não se suspende: passa ao substituto.|Vão ao substituto legal dele.|Tio e sobrinho são parentes de 3º grau.
+vd-cpc8-4|É sem suspensão, e são 15 dias.|Corre em separado.|Não espera a audiência.|Quem processa é o juiz da causa.|
+vd-cpc8-5|Jurado e testemunha não são.||Defensor público não é.|Advogado não é.|Promotor não é.
+vd-cpc8-6|Não precisa ser advogado.|Sem segredo, qualquer pessoa pode pedir.||Não precisa de despacho.|O próprio escrivão fornece.
+vt-pc-1|Estar no balcão não dá preferência.|O critério é a data de recebimento.||Quem chegou antes vai antes.|O valor da causa não importa.
+vt-pc-2|A lei não traz essa exceção.|Quem reconhece a urgência é o juiz.||O número de partes não importa.|Físico ou eletrônico, segue a ordem.
+vd-cpc8-8||A lei responsabiliza o servidor.|Culpa também basta.|Responde também civilmente.|Ato nulo também gera responsabilidade.
+xa-pc-1|Escrivão não define a forma.||Também podem ser eletrônicos.|Valem, se atingirem a finalidade.|Só quando a lei exigir.
+vd-cpc8-9||Autos são só para partes e procuradores.|Só do dispositivo da sentença.|Só do dispositivo, não de todos os atos.|Ler os autos é só para partes e procuradores.
+vd-cpc8-11|Só em caso excepcional, justificado.||Não precisa avisar de novo.|Não precisa de intimação.|Vincula o juiz também.
+vd-cpcm-2||A versão do advogado não serve.|A versão do servidor não serve.|Registro não substitui a tradução oficial.|A parte contrária não aprova tradução.
+vd-cpcm-3|É o Conselho Nacional de Justiça.|A ordem está invertida.|Cada juízo não regulamenta.|Não é o Supremo, nem é exclusivo.|
+vd-cpcm-4|A lei não dobra o prazo por isso.|O processo continua o mesmo.|A divulgação tem presunção de veracidade.||Não anula: o juiz dá novo prazo (art. 223).
+vd-cpcm-5|Vale para todos, não só advogados.|O equipamento é dever do Judiciário, e gratuito.||Faz-se ali mesmo, no papel.|A lei não suspende o prazo por isso.
+vd-cpcm-6|Basta a homologação.|A desistência da ação é a exceção.|Homologar é justamente o que a lei exige.||O marco é a homologação.
+vt-pc-9|Não precisa de autorização.|A lei não cobra taxa.|Se a parte exige, ele tem de dar.|Vale para tudo que se entrega.|
+vd-cpcm-7||A conta não é pelo valor da causa.|É meio salário.|A conta não é pelo valor da causa.|É meio salário.
+vd-cpc8-13|Não dependem de despacho.|O juiz revê quando necessário.|O servidor faz de ofício.||São atos do servidor, não decisões.
+vd-cpcm-9|O servidor documenta na hora.|Quem assina é o juiz.||A decisão tem de ser documentada.|Falta documentar e colher a do juiz.
+vd-cpcm-12|Cabe ao escrivão, e a parte pode rubricar.|Para as partes, é faculdade.|Cabe ao escrivão, em todas as folhas.|Não é tarefa do distribuidor.|
+vd-cpcm-13|Não há multa.|A lei não exige digital.||O ato vale: não se repete.|Basta a certidão do escrivão.
+vd-cpcm-14|Aí já precluiu.|É na hora, de viva voz.|Preclui, se não falar na hora.||É na hora, de viva voz.
+vt-pc-8||Advogado não autoriza rasura.|Só com ressalva expressa.|A regra vale para todo processo.|Ressalvadas, valem.
+vd-cpc8-14|Parar prejudicaria a diligência.|O horário vai até as 20 horas.||Conclui-se no mesmo dia.|Não precisa de autorização.
+vd-cpcm-15||Não é urgente: espera.|Sem urgência, espera.|Não é urgente: espera.|Não é urgente: espera.
+vd-cpcm-18|É o contrário: esse corre em dias corridos.|O prazo do contrato não vira processual.|No processual, a lei já manda.||O do contrato não é processual.
+vd-cpc8-18||Eles continuam trabalhando.|Também não há audiência nem sessão.|É suspensão: volta de onde parou.|A regra vale também para os eletrônicos.
+vd-cpcm-21||Quem concorda são as partes.|Com anuência das partes, pode.|O juiz não pode sozinho.|Não depende do tribunal.
+vd-cpcm-22|Justa causa devolve a chance.|A lei não prevê isso.|Não há número fixo.|O juiz fixa outro prazo, não repete o antigo.|
+vd-cpcm-23|Silêncio não é renúncia.|Não depende de homologação.|Pode, se o prazo for só dela.|Só do prazo em seu favor.|
+vd-cpc-9|O Código não prevê quádruplo.|Em autos eletrônicos não há dobro.|Isso é nos autos físicos.||Em autos eletrônicos não há dobro.
+vd-cpc8-21|Vale para todas as manifestações.|Não precisa pedir.|O Código não prevê quádruplo.||Simples é só em autos eletrônicos.
+vd-cpc-8|Conta da juntada, não da postagem.|Receber ainda não inicia o prazo.||Conta da juntada, não da expedição.|O que importa é a juntada do aviso.
+vd-cpc8-22|Conta da juntada, não da entrega.||Aí o réu nem foi citado.|Devolver ainda não é juntar.|A certidão não inicia o prazo.
+vd-cpcm-25||A lei manda abrir processo administrativo.|O próprio juiz manda apurar.|Não há pena sem processo.|Essa multa é do advogado que retém autos.
+vd-cpc8-23|É meio salário, e perde a vista.|O juiz só comunica a OAB.|Continua advogado da parte.|Há multa de meio salário.|
+vd-cpcm-26|A lei indica o corregedor ou o CNJ.|O MP não decide isso.|É ao corregedor, não ao presidente.||O escrivão não julga o juiz.
+xa-pc-3|A lei não faz essa restrição.||Vale no processo civil.|Não depende de autorização.|A lei admite.
+vd-cpc-21|Supre a falta: nada se anula.|Comparecer já supre.|O prazo começa ali, não acaba ali.|O prazo flui do comparecimento.|
+vd-cpc-20|Vale desde logo.|Torna litigiosa também.||Vale, mesmo de juízo incompetente.|Induz litispendência também.
+vd-cpcm-30||O réu tem de saber que ganhou.|O MP não supre a citação.|O pedido já foi julgado.|O processo acabou: só se comunica.
+vd-cpc8-24|Câmara não representa o Município em juízo.|Secretário não representa em juízo.|Tem de ser a Advocacia Pública.||É perante a Advocacia Pública.
+vd-cpcm-31||Rogatória é para outro país.|O citado é ele, na unidade.|A lei manda ir à unidade.|Antes, tenta-se na unidade.
+vd-cpcm-32|Tem de certificar o que viu.|Quem nomeia é o juiz.||Nesse caso não se faz a citação.|Depois, cita-se o curador, não o vizinho.
+vd-cpcm-33|Vizinho não basta: é o médico dele.|A certidão só leva ao exame.|Idade não prova incapacidade.|A concordância do autor não basta.|
+vd-cpc8-28||Não precisa de procuração.|A portaria é exceção prevista na lei.|Pelo correio também vale.|Não precisa de confirmação.
+vt-pc-12|O valor não importa.||O que conta é o correio ter falhado.|Ter advogado não muda a forma.|Pessoa jurídica pode ser citada pelo correio.
+vd-cpcm-34|Basta a cópia da petição inicial.|Não está entre os itens do mandado.|Não está entre os itens do mandado.||Quem assina é o escrivão.
+vt-pc-13|Ele foi encontrado: não há edital.|A citação já está feita.|Recusar a assinatura não frustra a citação.|A lei manda só certificar.|
+vd-cpc8-29|Duas vezes bastam.|Com suspeita de ocultação, é hora certa.||Ele ainda tem de voltar no dia marcado.|Não precisa de ordem do juiz.
+vd-cpcm-35|Não se remarca.|Não precisa de despacho.|A recusa não impede a citação.|Faz-se ali mesmo, pelo oficial.|
+vd-cpcm-36|Comarca contígua dispensa carta.|O próprio oficial pode ir.|Penhora também pode.||Não depende de autorização.
+vd-cpcm-39|Para perícia, vai o original.|Tem de ficar a foto nos autos.|Não depende de concordância.||É o inverso: vai o original.
+vd-cpcm-40||Acompanham no juízo destinatário.|Quem fixa o prazo é o juiz.|A intimação é obrigatória.|São intimadas já da expedição.
+vt-pc-15|O juiz fixa prazo (art. 261).|Itinerante é a carta, não o oficial.||Ela segue adiante, não volta.|Itinerante não tem a ver com assinatura.
+vt-pc-17||Ele devolve à origem.|Dúvida de autenticidade autoriza a recusa.|Não há esse prazo: ele devolve.|Ele não manda no processo de origem.
+xa-pc-7|Não depende do MP.||Não precisa de pedido.|Há exceção: disposição em contrário.|Quem determina é o juiz.
+vd-cpc8-32||É nula, e se alega no próprio processo.|O número não supre o nome.|Falta o nome do advogado.|O cadastro não supre a falta do nome.
+vt-pc-19|A lei não prevê telefone.|A lei manda carta, não edital.|Oficial, só se o correio falhar (art. 275).|Isso é para quem é da sede do juízo.|
+xa-pc-8|O valor não importa.|O tipo de pessoa não importa.|Ter advogado não leva a oficial de justiça.||Não é escolha do autor.
+xa-pc-9|É exceção, não regra.|Existe também para intimação.||Não depende da outra parte.|A lei não limita à execução.
+xa-pc-10|Não está na lista da certidão.|Não está na lista da certidão.|Testemunhas não são exigidas.||Não está na lista da certidão.
+vd-cpc8-36|Pede-se no próprio processo.|A lei não fixa esse limite.||Incidental não paga custas.|Vai ao juízo da causa (art. 299).
+vd-cpcm-41|Suspender o processo não a derruba.||Continua provisória.|A lei não fixa esse prazo.|A lei não exige caução para isso.
+xa-pc-11||Tutela provisória segue cumprimento provisório.|Isso é prova, não efetivação.|Liquidar é apurar valor.|Execução fiscal é cobrança da Fazenda.
+vt-pc-20|O critério é o pedido principal.||Distribuidor não julga.|Plantão não é a regra.|Só se o mérito for de lá.
+vd-cpc-16||O juiz pode exigir, mas não é sempre.|Isso é da tutela da evidência.|Isso é da tutela da evidência.|Não depende da outra parte.
+vd-cpcm-42|Responde mesmo sem má-fé.|Apura-se nos mesmos autos, se possível.||A autorização não afasta a responsabilidade.|O limite é o prejuízo causado.
+vd-cpc-18||São dois anos.|São dois anos, da ciência da extinção.|Conta da ciência da extinção.|São dois anos.
+vd-cpc8-39||Fica estável, mas sem coisa julgada.|Não muda de tipo.|Ela se mantém, estável.|Não precisa de confirmação.
+xa-pc-13|O próprio juiz corrige o caminho.|Aproveita o pedido, não extingue.||Aproveita o pedido, não indefere.|Isso é para colher prova.
+vt-pc-21|Ele já foi citado.|O silêncio favorece o autor.||A tutela continua cautelar.|São cinco dias, sem curador.
+vd-cpcm-45|Em regra, não impede.|O que conta é o motivo.|A prescrição já decidiu a questão.|Influi, se for prescrição ou decadência.|
+vd-cpc-13|Súmula vinculante ajuda a conceder.|Exigir perigo é da urgência.||A lei não exige caução.|Pode vir antes da sentença.
+vd-cpc-17|Exigir perigo é da urgência.|A lei não exige caução.|Pode vir antes da sentença.||O abuso de defesa só aparece depois da citação.
+vd-cpc8-41|Isso é tutela de urgência.||Precisa esperar a resposta do réu.|Precisa ver como a parte age.|Precisa ver como o réu age.
+vd-cpcm-46|Dá para citar: não se indefere.|O processo segue normalmente.|Não depende do réu.|Não há multa, e dá para citar.|
+xd-c-5|Perícia vem depois, se precisar.|O rol de testemunhas vem depois.|A lei não pede antecedentes.|Só os indispensáveis.|
+vd-cpcm-47|São 15 dias.||São 15 dias.|São 15 dias, não dez.|O juiz tem de apontar o defeito.
+vd-cpcm-49|Pedido tem de haver.|A lei não exige perícia prévia.|Ainda não dá para saber o valor.||Não precisa esperar.
+xa-pc-16||A escolha continua do devedor.|Não é motivo para indeferir.|O contrato deu a escolha ao devedor.|Isso tiraria a escolha do devedor.
+vd-cpcm-51|O valor não é requisito.|Vale em geral.|Conexão não é exigida.|Não depende do réu.|
+vd-cpc2-2|Ele é citado para responder ao recurso.|É para contrarrazões, não contestação.|É citação, e o prazo é de 15 dias.|Isso é quando o autor não apela.|
+vd-cpc2-4|Precisa do desinteresse das duas.|Faltar sem justificar dá multa.|A lei não cobra custas por isso.||A lei não prevê essa troca.
+vd-cpc2-5||Revelia é não contestar.|É ato atentatório, com teto de 2%.|Faltar sem justificar dá multa.|O teto aqui é 2%.
+xa-pc-18|Se sabe, tem de indicar.||Ele contestou: não há revelia.|A consequência é outra: despesas e indenização.|Não perde o recurso.
+vd-cpcm-55|Primeiro se define o juízo.|Haverá nova data depois.|A lei só manda suspender.||Lá só se protocola a contestação.
+vd-cpcn-1|Escrivão não decide isso.||Só nos casos do art. 342.|Esquecimento não reabre a chance.|Isso nem é alegação nova.
+xa-pc-20|Só em casos que a lei indica.|O processo segue, sem a defesa.|A presunção é dos fatos.||O prazo não se repete.
+vd-cpc-12|O advogado não importa.|Existe no processo civil (art. 344).|Não depende de pedido.|Um contestou: cai a presunção.|
+vd-cpc2-12|Pode, em qualquer fase.|Pode, em qualquer fase.|Não depende do autor.||O prazo perdido não volta.
+xa-pc-21||O problema é prova, não a inicial.|O processo continua.|Antes, o autor indica as provas.|Ele já foi citado.
+vd-cpcn-2|Pode também produzir provas.|O prazo da contestação não volta.|Pode intervir em qualquer fase.|Não depende do autor.|
+vd-cpcn-5|O próprio juiz sentencia.|O mérito é julgado.||Não há motivo para suspender.|Sem prova a produzir, não há audiência.
+vd-cpcn-6|Primeiro tenta o acordo.|Não depende de pedido.|Ele tenta ali mesmo.||Tem de tentar de novo.
+xa-pc-23|A direção é do próprio juiz.|Isso cabe à OAB.|A lei não dá esse poder.|Tudo o que se requer vai para a ata.|
+xa-pc-24|Vale também para os eletrônicos.|Registram-se todos, não só os deferidos.||É dever do juiz.|Não depende de pedido.
+xa-pc-25|Têm de ser avisados da nova data.||Pode ser também de ofício.|A lei manda intimar os advogados.|Citação é para chamar ao processo.
+vd-cpcn-10||Está invertido.|A sentença vai por extenso.|Falta o resumo do ocorrido.|O ocorrido vai em resumo.
+vd-cpcn-11|Não é essa a exceção da lei.|Isso não muda quem assina.|A duração não importa.||Físico ou eletrônico, não importa.
+xa-pc-26|Há outros, como testemunha.|Prova ilícita não entra.|O direito de provar vem da lei.|Também os não especificados.|
+xa-pc-27|Pode também de ofício.|Não depende do MP.|Vale em qualquer causa.||A lei não impõe esse limite.
+xd-c-7|Não depende de concordância.|A prova serve aos dois lados.||Não precisa de outra prova igual.|Ela fica nos autos.
+vd-cpc2-19|Cada um prova o que alega.|O autor não precisa provar que não recebeu.|Pagamento extingue, não constitui.|O ônus é das partes.|
+vd-cpc2-20||Também durante o processo.|Também antes do processo.|A lei permite às partes.|Direito indisponível fica fora.
+xa-pc-28||O réu tem de provar.|Foram negados: precisam de prova.|O autor tem de provar.|Testemunha já é prova, não dispensa.
+xd-c-10|Ninguém é obrigado a confessar.|A lei não põe esse custo nela.|Não precisa produzir prova contra si.|A lei não exige isso.|
+xd-c-9|A lei não prevê pagamento.|Continua terceiro.|Quem manda é o juiz.||Recusar gera multa.
+vd-cpcn-13|Essa é uma das três hipóteses.||Ainda nem há ação.|Serve justamente antes da ação.|Não previne a competência.
+xa-pc-31||Também não decide sobre isso.|Ali só se colhe a prova.|O mérito fica para a ação futura.|Ali não cabe defesa, e recurso é exceção.
+vd-cpc2-21|Depois de depor, pode.|Não depende do autor.|O advogado não muda a proibição.|A lei proíbe, mesmo sendo pública.|
+xd-c-11||Ninguém responde por ele.|Não há prisão por isso.|O processo segue até a sentença.|O depoimento é pessoal.
+vd-cpcn-14|Ela responde pessoalmente.|Ela responde pessoalmente.|Notas breves o juiz pode permitir.||Escrito preparado é proibido.
+xd-c-12|Confessar é admitir fato contra si.||Ser provado não é o critério.|Não se confessa o que não se sabe.|Está invertido.
+xa-pc-34|Testemunha não confessa pela parte.||Parentesco não dá esse poder.|O MP não confessa pela parte.|Precisa de poder especial.
+vd-cpcn-16|É irrevogável.||Arrependimento não anula.|Coação anula.|É irrevogável.
+xa-pc-37||Sigilo profissional justifica a recusa.|Risco de ação penal justifica a recusa.|Negócio da família justifica a recusa.|Dever de honra justifica a recusa.
+vd-cpcn-19||O processo segue.|A consequência é na prova, não penal.|O juiz já decide o pedido.|Só os fatos que o documento provaria.
+xd-c-14|Isso vale contra a parte, não o terceiro.|O próprio juiz resolve.|Antes, tem de ouvi-lo.||Negar não dá prisão.
+vd-cpcn-20|Prova mais que isso.|Prova que disseram, não que é verdade.||Prova mais que a data.|O tabelião não presenciou esses fatos.
+xa-pc-40|Imprimir não torna autêntico.||Juntar não torna autêntico.|Testemunha não basta.|A palavra de quem juntou não basta.
+xd-c-16||Revelia não muda isso.|Cartório não autoriza isso.|A regra é para o particular.|Justo o particular é indivisível.
+xd-c-17||A regra é do processo civil.|Consumidor não é empresário.|Entre empresários, provam.|Basta cumprir os requisitos legais.
+vd-cpcn-23||Basta a declaração do advogado.|Valem como o original.|Impugnada, perde essa força.|Não dependem de oficial.
+xa-pc-43||Impugnar só atinge o particular.|Cópia também pode valer.|O tempo não tira a fé.|A morte não tira a fé.
+xa-pc-44|O ônus é das partes.|O ônus é das partes.|Tabelião não é parte.|Isso é quando se alega falsidade.|
+vd-cpcn-25|Sem o documento, não há o que provar.|Não depende do perito.|Não há exame a pagar.||Retirado o documento, o exame perde a razão.
+xd-c-18|É antes, com a petição.|Não precisa esperar intimação.||Depois, só documento novo.|É antes, com a petição.
+xa-pc-46||Pode já no primeiro grau.|Não depende da outra parte.|Fato posterior pode vir depois.|Fato posterior pode vir depois.
+xd-c-19|Sem argumento específico, não obriga.|Quem alega falsidade é que prova.||Não suspende nada.|Dizer que é falso não basta.
+xd-c-20|Pode em qualquer tempo.|Não depende de pobreza.|Vale em qualquer grau.|Pode em qualquer tempo.|
+xd-c-21|A regra é admitir sempre.|O valor da causa não importa.|A lei não traz essa proibição.||Basta uma parte pedir.
+xa-pc-47|Aqui testemunha pode (art. 446).|O lugar do fato não importa.|Uma testemunha pode bastar.||Aqui testemunha pode (art. 446).
+vd-cpcn-27|O grau não importa.|A lei não exige número.||Não depende do réu.|O começo de prova escrita abre exceção.
+vd-cpc2-23|Irmã é parente: é caso de impedimento.|Parentesco gera impedimento, não suspeição.||Parente não é incapaz, é impedido.|Colateral até o 3º grau também.
+xd-c-22||A doença justifica a ausência.|Ela consegue depor.|O depoimento é oral.|Ninguém depõe por ela.
+vd-cpc2-24|Não basta ser antes da audiência.||Precisa de um dos motivos da lei.|Intimar não basta: falta o motivo.|Pode, em três casos.
+xd-c-23|Quem ouve é o juiz.|O depoimento é oral.|A lei fala em som e imagem.||Carta não é o único meio.
+vd-cpc2-25||Quem intima é o advogado.|Cabe a quem arrolou.|A lei dispensa a intimação do juízo.|Pela via judicial, só nas exceções.
+vd-cpc2-26|Servidor é caso de via judicial.||Edital não: requisição ao chefe.|Telefone não: requisição ao chefe.|Essa é a regra; servidor é exceção.
+vd-cpc2-27||A parte assumiu o risco.|Não há multa por isso.|Só quem foi intimada pode ser conduzida.|Presume-se a desistência: não se remarca.
+xa-pc-49||Está invertido: autor primeiro.|São ouvidas separadas.|O depoimento é oral.|A ordem está na lei.
+xa-pc-50||Pode, com acordo das partes.|Depende das partes, não do MP.|O número não importa.|Sem concordância, não pode.
+xd-c-24|Não é isso que a lei pede.||A testemunha não escolhe.|Quem confessa é a parte.|A lei não pede isso.
+xd-c-25|Memória não documenta.|Juiz e procuradores também assinam.|Precisa das assinaturas.|Advogado não resume depoimento.|
+vd-cpcn-31|Contradita ataca a testemunha antes de ela depor.|Pode ser por vídeo.|Inspeção é ver coisa ou pessoa.|Primeiro se confrontam os depoimentos.|
+vd-cpcn-32||A lei não passa a conta ao tribunal.|Também não há esse desconto.|Não perde o salário.|Não há o que compensar.
+vd-cpcn-35||Nem o impedimento o atinge.|Essas regras são do perito.|O próprio juiz decide.|O prazo não importa: não há suspeição.
+vd-cpcn-37|Um perito só: o escolhido.|A lei permite a escolha.||Não depende do tribunal.|Vale como a perícia do juízo.
+xa-pc-56|Testemunha não substitui a técnica.|Não é esse o critério.||Nomeia-se outro perito.|A gratuidade não dispensa a prova.
+xa-pc-57|Isso ele pode (§ 3º).||A lei até manda usar.|Isso ele pode (§ 3º).|Isso ele pode (§ 3º).
+xa-pc-58|Ser complexa não impede a perícia.|A causa fica no juízo.||O processo continua um só.|Pode ser mais de um.
+xd-c-29||O laudo não amarra o juiz.|Não precisa de nova perícia.|Tem de dar os motivos.|Quem decide é ele.
+vd-cpcn-40|O juiz pode mandar de ofício.|Laudo nenhum amarra o juiz.||As duas ficam nos autos.|São os mesmos fatos.
+vd-cpcn-41|As partes podem assistir (art. 483).|Pode ser de ofício.|Pode em qualquer fase.|Perito é opcional.|
+vd-cpc2-29|Pode, se o réu concordar.|Só até a sentença (§ 5º).|Desistir não resolve o mérito.|Depois da contestação, depende.|
+xd-c-31|O próprio juiz decide.|O autor não escolhe.|O mérito favorece o réu: melhor julgar.||Não há motivo para suspender.
+vd-cpcn-43|Continua sendo sentença.|Conhecer a lei não basta.||Citar sem explicar não fundamenta.|Falta de fundamento não é erro material.
+xd-c-32|Pedido genérico não anula a sentença.|Quem define é o juiz.||Não depende do réu.|Liquidação é exceção, não regra.
+vd-cpcn-44||O MP não autoriza isso.|Bastava condenar no que foi pedido.|O limite é o pedido.|Mesmo provado, o limite é o pedido.
+xa-pc-60|Pode também de ofício.|Resolve-se no mesmo processo.|O fato novo não extingue.||A lei manda considerar.
+vd-cpcn-45|Não precisa de ordem.|Pode antes do trânsito.|Não precisa mostrar urgência.||O efeito suspensivo não impede.
+xd-c-33||Basta o autor pedir.|A lei não fixa esse prazo.|Só o atraso não basta.|O réu não escolhe.
+xa-pc-63|Só com o trânsito em julgado.|Com recurso, ainda não vale.||A sentença vale no lugar dele.|O marco é o trânsito, não o registro.
+xa-pc-64||É requisito para fazer coisa julgada.|É requisito para fazer coisa julgada.|É requisito para fazer coisa julgada.|É requisito para fazer coisa julgada.
+vd-cpc2-35|Faz: decidiu parte do mérito.|Faz: resolve o mérito.|Faz: resolve o mérito.||É justamente o que faz (art. 503).
+xa-pc-65|Trato continuado permite revisão.|Não se ataca a sentença: pede-se revisão.|Prazo perdido não volta.|A sentença não é nula: o fato mudou.|
+xd-c-34|Vale para as duas partes.|Preclusão não espera a sentença.|Pagar não reabre a questão.|Trocar de advogado não reabre.|
+xd-c-35|Não há novo prazo.|O caso está encerrado.|Ali só se cumpre o decidido.|A coisa julgada impede repetir a ação.|
+vd-cpc-14|Fato novo pede procedimento comum.||Conta não prova fato.|É no mesmo processo.|Não é só conta: há fato a provar.
+vd-cpc8-42|Não precisa de nova ação.||O próprio credor faz a conta.|Arbitramento é para exame técnico.|Procedimento comum é para fato novo.
+xd-c-36||Se não dá para decidir, é perito.|A liquidação continua.|O valor precisa ser apurado.|Arbitramento pede técnica, não testemunha.
+vd-cpcn-47||É no juízo de origem.|Pode com recurso pendente.|A lei não exige caução.|Não depende do recorrente.
+vd-cpc8-43|Ele não foi achado: não há endereço certo.||Citado por edital, intimado por edital.|Hora certa exige saber onde mora.|A lei manda edital.
+vd-cpc8-44|Isso é até um ano do trânsito.|Há endereço nos autos.||Passou um ano: é o devedor.|A lei manda carta com aviso.
+xd-c-37||A lei não exige caução do réu.|Conta a obra, não o tempo.|Não depende do réu.|A sentença já condenou.
+xa-pc-67|Câmara arbitral não executa.|A lei manda ao juízo cível.|É no juízo cível.|Árbitro não executa.|
+vd-cpcn-48||O risco é do exequente.|Quem responde é a parte.|Responde mesmo sem dolo.|A iniciativa é do exequente.
+vd-cpcn-49|Esse valor não é critério da lei.|Contestar não dispensa a caução.|Ser empresa não dispensa.|Contrato escrito não dispensa.|
+vd-cpcb-13|Começa só depois do prazo de pagar.|Não espera penhora.|Não exige depósito.||Não há nova intimação.
+vd-cpc8-49|Falta o valor: nem se processa.|Nem chega a ser processada.|A lei não prevê essa troca.||A lei não dá prazo para emendar.
+xd-c-38|Corre no juízo, em autos separados.|Alimento provisório se executa já.|Não há livro para isso.||Nos mesmos autos, só os definitivos.
+xd-c-39|A garantia é capital que renda.|A pensão continua mensal.|A lei não prevê isso aqui.|O bem garante, não é entregue.|
+vd-cpc8-50|Cabe também em tutela provisória.|O juiz pode mudar a vincenda.|Vai para o exequente.||Não precisa de pedido.
+vd-cpck-3|Quem decidiu não importa.|Não depende da outra parte.|A lei não exige caução.|O valor da causa não importa.|
+vd-cpck-1|Terceiro prejudicado pode.|Recorre em nome próprio.|Não depende de autorização.||O recurso já serve.
+vd-cpcb-9|O adesivo não vira apelação.|Ele depende do recurso principal.||Pagar não salva o adesivo.|A desistência já derruba.
+vd-cpcb-11|Não depende deles.|O MP não homologa.|Pode a qualquer tempo.|Não depende do recorrido.|
+vd-cpck-4||Só há o que recorrer depois da decisão.|A lei não prevê voltar atrás.|Não depende do tribunal.|Não depende da outra parte.
+vd-cpcb-2|Embargos são em 5 dias.||Cinco dias é só nos embargos.|Agravo de instrumento também é de 15.|O prazo geral é de 15.
+vd-cpcp-2|Não espera o inventário.|O prazo volta inteiro.|Não se dobra: devolve-se.|A morte do advogado devolve o prazo.|
+vd-cpcb-10|Não é multa: é preparo em dobro.|Antes, tem chance de pagar.|A intimação é para pagar.||Simples é quando só faltou um pedaço.
+xd-c-42|Substitui, não complementa.|O juiz não confirma o tribunal.|Não há suspensão por isso.||É decisão, não parecer.
+vd-cpcb-3|Essa questão não preclui.|O Código atual não tem agravo retido.|Agravo interno é contra decisão do relator.||Não precisa de protesto.
+vd-cpcb-4||Retratação, só nos casos que a lei prevê.|Quem confere isso é o tribunal.|A lei não exige ouvir o MP.|Quem confere isso é o tribunal.
+vd-cpcb-5|Não depende de caução.|Alimentos não esperam.|Alimentos não esperam.|Há exceções, e alimentos é uma delas.|
+vd-cpcb-6|De despacho não cabe recurso (art. 1.001).|Só a que rejeita ou revoga.||De sentença cabe apelação.|Não está na lista do art. 1.015.
+vd-cpcp-7|Recurso não vai ao escrivão.|No primeiro grau não há relator.|Isso é na apelação.|Vai ao tribunal que julga o agravo.|
+vd-cpcp-8||O relator não age sozinho aqui.|Quem alega é o agravado.|Certidão não basta.|Quem alega é o agravado.
+vd-cpcb-8||Antes, vai ao colegiado do próprio tribunal.|Esses são contra acórdão.|Esse é contra decisão do juiz.|Apelação é contra sentença.
+xd-c-43|Não precisa de nova ação.|Uma vez basta.||Contam mesmo com a rejeição.|Não depende de certidão.
+vn-lc-10||Curso superior não é requisito.|Não depende de indicação.|Cargo em comissão não é requisito.|O interstício é de um ano.
+vn-lc-2|São 30 dias, e corridos.||O recurso vai ao Comitê.|O recurso vai ao Comitê.|Vai ao Comitê, em 30 dias.
+vn-lc-9|Não depende da Corregedoria.|O interstício começa de novo.|O interstício recomeça.||O interstício é de um ano.
+vn-lc-3|Quem executa é a Secretaria.|O chefe não processa.|Não é tarefa da Corregedoria.||O Comitê faz normas e julga recursos.
+xc-lc-5||Promoção não é por sorteio.|Tempo militar não entra nessa conta.|Indicação da chefia não basta.|Não há banca nem prova de títulos.
+xc-lc-6||A lei não pede concurso interno.|A lei não fixa tempo de carreira.|Antiguidade não é o critério.|Sindicato não indica.
+vn-lc-4|Quem julga é o Comitê de RH.|Supervisor não julga recurso.|Quem julga é o Comitê de RH.||A Secretaria só executa.
+tj-4-q3|Cargo em comissão é exceção: não interrompe.||Os 90 dias são dos cursos e congressos.|A lei mantém o direito.|A lei não exige essa opção.
+tj-4-q5|Vai ao Comitê, em 30 dias corridos.||A Secretaria executa, não julga.|Vai ao Comitê, e os dias são corridos.|Vai ao Comitê, em 30 dias.
+tj-4-q1|É reservado a servidores efetivos.||Indicação não basta: há requisito.|Exige ensino médio.|Os 70% são do cargo de Diretor.
+tj-4-q4|Não se somam (art. 37-B, § 1º).|Não se incorpora (art. 37-A, § 4º).||Exige ao menos 360 horas.|Conta do protocolo do diploma.
+vt-4p-2||Só se já tiver concluído.|Quem já cumpriu não repete.|Não há avaliação nova.|Não há meio estágio.
+tj-3-q3|São corridos e param no fim do ano.|A Portaria dispensa livro.||O processo é digital, com segredo automático.|O Corregedor Permanente também instaura.
+tj-3-q4||É visita, e em 30 dias.|Assumiu em março: tem de visitar.|São 30 dias, sem edital.|Não precisa de autorização.
+tj-3-q5|Pode, enquanto não prescrever.||Pode agir de ofício.|O limite é a prescrição.|Não precisa de autorização.
+vj-t3-7||Sobem logo, sem esperar.|Proposta de demissão sempre sobe.|A demissão ainda é só proposta.|Vão à Corregedoria, com ou sem recurso.
+xb-3-1|Não é do Conselho.|Os juízes de 1º grau também.|É função do Judiciário.|Não é do Presidente nem do escrivão.|
+xb-3-3|Primeiro, o Corregedor Permanente.|Escrivão não julga consulta.|Antes passa pelo Corregedor Permanente.|A consulta fica no Tribunal.|
+tj-3-q1|Sem anúncio é a extraordinária.||São 15 dias, com edital.|De preferência, em dezembro.|Isso é a visita correcional.
+vt-3p-3|Quem aprova é o Conselho Superior.|Quem aprova é o Conselho Superior.|A decisão fica no Tribunal.|Quem aprova é o Conselho Superior.|
+vj-t3-1|É dezembro, com 15 dias.|É uma vez por ano.|Essa é a extraordinária.||É uma vez por ano, com 15 dias.
+vt-3p-4|Quem auxilia é o escrivão.|O ad hoc sai da própria unidade.|Promotor não auxilia a correição.||Advogado não auxilia a correição.
+xb-3-4||Ficam, não se afastam.|Têm de ficar à disposição.|São todos, sem escala.|A norma não fala em plantão.
+xb-3-5||Não é só na abertura.|Também na extraordinária.|Troca de escrivão não é o marco.|Não é visto mensal.
+vt-3p-1|É sucinto, e no Livro de Visitas.|Tem de ficar escrito.|É sucinto, e fica no livro.||Vai ao livro, não ao Diário.
+vt-3p-5|Comunica tudo, desde o início.||Também as cautelares e o fim.|Não é só demissão.|Não espera o fim dos recursos.
+xb-3-6||Sobe mesmo sem recurso.|Não é escolha do juiz.|Não espera o trânsito.|Sobe mesmo sem recurso.
+tj-5-q1|Para autoridade, quem assina é o juiz.||Para autoridade, quem assina é o juiz.|Ofício a autoridade exige assinatura.|Basta ser dirigido a autoridade.
+tj-5-q4|Isso é para sentença sem assinatura digital.||Livro Protocolo não registra sentença.|Não precisa imprimir.|A dispensa vem da própria norma.
+tj-5-q5|Quem faz é o escrivão.||Quem faz é o escrivão.|Não é a Corregedoria Geral.|Trocar folha é vedado.
+vj-t5-7|Gestante e lactante também.|Profissão não dá prioridade.|Gratuidade não dá prioridade.|Cargo não dá prioridade.|
+xb-5-1||Tem de pedir antes.|Vale para a advogada também.|Lactante também tem.|Não depende da OAB.
+xb-5-2||O próprio ofício distribui.|É serviço do ofício, não do juiz.|Fica na própria comarca.|O MP não distribui processo.
+xb-5-3|É controle interno, não geral.|Cada processo tem o seu.||Os dois números convivem.|Quem atribui é o sistema.
+vj-t5-1||Não há prazo que libere.|O escrivão não pode liberar.|Avisar não libera.|Nem para colega da unidade.
+vj-t5-2|Basta dar baixa em quem saiu.|Quem saiu tem de ter baixa.|Parte não se exclui.||Parte não se exclui.
+xb-5-5|A norma não exige intimação.||A norma não exige vista ao MP.|A norma não exige digitalizar.|Não depende da Corregedoria.
+xb-5-6|CPF de outro não serve.|Faltaria a declaração do autor.|Não há multa por isso.||Basta a declaração expressa.
+vt-5n-2||Nem como cópia.|Rubricar não libera.|A norma não prevê autorização.|É o contrário: é proibido.
+xb-5-7|Só a comarca não basta.|Só a diligência não basta.|Só o advogado não basta.|O essencial é o juízo que pede.|
+tj-5-q3|Dá-se baixa, não se exclui.||Vale só para aquele juízo (art. 62).|Em regra, são cadastradas.|Todos são cadastrados (art. 54, § 1º).
+tj-5-q6|Esse livro é da correição.||É no livro, e depois no sistema.|Classificador guarda ofício, não carga.|Tem livro próprio para isso.
+xb-5-12|Esse livro é de sentenças.||Livro ponto é de presença do servidor.|A carga continua, no papel.|Tem de ficar registrado.
+xb-5-13|Mandado é do oficial, não do juiz.|O critério é o oficial.|O critério é o oficial.|Escrevente não cumpre mandado.|
+vt-5n-4|OAB não fiscaliza o ofício.||É ao juiz local, não ao CNJ.|É ao Permanente, não ao Geral.|É ao Corregedor Permanente.
+xb-5-16|Nem o escrivão pode.|Não há exceção para livro.|Nem as provisórias.|Vale em todo processo.|
+xb-5-17|Lápis não pode.||Ressalva-se antes de assinar.|Trocar folha é vedado.|Toda rasura pede ressalva.
+tj-5-q2|Números vão também por extenso.||Corretivo é proibido (art. 82, I).|Só as consagradas e oficiais.|Assina-se logo depois de lavrar.
+vj-t5-4|Tinta azul é permitida.|Isso a norma manda fazer.|Espaço em branco deve ser inutilizado.||Papel reciclado é permitido.
+xb-5-18|Não são esses os critérios.||Prolixo é o contrário de síntese.|A norma quer texto claro e curto.|Escrituração é escrita, não oral.
+vj-t5-5|O escrivão assina, por ordem do juiz.|O escrivão assina, por ordem do juiz.|O escrivão assina, por ordem do juiz.||O escrivão assina, por ordem do juiz.
+vt-5n-7|Basta o escrivão.|O oficial cumpre, não assina a ordem.|O juiz, só nos casos graves da lista.||É o escrivão, e com a ressalva.
+tj-7-q1|O limite já são 30 dias.||Não se arquiva por isso.|Reitera uma vez só.|Quem cobra é o ofício de justiça.
+vt-7n-2||A 189 já existe.|Folha não se retira.|Tem de corrigir e certificar.|É letra, e com certidão.
+xb-7-2|Tem de constar do termo.|Não depende da OAB.||Procuração é exceção ao protocolo.|O próprio ofício junta.
+tj-7-q7|Substabelecimento é exceção ao protocolo.||Neste caso, não precisa.|É vedado usar o verso (art. 95).|Pode ser juntada ali mesmo.
+vt-7n-4|Servidor não aplica multa.||Não espera a parte.|Quem decide é o juiz.|O servidor não mexe no escrito.
+xb-7-3|A conclusão é mesmo diária.|Isso não é proibido.||Isso é o certo.|Isso é o certo.
+xb-7-4||É todo dia.|Não depende de pedido.|É todo dia.|Não há limite.
+xb-7-5||O processo segue.|Os autos não ficam parados.|Distribuidor não resolve isso.|Não muda de vara.
+vj-t7-4|Não se arquiva por isso.|Reitera uma vez só.||Antes, reitera uma vez.|Quem cobra é o ofício de justiça.
+xb-7-6|Distribuidor não assina ofício de processo.|Ofício de processo se liga aos autos.|Isso é ofício sem processo.||O número dos autos é obrigatório.
+xb-7-7||A norma não cobra taxa.|O critério é a urgência.|O critério é a urgência, não a matéria.|Na urgência, pode.
+xb-7-8|Estagiário não está na lista.|Chefe e escrevente também podem.|Chefe e escrevente também podem.||Advogado não está na lista.
+xb-7-10|Documento não se dita.|Não espera o conserto.|Continua indo por meio eletrônico.||A assinatura é obrigatória.
+xb-7-11||Login e senha não bastam.|O pedido é eletrônico.|Não depende do Corregedor Geral.|A parte não dá senha.
+xb-7-12|Só endereço não é sigiloso.|Não depende da parte.|Sigilo é para dado econômico.||Junta-se logo, não no fim.
+xb-7-13||A carta segue para outro juízo.|Parte não expede carta.|Encaminha direto ao competente.|Está fora da jurisdição dele.
+tj-7-q6|São 3 vias, sem autuar.||Voltam sem cumprimento (art. 124).|Em São Paulo, usa-se a Estação Passiva.|A taxa é até a distribuição.
+xb-7-14|OAB não cobra cartório.||Antes, cobra a que já foi.|Não se arquiva por isso.|Tem de cobrar logo.
+xb-7-15|A norma não pede isso.|A norma não pede isso.|Não depende do Corregedor Geral.|A norma não pede isso.|
+vt-7n-10|Importa o que mostra a diligência.|Capa não é peça essencial.|Não se junta tudo.||As essenciais têm de vir.
+xb-7-16||O original fica nos autos.|O original não é enviado.|O original fica nos autos.|O original é guardado nos autos.
+vj-t7-8|Em segredo, só iniciais.|Publica-se só o dispositivo.|Em segredo, só iniciais.||As iniciais têm de constar.
+xb-7-17|Não está entre os elementos.|Basta o resumo do ato.|Não está entre os elementos.|Não está entre os elementos.|
+vt-7n-12||Não espera reclamação.|Corrige direto, sem avisar antes.|Não precisa de despacho.|Tem de publicar de novo.
+tj-7-q5|Só a parte dispositiva.||Em segredo, só iniciais (art. 138).|Só se causar prejuízo (art. 136).|Corrige-se logo, sem pedido (art. 137).
+xb-7-18||Quem comprova é a certidão.|A norma não pede ata notarial.|Não precisa de ofício.|Exemplar impresso é para jornal local.
+xb-7-19|Cabe à parte, não ao MP.||Cabe à parte, não ao escrivão.|Cabe à parte, não ao distribuidor.|Cabe à parte, não ao oficial.
+xb-7-20|O réu precisa se reconhecer.|Em segredo, só o indispensável.||O nome do réu tem de constar.|Só o réu vai por extenso.
+vj-t7-9|Não depende das partes.|Exceção, só nos juizados.|Quem marca é o juiz.|Quem marca é o juiz.|
+xb-7-22|Quem marca é o juiz.||Os presentes já saem cientes.|Os presentes já saem cientes.|Marca-se ali, no próprio termo.
+xb-7-24||Não depende da outra parte.|A norma não pede o aparelho.|A transcrição é integral.|Quem transcreve é a parte.
+vt-7n-14||Em regra, não se transcreve.|Nem em resumo.|Em regra, não se transcreve.|A exceção é o recurso.
+vj-t7-10|Ela depõe na própria comarca.|Dentro do Estado, é vedada.|Os autos não saem do lugar.|A norma manda usar a Estação Passiva.|
+vj-t7-6|Sem segredo, não precisa de procuração.||Desencartar é vedado.|Pode copiar e fotografar.|Não precisa de autorização.
+tj-7-q3|Sem segredo, não precisa de procuração.||Não precisa de despacho.|Pode examinar em andamento também.|Carga de 10 dias, só de processo findo.
+xb-7-27|Procurador também pode.|Só o advogado constituído.|A regra é para partes e procuradores.||Estagiário não inscrito é vedado (§ 2º).
+tj-7-q4|Reter documento é vedado (art. 166).||Multa, só depois de intimado e 3 dias (art. 167).|Primeiro, o Juiz Corregedor Permanente.|Tem 24 horas para representar.
+vt-7n-17|Recibo não libera.|É o contrário: é proibida.|Nem na carga rápida.||O escrivão não pode liberar.
+vt-7n-19|É até o décimo dia útil.|É mensal, não semanal.|É mensal, não quinzenal.|É mensal, não anual.|
+xb-7-32|Qualquer interessado pode pedir.||O juiz do processo determina.|Precisa de ordem do juiz.|A parte pede, não retira.
+vt-7n-21|O caso é sem cópia.|É folha em branco, com anotação.||Renumerar é vedado.|É folha em branco, com anotação.
+xb-7-34|Não depende das partes.|Não depende da Corregedoria.||A norma não exige digitalizar.|O que se exige é a decisão final.
+tj-8-q4|O formato do principal não importa.||Não se imprime: correm digitais.|Não depende de autorização.|Não mudam de vara por isso.
+tj-8-q1|As quedas se somam: 70 minutos.||Vai ao primeiro dia útil seguinte.|No SAJ, a faixa é das 6h às 23h.|O prazo se prorroga, não se suspende.
+vt-8p-2|Não precisa exibir o original.|Não precisa de cartório.||Documento particular também.|Vale como o original.
+vt-8p-1|Prazo não resolve: nunca se alega.||Nem o juiz pode acolher.|Boletim não resolve.|A responsabilidade é só do titular.
+xb-8-1|O original é o eletrônico.||Vale o que está no servidor.|O Diário só publica o ato.|Vale o que está no servidor.
+xb-8-5|Cautelar precisa de número próprio.||O inquérito continua.|Não nega: manda distribuir.|Quem distribui é a polícia.
+tj-8-n1||Não depende do juiz.|Não precisa de papel.|No eletrônico, vai até 24 horas.|Vai até 24 horas, não 23.
+xb-8-6|Não é isso que o recibo traz.||Recibo não repete a petição.|O recibo é eletrônico.|Ninguém recebe no balcão.
+vt-8p-4|Prazo suspenso não prejudica a petição.|Continua pelo sistema, sem papel.|Todas podem ser enviadas.|O processo pode se mover.|
+tj-8-n2|Senha é problema do usuário.|Internet do usuário não conta.|Certificado vencido é do usuário.|Computador do usuário não conta.|
+xb-8-7|Vai ao primeiro dia útil seguinte.||O limite é de 60 minutos.|Intercalada também conta.|Só muda o último dia.
+xb-8-8|De madrugada não prorroga.|Nada se dobra.|O prazo não para.|Não se soma o tempo da falha.|
+xb-8-9|Vai ao dia útil seguinte.|Das 23h às 24h, prorroga.||Não depende de pedido.|Os 60 minutos valem das 6h às 23h.
+tj-8-q2|Severa é mais de 3 horas, entre 9h e 19h.||Audiência não é afetada.|O período de graça fica de fora.|A suspensão é automática.
+vt-8p-7|Não se guarda: cancela-se.|A intimação é pelo diário.||Não vai ao juiz.|Sem petição inicial, não distribui.
+xb-8-14|Data não é o critério.|Tamanho não é o critério.|O cartório não escolhe.||Um deles fica.
+vt-8p-8|Não se guarda: cancela-se.|Quem peticiona é o advogado, pelo portal.||Não vai ao juiz.|Antes, intima para retirar.
+tj-8-q5|Só quem está no processo (art. 1.225).||Vale 24 horas (art. 1.226-A).|Vale até decisão contrária.|Pode, salvo sigilo ou segredo.
+vt-8p-9|Vale até decisão contrária.|O advogado pode indicar.||Quem analisa é o juiz.|Vale desde já.
+xb-8-15|Acessa pela internet, com procuração.|Cadastro só basta em processo público.|Não depende da OAB.|Perito não dá senha.|
+xb-8-16|O marco é resolver a pendência.||Ir ao juiz não resolve a pendência.|Tempo não encerra pendência.|Não depende de pedido.
+xb-8-18|Quem aprova é a Corregedoria.|OAB não aprova modelo.|Quem aprova é a Corregedoria.|Quem aprova é a Corregedoria.|
+tj-8-q3|Esses termos são dispensados.||Não há termo de papel no digital.|Só assinatura eletrônica (art. 1.239).|No digital, não há livro de carga.
+vt-8p-12|Vale para todos os digitais.|Não é escolha do escrivão.|Obrigatório é no papel.|O sistema já registra a data.|
+xb-8-21|Tem de avisar o advogado.|Não vai ao Tribunal.|Ela precisa de distribuição própria.||Quem reenvia é o advogado.
+vt-8p-15|É por e-mail, com a senha.|Não precisa de oficial.||É por e-mail, não por telefone.|É por e-mail, não pelo Diário.
+xb-8-22|O formato é PDF.|Vai pelo portal, sem mídia.|Vai pelo portal, não por e-mail.||Processo eletrônico não recebe papel.
+xb-8-24|É na hora, de viva voz.|Depois da audiência já precluiu.|Depois da audiência já precluiu.||É na hora, de viva voz.
+xb-8-26||Não espera o principal.|O digital não volta ao papel.|Formatos diferentes convivem.|Ela corre separada, no sistema.
+xb-8-28||Não é recurso: é incidente.|Tem numeração própria.|Tem numeração própria.|Não é ação nova: é incidente.
+xb-8-30||Segue o formato do processo.|Não é só na Segunda Instância.|Segue o formato do processo.|O credor não escolhe.
+xb-8-31|Isso é vedado pela norma.|Isso é vedado pela norma.|Não é processo administrativo: é incidente.||O pedido vai no incidente.
+vn-ri-1|São todos, não só esses.|São todos, não uma amostra.||Vinte e cinco é o Órgão Especial.|São todos, não só a direção.
+vn-ri-2|Isso é do Conselho Superior.|Isso é das Câmaras.|Isso é do Corregedor Geral.||Isso é do Órgão Especial.
+xc-ri-2|Depois do Vice, vem o Corregedor.|É o mais antigo, e por último.||Votação não conta aqui.|A ordem está trocada.
+vn-ri-4|Ouvidor não é membro nato.|Presidente de Seção não é nato.||Presidente de Câmara não é nato.|Faltam o Presidente e o Vice.
+vn-ri-16|Empate não rejeita.|Quem desempata é o presidente.|Não se vota de novo.||Isso é no Órgão Especial.
+vn-ri-21||Há substituição, na ordem regimental.|Faltam menos de seis meses: sem eleição.|A ordem já está no Regimento.|Faltam menos de seis meses: sem eleição.
+vn-ri-22|O voto é secreto.||O voto é secreto, não por aclamação.|O meio eletrônico é o preferido.|O voto é secreto.
+vn-ri-25|Suspender liminar não é do Corregedor.|O Conselho não suspende liminar.||O pedido é do Presidente, não do Órgão.|É do Presidente, não do Vice.
+xc-ri-7|Ela é independente.|Não auxilia: é autônoma.|É do próprio Tribunal, e autônoma.||Não é temporária nem vinculada.
+xc-ri-8|É urgente, não em 60 dias.|O que a norma pede é rapidez.|Não espera o juiz responder.||É dever, não opção.
+vn-ri-30|São dois de cada Câmara.||São os mais antigos.|Vem gente de todas as Câmaras.|O critério é antiguidade, não presidência.
+vn-ri-9|Juiz de primeiro grau: Câmara Especial.|O Conselho julga a de foro íntimo.|Corregedor não julga suspeição.||O Órgão Especial julga a de desembargador.
+vn-ri-11|O Conselho não julga esses recursos.|Infância vai para a Câmara Especial.|Infância vai para a Câmara Especial.||Infância não é matéria criminal.
+xc-ri-12|Isso não é do Presidente da Seção.|Disciplina não é com ele.|Precatório é com o Presidente do Tribunal.|Quem convoca é o Presidente do Tribunal.|
+vn-ri-40|Depois de falar, não replica.|Só nas hipóteses legais.||Pode ficar; não pode intervir.|O Regimento não dá esses cinco minutos.
+vn-ri-42||Em três casos, ele vota.|Não é esse o caso previsto.|Não é esse o caso previsto.|A regra é não votar.
+tj-6-q3|Os prazos se suspendem.||Plantão só até 6 de janeiro.|Não há sessão nenhuma.|Vale para as duas instâncias (§ 3º).
+tj-6-q5|É matéria constitucional, não criminal.||Pedido do MP não dá voto.|A regra é não votar.|Não está entre as exceções.
+tj-6-q2||Todos formam o Tribunal Pleno.|Vinte e cinco é o Órgão Especial.|Quem entra é pelo cargo que ocupa.|Faltam Presidente, Vice e Corregedor.
+tj-6-q1||Ata se aprova na sessão seguinte (art. 120).|Há outros: desaforamento e conflitos.|Não precisa publicar de novo (art. 124).|Vale a média ou o voto intermediário (art. 138).
+vj-t6-9|Vencido não redige pela maioria.|Presidir não dá essa tarefa.|Antiguidade não conta aqui.||É o primeiro da tese, não o último.
+tj-2-q5|São 30 minutos, das 12h às 14h.||É das 12h às 14h, sem reunião.|O horário é fixo na norma.|São 30 minutos, com tolerância.
+tj-2-q7|O e-mail se lê todo dia.|O gestor tem de saber.||Vai sempre que for chamado.|Usar terceiros é vedado.
+xc-8-1|Teletrabalho não é presencial.||É a jornada normal, de longe.|Não é plantão.|É fora do prédio, não de noite.
+xc-8-2|O Tribunal não paga nada.||Não há reembolso, nem autorizado.|Não há reembolso.|O equipamento é do servidor.
+vt-2p-1|Quem providencia é o servidor.|O Tribunal não paga nada.|Não há divisão de custo.||A unidade não empresta.
+tj-2-q1|O impedimento é dela, não da vara.||O pedido nem pode ser aceito.|Estão abrangidos (art. 7º).|A vedação vale do mesmo jeito.
+tj-2-q3|Está trocado: perde o transporte.||O Tribunal não paga nada.|Meta superada não gera hora extra.|Usar terceiros é vedado.
+vd-tj850-3|A norma não prevê folga por isso.|Não há hora extra.|A norma não prevê gratificação.|Nem banco de horas.|
+vd-tj850-7|Os 50% excluem os gabinetes.|Quem define é o juiz.||Não há mínimo.|Não há teto: o juiz define.
+vt-2p-6||Não é no papel.|Não é por vídeo.|Tem de registrar entrada e saída.|Não é por e-mail.
+vt-2p-4|Ninguém é obrigado.||O gestor pode desligar a qualquer tempo.|Ninguém é obrigado.|Não é direito: a Administração decide.
+vd-tj850-1|O prazo é de 6 meses.|Nem um dia: está vedado.|O prazo é de 6 meses.||Há outras vedações (art. 11).
+vt-2p-2||Nem por doença.|Nem uma parte da meta.|Nem outro servidor.|O gestor não pode liberar.
+xc-8-3|Quem conhece o serviço é a chefia.|GA-Tel não faz plano individual.|Escola cuida de curso.||Não é tarefa da Corregedoria.
+xc-8-6||Ir um dia não encerra.|Basta o gestor.|Pode, com autorização.|Precisa de autorização.
+xc-8-5|O critério é poder medir.||Meta é obrigatória.|Presencial não combina com teletrabalho.|A jornada não diminui.
+vd-tj850-4|Não há percentual fixo.|Compara-se com a própria unidade.|Tem de ser superior, não igual.||A STI não fixa meta.
+tj-2-q4|Dois anos é por pena disciplinar.||São 5 dias úteis e 6 meses.|São 5 dias úteis e 6 meses.|Não espera homologação.
+xc-8-8||Quem define é o Presidente.|Participar não dá benefício.|Quem define é o Presidente.|Participar não dá benefício.
+tj-1-q2|As quedas se somam: 70 minutos.||Vai ao dia útil seguinte.|A prorrogação não depende de decisão.|Das 12h às 23h também vale.
+tj-1-q6|O Núcleo Negocial só apoia o CGe.|O Núcleo Técnico só apoia o CGe.|Esse cuida dos usuários externos.||A Secretaria não coordena a governança.
+xc-9-2|Não depende do CNJ.|Não exige contratar ninguém.|É o contrário: corta rotina.|Não exige consulta pública.|
+vt-1p-1||O Órgão Especial não entra.|O Conselho só regula o CGe.|Esse cuida só dos externos (art. 8º).|São o comitê e os dois núcleos.
+xc-9-5|O terceiro é da Corregedoria.||O terceiro é da Corregedoria.|São juízes do próprio Tribunal.|O terceiro é da Corregedoria.
+tj-1-q4|Ele mesmo corta, em 24 horas.||Não espera ordem.|São 24 horas, sem transição.|Esse cuida dos externos.
+vd-tj963-5|Externo não vai direto ao CGe.|Antes, passa pelo Interinstitucional.||O núcleo técnico não recebe.|O Conselho não recebe essa demanda.
+xc-9-6|O juiz não escolhe.|É por competência, não por letra.|É aos poucos, não de uma vez.||É aos poucos, com cronograma.
+tj-1-q1|O processo nasceu no legado.||Isso é para processo do eproc (art. 10).|Nada volta ao papel.|O exequente não escolhe.
+vt-1p-4|Nada volta ao papel.|Pedido da parte não migra processo.||Fica em um só.|Não muda de vara.
+vd-tj963-7||O distribuidor não corrige.|O ato simplesmente não vale.|A responsabilidade é só dele.|A unidade não remete a peça.
+vt-1p-3|O Ministério Público é usuário externo.||Defensoria e procuradoria são externas.|Advogado é usuário externo.|Polícia e perito são externos.
+xc-9-8||Quem credencia gestor é a SGS.|A chefia credencia os demais, não o gestor.|Ninguém se credencia sozinho.|OAB não credencia servidor.
+xc-9-9|Login e senha também valem.|Assinatura no papel não entra.||Não há firma reconhecida no sistema.|Certificado também vale.
+xc-9-10|OAB não certifica falha.|A parte interessada não certifica.|Quem certifica é o administrador.|Certifica-se uma vez, não em cada processo.|
+vd-tj963-1||Só o último dia muda.|Não depende de pedido.|Nessa última hora, toda falha conta.|Os 60 minutos valem das 12h às 23h.
+vd-tj963-2|Falha da manhã não prorroga.|Os 60 minutos contam só das 12h às 23h.|Falha da manhã não prorroga.||Não se soma o tempo da falha.
+vd-tj963-3|Uma decisão judicial pode permitir.||Falha do usuário não prorroga.|Falha do usuário não conta.|Automático é só na falha do sistema.
+xc-9-11|A regra é proibir.|Há três exceções na norma.||É o contrário: a regra é vedar.|O grau não importa.
+vt-1p-5|A STI não redistribui.||Não precisa de nova petição.|Não vai à Corregedoria.|É direto no sistema, sem ofício.
+vd-tj963-4|Vai até 24 horas.|Não houve atraso.|Vale Brasília, não o computador.|Vai até 24 horas, não 23.|
+xc-9-14||O evento já é a certidão.|Não depende de assinatura.|Prova o ato, não só informa.|Não tem prazo de validade.
+xc-9-15|O evento automático já basta.|Não precisa de visto.|Nada se imprime.|A norma dispensa o e-mail.|
+tj-1-q5|O sistema já certifica (§ 1º).||Tem a mesma validade (art. 31).|A anulação fica no histórico (art. 27).|Quem redistribui é o juízo (art. 25).
+vd-tj963-6|Essa prova outra coisa.|A norma não pede assinatura do escrivão.|Tela impressa não é certidão.|No eproc, a certidão é a narratória.|
+xc-9-16||O advogado pode indicar.|Não depende da OAB.|O juízo ainda confere.|Não depende da outra parte.
+tj-1-q3|Entra pelo primeiro grau, sem cópias.||Isso é a apelação (art. 33).|Basta a petição com as razões (§ 1º).|Quem não é parte vai direto ao tribunal (§ 4º).
+vt-1p-6|Autos apartados é no agravo.|Nada volta ao papel.||Segue no mesmo sistema.|Não se formam outros autos.
+vt-1p-7|A norma dispensa também essas peças.|Ninguém precisa juntar peças.||Não há taxa de cópias.|A falta de cópias não derruba o agravo.
+vd-tj963-8|É temporário, não definitivo.||É total, não parcial.|Primeiro bloqueia, sem advertência.|A norma manda bloquear, não multar.
+vt-1p-8||A norma prevê papel, não e-mail.|Não se usa o sistema antigo.|Não depende da OAB.|Liberdade não espera.
+ls-le-22|Em casa é posse, não porte.|Arma irregular em casa é crime (art. 12).|A arma é de uso permitido.||Isso é deixar menor pegar a arma.
+ls-le-23|Disparo é o art. 15.|Isso é o art. 13, parágrafo único.||Isso é posse (art. 12).|Isso é porte (art. 14).
+ls-le-09|Namoro também entra.||Não precisa morar junto.|A lei não exige isso.|A lei não fixa tempo.
+ls-le-14|A vontade dela não muda isso.|Nem para ameaça.|Transação também não cabe.||A pena não importa.
+ls-le-13|O juiz pode conceder.||Aqui o delegado não pode.|A Lei 9.099 não se aplica (art. 41).|O MP não concede fiança.
+ls-le-19|Reincidente não é primário.|Quantidade não é o requisito.|Confessar não é requisito.|Idade não é requisito.|
+ls-le-21|Não está na lista do art. 40.|Não está na lista do art. 40.|A lei não fixa peso.|Isso é aumento do furto.|
+ls-le-20|É detenção, de 6 meses a 1 ano.|Há detenção, além do art. 28.||Isso é induzir ao uso (§ 2º).|Isso é o tráfico do caput.
+ls-le-25|Essa faixa é a do § 4º.||O limite é a metade.|O limite é a metade.|A lei prevê o aumento (§ 2º).
+ls-le-26||Está na lista (VII).|Está na lista (II).|Está na lista (I).|Está na lista (III).
+ls-le-24|Isso é associação criminosa do Código Penal.|São 4 ou mais, e não só hediondos.|A pena máxima tem de passar de 4 anos.|São 4 ou mais, e a divisão pode ser informal.|
+ls-le-16|Não há forma culposa.|Não há forma culposa.|Capricho já basta.||Precisa da finalidade específica.
+ls-le-17|Dependem de reincidência e motivação.|Quem declara é o juiz, na sentença.||Não são automáticas para ninguém.|O critério é a reincidência.
+ls-le-18|Temporário e sem salário também.|Militar está incluído.||Não precisa ter chefia.|Vale para qualquer função pública.
+ls-le-03|Dano não está na lista.|Roubo simples não está na lista.|Furto simples não está na lista.|Só em atividade de grupo de extermínio.|
+ls-le-07|Certa: está no § 7º.|Certa: está no § 3º.|Certa: está no § 5º.||Certa: está no § 6º.
+e39|Exige reincidência e motivação na sentença.|A lei exige finalidade específica.||É pública incondicionada.|Admite, se o MP não agir no prazo.
+m215|A inabilitação vai de 1 a 5 anos.|Indenizar não depende de reincidência.||Podem ser aplicadas juntas.|O prazo é de 6 meses.
+m216|Esse reconhecimento vincula (art. 8º).||Falta de prova não vincula.|Vincula a disciplinar também.|As excludentes também vinculam.
+m214|Falta a finalidade específica.|Nem crime houve, e a ação é incondicionada.|Qualquer agente público pode cometer.|Nem crime houve, e a perda exige reincidência.|
+m213|É restrita mesmo sem classificação.|Vencido o prazo, abre sozinha (art. 24, § 4º).|Secreta é 15; 25 é a ultrassecreta.||Basta consentimento ou previsão legal.
+m140|Está no inciso II.|Está no inciso X.|Está no inciso VII.|Está no inciso VI.|
+l10|Quem decide é o controlador.||Não vale para dado sensível (art. 11).|Quem indica é o controlador.|É autarquia de natureza especial.
+p23|Ele vai à Comissão, não à Corte.|San José é a Corte; a Comissão é em Washington.|Reconheceu em 1998.||É supralegal ou vale como emenda.
+m222||Só com o rito de emenda.|Precisa de três quintos, em dois turnos.|É em cada Casa, por três quintos.|Não precisa de referendo.
+m223|Têm aplicação imediata (§ 1º).|O rol é aberto (§ 2º).|Os dois se somam (§ 2º).||O que conta é ter aderido ao tribunal.
+l28|É crime inafiançável.||A perda é efeito da condenação (§ 5º).|Aplica-se, se a vítima for brasileira.|Aumenta de um sexto a um terço.
+vi-xl-5|Isso mostra #NOME?|Isso mostra #DIV/0!|Texto na célula não causa isso.|Isso mostra #REF!|
+vi-xl-10|Filtro não exclui nada.||Elas somem da tela, não mudam de cor.|Nada é copiado.|O filtro oculta, não muda a ordem.
+vi-x2-3|Mudar o valor não dá erro.|Não precisa refazer.||A mudança aparece na hora.|Gráfico não é imagem: segue os dados.
+vi-x2-4|Ortografia é F7.|Editar é F2.||Recalcular é F9.|Salvar como é F12.
+vi-x2-7|Os dois servem para número e texto.|Isso é Remover Duplicatas.|Está invertido.|Nenhum dos dois altera valores.|
+vi-x2-13|Senha é proteção, não macro.|Macro não é gráfico.||Filtro separa dados; macro repete tarefas.|Fórmula calcula; macro executa comandos.
+vi-x2-14|Temas mudam cor e fonte.|Isso bloqueia a edição.|Isso formata dados que já estão lá.|Isso ajuda a montar fórmula.|
+vk-lokey-1||Estilos é F11.|O Assistente é Ctrl+F2.|Recalcular é F9.|Navegador é F5.
+wc-x2-7|O CSV nem guarda a proteção.|Mesclar só junta células.||Filtro só oculta linhas.|Isso esconde a fórmula, não libera a célula.
+wc-x2-8|O valor está certo; falta espaço.|Referência circular dá aviso, não #####.||Isso é o erro #DIV/0!|Isso é o erro #NOME?
+e15|Isso é do UEFI.|O TPM guarda a chave; quem cifra é o BitLocker.||Fica na memória flash da placa-mãe.|Isso é o BIOS.
+e16|Tachado fica no grupo Fonte.||Ctrl+J justifica; Ctrl+E centraliza.|Marcadores ficam no grupo Parágrafo.|Ficam ao centro ou à esquerda.
+p27|Em regra, depende de representação.||É reclusão, de 4 a 8 anos.|Vale conectado ou não.|Ela prova autoria, não dá sigilo.
+e22||||Há outras bases no art. 7º.|Biometria é dado sensível (art. 5º, II).
+e23|É 1 ano; 6 meses é aplicação.|A guarda não pode ser transferida.||Precisa de ordem judicial.|São 6 meses, não 5 anos.
+m194|||||A lei específica tem de respeitar os princípios (§ 1º).
+m142|||O UDP não garante entrega nem ordem.|O TCP abre conexão antes de enviar.|
+vk-http-1|Quem converte sinal é o modem.||Quem traduz nomes é o DNS.|Está invertido: ele é o cliente.|O servidor continua fazendo a parte dele.
+vk-http-2|Isso é com HTTPS.||Os dados saem do computador.|Os dados vão ao site, não por e-mail.|São enviados, só que sem proteção.
+l7|O hub manda para todas as portas; isso é o switch.|O IPS bloqueia; quem só alerta é o IDS.|Firewall não é antivírus.||A DMZ é a zona exposta, fora da rede interna.
+l9|Somem ao fechar o navegador.||Cookie é texto, não programa.|Cookie não tem a ver com downloads.|O provedor continua vendo.
+m176|||||É o contrário: a DMZ fica exposta.
+p9|Cc aparece para todos; oculto é o Cco.||Responder não leva o anexo.|SMTP é o de envio.|Quem está oculto não entra na resposta.
+vi-net-2|Responder não leva o anexo.|Está invertido.|Encaminhar leva o anexo.|O Cc não muda isso.|
+vi-net-4|Site com https também grava cookies.|Qualquer site pode usar https.|Página falsa também usa https.||O https protege o trajeto, não o computador.
+vi-win-3|Só se tivesse saído de lá.|Só se tivesse saído de lá.|Só se tivesse saído de lá.|Só se tivesse saído de lá.|
+vi-win-10|Arrastar entre unidades copia, não cria atalho.||Arrastar não compacta.|Ele também foi para o pen drive.|Mover é dentro da mesma unidade.
+vi-win-11||O atalho só aponta para ele.|Abre normalmente na pasta.|O original não sai do lugar.|Só o atalho vai para a Lixeira.
+vi-net-18|Downloads ficam no computador.|Favoritos ficam salvos.|Os sites veem o seu endereço.|O provedor continua vendo.|
+vi-net2-5|Cc é proposital: é cópia.||Principal é o campo Para.|Isso é o Cco.|Pode responder normalmente.
+vk-cco-3|Isso seria com Para ou Cc.|O remetente vê nos Itens Enviados.|Em Cco, ninguém vê os outros.||Para vazio não impede o envio.
+wa-kernel-1|Isso é a memória ROM.|Isso é a interface.||Kernel é software, não peça.|Isso é o navegador.
+wa-prior-1|Isso é prioridade alta.|Clipe é anexo.|Cadeado não indica prioridade.|Bandeira é acompanhamento.|
+wa-prior-2|Esses ficam no grupo Nomes.|Esses ficam na Área de Transferência.|Esses ficam na aba Opções.||Esses ficam no grupo Incluir.
+yf-j-4|Excluir não cria atalho.|Excluir não compacta.|Arquivo em uso costuma dar aviso.|Excluir não copia para a nuvem.|
+yf-j-6|Tema só muda a aparência.|Excluir não fecha o que está aberto.|Nova área não fecha o programa.|O programa não foi excluído.|
+yf-n-6|Rapidez não protege o dado.|O aviso é justamente para parar.|O http tira até a criptografia.|O site continua o mesmo.|
+e18|Link de visualização só deixa ver.|Várias pessoas editam juntas.||As versões antigas ficam no histórico.|Várias pessoas editam ao mesmo tempo.
+m38|Está invertido: exclusão é tachada.|Toda alteração pode ser aceita ou rejeitada.|Mala direta fica na guia Correspondências.|Comentário novo fica na guia Revisão.|
+vi-teams-1|O @ só avisa a pessoa.||Só quem é da equipe.|Todos os membros veem.|A mensagem fica no canal.
+vi-teams-2|Quem lê a conversa continua lendo.|Menção não dá propriedade.|Menção não faz chamada.||A menção avisa no próprio Teams.
+vi-teams-5|Em regra, alguém precisa iniciar.|A tela compartilhada também é gravada.|Vai para o OneDrive ou o SharePoint.||Serve para reunião com várias pessoas.
+vi-od-2|Erro aparece com um X vermelho.|Isso é o círculo verde com visto.||Arquivo excluído sai da pasta.|Compartilhado tem ícone de pessoas.
+vi-od-3|O que some de um lado some do outro.|Ninguém mais o vê na pasta.|Excluir não copia para outra pasta.|A Lixeira do OneDrive ainda guarda.|
+vi-word-12|Numerar é outro botão do grupo.||Novo parágrafo é a tecla Enter.|Recuo se ajusta na régua ou em Parágrafo.|Para isso existe o Limpar Formatação.
+vi-word-14||Título não se repete nas páginas.|O texto se desloca a cada mudança.|Seria preciso repetir em cada página.|Só apareceria naquela página.
+vi-od-5|Abre direto do computador.|Eles continuam sincronizando.|Ficam nos dois lugares.||Não muda quem tem acesso.
+vi-od-6|Essa é outra opção de link.|Precisa ter o link.||Não precisa de aprovação.|Abre no navegador.
+vi-w2-3|O Tab não volta ao começo.|Para isso, use Ctrl+Tab.||Para sair, use a seta.|Cria linha, não coluna.
+vi-w2-4||O Word não lê número digitado.|Negrito muda só a aparência.|Maiúscula muda só a aparência.|Quebra não marca título.
+vi-w2-5|Isso não mexe no sumário.|Ao atualizar, o que foi digitado some.|Não precisa refazer nada.|Quebra não atualiza números.|
+vi-w2-9|As duas ficam na guia Referências.||As duas são numeradas.|Nenhuma se repete.|As duas aceitam texto.
+vi-tm2-2|No canal Geral, todos veem.|Canal padrão é aberto à equipe.|O @ avisa, mas todos leem.||Reunião no canal é aberta à equipe.
+vi-tm2-6|Atividade só mostra avisos.|Chamada é para agora.|Arquivo não marca reunião.||Status não convida ninguém.
+vi-tm2-8|Ele só mexe na própria mensagem.|A correção aparece para todos.|Mesmo lida, pode ser editada.|Não precisa de reunião.|
+vi-tm2-10|Todos do canal continuam vendo.|Fica no próprio canal.||Responder não apaga nada.|O canal não muda de tipo.
+vi-od2-1|Sem compartilhar, não aparece.|Já é privado, sem senha.|Contato não vê nada sozinho.||A organização não vê, sem convite.
+vi-od2-4|Cor não tira acesso.||O arquivo nem está na Lixeira.|O link continua valendo.|O e-mail já foi enviado.
+vi-od2-5|Ela fica guardada no computador.|Editar não exclui nada.||O arquivo continua editável.|A sincronização envia sozinha.
+vi-od2-7||Aparecem quase na hora.|É o mesmo arquivo para os dois.|Os dois têm permissão de editar.|Nada é bloqueado.
+vi-od2-8|Mantido no dispositivo, abre sem internet.||Pode ser editado normalmente.|Só vê quem o dono autorizar.|O OneDrive guarda versões.
+vu-w2-2|Marcar como Final só avisa.|Isso registra mudanças, não tranca.|Isso corrige o texto.||Sem senha, qualquer um abre.
+wb-tm-1|O arquivo não foi excluído.|Caixa de correio guarda e-mail.|Ele vai para a nuvem.|OneDrive é para arquivo de chat.|
+wb-tm-2||Ele vai para a nuvem.|Fica com quem enviou.|Administrador não guarda arquivo.|SharePoint é para arquivo de canal.
+wb-tm-11|O chat avisa a inclusão.|Chat não vira canal.|Cada um mexe só nas próprias.||Chat não dá esse poder.
+wb-tm-12|O canal avisaria toda a equipe.|Convite é para depois.|Eles querem falar agora.|Não precisa criar equipe.|
+wb-od-1|Anexo não está na nuvem.|Pen drive não é nuvem.||Pasta local não basta.|Sem sincronizar, não está na nuvem.
+wb-od-2|Erro aparece com um X vermelho.|Compartilhado tem ícone de pessoas.|Sincronizando são duas setas.|Só on-line é a nuvem azul.|
+wb-od-3|As setas não indicam isso.||Só on-line é a nuvem azul.|Isso é o círculo verde cheio.|Arquivo excluído some da pasta.
+wb-od-4|A data não envia nada.|O dono continua editando.|Nada muda para o dono.|O arquivo continua na nuvem.|
+wb-od-5|Quem restaura é o dono.||São 30 dias, não 24 horas.|Depois de 30 dias, some de vez.|Nada volta sozinho.
+wb-od-6|Senha nunca se envia.|O link resolve sem dividir nada.|O atalho só funciona no seu computador.|Lixeira não se envia.|
+wc-w2-2|Exclusão não vira comentário.|Com o controle ligado, fica o registro.|Apagar não copia.|Ela aparece na tela, riscada.|
+wc-w2-7|Quem desativa é a tecla Esc.||Para apagar, há outro botão.|Só onde você passar o pincel.|Ele copia só a formatação.
+wc-w2-8||Modelo pode ter texto e imagem.|O tamanho não é a diferença.|Modelo não tem senha por padrão.|Qualquer pessoa pode abrir.
+l22|Isso é o número de roubos, não a taxa.||32 seria com 75 mil habitantes.|20 seria com 120 mil habitantes.|Isso é por 10 mil, não por 100 mil.
+l23|Nominal é nome, como cidade.|Ordinal é ordem, como baixo e alto.||Contínua é medida, como peso.|Binária só tem dois valores.
+m119|||Taxa compara com a população: 45 e 60.||A taxa de B é 60, não 15.
+m120|A classe modal é a primeira: 14 ocorrências.|O 20º tempo está na segunda classe.|7 é a contagem; 7 ÷ 40 dá 17,5%.||A modal é a de maior frequência, não a última.
+m121|É só o ponto médio da segunda classe.|Seria a soma 660; a certa é 690.|||Seria a soma 910; a certa é 690.
+m122|Histograma é para classes; boxplot, para quartis.||Dispersão mostra relação entre duas variáveis.|Nenhum dos dois mostra evolução no tempo.|
+e33|O desvio também é multiplicado por 1,1.||A média também sobe.|O aumento é de 10%, não de dez reais.|400 × 1,1 dá 440, não 4.400.
+e35|Moda é o valor mais frequente.|Mediana é o valor do meio.|Quartil é separatriz.||Média é tendência central.
+m125|Somar não muda o desvio: continua 4.||A média sobe 5: vai a 25.||O desvio continua 4.
