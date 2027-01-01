@@ -2021,3 +2021,615 @@ m122|Histograma é para classes; boxplot, para quartis.||Dispersão mostra rela�
 e33|O desvio também é multiplicado por 1,1.||A média também sobe.|O aumento é de 10%, não de dez reais.|400 × 1,1 dá 440, não 4.400.
 e35|Moda é o valor mais frequente.|Mediana é o valor do meio.|Quartil é separatriz.||Média é tendência central.
 m125|Somar não muda o desvio: continua 4.||A média sobe 5: vai a 25.||O desvio continua 4.
+e10|Todo não vira nenhum: vira algum não.||Partes certas, mas o E tinha de virar OU.|Manteve o E, e todo não vira nenhum.|“Todos não” é nenhum, e a segunda parte não foi negada.
+vk-contraex-1||O quadrado de 1 é 1; o de 0 é 0.|Par menos par dá sempre par.|O dobro de 0 é 0, e o de −1 é −2.|1 + 1 = 2, que não é múltiplo de 4.
+vk-equiv-1|Seria um OU que proíbe os dois: aqui ele pode fazer ambos.|A segunda parte devia ficar como está: presta.|Essa é a negação, não a equivalente.||Faltou negar a primeira, e ele pode fazer as duas coisas.
+vk-morgan-1|Só trocou o conectivo: não negou nenhuma parte.|Negou as duas, mas o OU tinha de virar E.|É o mesmo que “não fechado ou não lento”: falta o E.|Faltou negar a primeira parte.|
+vk-morgan-2|Partes certas, mas o E tinha de virar OU.|Todos não vira nenhum: vira algum não.|Faltou negar a primeira parte.||Trocou pelos extremos, nenhum e todos, e manteve o E.
+vp-est-1|Negou a parte errada: seria “não está fora do ar ou são adiadas”.|SE não vira E: a condicional não diz que o fato ocorreu.|Só negou, sem inverter a ordem.||Só inverteu, sem negar: é a recíproca.
+vp-est-3|Essa é a contrapositiva: equivale, não nega.||Negação de SE não tem SE.|Essa é a equivalente com OU, não a negação.|Negou a primeira, que devia ficar como está.
+vw-est-2|Negação de OU leva E, não SE.|Negou as duas, mas manteve o OU.|Faltou negar a segunda parte.||Só trocou o conectivo, sem negar nada.
+vw-est-5|Só inverteu: é a recíproca, que não equivale.|Com OU, nega a primeira e mantém a segunda; fez o contrário.|SE não equivale a E.|Só negou, sem inverter a ordem.|
+vw-est-8|Inverteu: aqui a aprovação seria necessária.|SOMENTE SE torna a aprovação necessária, não suficiente.|Trata a aprovação como necessária; a festa pode ter outro motivo.||Seria suficiente e necessária ao mesmo tempo.
+vz-negse-1||Negou a parte errada: mantém a primeira e nega a segunda.|É a equivalente com OU, não a negação.|Negação de SE não tem SE.|É a contrapositiva, que equivale à frase.
+vz-negse-3|Continua condicional: QUANDO vale como SE.||Negou a primeira, que devia ficar como está.|Manteve a segunda e negou a primeira: é o contrário.|O conectivo da negação é E, não OU.
+vz-negse-4||É a equivalente com OU, não a negação.|A primeira parte fica como está: João é escrevente.|Negação de SE não tem SE.|Negar “aprovado e toma posse” pede OU, não NEM.
+wh-est-1|Negar “feira ou cinema” dá nem um nem outro.|Negou a primeira e manteve a segunda: é o contrário.|Manteve o SE: a negação leva E.|Manteve o SE e ainda negou a primeira parte.|
+wh-est-2|Só inverteu: é a recíproca.|SE não equivale a E.||Só negou as duas, sem inverter.|Faltou negar a primeira: seria “comparece”.
+wh-est-5|Só inverteu: é a recíproca.|Negou tudo, mas não inverteu a ordem.||Essa é a negação da frase.|Negar “primário e confessa” pede OU, não E.
+wh-est-6|Os dois falsos ainda deixam a frase verdadeira.||Negar os dois lados dá a mesma frase.|Só afasta os dois verdadeiros; faltou afastar os dois falsos.|Com os dois verdadeiros, a frase é verdadeira.
+yg-e-1|Negação de SE não tem SE.|Negou a primeira e manteve a segunda: é o contrário.||Negou as partes, mas manteve o SE.|Faltou negar a segunda parte, e o conectivo é E.
+yg-e-2|Negou tudo, mas não inverteu.|Essa é a negação da frase.|Só inverteu: é a recíproca.|Ao negar “chove ou venta”, o OU vira E.|
+yg-e-3|Negar “manhã ou tarde” dá nem manhã nem tarde.||É só um dos casos: ela também pode não ser servidora.|“Trabalha à noite” não é negar “manhã ou tarde”.|Partes certas, mas o E principal tinha de virar OU.
+m162||Adiada, haveria treinamento; e não houve.|Operação adiada obrigaria o treinamento, que não houve.|Se choveu, a operação teria sido adiada.|Dá para concluir: sem treino, sem adiamento; sem adiamento, sem chuva.
+vk-argval-1|Podem ser todas verdadeiras por coincidência, sem uma obrigar a outra.||Validade não depende de as premissas serem verdadeiras.|Conclusão verdadeira pode sair de argumento inválido.|Premissas coerentes não garantem a conclusão.
+vk-argval-3||O que se negou foi chover, o antecedente.|Nada foi afirmado: negou-se o antecedente.|O consequente é “a rua molha”, e a premissa não o negou.|Negar o antecedente nunca dá argumento válido.
+vk-argval-4||Nada foi negado: “Rui passou” afirma o consequente.|Nada foi negado, e “Rui passou” é o consequente.|Afirmar o consequente não prova nada: é inválido.|O antecedente é “Rui estuda”; a premissa disse que ele passou.
+vk-argval-5|Basta uma falsa; as outras podem ser verdadeiras.|Dá para afirmar: alguma é falsa, senão a conclusão seria verdadeira.||Argumento válido pode ter conclusão falsa, se houver premissa falsa.|Com todas verdadeiras, a conclusão teria de ser verdadeira.
+vk-cadeia-1|Lia não viaja, então Rui tem de trabalhar.|Se Caio folgasse, Rui não trabalharia.|Lia não viaja, então Rui trabalha e Caio não folga.|O OU exige um dos dois: sem Lia, sobra Rui.|
+vk-cadeia-2|Com as duas verdadeiras, a condicional seria verdadeira.||Com a primeira falsa, a condicional é sempre verdadeira.|É a própria condicional escrita com OU, e ela é falsa.|Com a primeira falsa, a condicional é sempre verdadeira.
+vp-arg-4|Conclui-se: sem engano da testemunha, sobra o réu mentindo.|Um dos dois tem de ocorrer: sobra o réu mentindo.||Ambos não podem, e o laudo certo afasta o engano.|Se a testemunha se enganasse, o laudo estaria errado.
+vp-arg-5|As duas partes são falsas.|Eva é juíza, porque Fábio não é promotor.|Se Davi fosse perito, Eva não seria juíza.||Fábio não é promotor, então Eva tem de ser juíza.
+vp-dia-1||Pode haver: o advogado pode estar entre os escreventes.|Não é certo: o advogado pode ser servidor de outro cargo.|Inverteu o TODO.|Só se sabe que ALGUM servidor é advogado.
+vp-dia-2|Inverteu o TODO.|Todo juiz é bacharel, e nenhum bacharel é analfabeto.|Contraria a primeira frase: todo juiz é bacharel.|Contraria a segunda frase: nenhum é.|
+vp-dia-4|Dos outros animais do abrigo, nada se sabe.|Só os gatos da rua ficam de fora; dos outros, nada se sabe.|A frase diz ALGUNS, não todos.||Inverteu: pode haver outros animais sem vacina.
+vw-arg-4|É a recíproca: o atraso pode ter outra causa.|O atraso não prova que foi o carro.||A frase não diz que essa é a única causa.|Também não dá para afirmar: pode ter quebrado.
+vw-dia-1||Pode haver analista entre os concursados músicos.|Os músicos podem ser concursados de outro cargo.|Inverteu o TODO.|Só se sabe que ALGUNS concursados são músicos.
+vw-dia-2|Os escritores artistas não são; dos demais, nada se sabe.|Contraria a primeira frase.|Só os escritores artistas ficam fora; dos outros, nada se sabe.||Só se sabe que ALGUNS escritores são artistas.
+vw-dia-4|Contraria a frase: os pontuais são organizados.|Nada se diz sobre organizado que não é servidor.|Inverteu o TODO.|Negou sem inverter: outros também podem ser organizados.|
+wf-dia-1|Há servidor que não dirige, e todo oficial dirige.|Inverteu: quem dirige pode ter outro cargo.|Nada nas frases permite dizer isso.||Só os que não dirigem ficam de fora; os outros podem ser.
+wh-arg-1||Se a perícia atrasasse, a audiência seria remarcada.|Remarcada, o advogado reclamaria; e não reclamou.|Atraso levaria a remarcar e a reclamar; não houve reclamação.|A audiência não foi remarcada: o advogado não reclamou.
+wh-arg-11|Gil não é canhoto, então o OU exige que Inês seja.|Hugo não é destro, então Gil não é canhoto.|Um lado do OU tem de ser verdadeiro: é Inês.||Gil acompanha Hugo: os dois falsos.
+wh-arg-12|Vencido, o recurso seria negado.|Sem pagar, o recurso seria negado.|Sem pagar as custas, o recurso seria negado.|Com o prazo vencido, o recurso seria negado.|
+wh-arg-2|Nilo não é perito, então Marta tem de ser escrevente.|Se fosse, Olga seria juíza.|Nilo não é perito: Olga não é juíza.||É o contrário: Nilo não é, Marta é.
+wh-arg-4|SE falso exige a primeira verdadeira: o réu recorreu.|O prazo não foi suspenso, então o OU exige a pena executada.|SE falso exige a segunda falsa: não foi suspenso.||Com as duas verdadeiras, o SE não seria falso.
+wl-dia-1||Todos os peritos podem ser técnicos concursados.|Contraria a segunda frase.|Os técnicos concursados podem ser peritos.|Pode ser que nenhum seja: nada garante.
+wl-dia-2|Aviso está no mural; sigiloso, não está.|Inverteu o TODO: pode haver outros papéis no mural.|Contraria a primeira frase.|Todo aviso está no mural, onde não há sigiloso.|
+wl-dia-3|Dos que não são poliglotas, nada se sabe.||Nada se diz sobre os tímidos em geral.|A frase diz ALGUNS.|Só os poliglotas ficam fora dos tímidos.
+wl-dia-4|Inverteu a corrente: só se anda no sentido da seta.|Pode ser verdade, mas as frases não obrigam.|Todo edital é oficial, e todo oficial é público.||Inverteu o primeiro TODO.
+wl-dia-5|ALGUNS não vira TODOS.|Pode haver escrevente atleta: nada impede.||Os músicos atletas podem não ser escreventes.|Todos os escreventes podem ser atletas: nada impede.
+wl-dia-6|Todos da pilha são urgentes, e urgente não está arquivado.||Inverteu o TODO.|Contraria a primeira frase.|Nenhum urgente está arquivado: os grupos são separados.
+yg-e-8||Se pagasse, o processo seria extinto.|Dá para concluir, negando do fim para o começo.|Extinto, o nome sairia do cadastro; e não saiu.|Nenhuma frase fala em pagamento parcial.
+rlmv-1-q2|Manteve o SE e negou as duas: não é negação.||Negou a parte errada: mantém a primeira, nega a segunda.|Essa nega outra frase: “Ana estuda e é aprovada”.|É a contrapositiva, que equivale à frase.
+rlmv-1-q3|Negar o antecedente não autoriza concluir nada.|Modus tollens partiria de “a rua não está molhada”.||Validade não depende de a premissa ser verdadeira ou falsa.|Conclusão verdadeira não torna o argumento válido.
+rlmv-1-q5|Todos não vira nenhum: basta um que não seja.||Diz o mesmo que nenhum: é exagero.|Faltou o NÃO: algum não é.|Inverteu os termos e usou nenhum.
+vk-equiv-2|SE não equivale a E.||Só inverteu: é a recíproca.|Negou só a primeira parte, sem inverter.|Só negou as duas, sem inverter.
+vp-est-2|SE não equivale a E.|SE não vira E; e, com OU, só a primeira é negada.||Negou a parte errada: nega a primeira e mantém a segunda.|A segunda parte devia ficar como está.
+vp-est-4|Diz o mesmo que nenhum: é exagero.|Faltou o NÃO.|Faltou o NÃO.||Basta um não julgado para negar; não precisa ser nenhum.
+vp-est-5||Nenhum não vira todos: basta um.|Diz o mesmo que a frase original.|É o extremo oposto: diz que todos se atrasaram.|Cabe junto com a frase original: não nega.
+vp-est-6|Faltou negar a segunda: “não é” vira “é”.|Partes certas, mas o OU tinha de virar E.||Faltou negar a primeira parte.|É o mesmo que “Ana não é juíza ou Bruno é promotor”: falta o E.
+vp-est-8|Os dois verdadeiros: valores iguais, frase verdadeira.|Os dois falsos: valores iguais, frase verdadeira.|Os dois verdadeiros: a frase é verdadeira.||Os dois falsos: a frase é verdadeira.
+vw-est-1|Negou as duas, mas manteve o E.|Só trocou o conectivo, sem negar.||Em forma de SE, a negação seria: se trabalha, não estuda.|Negou só a primeira e manteve o E.
+vw-est-11|Negar os dois lados dá a mesma frase.|Só afasta os dois verdadeiros; faltou afastar os dois falsos.||Com os dois verdadeiros, a frase é verdadeira.|Com os dois falsos, a frase ainda é verdadeira.
+vw-est-3|É a equivalente com OU, não a negação.|É a contrapositiva, que equivale à frase.|Negação de SE não tem SE.||A primeira parte devia ficar como está.
+vw-est-4||Cabe junto com a frase original: não nega.|Diz que algum não é, o que cabe junto com a original.|Algum não vira todo: vira nenhum.|O contrário de ALGUM É é NENHUM É.
+vw-est-6||Faltou negar a primeira.|Negou a parte errada.|A segunda parte devia ficar como está.|OU… OU exige exatamente um; e faltou negar a primeira.
+vw-est-7||Toda proposição é verdadeira ou falsa.|Falso com falso dá condicional verdadeira.|Só seria falsa se a primeira fosse verdadeira.|A Lua não é planeta: a segunda parte é falsa.
+vz-negse-5||Se a primeira é falsa, a condicional é verdadeira.|Com as duas verdadeiras, ela é verdadeira.|Se a primeira é falsa, a condicional é verdadeira.|É a contrapositiva: falsa, como a original.
+vz-ouou-1|Se não digita, ela tem de atender.|OU… OU proíbe as duas ao mesmo tempo.|Exatamente uma tem de acontecer.|OU… OU não admite as duas.|
+vz-ouou-2|Esse é o caso em que ela é verdadeira.|Valores diferentes deixam a frase verdadeira.||Exatamente uma verdadeira: frase verdadeira.|Exatamente uma verdadeira: frase verdadeira.
+wh-est-3|Manteve o MAS, que vale E, e não negou a segunda.|Negou as duas, mas manteve o E.||Faltou negar a segunda: “não é” vira “é”.|Não negou a primeira e manteve o E.
+wh-est-4|Faltou negar a primeira: seria “é casado”.||Manteve a primeira e negou a segunda: é o contrário.|OU não vira E na equivalência.|Inverteu a ordem sem negar.
+wh-est-7||Isso equivale a “é novo ou é cheia”: nada foi negado.|Trocou o E por OU, mas não negou as partes.|Negou as duas, mas manteve o E.|Negou só a segunda e manteve o E.
+wh-est-8|Aí a idade seria suficiente, não necessária.|Seria necessária e suficiente ao mesmo tempo.|Condição não afirma que os fatos ocorreram.|É a contrapositiva de “se é maior, toma posse”, outra frase.|
+yg-e-6||Pode ser que nenhuma das duas seja verdadeira.|A falsa pode ser só a de Sara.|A falsa pode ser só a de Rui.|Basta uma ser falsa.
+rlmv-2-q2|Elisa mentiria, Fábio diria a verdade, e aí Davi mentiria.||Se os três mentissem, Elisa teria dito a verdade sobre Fábio.|Davi mentiria, e Elisa diria a verdade, contra a fala dele.|Davi chama Elisa de mentirosa: os dois não podem dizer a verdade.
+vl-vmrua-1|Hugo citaria o Peru, seu país, com uma fala falsa.|Ivo citaria o Uruguai, seu país, com uma fala falsa.||Ivo não citaria o Chile, seu país, e a fala sairia verdadeira.|Hugo não citaria o Uruguai, seu país, e a fala sairia verdadeira.
+wd-vm-5|Se Bruno mentisse, Carla falaria a verdade.|Bruno não mente, então Alice não fala a verdade.|Carla mente, então Bruno não mente.|Se Alice falasse a verdade, Bruno mentiria.|
+wk-rel-1||Ana só pode ser escrivã, e sobra perito para Caio.|O enunciado diz que Ana não é perita.|O juiz é Beto.|Beto é o juiz.
+wk-rel-7|O metrô é de quem tem a mochila verde: Noé.||A mochila azul é de Lia.|O ônibus é de Lia, que não vai de bicicleta.|A mochila de Mel não é verde.
+wk-rel-9|Clara está em frente a Ana, não ao lado.|Há certeza: Davi não está à direita.|O enunciado diz que Davi não está à direita.||Clara está em frente a Ana.
+vw-seq-10||É a 3ª letra; o resto é 4.|É a 6ª letra; o resto é 4.|É a 5ª letra: contou uma a mais.|É a 2ª letra; o resto é 4.
+vw-seq-11|É a 4ª da sequência; o resto é 3.|Seria com resto zero: posição 60 ou 65.|É a 2ª; o resto é 3.||É a 1ª; o resto é 3.
+vw-seq-12|Seria com resto 3; 100 ÷ 7 deixa resto 2.||Seria com resto 4.|Seria com resto 1.|Seria com resto zero, como em 98 dias.
+vw-seq-8|Andou quatro letras; o passo é de três.|Andou só duas letras.|É a letra seguinte, sem pular nenhuma.||Andou cinco letras; o passo é de três.
+wf-seq-5|Seria com 32 dias; março tem 31.|Só depois de mês com 28 dias.|Seria com 29 dias no mês.|Seria com 30 dias; março tem 31.|
+wl-seq-3||É a 3ª letra; o resto é 2.|É a 4ª letra; o resto é 2.|É a 1ª letra; o resto é 2.|Seria com resto zero.
+wl-seq-4||Seria com resto 2; aqui o resto é 4.|Seria com resto 3: contou um dia a menos.|Seria com resto zero, como em 196 dias.|Seria com resto 5: contou um dia a mais.
+wl-seq-9|Trocou a ordem das duas letras.|O W já foi usado: a primeira letra continua voltando.|Pulou o V na primeira letra.|Pulou o E na segunda letra.|
+yg-r-2|Eva mora acima de Bruno: é a do 4º.||Ana mora no 5º.|Davi mora abaixo de Caio: é o do 1º.|Bruno está logo acima de Caio: é o do 3º.
+yg-r-3|Enzo está à frente de Fábio: é o 3º.|Entre Ari e Bia há duas pessoas: Bia é a 4ª.|Caio está logo atrás de Bia: é o 5º.||O enunciado põe Davi em segundo.
+yg-r-4||Se fosse Caio, mentiriam dois: Caio e Davi.|Se fosse Bia, mentiriam três: Ari, Bia e Caio.|Dá para decidir: Caio diz a verdade, foi Davi.|Se fosse Ari, mentiriam dois: Ari e Caio.
+yg-r-5||P vem antes de Q: é o de segunda.|Q é o de terça, logo antes de S.|R vem depois de S: é o de quinta.|A ordem é única: P, Q, S, R.
+yg-r-7|Entre B e D há um lugar.||Fica entre D e E. Sobra F entre B e D.|A está em frente a D, entre E e B.|E está à esquerda de A, do outro lado.
+vo-exprs-1|Ana acertou: 250 + 50 = 300.|100 × 3 = 300, o certo.|25 × 4 × 3 = 300, o certo.||250 + 50 = 300, o certo.
+wd-cir-2|Seria com resto 1; 24 ÷ 7 deixa resto 3.||Seria com resto 2: contou um dia a menos.|Seria com resto 4: contou um dia a mais.|Seria com resto zero: 21 ou 28 dias.
+vk-vmvelho-1||Ana diria a verdade, e Beto seria o mais novo, não um dos mais velhos.|Beto diria a verdade, e Davi seria mais novo que Caio: não fecha.|Beto seria o terceiro, e a fala de Caio sairia verdadeira.|Caio diria a verdade, e Beto seria o terceiro, não um dos mais velhos.
+vl-mesa-1|Eva não pode ficar ao lado de Ari.||Bia não pode ficar ao lado de Ari.|Eva não pode ficar ao lado de Ari.|As duas são proibidas ao lado de Ari.
+vl-vmvelho-1|Mentiriam dois: Ana e Davi.|Mentiriam dois: Ana e Davi.||Em qualquer dos casos, Ana e Davi teriam mentido.|Mentiriam dois: Ana e Caio.
+vp-rel-5|O enunciado põe Lia em segundo.||Igor está logo atrás de Hugo: é o 4º.|João é o último.|Karen está à frente de Hugo: é a 1ª.
+vp-rel-7|Wanda é a terceira: mais nova que Vera.|Xavier é o mais novo de todos.|Yuri é o mais velho.||Há certeza: Vera é mais velha que Wanda.
+vw-rel-4|Há certeza: Lucas chegou depois de Jair.|Lucas chegou depois dele.||Ivo chegou antes de Jair.|Kaio foi o primeiro.
+vw-rel-6|O peixe é de Nilo, alérgico a pelos.|Há certeza: Nilo tem o peixe, e Mara, o cão.|O cão é de Mara, que não tem gato.|Mara não tem gato, então o cão é dela.|
+vw-rel-7|Seriam duas verdades: a de Caio e a de Davi.|Nos dois casos haveria mais de uma verdade.|Seriam duas verdades: a de Beto e a de Caio.|Seriam três verdades: Ana, Caio e Davi.|
+wd-vm-4|No sábado, nenhum dos dois poderia dizer isso.|Serve só para Rui; Léo não mentiu no sábado.|Na terça, nenhum dos dois poderia dizer isso.|Serve só para Léo; Rui não mentiu no domingo.|
+wd-vm-7|As falas se excluem: não podem ser todas verdadeiras.|Se todos mentissem, a quarta diria a verdade.|Seriam três falas verdadeiras, e elas se excluem.|Seriam duas falas verdadeiras, e elas se excluem.|
+wk-rel-2|Davi vem logo atrás de Eva: é o 4º.||Gina é a primeira.|Fábio está à frente de Eva: é o 2º.|Hugo é o último.
+wk-rel-4|Só com Téo fica exatamente uma fala verdadeira.|Nos dois casos haveria duas falas verdadeiras.||Seriam duas verdades: a de Sara e a de Téo.|Seriam duas verdades: a de Rui e a de Téo.
+wk-rel-5|Com Ana, as três falas seriam falsas.|Com Caio, as três falas seriam verdadeiras.||Com Ana, nenhuma verdade; com Caio, três.|Há certeza: com Caio seriam três verdades.
+m69||Se foi Abel, Beto mentiu ao acusar Caio.|Se foi Beto, Caio também diria a verdade: duas verdades.|Se foi Caio, Abel e Beto diriam a verdade: duas verdades.|Se foi Beto, Abel também diria a verdade: duas verdades.
+p5|Se tivesse fugido, seria culpado; e não é.||Fugir levaria à culpa, que foi negada.|Negar o ENTÃO permite negar o SE.|Nenhuma premissa fala em prisão.
+vp-arg-1|Se tivesse estudado, teria passado.|Dá para concluir, negando do fim para o começo.|Se tivesse passado, teria mudado.||Estudar levaria a passar.
+vp-arg-2|Ele pode ter acordado por outro motivo.|As frases nada dizem sobre a ordem.|Também não dá para afirmar: pode ter tocado.||A frase não diz SÓ.
+vp-arg-3|As frases nada dizem sobre amanhã.|A frase não diz SÓ.|Negar o SE não decide o ENTÃO.|Sem frio, a frase não obriga a nada.|
+vp-arg-6|Se estivesse, a luz estaria acesa.|Porta aberta obriga a luz acesa.||As duas partes são falsas.|Rádio desligado obriga a luz apagada.
+vp-arg-7|Jonas trabalha, então Kelly descansa.|Iara viaja, então Jonas trabalha.|Kelly descansa, então Leo cozinha.|Jonas trabalha, então ela descansa.|
+vp-arg-8|Só inverteu: é a recíproca de “se estudo, passo”.||As premissas não dizem que estudo.|Negou sem inverter: posso passar de outro jeito.|Inverteu a primeira premissa.
+vp-dia-3|Só os médicos pesquisadores, com certeza.|O médico pesquisador é professor.|Inverteu o TODO.|Pode ser que todos sejam: nada garante.|
+vp-dia-5|Quem fala espanhol não fala francês.|Quem fala inglês fala espanhol.|Falando inglês, falaria espanhol e não falaria francês.||Quem fala espanhol não fala francês.
+vw-arg-1|Dá para afirmar, negando do fim para o começo.||Se dançasse, Nair aplaudiria.|Se cantasse, Marcos dançaria e Nair aplaudiria.|As duas partes são falsas.
+vw-arg-2|Se fosse, Rui seria juiz.|Quésia não é advogada, então o OU exige que Pedro seja.|As duas partes são falsas.|A primeira parte é falsa: Pedro é médico.|
+vw-arg-3|Choveu, então não fui.|Choveu, então não fui à praia.|As duas partes são falsas.||Sem praia, o OU exige que eu tenha estudado.
+vw-arg-5|Quem trabalha recebe; e não recebi.||Não recebi, então não trabalhei.|O OU proíbe as duas juntas.|Uma das duas tem de acontecer.
+vw-arg-6|As duas partes são falsas.||Se não fosse, Tina seria alta e Ugo seria loiro.|Se fosse, Ugo seria loiro.|Dá para concluir, negando do fim para o começo.
+vw-dia-3|Os da estante são de Direito, e nenhum desses é ilustrado.|Não pode: livro de Direito não é ilustrado.|Nenhum livro de Direito é ilustrado.|Nada se diz sobre outros livros ilustrados.|
+wf-dia-4|Contraria a primeira frase.|Inverteu: pode haver outros não efetivos.|Chefe é efetivo, e estagiário não é.||Inverteu o TODO.
+wh-arg-10|Expedido, o escrivão teria conferido.|Sem alvará, nada se sabe sobre a assinatura.||Quem falhou foi o escrivão; do juiz, nada se sabe.|Expedido, o escrivão teria conferido.
+wh-arg-3|Dormiu tarde, então acordou tarde.|Quem dorme tarde acorda tarde.||Estudou à noite, então dormiu tarde.|Estudou à noite, então dormiu tarde.
+wh-arg-5|O enunciado proíbe os dois.|Tadeu não pagou, então o SE nada diz sobre Vítor.|Úrsula pagou, e só um paga.||Ele iria se Tadeu pagasse; sem isso, nada se sabe.
+wh-arg-6|Os prazos foram prorrogados: está no enunciado.|Os prazos foram prorrogados: está no enunciado.||A prorrogação pode ter tido outro motivo.|Também não dá para afirmar: pode ter caído.
+wh-arg-8|Sem chuva, a feira abriria e Ivo venderia.|Sem chuva, a feira abriria.|Se abrisse, Ivo venderia pastel.||A feira não abriu: Ivo não vendeu.
+wh-arg-9|Se fosse, trabalharia no hospital.||Se fosse uma das duas, trabalharia no hospital.|Não pode: enfermeira trabalharia no hospital.|Se fosse, trabalharia no hospital.
+yg-e-7||Sem aprovação, a frase não obriga a viagem.|Nenhuma frase fala em estudar.|Ela pode viajar por outro motivo.|Nenhuma frase fala do futuro.
+yg-r-1|O protocolo é de Alda, que não trabalha no gabinete.|O enunciado diz que não.|Dezembro é de Célia.|Janeiro é de Alda, que não tira em julho.|
+yg-r-6|O enunciado não fala em caixa vazia.|Só lápis é a da etiqueta “canetas e lápis”.|Todas as etiquetas estão erradas.|Dá para decidir por eliminação: sobra a mista.|
+vp-est-7|Q é falsa, e o E pede as duas verdadeiras.|P é falsa, e o E pede as duas verdadeiras.|As duas são falsas.|Nenhuma das duas é verdadeira.|
+vw-est-10|As duas partes são falsas.|Valores diferentes deixam a frase falsa.|O E pede as duas, e Q é falsa.|V na frente e F atrás: o único caso falso.|
+vw-est-9||Exclamação não é verdadeira nem falsa.|Sentença aberta: depende do valor de x.|Ordem não é verdadeira nem falsa.|Pergunta não é verdadeira nem falsa.
+vz-negse-2|Negou a primeira, que devia ficar como está.|Negação de SE não tem SE.|O conectivo é E, e faltou negar a segunda.||É a equivalente com OU, não a negação.
+vz-ouou-3|OU… OU proíbe os dois.|Sara viaja, então Rui não.||Isso valeria no OU simples; aqui um exclui o outro.|O enunciado diz que Sara viaja.
+wa-equiv-1|Só negou, sem inverter.|Negou a parte errada: nega a primeira e mantém a segunda.|SE não equivale a E.|Só inverteu: é a recíproca.|
+yg-e-4||Com uma já seria verdadeira; com duas também.|A segunda pode ser verdadeira e salvar a frase.|Uma verdadeira já basta.|A primeira pode ser verdadeira e salvar a frase.
+yg-e-5||A frase não fala de quem presidiu.|SÓ… SE faz da presença uma condição necessária.|A frase não fala em horário.|É o contrário: sem juiz, não há audiência.
+rlmv-2-q1|Se fosse Ana, Bruno também diria a verdade: duas.|Se fosse Bruno, Carla também diria a verdade: duas.||Se foi Carla, Ana mentiu ao acusar Bruno.|Se fosse Ana, Carla também diria a verdade: duas.
+vk-vmrua-1|Dora citaria a Central, sua rua, com uma fala falsa.|Flor acertaria sem citar a própria rua, a Acácia.|Flor citaria a Boreal, sua rua, com uma fala falsa.||Dora citaria a Central, sua rua, com uma fala falsa.
+vp-rel-1||O enunciado diz que Ana não é médica.|O enunciado diz que Bia não é médica.|Ana e Bia estão fora: sobra Clara.|Nenhuma das duas é médica.
+vp-rel-2|Há certeza: a chave fica na vermelha.|Na verde está o livro.|Na verde está o livro, e na vermelha, a chave.||Na vermelha está a chave, que não pode ficar na azul.
+vp-rel-4||Se fosse Rui, Sara e Téo diriam a verdade.|Se fosse Sara, Rui e Téo diriam a verdade.|Nos dois casos haveria duas verdades.|Se fosse Rui, Sara e Téo diriam a verdade.
+vp-rel-6|Em frente a Otto está Nina.|Ao lado de Paula estão Nina e Otto.||À direita de Nina está Paula.|Em frente a Nina está Otto.
+vw-rel-2|O cinza não pode ser o último.|O branco vem atrás do preto, não na frente.|O branco ficou na frente do preto, e o cinza, no fim.||O branco tem de estar LOGO atrás do preto.
+vw-rel-3|Taubaté é de Edu, que não está em Lorena nem em Cruzeiro.|Quem trabalha em Lorena é mulher.||O enunciado diz que não.|Flávia é a única mulher: ela está em Lorena.
+vw-rel-5|É o dia seguinte à segunda, que foi excluído.|O enunciado exclui a segunda.||Tem de ser ANTES de quinta.|O enunciado exclui a sexta.
+vz-ordena-1|Falta a outra: B, D, A, C, E.|Na primeira, C não vem logo depois de A.|Falta a outra: B, A, C, D, E.||Pôs C antes de A.
+wd-vm-1||Se fosse Davi, seriam três verdades.|Se fosse Caio, Ana e Beto diriam a verdade.|Só com Ana fica exatamente uma verdade.|Se fosse Beto, Ana e Caio diriam a verdade.
+wd-vm-3|Aí Bento mentiria, e Célio também diria a verdade.||Célio diz que Ari mente: os dois não podem dizer a verdade.|Bento mentiria, e a fala de Ari seria verdadeira.|Se Célio mentisse, Bento diria a verdade.
+wd-vm-6|Vera diria que a do meio é Mara, e seria mentira.||Vera diria que a do meio é Vera, e seria mentira.|Vera diria que a do meio é Vera, e seria mentira.|Vera, no meio, diria “eu sou Iara”, e seria mentira.
+wd-vm-8|Do chapéu do último, ninguém descobre a cor.|Dá para decidir pelas duas falas de trás.|Do chapéu do meio, nada se conclui.|Se fosse branco, o do meio saberia que o dele é preto.|
+wd-vm-9|Duda está em frente a Caio, longe de Ana.|O enunciado diz que Eva não está ao lado de Ana.|Caio é vizinho de Ana, e Duda não é.|Beto está em frente a Ana.|
+wk-rel-3|A ordem é única: Fiscal, Civil, Penal, Família.|Terça é a Civil, um dia antes da Penal.|Segunda é a Fiscal.|Quinta é a de Família, depois da Penal.|
+wk-rel-6|Ivo diz a verdade, então quem mente é Júlia.|Aí a fala de Ivo seria falsa.||Se Ivo mentisse, a fala dele seria verdadeira.|Mentindo, Ivo teria dito uma verdade.
+wk-rel-8|É a ordem do mais baixo para o mais alto.||Otto é mais alto que Pia.|Quim é mais alto que Otto.|Rosa é mais baixa que Pia.
+e11|Esse é o aumento do lado, não da área.|Somou 50 + 50; a área usa o fator ao quadrado.||Esse é o fator do lado, 1,5, em porcentagem.|É quanto a área passou a ser; o aumento é 225 − 100.
+m163|Tratou como combinação: 10 × 6, sem contar a ordem.|Deixou de ordenar uma das partes: 20 × 6 ou 10 × 12.|Permitiu repetição: 5 × 5 × 4 × 4.||Dobrou, como se os números pudessem vir antes das letras.
+m27|Somou as opções (3 + 6 + 5 + 4) em vez de multiplicar.|Usou combinação, C(7,4), mas a ordem importa.|Faltou multiplicar pelas 3 opções do último.||Esqueceu que o último tem de ser par.
+m28||É o total de comissões: faltou tirar as sem escrivão.|Somou 5 em vez de subtrair.|Fixou um escrivão e contou a mesma comissão mais de uma vez.|Usou arranjo, mas em comissão a ordem não importa.
+m70|É 3 × 4!: esqueceu uma das cinco posições restantes.|É só o 5!, sem as 3 opções de vogal.|Dividiu por 2 sem motivo: não há letra repetida.|Contou 2 vogais; são 3: E, I, O.|
+p6|Multiplicou 6 × 3.||Dividiu 120 por 2; a divisão é por 3! = 6.|É arranjo: contou a ordem.|É 6 × 6 × 6: repetiu a mesma pessoa.
+vp-dia-6|Com 11, a união daria 48, e não 44.||Esqueceu os 6 que não usam nenhum: 59 − 50.|Somou os 6 de fora ao resultado: 15 + 6.|Com 17, a união daria 42, e não 44.
+vp-dia-7|Somou 35 + 25 = 60 sem descontar os 10 repetidos.|Com 5, a união seria 55; ela é 50.||Com 15, a união seria 45; ela é 50.|Descontou os 10 repetidos duas vezes.
+vw-dia-5|Com 15, a união seria 65; ela é 70.|Com 5, a união seria 75; ela é 70.||Só se a união fosse 80; ela é 70.|Com 20, a união seria 60; ela é 70.
+vw-dia-6|São só os que leram os dois.||São os que leram só o edital: 60 − 20.|São só os que leram apenas a lei.|É quem leu o edital.
+vw-seq-1|Só dobrou o 63: faltou somar 1.|Depois de dobrar, somou 2 em vez de 1.||Repetiu a diferença anterior, 32: ela dobra.|Com 124, a diferença seria 61, e não 64.
+vw-seq-13|É o total de 19 quadrados.|Contou 4 para cada um, sem o lado em comum.|Faltou o palito que fecha a ponta: 3 × 20 + 1.|Somou 3, e não 1, aos 60.|
+vw-seq-14||É 10 × 12; o segundo fator é 11.|É o 11º termo: 11 × 12.|É o 9º termo: 9 × 10.|É só 10 × 10: faltou somar 10.
+vw-seq-15|Nenhum passo leva a 29: 2 × 11 − 3 = 19.||Subtraiu 3 duas vezes.|É o 6º termo.|É o 4º termo.
+vw-seq-2|Somou 14; a diferença é 15.||Dobrou o 32; aqui se soma 15.|Somou 18, que é a diferença seguinte.|Repetiu a diferença anterior, 12.
+vw-seq-3||É o 11º termo: 11 × 11.|Dobrou a posição; ela se multiplica por ela mesma.|É o 13º termo: 13 × 13.|É 12 × 11.
+vw-seq-4|É o 29º termo: 28 passos.|É só 30 × 4, sem partir do 5.|Usou 30 passos; do 1º ao 30º são 29.||Com 149, seriam 36 passos; são 29.
+vw-seq-5|Metade de um número nunca chega a zero.||É o 6º termo.|É o 8º termo.|É o 5º termo.
+vw-seq-6|É o 8º termo.|É o 11º termo.|É o 9º termo.||Dobrou o 13; aqui se somam os dois anteriores.
+vw-seq-7|O 12 já passou: a fila dos pares vai para 16.|Somou 14 + 7; as filas são separadas.||A fila anda de 2 em 2: 14, 16.|É o próximo da outra fila: 3, 5, 7, 9.
+vw-seq-9||Pulou uma letra a mais: depois de G vem I.|O número é o próximo quadrado, 25, e não 20.|As letras andam de 2 em 2: G, I.|5 × 5 dá 25, e não 24.
+wf-dia-2|É quem usa vídeos.||É quem usa os dois.|São os que usam somente vídeos: 65 − 15.|É quem usa livros, contando os que usam os dois.
+wf-dia-3||Somou os três grupos sem descontar os repetidos.|Tirou os pares e ainda tirou os três: 75 − 5.|Devolveu os 5 duas vezes.|Faltou devolver os 5 que leem os três.
+wf-seq-1|Somou 24; a diferença é 32.||Dobrou o 33: faltou tirar 1.|Dobrou o 32, que é a diferença.|Repetiu a diferença anterior, 16.
+wf-seq-2|Dobrou o 30; a operação da vez é × 3.|Repetiu o − 6; agora é a vez do × 3.|Fez × 3 e já tirou 6: são dois passos.||Fez × 3 e somou 6.
+wf-seq-3|Tirou 10; a vez é de 6.|Repetiu o 5; a vez é de 6.||Tirou 4; a vez é de 6.|Tirou 7; a vez é de 6.
+wf-seq-4|Contou duas verdes no resto; só há uma.||Contou três verdes por bloco; são duas.|Esqueceu as 4 figuras do resto.|Contou uma verde por bloco; são duas.
+wf-seq-6|Com 13 mesas, cabem 28.||Com 12 mesas, cabem 26.|Esqueceu as pontas: com 15 mesas, cabem 32.|Com 16 mesas, cabem 34.
+wf-seq-7|Somou 4 ao quadrado; a regra soma 2.|Tirou 1 do quadrado; a regra soma 2.|É só o quadrado de 5: faltou somar 2.||Somou 1 ao quadrado; a regra soma 2.
+wh-arg-7||Dá para determinar: a negação volta pela cadeia toda.|Se um fizesse, os seguintes fariam, até Davi.|Qualquer um deles levaria Davi a lavar a louça.|Se Ana viajasse, Davi teria lavado a louça.
+wl-dia-10|Com 12, seriam 8 mulheres de óculos; são 10.|São todos os que não usam óculos, homens e mulheres.|São todas as mulheres.||São os homens sem óculos.
+wl-dia-7||São os que falam os dois.|São os que falam somente espanhol: 37 − 12.|Inclui os que também falam espanhol.|Tirou 17, que são os que não falam nenhum.
+wl-dia-8|É quem não passou em Informática.||É quem não passou em Português.|É o máximo possível, não o mínimo.|É a diferença entre 28 e 25.
+wl-dia-9|São todos os que acertaram a 1.||Tirou só o grupo da 1 e da 2: 30 − 9.|Não devolveu os 4 das três, tirados duas vezes.|Não sai da conta: 30 − 9 − 8 + 4 = 17.
+wl-seq-1||Multiplicou por 4; a vez é × 6.|Repetiu o × 5; a vez é × 6.|Multiplicou por 7; a vez é × 6.|Multiplicou por 2; a vez é × 6.
+wl-seq-10|É múltiplo dos dois, mas não o primeiro.|Somou 12 + 18.|Multiplicou 12 × 18: há encontro antes.||É o MDC; para repetir junto, use o MMC.
+wl-seq-11|Deu 10 passos; da 1ª à 10ª são 9.|Deu 11 passos; são 9.||É só 10 × 4, sem partir do 1.|Deu 8 passos; são 9.
+wl-seq-12|Com 45, a diferença seria 16; ela é 18.|Dobrou o 29; o certo é somar os dois últimos.||18 + 29 = 47: faltou 1.|Repetiu a diferença anterior, 11.
+wl-seq-2|Somou 1; a vez é de tirar 2.|Somou 2; a vez é de tirar 2.|Repetiu o +3; a vez é de tirar 2.|Tirou 3; a vez é de tirar 2.|
+wl-seq-5||Fez 15 × 15, como se toda fileira tivesse 15.|É a soma com 14 fileiras.|Faltaram 5: a soma é 15 × 16 ÷ 2.|É a soma com 16 fileiras.
+wl-seq-6|Na 22ª posição está o 53.|Na 18ª posição está o 81.|Na 19ª posição está o 74.|20 são os passos; a posição é uma a mais.|
+wl-seq-7|Seria com resto zero.|Potência de 3 nunca termina em 0.|Seria com resto 1.||Seria com resto 3.
+wl-seq-8|É o 5º termo.|Nenhuma das duas operações leva a 25.||Dobrou duas vezes seguidas.|É o 7º termo.
+l20|Descontou 5%; 1,25 × 0,80 dá exatamente 1.||Fez 25 − 20 = 5%; os fatores se multiplicam.|Somou 5 reais; os fatores se multiplicam.|Tirou 10%; 1,25 × 0,80 dá exatamente 1.
+l21|É juro simples: 100 + 100.||É só o primeiro mês.|O segundo mês rende 110, não 121.|Somou 10 reais por mês, e não 10%.
+m164|Dividiu por 10; são 8,5 km por litro.|Dividiu por 8; são 8,5 km por litro.|Multiplicou 34 × 8,5.|Contou 80 litros; são 40.|
+m29|É o gasto com alimentação.|É 1/4 do total, e não do restante.|É o gasto com hospedagem.|Tirou 1/4 do total em vez de 1/4 do restante.|
+m72|90 minutos não fecham as rondas de 20 minutos.|120 não é múltiplo de 45.|135 não é múltiplo de 20 nem de 30.|150 não é múltiplo de 20 nem de 45.|
+m73||Em 9 dias fariam 1.620, a 180 por dia.|Em 10 dias fariam 1.800, a 180 por dia.|Em 12 dias fariam 2.160, a 180 por dia.|Em 15 dias fariam 2.700, a 180 por dia.
+vk-area-1|É quanto a área passou a ser, não o aumento.|É o fator do raio, 1,5, em porcentagem.|Somou 50 + 50; a área usa o fator ao quadrado.||Esse é o aumento do raio.
+vk-mmc-1||120 horas não fecham nenhum dos dois ciclos.|96 horas fecham só o ciclo de Rosa.|É um encontro, mas o segundo.|72 horas fecham só o ciclo de Paulo.
+vk-mmc-2|É múltiplo dos dois, mas não o primeiro.||Somou 4 + 6.|18 não é múltiplo de 4.|6 não é múltiplo de 4.
+vk-perc-1|O segundo aumento é de 23 reais, não de 21,50.|O segundo aumento é de 23 reais, não de 25.|É só o primeiro aumento.||Somou 15% + 10%: os fatores se multiplicam.
+vk-perc-2|48 com 12% a mais dá 53,76.|51 com 12% a mais dá 57,12.||Tirou 12% de 56: o certo é dividir por 1,12.|Tirou 12 reais, e não 12%.
+vk-resto-1|Tirou 1/3 do total; é 1/3 do restante.|Com 1.500, sobrariam 600.||Com 1.800, sobrariam 720.|Com 2.400, sobrariam 960.
+vk-trocas-1|Contou só a primeira saída.|Contou duas saídas em toda troca; das pontas só há uma.||São quatro: 2121, 2123, 2321 e 2323.|Multiplicou 2 × 3; das pontas só há uma saída.
+vl-contraex-1|15 não é primo: 3 × 5.||7 é primo e ímpar: confirma a frase.|9 não é primo: 3 × 3.|1 não é primo.
+vl-trocas-1||Deixou repetir estrada na volta: 6 × 6.|Na volta são 2 jeitos, não 3.|Somou as estradas; aqui se multiplica.|É só a ida.
+vo-avos-1|Com 25, o total seria 55.||É a idade de Caio.|Com 15, o total seria 45.|É a soma de Bruno e Caio.
+vo-avos-2|Com 19, a soma daria 76.|Com 15, a soma daria 72.||Com 16, a soma daria 73.|Com 18, a soma daria 75.
+vo-exprs-2|Dá 1,92; a conta vale 12.|Dividir por 0,25 é multiplicar por 4: 192.||Dá 1.200: esqueceu a vírgula.|Dá 1; a conta vale 12.
+vo-geom-1|As duas áreas têm de somar 100: 40 + 60.||Não dividiu por 2: é (3 + 5) × 10.|É a área do trapézio dado, não do outro.|Metade só se o corte fosse pelo meio.
+vo-geom-2|É só a base menor vezes a altura.||Multiplicou as duas bases: 12 × 18.|Faltou dividir por 2.|É só a base maior vezes a altura.
+vo-limite-1|As 3 horas a mais custam 30, não 24.|Cobrou 10 em todas as 7 horas.|Cobrou 6 em todas as 7 horas.|As 4 primeiras horas custam 24, não 30.|
+vo-limite-2||Em 3 dias sem extra cabem só 18 horas.|Faltam 2 horas, não 4.|Faltam 2 horas, não 3.|Faltam 2 horas, não 1.
+vx-me-1||3 × 16 + 8 = 56.|É o triplo do número, não ele.|3 × 17 + 8 = 59.|3 × 19 + 8 = 65.
+vx-me-2|10 carros e 10 motos dão 60 rodas.|14 carros e 6 motos dão 68 rodas.||16 é a sobra de rodas; são 2 por carro.|12 é o número de motos.
+vx-me-3|Trocou o sinal: as raízes são positivas.|É a menor solução.||É a soma das raízes.|É o produto das raízes.
+vx-me-4|Só tirou 10 da soma.|É a metade da soma, sem a diferença.||É o menor dos dois.|Somou 10 à metade; é só 5.
+vx-me-5|É a idade do filho.||É a idade do pai daqui a 12 anos.|É a idade do filho daqui a 12 anos.|O filho teria 10; e 42 não é o dobro de 22.
+vx-me-6|Com 8, o total seria 38.|Dividiu 30 por 4 sem tirar os 6.|Com 9, o total seria 42.||É o preço do caderno.
+vx-mg-1|9² é 81, e 6² + 8² dá 100.|Somou os lados: 6 + 8.|É a média de 6 e 8.|12² é 144, e 6² + 8² dá 100.|
+vx-mg-2||É só comprimento mais largura: falta dobrar.|É a área.|Somou 60 + 12.|São só os dois comprimentos.
+vx-mg-3|São 2,4 m³, e cada m³ tem 1.000 litros.|Multiplicou por 100; são 1.000 litros por m³.|Somou as medidas em vez de multiplicar.|Multiplicou por 10.000; são 1.000 litros por m³.|
+vx-mg-4|Dividiu pelo lado do azulejo, e não pela área.||São 20 fileiras de 15: 300.|É o dobro: 20 fileiras de 15 dão 300.|É a metade: 20 fileiras de 15 dão 300.
+vx-mg-5|65 + 35 dá 100; os agudos somam 90.|É o ângulo reto.|Só quando os dois agudos são iguais.|Tirou 35 de 180, sem descontar o ângulo reto.|
+vx-mg-6|Somou 10 minutos; um quarto de hora são 15.|Somou 25 minutos; um quarto de hora são 15.||Somou 5 minutos; um quarto de hora são 15.|Leu 3,25 como 325: hora não é decimal.
+vx-mj-1||É o preço com 10% de desconto.|É só o valor do desconto.|Tirou 15 reais, e não 15%.|É o preço com 12,5% de desconto.
+vx-mj-2||Calculou 45% de 36; mas 36 é a parte.|Multiplicou em vez de dividir.|Dobrou 36, como se fosse 50%.|Somou 36 + 45.
+vx-mj-3|É o montante; a pergunta é quanto rende.||Contou 10 meses; são 5.|Usou 1% ao mês; é 1,5%.|É o juro de um mês só.
+vx-mj-4|30 é o juro em reais, não os meses.||Em 3 meses, o juro seria de 18 reais.|Em 10 meses, o juro seria de 60 reais.|6 reais é o juro de cada mês.
+vx-mj-5|Somou 20 + 10; houve uma queda.||Fez 20 − 10; os fatores se multiplicam.|12 é o que a queda tira de 120.|Multiplicou 20% por 10%; os fatores são 1,2 e 0,9.
+vx-mj-6|É quanto 250 representa de 200, não o aumento.|Dividiu por 250; a base é o valor inicial.||É 200 ÷ 250.|50 é o aumento em número, não em porcentagem.
+vx-mm-1|Usou pesos 1 e 3.|Trocou os pesos: 3 na prova e 2 na redação.|Só somou as notas.||É a média simples, sem os pesos.
+vx-mm-2||Com 34, a média seria 30,8.|Com 42, a média seria 32,4.|É a nova média, não a idade.|Com 38, a média seria 31,6.
+vx-mm-3|Com 3, o total seria 23, e não 24.|Com 6, o total seria 26, e não 24.|Com 5, o total seria 25, e não 24.|Com 2, o total seria 22, e não 24.|
+vx-mm-4|Contou os de 3.000 como 10% do setor; são 20%.||É a média simples dos dois salários.|Contou os de 3.000 como 25%; são 5 em 25.|É o salário da maioria, não a média.
+vx-mm-5|É a média do grupo menor.||É a média simples: os grupos têm tamanhos diferentes.|Trocou os grupos: 10 alunos com 8 e 15 com 7.|Com 7,8, o total seria 195; ele é 190.
+vx-mn-1|É o segundo encontro.|Somou 12 + 20.||Multiplicou 12 × 20: há encontro antes.|40 não é múltiplo de 12.
+vx-mn-2||96 ÷ 36 deixa sobra.|Serve, mas não é o maior.|Serve, mas não é o maior.|72 ÷ 48 deixa sobra.
+vx-mn-3|Multiplicou 3 × 4; aqui se soma.|São só os pedaços da faixa de 72.|É o tamanho de cada pedaço.|São só os pedaços da faixa de 96.|
+vx-mn-4|Multiplicou 8 × 15 × 20: não é o menor.|Serve, mas não é o menor.|40 ÷ 15 deixa sobra.|60 ÷ 8 deixa sobra.|
+vx-mp-1|Menos gente leva mais tempo, e não menos.|Somou 3 dias; a conta é 6 × 9 ÷ 3.|Triplicou os dias; a equipe caiu só à metade.|Fez regra direta: metade da gente leva o dobro.|
+vx-mp-2|Seria com 20 litros.|Usou 24 km por litro; são 25.||Inverteu a regra: mais litros, mais km.|Seria com 24 litros.
+vx-mp-3|Cada máquina faria 9 por hora; faz 10.||Aumentou só as horas, não as máquinas.|Aumentou só as máquinas, não as horas.|Cada máquina faria 12 por hora; faz 10.
+vx-mp-4|É a maior parte: 4 × 140.||É a parte do meio: 3 × 140.|Dividiu por 4; as partes somam 9.|É o valor de uma parte; a menor tem 2.
+vx-mp-5|É o número de homens.|Inverteu a razão: 3/5 de 45.||É o valor de uma parte.|É o total de mulheres, não a diferença.
+vx-mp-6|Tirou só quatro zeros.|Tirou só três zeros.|É a medida no mapa, em centímetros.||Tirou seis zeros; de cm para km são cinco.
+vx-ms-1||8 livros custariam 400; restam 300.|Dividiu o que se gastou, 200, por 50.|Com 5 livros, ainda sobrariam 50 reais.|7 livros custariam 350; restam 300.
+vx-ms-2|Na terça foram 30 pastas, não 20.||Tirou 1/3 do total e esqueceu a segunda-feira.|É o que foi arquivado na terça.|Na terça, tirou 1/3 do total; é 1/3 do restante.
+vx-ms-3|Usou 10 minutos por página; são 12.|Multiplicou 8 × 12.||36 páginas levariam 432 minutos; ele tem 480.|45 páginas levariam 540 minutos; ele tem 480.
+vx-ms-4|Cobrou a bandeirada em cada quilômetro: 4 × 8,50.|Esqueceu a bandeirada: 4 × 2,50.|Cobrou 5 quilômetros e esqueceu a bandeirada.||Com 14, cada quilômetro sairia por 2 reais.
+vx-ms-5|5 são as pessoas que sobram.|Com 8 já cabem 48 pessoas.|Em 7 cabem 42: cinco ficam de fora.||Em 6 cabem só 36.
+vx-mt-1||100 é o número de processos, não a taxa.|Seria com 90 processos; são 100.|Seria com 80 processos; são 100.|Contou 3 dias em 5, e não os processos.
+vx-mt-2|São as cíveis: 48 de 120.|30 é a quantidade, não a taxa.|Seria com 24 processos; são 30.||São três tipos, mas não em partes iguais.
+vx-mt-3|Seria um terço da pizza.|Usou 180 graus; a volta toda tem 360.||30 é a porcentagem, não o ângulo.|Seria 25% da pizza.
+vx-mt-4|30 é a diferença em número, não em porcentagem.||Comparou março com janeiro.|Dividiu por 90; a base é fevereiro, 60.|É quanto março representa de fevereiro.
+vz-trab-1|É o tempo do lote todo com as quatro.|Contou 14 partes faltando; são 16.||É o que faltaria se nenhuma quebrasse.|Contou 15 partes faltando; são 16.
+vz-trab-2|Depois da chegada, faltam 3 dias, não 4.|São só os dias depois da chegada: some os 5 anteriores.|É o tempo com 10 servidores desde o começo.|Depois da chegada, faltam 3 dias, não 2.|
+vz-trab-3|É a média dos dois tempos.|Em 1h30 fazem 1/4 + 1/2: faltaria 1/4.|É o tempo da mais rápida sozinha.|Somou os tempos.|
+wa-avos-1|É a soma das idades dos dois filhos.|É a idade do filho mais velho.||Dividiu 22 por 2, sem contar a diferença de 4.|Tirou 4 de 22 e não dividiu por 2.
+wa-avos-2||É o peso da primeira.|Dividiu 36 por 3, como se fossem iguais.|É o peso da primeira com a segunda.|Dividiu 36 por 4, sem tirar os 8 da terceira.
+wa-exprs-1|Dá 699; 99 × 7 é 693.|Dá 497: faltou 99 × 2.||Dá 639: o 9 também multiplica o 7.|Dá 699: o 1 também multiplica o 7.
+wa-exprs-2||Está certo: 10³ = 1.000.|Está certo: 2³ = 8 e 5³ = 125.|Está certo: mesmo expoente, multiplicam-se as bases.|Está certo: (2 × 5)³ = 10³.
+wa-geom-1||É 7 × 12, sem a outra base nem a divisão por 2.|É o quadrado inteiro.|É 5 × 12, sem a outra base nem a divisão por 2.|Dividiu por 2 duas vezes.
+wa-geom-2|Com 12, a área seria 57.||É a soma das duas bases.|É 54 ÷ 6: faltou dobrar e tirar a base menor.|Esqueceu de dobrar a área: 9 − 7.
+wa-limite-1|Aos 200 minutos, o primeiro já custa 90 reais.||Dividiu 60 por 0,50; a diferença entre os planos é 20.|Aos 160 minutos, o primeiro já custa 70 reais.|Aos 100 minutos, o primeiro custa 40: é o mais barato.
+wa-resto-1|É o que saiu pela manhã.|É o que saiu à tarde.|Calculou 3/4 do lote todo; são 3/4 dos 60.|É a metade do certo: 60 − 45 = 15.|
+wa-resto-2|É a fração já usada.||É metade do que restou, não do tanque todo.|É o que restou depois do primeiro uso.|Tirou metade do tanque; é metade do que restou.
+wd-cir-1|Somou 4 + 13; a conta é a diferença dobrada.||Contou 8 de meia volta; são 9.|Contou 11 de meia volta; são 9.|Contou 10 de meia volta; são 9: 13 − 4.
+wd-cir-3|Esqueceu o dia 1º: são 1, 13 e 25.|Contou de 6 em 6 dias; juntos, é de 12 em 12.||Em março só cabem os dias 1, 13 e 25.|O quarto encontro seria no dia 37.
+wd-cir-4||Contou de 180 em 180 segundos; é de 90 em 90.|Contou de 75 em 75 segundos; é de 90 em 90.|Sem contar a das 10h, ainda são 10: 900 ÷ 90.|Contou uma por minuto; é uma a cada 90 segundos.
+wd-cir-5||72 horas é só o descanso de Paulo.|É o segundo encontro.|48 horas fecham só o ciclo de Rosa.|144 horas não fecham o ciclo de Paulo.
+wf-me-1||Com 10, a primeira conta daria 42,50.|Com 8, a primeira conta daria 41,50.|Com 6,50, a primeira conta daria 40,75.|É o preço do pastel.
+wf-me-2|É 9 × 7, sem tirar os 2 que faltam.|Seria com 8 caixas: 8 × 8 + 5.||É 9 × 6; as caixas são 7.|Seria com 6 caixas: 8 × 6 + 5.
+wf-me-3||Em 3h30, o restante seria 73,5 minutos.|Em 3 horas, o restante seria 63 minutos.|Em 5 horas, o restante seria 105 minutos.|Em 4h30, o restante seria 94,5 minutos.
+wf-me-4|28 acertos dão 72 pontos.|30 acertos dão 80 pontos.|34 acertos dão 96 pontos.|29 acertos dão 76 pontos.|
+wf-me-5|Seriam 47, 48 e 49: soma 144.|É o do meio.|Seriam 48, 49 e 50: soma 147.||É o menor.
+wf-me-6||É a parte do segundo irmão.|É a parte do primeiro irmão.|Multiplicou 350 por 7; ele é 1/6 do total.|São as partes dos dois primeiros.
+wf-mg-1|É a área da piscina.|Esqueceu os quatro cantos.|Contou só dois dos quatro cantos.||Somou só um comprimento e uma largura.
+wf-mg-2|É a área do retângulo.|Lado 9 daria perímetro 36, e não 40.||É o perímetro, não a área.|Lado 12 daria perímetro 48, e não 40.
+wf-mg-3|Cada m³ tem 1.000 litros, não 100.|2 × 2 × 2 dá 8 m³, e não 6.|Usou 10 m³; o volume é 8.|É a capacidade toda; está com 75%.|
+wf-mg-4|É o perímetro.|Multiplicou o comprimento pela diagonal.|É só a metade cortada pela diagonal.|É metade de 15 × 17; mas 17 é a diagonal.|
+wf-mj-1|Dividiu por 210; a base é o preço inicial.|40 é o desconto em reais.||14% de 250 são 35 reais; o desconto foi 40.|20% de 250 são 50 reais; o desconto foi 40.
+wf-mj-2|Somou metade do valor pago.||Somou 30 reais, e não 30%.|Somou 30% ao valor pago; a base é o preço original.|Com 30% de desconto, 210 cairia para 147.
+wf-mj-3|22,5% de 125 passa de 28; precisa tirar 25.|A base mudou: 25% de 125 é mais do que 25.|15% de 125 são 18,75; precisa tirar 25.||30% de 125 são 37,50; precisa tirar 25.
+wf-mj-4|É o número de mulheres.|10% de 160 são 16; o grupo tem 18.|10% de 144 são 14,4; o grupo tem 18.|10% de 120 são 12; o grupo tem 18.|
+wf-mj-5|20% de 3.200 são 640; rendeu 700.|Multiplicou 700 por 8, sem usar a taxa.||20% de 2.800 são 560; rendeu 700.|Usou 10% no total; 8 × 2,5% dá 20%.
+wf-mm-1||Com 8,8, a soma seria 38,8; precisa ser 39.|Somou 0,3 a 7,8; a conta é com as somas.|Com 8,5, a soma seria 38,5; precisa ser 39.|Com 9,5, a soma seria 39,5; precisa ser 39.
+wf-mm-2||Com 68, a média seria 76,4.|Usou média simples; aqui há pesos.|Com 72, a média seria 77,6.|Com 75, a média seria 78,5.
+wf-mm-3|Saiu alguém mais baixo que a média: ela sobe.||Com 1,95, a soma seria 17,55; ela é 17,19.|A média muda: saiu alguém abaixo dela.|Com 1,92, a soma seria 17,28; ela é 17,19.
+wf-mm-4|Com 6,7, a soma seria 201; ela é 198.|Trocou os grupos: 18 com 6 e 12 com 7.||Com 6,8, a soma seria 204; ela é 198.|É a média simples, sem o número de pessoas.
+wf-mn-1|Daria 12 kits de canetas e 10 de lápis: não fecha.|Fecha com 9 kits; dá para fazer 18.|Daria 36 e 30 kits: não fecha.||18 é o número de kits.
+wf-mn-2|Somou 25 + 40 = 65 minutos.|180 não é múltiplo de 25 nem de 40.|160 não é múltiplo de 25.|260 não é múltiplo de 25 nem de 40.|
+wf-mp-1||Mais linhas por página pede menos páginas.|22 páginas de 36 linhas dão 792; são 720.|18 páginas de 36 linhas dão 648; são 720.|Fez regra direta: 24 × 36 ÷ 30.
+wf-mp-2||9 dias dão 180 horas; são 240.|10 dias dão 200 horas; são 240.|15 dias dão 300 horas; são 240.|11 dias dão 220 horas; são 240.
+wf-mp-3|É a maior parte na divisão direta: 4 de 9.|É a metade da verba; a maior parte é 6 de 13.|É a parte do meio: 4 × 300.||É a menor parte: 3 × 300.
+wf-mp-4|São 7 partes de 130; os digitais têm 9.|Não é múltiplo de 130, o valor de cada parte.|São os físicos: 2 × 130.||Tomou 9/10 do total; são 9 de 11.
+wf-mp-5||Fez 9 − 6; subtraia o que cada um faz por hora.|Somou os tempos.|Em 12 horas entram 2 tanques e sai 1 e 1/3.|É a média dos dois tempos.
+wf-mt-1|Dividiu por abril, 120; a base é maio.||Dividiu por junho, 135; a base é maio.|Comparou junho com abril.|15 é a diferença em número, não em porcentagem.
+wf-mt-2|Com 2,0, seriam 40 filhos; são 26.||É a média de 0, 1, 2 e 3, sem as quantidades.|Com 1,2, seriam 24 filhos; são 26.|Dividiu 26 por 4 linhas; são 20 servidores.
+wf-mt-3||Tirou 100; o certo é dividir por 360.|30% da volta são 108 graus.|45% da volta são 162 graus.|Dividiu por 300; a volta tem 360 graus.
+yg-m-1|Com 48, restariam 18 páginas.|Com 60, restariam 22 páginas e meia.||Com 72, restariam 27 páginas.|Com 96, restariam 36 páginas.
+yg-m-10|Descontou 4 dias; passaram 5.|Descontou 90 páginas; em 5 dias são 100.||Descontou 6 dias; passaram 5.|É o que já foi lido.
+yg-m-11|48 não é múltiplo de 10.|60 não é múltiplo de 8.|80 não é múltiplo de 6.||É o segundo encontro.
+yg-m-12|Somou 16%; juntos, os reajustes dão 15,5%.||Somou 5% + 10%; o segundo vale sobre o novo salário.|É só o reajuste de 10%.|É só o primeiro reajuste.
+yg-m-13|Menos dias pede mais gente.|5 pedreiros levariam 12 dias.||7 pedreiros levariam menos de 9 dias.|8 pedreiros levariam 7 dias e meio.
+yg-m-14|É 12 × 10; na largura cabem 9.||É 12 × 8; na largura cabem 9.|Dividiu pelo lado da placa, e não pela área.|27 é a área em m², não o número de placas.
+yg-m-15|Fez 15 − 9; aqui se somam.|Com 12: 9 de um lado, 21 do outro.|Com 18: 21 de um lado, 27 do outro.||Com 30: 45 de um lado, 39 do outro.
+yg-m-16|São os criminais.|Dividiu ao meio; são 2 para 1.|Seriam 50 e 40: não é 2 para 1.||Seriam 75 e 15: é 5 para 1.
+yg-m-2|Deu 10% de desconto; são 5%.|3 × 150 = 450; o total é 456.||3 × 155 = 465; o total é 456.|Esqueceu o desconto: 480 ÷ 3.
+yg-m-3|É o menor: 4 × 12.|São 6 partes de 12; o maior tem 7.|77 não é múltiplo de 12, o valor de cada parte.||88 não é múltiplo de 12, o valor de cada parte.
+yg-m-4|Em 2 horas enchem só 2/3.||É o tempo da mais rápida sozinha.|Juntas não demoram mais que a mais rápida, 4 horas.|É a média dos dois tempos.
+yg-m-5|Com 35, a soma seria 175; ela é 185.||Com 38, a soma seria 190; ela é 185.|Com 39, a soma seria 195; ela é 185.|Saiu alguém acima da média: ela cai.
+yg-m-6|Mais devagar leva mais tempo.|É o tempo a 80 km/h.||Em 5 horas faria 300 km; são 240.|Em 6 horas faria 360 km; são 240.
+yg-m-7|É 10 × 15; o perímetro seria 50.|É 9 × 16; os lados são 9 e 14.|É 6 × 23; os lados são 9 e 14.||É 8 × 14; os lados são 9 e 14.
+yg-m-8|Em 16 meses renderia 480.|Em 12 meses renderia 360.|Em 10 meses renderia 300.||Em 6 meses renderia 180.
+yg-m-9|É 20% dos que faltaram.||Seria com 80% de presentes; são 70%.|É 20% dos presentes, não dos inscritos.|Subtraiu 70 − 20; o certo é multiplicar.
+vk-vmum-1|Seriam falsas a I e a IV.|Seriam falsas a II e a III.|Seriam falsas a I e a III.|Seriam falsas a III e a IV.|
+vp-rel-3|Na 3, seriam verdadeiras a 2 e a 3.|Na 3, duas inscrições seriam verdadeiras: sobra a 2.|Nos dois casos haveria duas verdadeiras.|Na 1, seriam verdadeiras a 1 e a 2.|
+vw-rel-1|Há certeza: Léo é mais velho, então Nando tem 8.|15 é a idade de Léo, o mais velho.|11 é de Mauro, e 15, de Léo.|11 é a idade de Mauro, o do meio.|
+vz-ordena-2||Contou H em qualquer lugar; ele está fixo na ponta.|Faltou trocar F e G dentro do bloco.|Contou H nas duas pontas; é só a esquerda.|É 3!: deixou F e G separados.
+vz-ordena-3|Seria se Kátia fosse a 6ª; ela é a 5ª.|São as pessoas à frente de Júlia.|São as pessoas atrás de Júlia.|São as pessoas à frente de Kátia.|
+wd-vm-2|Na 3, seriam verdadeiras a 2 e a 3.||Nos dois casos haveria duas verdadeiras.|Na 1, seriam verdadeiras a 1 e a 2.|O enunciado diz que está em uma delas.
+wk-rel-10|Com 40, a soma passaria de 92.|É a idade de Vera.|Com 45, a soma seria 105.||Com 25, a soma seria 55.
+rlmv-3-q1|Tirou 2/3 do total, e não dos demais.||É 1/3 do total; o terço é dos 90 que sobraram.|Não sai da conta: 90 − 60 = 30.|São os redistribuídos.
+rlmv-3-q3||Subtraiu 40 − 25; aqui se multiplica.|É 25% dos escreventes, não do total.|Somou 40 + 25.|Não sai da conta: 0,4 × 0,25 = 0,10.
+vi-x2-5|Inverteu os níveis: quem manda é a cidade.|Mesclar junta células, não ordena.||Filtro esconde linhas; não ordena dentro de cada cidade.|Congelar só prende a coluna na tela.
+vi-net-17|Trocou Ctrl+T com Ctrl+Shift+T, e nova janela é Ctrl+N.||Nova janela é Ctrl+N; Ctrl+T abre guia.|Janela anônima é Ctrl+Shift+N, o último da lista.|Trocou Ctrl+Shift+T com Ctrl+Shift+N.
+vi-net-9||As aspas pedem a expressão exata, e site: limita o domínio.|filetype: pede o PDF, não o exclui.|A busca acha arquivos; não converte nada.|Excluir seria -site:, com o sinal de menos.
+vk-w11-1||A RAM mínima é 4 GB, não 16.|Os dois ficam abaixo do mínimo: 4 e 64.|É o dobro do mínimo: 4 e 64.|A RAM está certa; o disco é 64 GB.
+m143|É o par do sigilo: cifra com a pública do destinatário, abre com a privada dele.|Inverteu: Ana assina com a privada, e Bruno confere com a pública.||Bruno só confere; quem assina é Ana, com a chave dela.|Assinatura digital usa par de chaves, não uma chave só.
+m199|Valeria para o diferencial, que acumula tudo desde o completo.|Falta a base: o completo de domingo.||Quem acumula é o diferencial; e falta o completo.|Faltam os incrementais de terça, quarta e quinta.
+vi-od2-3||Editar não transfere a propriedade.|Permissão de edição permite alterar.|Isso é “Pode exibir”.|A permissão já vale para todas as alterações.
+vi-w2-11|Bibliografia lista as fontes citadas.|Sumário lista os títulos, na ordem do texto.||Classificar só ordena parágrafos, e o Word não tem guia Dados.|Numeração cria lista numerada, sem as páginas.
+vi-w2-12|Só leva o texto para a coluna seguinte.|Fica na margem, como observação do revisor.|Afasta a primeira linha do parágrafo; não solta o texto.||Vai para o final do documento, com número.
+vi-word-11|Não registra alterações, e a guia certa é Revisão.|O recurso é esse, mas fica na guia Revisão.||Só exibe marcas de parágrafo, espaços e tabulações.|Comparar confronta dois arquivos prontos, e fica na Revisão.
+vi-word-4||Duplo é palavra; triplo é parágrafo.|Frase é Ctrl + clique; documento, Ctrl+T.|Linha se seleciona com um clique na margem esquerda.|O duplo está certo; o triplo pega o parágrafo.
+vk-ctrldel-1|Para a esquerda é Ctrl + Backspace.|Ctrl + Delete apaga uma palavra, não a linha.|Um caractere só é Delete sem o Ctrl.||Recortar é Ctrl + X, com o texto selecionado.
+vl-drive-1|Só o proprietário transfere.|Comentador não exclui o arquivo do dono.|Isso é papel de Editor.|Isso é papel de Leitor.|
+vu-w2-1|Repete o mesmo texto no alto das páginas.|Registra o que cada um muda no texto.||Lista os títulos com as páginas.|Divide o texto em colunas.
+wa-ctrldel-2|Ctrl + Backspace apaga só uma palavra.|Desfazer é Ctrl + Z.||Para a direita é Ctrl + Delete.|Uma letra só é Backspace sem o Ctrl.
+wa-drive-2|F5 só atualiza a página.||Cria outro arquivo, sem dar acesso a ninguém.|Delete manda o arquivo para a lixeira.|Só troca o nome.
+yf-w-1|Registra o que cada um muda no texto.||Lista os títulos com as páginas.|Modelo é base de documento novo; não usa lista de nomes.|Agrupar junta objetos, como formas e imagens.
+yf-w-4|O pincel copia a aparência, não troca palavras.||Digitar com tudo selecionado apaga o documento.|Só encontra; não troca.|Só registra e aceita mudanças já feitas.
+yf-w-5||Vai para o final do documento, com número no texto.|Cria um link, não uma observação.|Identifica figura ou tabela.|Repete o texto no alto das páginas.
+yf-w-6||Limpar é outro comando: Limpar Toda a Formatação.|O pincel não copia texto, só a aparência.|A origem é uma só; vários são os destinos.|A janela Fonte abre com Ctrl + D.
+yf-w-7|Estilos aplica formatos prontos, como Título 1.|Tema muda cores e fontes do documento todo.|Ali ficam folha de rosto, página em branco e quebra.|Fonte cuida da letra; entre linhas é do parágrafo.|
+m141|Trocou o rádio da viatura com a FM: quem só transmite é a FM.|No rádio da viatura, fala um de cada vez; no telefone, os dois.|A FM tem um sentido só; o telefone, dois ao mesmo tempo.||Nenhum está no lugar: rádio da viatura é half-duplex.
+vi-x2-6|Dá para classificar uma coluna só.|Classificar não apaga nada.||Só mudariam juntos se a seleção fosse expandida.|As notas não foram selecionadas: ficam como estavam.
+vi-x2-8|Junta células; não repete linha na impressão.||Só escolhe o que será impresso.|Só quebra o texto dentro da célula.|Mantém a linha visível na tela, não no papel.
+vk-lucro-1|Correlação é função estatística: CORREL.|Esse é o caso de LUCROVENC.|A função não trata de resgate antecipado.|Esse é o caso de LUCRODESC.|
+wc-x2-4|O comando não copia: apaga.|Somar repetidos é com SOMASE ou Subtotal.||Pintar é Formatação Condicional.|Ocultar é o filtro.
+wc-x2-6|Valores cola só o resultado, sem fórmula.|Vínculo é outra opção: Colar Vínculo.||Isso é a opção Formatos.|Isso é o colar comum, ou a opção Fórmulas.
+vi-net-11|Ctrl+H abre o histórico.|Ctrl+U mostra o código-fonte.||Ctrl+D adiciona aos favoritos.|Ctrl+S salva a página, sem passar pela impressão.
+vi-net-3||https é o protocolo, não o navegador.|Trocou os dois primeiros: https é o protocolo.|www.exemplo.jus.br é o domínio; o final é o caminho.|Inverteu as pontas: o protocolo vem primeiro.
+vi-net-5|Parênteses só agrupam; não exigem a ordem.||O sinal + e o asterisco não pedem expressão exata.|O menos exclui as páginas com “escrevente”.|site: limita a busca a um domínio.
+vi-net-7|Expressão exata é entre aspas.|O menos exclui a palavra, não compara.||Uma ou outra é com OR.|É o contrário: páginas com “carro” saem.
+vi-net2-1||No título é com intitle:.|Excluir é com o sinal de menos.|Nessa ordem é entre aspas.|OR em maiúsculas é operador, não palavra procurada.
+vi-win-6|Recortar move o arquivo, não cria atalho.|Ficaria nas duas com Ctrl+C.|Ao colar, ele sai da primeira pasta.|Vai para a Lixeira com Delete.|
+vi-win-9|Ocultar é nas propriedades do arquivo.|Área de transferência é com Ctrl+C ou Ctrl+X.||Isso é Delete sem o Shift.|Shift+Delete apaga, não move.
+vk-busca-2|Faltam as aspas, e o operador é site:.|As aspas estão certas; o operador é site:, não in:.|O menos exclui “mandado”, e faltam as aspas.|Parênteses não pedem expressão exata, e site usa dois-pontos.|
+vk-chclick-1|Shift + clique abre em nova janela.||Abre a nova guia e já vai para ela.|Alt + clique baixa o link.|Um clique já abre, na própria guia.
+vl-busca-2|Nessa ordem é entre aspas.|Domínio é com site:.||Uma ou outra é com OR.|Expressão exata é entre aspas.
+wa-chbar-1||Isso é Ctrl + Shift + T.|Isso é Shift + Delete.|Na guia atual é Ctrl + Enter, sem o Shift.|Isso é Ctrl + Shift + N.
+wa-reabre-2||Guia vazia é Ctrl + T.|Fechar guia é Ctrl + W.|Janela anônima é Ctrl + Shift + N.|Cada toque reabre mais uma guia.
+wa-w11-1|O mínimo é 4 GB, não 16.|Falta memória, com qualquer monitor.|2 GB de RAM ficam abaixo dos 4 exigidos.||128 GB passam do mínimo de 64.
+wd-bus-1|Expressão exata é entre aspas.||PDF é com filetype:, e o menos aqui exclui.|Uma ou outra é com OR.|Restringir a um site é com site:.
+wd-bus-3|PDF é com filetype:pdf.|Para excluir, seria -site:.|site: fica naquele domínio, não nos parecidos.||site: limita onde procurar, não quem aponta para ele.
+m198|O I veio por SMS, e o III não teve ligação.|Trocou os dois primeiros: S de SMS, V de voz.|Trocou os dois últimos: telefonema é vishing.|Trocou as pontas: DNS adulterado é pharming.|
+p26|Falta a base: o completo de domingo.|O diferencial de sexta já acumula os anteriores.||Falta o completo, e bastaria o diferencial de sexta.|Perderia tudo o que mudou na semana.
+vi-od-1|Deixa o arquivo só on-line; não é permissão.||Permitiria alterar.|Iguala computador e nuvem; não é permissão.|Troca o arquivo de pasta.
+vi-od-4|Só ajuda quando o arquivo foi excluído.|Guarda o que foi copiado, não versões.|Copia a aparência do texto.|Tira a cópia do computador, sem voltar no tempo.|
+vi-od2-2|É para guardar no computador, não para compartilhar.|Qualquer colega da organização abriria.||Quem recebesse o link encaminhado abriria.|Só faz outra cópia do arquivo.
+vi-od2-6|Dá acesso a outros; não libera espaço.|Tiraria também da nuvem.|Serve para mover o arquivo de pasta.|Faz o contrário: guarda no computador.|
+vi-teams-3||Grava a reunião; não mostra documento.|É onde se aguarda a entrada na reunião.|Muda o que aparece atrás da pessoa.|Mostraria tudo, inclusive as notificações.
+vi-teams-4||Câmera é Ctrl+Shift+O.|Levantar a mão é Ctrl+Shift+K.|O M é de microfone; para sair, há o botão Sair.|A gravação se inicia no menu Mais opções.
+vi-teams-6||Serve para convidar alguém para a reunião.|Só tira a pessoa do vídeo.|Registra a reunião; não pede a palavra.|Mostra a tela a todos; não pede a palavra.
+vi-teams-7|Todos os membros da equipe veem.|Guarda os documentos do canal.|Guarda anotações da equipe, à vista de todos.|Todos os membros da equipe veem.|
+vi-tm2-4||Lixeira guarda o que foi apagado.|O feed mostra avisos e menções.|Canal privado é parte de uma equipe, só para convidados.|Não existe essa sala no Teams.
+vi-tm2-5||A pessoa sumiria do vídeo.|Mostra a tela; o ambiente atrás continua aparecendo.|Só pede a palavra.|Tira o som, não o fundo.
+vi-tm2-7|As notificações continuam chegando.|Só informa a ausência; não silencia.||Só informa que a pessoa saiu por instantes.|Esconde a presença, mas não silencia os avisos.
+vi-tm2-9|Mostra quem está na reunião.|É a sala de espera.|Muda o que aparece atrás da pessoa.|Mostram a fala do momento, não o que foi escrito.|
+vi-w2-1|É da página, não da tabela.|Junta células em uma só.|Trata do cabeçalho da primeira página.|Separa em duas tabelas.|
+vi-w2-10|Marca termos para o índice remissivo.||São os símbolos de lista.|Indica a fonte de um trecho.|Reúne os títulos, não as legendas.
+vi-w2-13|Leva para outra página, em nova seção.||Leva para a página seguinte.|Só passa para a linha de baixo.|Leva para a próxima página ímpar.
+vi-w2-2||Esse comando é para criar tabela nova.|Insere um modelo pronto.|Insere uma planilha vazia.|Desenha as linhas à mão.
+vi-w2-6|É da tabela, não da página.||Repete o cabeçalho da seção anterior.|Alterna o cabeçalho entre páginas pares e ímpares.|Só esconde ou mostra o texto durante a edição.
+vi-word-1|É um bloco móvel para texto.|Só exibe marcas de parágrafo e espaços.|Registra inserções e exclusões.||Separa partes com layout próprio.
+vi-word-10|Só passam o texto para a coluna seguinte.|São símbolos de lista.|Copia a aparência do texto, não a orientação.||Só descem o texto uma linha.
+vi-word-3|Ctrl+G alinha à direita; negrito é Ctrl+N.|Ctrl+B salva, e Ctrl+T seleciona tudo.||Ctrl+T seleciona tudo, e Ctrl+U abre Substituir.|São os atalhos da versão em inglês.
+vi-word-5|Espaçamento é a distância entre linhas ou parágrafos.||Justificado é alinhamento: encosta nas duas margens.|É o contrário: só a primeira linha avança.|Espelhar serve para impressão frente e verso.
+vi-word-6|Número de página é em Inserir; legenda, em Referências.|Página Inicial formata o texto; Revisão corrige e comenta.|A primeira está certa; a legenda fica em Referências.|Layout tem margens e colunas; legenda não fica em Inserir.|
+vi-word-7|Só o primeiro está certo: em português, Ctrl+L e Ctrl+T.|Ctrl+S é sublinhado; salvar é Ctrl+B.|Ctrl+N é negrito, e Ctrl+U abre Substituir.|São os atalhos da versão em inglês.|
+vi-word-8||À direita é Ctrl+G.|Colunas ficam na guia Layout, sem esse atalho.|Centralizar é Ctrl+E.|À esquerda é Ctrl+Q.
+vk-alinha-1|Ctrl + C copia; centralizar é Ctrl + E.|Está na ordem trocada.|Ctrl + L alinha à esquerda no Writer.|No Writer, são esquerda e direita.|
+vk-ctrldel-2||Só recorta o que está selecionado.|Apaga uma letra só.|Não apaga a palavra à esquerda do cursor.|Apaga à direita; a palavra está à esquerda.
+vk-ppt-2|F5 não parte do slide selecionado nem do seguinte.||Do slide selecionado é Shift + F5.|F5 não começa pelo último.|F5 sozinha começa sempre do primeiro.
+vu-word-2|Só leva a uma página, seção ou linha.||Só encontra; não troca.|Guarda trechos prontos para inserir.|Copia a aparência, não troca palavras.
+vu-word-3|Mantém ênfases, como negrito e itálico.||Cola uma figura: não dá para editar o texto.|Liga o texto ao arquivo de origem.|Traz a fonte, a cor e o negrito da página.
+vu-word-4|Manda o parágrafo inteiro para uma página nova.|Só impede a separação de sílabas.|Prende um parágrafo ao seguinte, como título e texto.||Só tira a numeração das linhas.
+wa-ctrldel-1|Só apaga do cursor para a direita.|Assim nada teria sido apagado.|Seria com Ctrl + Backspace, que apaga à esquerda.||Ctrl + Delete leva todo o resto da palavra, não uma letra.
+wb-tm-10||É status: só silencia as notificações.|É a sala de espera para entrar.|Mostram a fala em texto na tela.|É da equipe toda, não divide a reunião.
+wb-tm-3|A gravação fica na nuvem, não no computador de cada um.|Ali ficam anotações, não o vídeo.||Rascunhos guarda e-mail não enviado.|Seria se a reunião fosse de um canal.
+wb-tm-4|O O é da câmera; para sair, há o botão Sair.|Levantar a mão é Ctrl+Shift+K.|A gravação se inicia no menu Mais opções.||Microfone é Ctrl+Shift+M.
+wb-tm-5|Câmera é Ctrl+Shift+O.||O K é de levantar a mão; compartilhar tem botão próprio.|O K não abre o chat: levanta a mão.|Microfone é Ctrl+Shift+M.
+wb-tm-6|Mostra a tela; não registra falas.|Só chama a atenção de alguém.||Só esconde o ambiente atrás da pessoa.|É para desenhar e anotar, não para registrar falas.
+wb-tm-7|É papel de reunião, não de equipe.|É de fora da organização, com menos poderes.|É papel de reunião, não de equipe.|Tempo de equipe não dá poder de administrar.|
+wc-w2-1|Copia a aparência do texto.||Limita quem pode mudar, em vez de marcar a mudança.|Mostra os títulos para navegar.|Troca palavras, sem nada para aceitar depois.
+wc-w2-4|Só impede a separação de sílabas.|Cuida de linhas soltas dentro do mesmo parágrafo.||Mandaria o título sempre para uma página nova.|Só avança a primeira linha.
+wc-w2-5|Prende parágrafos inteiros, não linhas do mesmo parágrafo.|Só encosta o texto nas duas margens.|Só afasta ou aproxima as letras.||Só recua as linhas depois da primeira.
+wc-w2-6|Cor não transforma o texto em título.||Negrito não basta: falta o estilo.|Criam lista, não título.|Tamanho não transforma o texto em título.
+yf-w-2||Fica no pé da página, com número.|Fica na página em que foi posta, não em todas.|É a caneta marca-texto.|Aumenta só a primeira letra do parágrafo.
+yf-w-3|Deixa a letra pequena e elevada, como em m².||Insere texto decorativo, como objeto.|Só troca a caixa das letras.|Aumenta a letra sem encaixá-la em três linhas.
+yf-w-9|Estilo Título muda fonte e cor, sem ondulado.|Hiperlink aparece azul, com sublinhado reto.||Gramática tem outra cor; vermelho é ortografia.|Comentário aparece na margem.
+e17|Serve para recuperar dados, não para isolar.||Protege o tráfego na rede.|Protege o tráfego na rede.|Controla a instalação, não o acesso entre apps.
+m195||Endereço é dado pessoal comum.|O IV é anonimizado: não é dado pessoal.|Endereço é comum, e faltou a biometria do I.|Endereço é comum, e o IV é anonimizado.
+m178|Trocou o I com o III: não achou é #N/D.||SOMAR não é função: erro de nome, e não de valor.|O nome errado é o II; o I não achou o código.|No I não há divisão: o PROCV não achou o código.
+vi-x2-10|Só divide as páginas; o resto continua saindo.||Esconde linhas por conteúdo, não define a impressão.|Junta as células e perde conteúdo.|Só prende linhas e colunas na tela.
+vi-x2-11|Repete linhas ou colunas em cada página.|Imprime no tamanho real: a coluna continua sobrando.|Escolhe o que imprimir, não o tamanho.|Só imprime as linhas da grade.|
+vi-x2-9|Define o que sai no papel.|Faria a linha sumir.|Impede alterações nas células.|Repete a linha no papel, não na tela.|
+vi-xl-12|A tabela tem de começar na coluna do código, A.||A coluna 2 é o nome; o setor é a 3.|O valor procurado vem antes da tabela.|VERDADEIRO faz busca aproximada, não exata.
+vk-lokey-2|Fechar é Ctrl + Q, sem o Shift.||Isso é Ctrl + Delete.|Isso é Ctrl + Enter.|Isso é Ctrl + Z.
+vu-x2-1|Controla o que se digita, não a cor.|Esconde linhas, sem mudar a cor.|Resume os dados por campos.|Copia um formato fixo, sem olhar o valor.|
+vu-x2-2|Muda a cor, mas aceita qualquer valor.|Só põe em ordem.|Só prende linhas e colunas na tela.|Mostra só as linhas que atendem ao critério.|
+vu-x2-3|Não é recurso de resumo de dados.||Mostra partes de um total em desenho.|É do Word: cartas para uma lista.|Define o que sai no papel.
+vu-xl-19||A fórmula continua; só o intervalo muda.|Abaixo da linha 5 ainda há células: vai até B9.|Só se a célula citada sozinha fosse excluída.|Com uma linha a menos, o intervalo encolhe.
+wa-lucro-2|Esse é o caso de LUCRO.||A função não trata de título vencido.|A função não depende da moeda.|A função não trata de correção por inflação.
+wc-x2-2|Faz o contrário: junta células.||Ordena ou esconde linhas.|Exclui linhas repetidas.|Só prende linhas e colunas na tela.
+wc-x2-3|Mesclar não calcula nada.|Fica o da esquerda, não o da direita.|O valor de A1 é mantido.||Juntar textos é com & ou CONCAT.
+yf-x-13|Dá cor fixa, sem olhar o valor.|Ordena ou esconde linhas.|Copia um formato fixo.||Controla o que se digita, não a cor.
+yf-x-14|Divide o conteúdo em várias colunas.|Muda a aparência, mas aceita qualquer valor.|Resume os dados por campos.||Impede alterar a célula, em vez de oferecer opções.
+yf-x-15|Define o que sai no papel.|Junta células em uma só.||Só prende linhas e colunas na tela.|Divide o conteúdo em várias colunas.
+yf-x-16|Exclui linhas repetidas.|Só quebra a linha dentro da mesma célula.|Troca linhas por colunas.||Faz o contrário: junta células.
+yf-x-17|Traz a fórmula junto.||Copia só a aparência.|Cola só a aparência.|Cria uma fórmula que aponta para a célula copiada.
+m30||Dois-pontos é proibido.|A barra é proibida.|O ponto de interrogação é proibido.|O asterisco é proibido.
+vi-net-1|Quem está em Cco pode responder.|Lia está no Cc e também recebe.||Só para o remetente é Responder.|O remetente, Rosa, sempre recebe.
+vi-net-12||Guarda o que foi apagado.|Guarda o que chegou.|Guarda o que já saiu.|Guarda mensagens indesejadas.
+vi-net-13|Falta o @.|Endereço de e-mail não tem espaço.|Só pode haver um @.||Falta o domínio completo, como .com.br.
+vi-net-14|Na mesma aba é o clique comum.||Anônima é Ctrl+Shift+N, no Chrome.|Baixar o link é Alt + clique, no Chrome.|Imprimir é Ctrl+P.
+vi-net-16|Iria para todos os que estão em Para e Cc.|Manda a mensagem a novos destinatários.|É campo de destinatário, não forma de responder.||Tirar o assunto não tira os destinatários.
+vi-net-6|O @ não limita a busca a um domínio.||O operador é site:, com dois-pontos.|filetype: é para tipo de arquivo, como pdf.|O menos excluiria esse site.
+vi-net-8|O sinal > não é operador do Google.|Procuraria a palavra pdf no texto.|site: pede um domínio.|O menos excluiria a palavra pdf.|
+vi-net2-10||Ali se digita o endereço; não guarda arquivos.|São os endereços salvos.|São os arquivos que o usuário baixou.|São programas acrescentados ao navegador.
+vi-net2-2|PDF é com filetype:pdf.|Site é com site:.|Expressão exata é entre aspas.||No endereço é com inurl:.
+vi-net2-3|O sinal que exclui é o de menos.||As aspas fariam procurar essa frase.|Assim mostraria só o tribunal.|filetype: é para tipo de arquivo.
+vi-net2-4|Encaminhar não leva os destinatários antigos.|O remetente só recebe se for digitado.||Só recebe quem foi digitado: Davi.|Isso seria Responder a todos.
+vi-net2-6||O clipe não avalia segurança.|Não lida costuma aparecer em negrito.|Importante é o ponto de exclamação.|Respondida é marcada com uma seta.
+vi-net2-7|Guarda o que já saiu.||Guarda mensagens antigas que se quer manter.|Guarda o que ainda não foi enviado.|Guarda o que está a caminho de sair.
+vi-net2-8|Histórico é Ctrl+H.|Fechar a guia é Ctrl+W.|Localizar é Ctrl+F.|Tela cheia é F11.|
+vi-win-12|O ponto de interrogação é proibido.||Dois-pontos é proibido.|O asterisco é proibido.|A barra é proibida.
+vi-win-16|Foi substituído pelo segundo texto copiado.|A área de transferência comum guarda um item só.|O último item copiado fica guardado.||Os textos não se juntam: o segundo substitui o primeiro.
+vi-win-5|O Windows não distingue maiúscula de minúscula no nome.|O Windows não distingue maiúscula de minúscula no nome.||O ponto de interrogação é proibido.|Já existe um arquivo com esse nome.
+vi-win-7||Fechar é Alt+F4.|Win+D não duplica janela.|Explorador é Win+E.|Bloquear é Win+L.
+vi-win-8|Copiar é Ctrl+C e Ctrl+V.|Isso é Shift+Delete.|Renomear é F2.||Nova janela é Ctrl+N.
+vk-busca-1|related: não filtra tipo de arquivo.|intype: não existe no Google.|site: pede um domínio.|url: não existe no Google.|
+vk-cco-1|Davi está em Cco: Bruno nem o vê.|Falta Ana, a remetente, e Davi está oculto.||Só para o remetente é Responder.|Carla está no Cc e recebe; Davi está oculto.
+vk-cco-2|Só para o remetente é Responder.|Quem está em Cco pode responder.||O remetente, Ana, sempre recebe.|Quem responde não entra na lista de destinatários.
+vk-chbar-1|Abre em nova janela, e não na guia atual.|Abre em nova guia.|Só pesquisa a palavra ou abre a sugestão.||Não completa o www. e o .com.
+vk-chclick-2|Em segundo plano é Ctrl + clique.|Na mesma guia é o clique comum.|Anônima é Ctrl + Shift + N.|Nova guia já exibida é Ctrl + Shift + clique.|
+vk-chclick-3|Alt + clique baixa o link.||Abre em nova janela.|Não é atalho do Chrome para isso.|Abre a guia, mas você continua na atual.
+vk-prior-1|Revisão tem ortografia, tradução e idioma.|Em Opções ficam temas, Cco e confirmações.|O grupo está certo; a guia é Mensagem.|Ali se muda a aparência do texto.|
+vk-reabre-1||Abre uma guia nova, vazia.|Fecha a guia atual.|Desfaz digitação, não reabre guia.|Abre janela InPrivate.
+vl-favor-2|Está na ordem trocada.|Anônima é Ctrl + Shift + N.|Ctrl + H é de histórico, não de ajuda.||Histórico é o Ctrl + H, o primeiro.
+vl-prior-1|Cadeado é de mensagem criptografada.|Clipe é anexo.|É a Prioridade Baixa.|Bandeira é de acompanhamento.|
+vu-win-1||Mostra pastas e arquivos.|Reúne configurações do sistema.|É editor de texto simples.|Apaga arquivos desnecessários.
+vu-win-2|Aba do navegador é Ctrl+Tab.|Menu Iniciar é a tecla Windows.||Minimizar todas é Win+M.|Fechar é Alt+F4.
+vu-win-3|Delete apaga; não oculta.||Apagar não copia nada.|Delete apaga; não move.|Isso vale para o disco local.
+vu-win-5|Projeção é Win+P.||Pesquisa é Win+S.|Configurações é Win+I.|Executar é Win+R.
+wa-kernel-2|Procura programas maliciosos.|Guarda o que foi copiado.||É memória física só de leitura.|É programa para acessar páginas.
+wa-nomearq-1|Ponto pode.|Hífen pode.|Cerquilha pode.||Sublinhado pode.
+wa-reabre-1|Fechar a guia é Ctrl + W.|Privativa é Ctrl + Shift + N; no Firefox, com P.|Duplicar é no menu da guia.||Guia nova é Ctrl + T, sem o Shift.
+wd-bus-2|O menos exclui as páginas com “edital”.|Uma ou outra palavra, sem ordem.||O sinal + não pede expressão exata.|site: pede um domínio.
+wd-bus-4|filetype: é para tipo de arquivo.||Aspas procuram em qualquer parte da página.|site: pede um domínio.|inurl: procura no endereço.
+yf-j-1|Fechar é no X ou com Alt+F4.|Isso é na Visão de Tarefas.|Maximizar é na borda de cima.|Minimizar é no traço da barra de título.|
+yf-j-5|Reúne configurações do sistema.||Apaga arquivos desnecessários.|É editor de texto simples.|Mostra o que está em execução e encerra.
+yf-j-8|Arquivo oculto aparece apagado, sem seta.|O ícone não avalia segurança.||Compactado tem um zíper no ícone.|Pasta vazia não tem seta.
+yf-n-1||Certificado identifica a pessoa com par de chaves.|Esconde o conteúdo da conversa.|Só não guarda o histórico no computador.|Serve para assinar documento.
+yf-n-5||.leg é do Legislativo.|.org é de organizações.|.com é de comércio.|.gov é de governo.
+m175||Trocou o I com o II: quem instala o sistema operacional usa IaaS.|Trocou as pontas: editor pronto é SaaS.|Trocou o II com o III: programa pronto é SaaS.|Nenhum está no lugar: máquina virtual é IaaS.
+vk-nist-1|É usar de qualquer lugar e aparelho, pela rede.|É dividir os recursos entre vários clientes.||É crescer e encolher conforme a demanda.|É medir o uso e cobrar por ele.
+vk-nist-2|É modelo de implantação, não característica.||É medir o uso e cobrar por ele.|É contratar sozinho, sem falar com atendente.|É usar de qualquer lugar e aparelho, pela rede.
+vk-nist-3|É dividir os recursos entre vários clientes.|É usar de qualquer lugar e aparelho, pela rede.|É contratar sozinho, sem falar com atendente.||É crescer e encolher conforme a demanda.
+vi-tm2-1|Mostram reuniões e horários.||São salas de espera das reuniões.|São as pessoas.|São conversas fora dos canais.
+vi-tm2-3|Geral é visto por toda a equipe.||Arquivado está guardado, sem uso.|Público é aberto a quem quiser entrar.|Padrão é visto por todos os membros.
+vi-w2-7|Só controla o texto ao redor de figuras.||Leva à coluna seguinte, com a mesma numeração.|Só desce uma linha.|Muda de página, mas a numeração segue igual.
+vi-w2-8|Mudaria de página.||Levaria à próxima página par.|Levaria à próxima página ímpar.|Não é quebra de seção.
+vi-word-13|Inserir tem tabela, imagem e número de página.|Referências tem sumário, notas e legendas.|Revisão tem ortografia, comentários e alterações.||Exibir tem zoom, régua e modos de exibição.
+vi-word-2|Vai para o início do documento.||Vai para o fim do documento.|Quebra só a linha.|É do Excel: quebra linha na célula.
+vi-word-9|É do Excel: quebra linha na célula.||Quebra a página.|Só avança até a próxima parada de tabulação.|Cria um novo parágrafo.
+vk-drive-1|Tem mais poderes do que só ver.|Tem todos os poderes sobre o arquivo.|Também pode comentar.||Pode alterar o arquivo.
+vu-word-1|É o contrário: as outras linhas entram.|Recua o parágrafo inteiro pela direita.||Serve para impressão frente e verso.|Recua o parágrafo inteiro pela esquerda.
+wa-alinha-1|À direita é Ctrl + G.|Centralizado é Ctrl + E.||Ctrl + Q é o da esquerda.|Justificado é Ctrl + J.
+wa-alinha-2|Alinha só à esquerda.|É negrito.||Centraliza.|Alinha só à direita.
+wa-drive-1|Não é papel do Google Drive.|Não é papel de edição.|Só vê e comenta.||Só vê.
+wb-tm-8|Arquivado está guardado, sem uso.|Padrão é só da própria equipe.||Geral é só da própria equipe.|Ocultar só tira da sua lista; não dá acesso a ninguém.
+wb-tm-9|Ocupado aparece em chamada ou compromisso.|É escolhido pela pessoa ou ao apresentar a tela.|Exige o computador em uso.|Depende de reunião em curso.|
+wc-w2-3|Exibir tem zoom, régua e modos de exibição.|Inserir tem tabela, imagem e cabeçalho.||Referências tem sumário, notas e legendas.|Correspondências tem a mala direta.
+yf-w-10||Perde toda a formatação.|Continua fácil de alterar.|É o formato de edição do Word.|É modelo para criar documentos.
+yf-w-8|O formato muda a posição do 2, sem pôr hífen.|Sobrescrito não muda a letra para maiúscula.|Negrito é outro formato.||Isso é subscrito: embaixo.
+e19|ARP acha o MAC a partir do IP.|DHCP distribui os endereços IP.||FTP transfere arquivos.|SMTP envia e-mail.
+e20|DNS acha o IP a partir do nome.||NAT troca IP privado por público.|HTTPS acessa páginas com criptografia.|DHCP distribui os endereços IP.
+m36|E exige as duas condições, e 4 não chega a 7.|OU aceita uma só: 95 passa de 90.|SE devolve o texto escolhido, não VERDADEIRO.||SE devolve o texto escolhido, não FALSO.
+p7|Dividir por zero dá erro, não zero.|Seria com texto no lugar de número.||Seria busca que não achou o valor.|Seria célula que foi excluída.
+vi-x2-1|Mostra a relação entre duas medidas.|Compara vários critérios de um mesmo item.|Mostra evolução no tempo.||Mostra abertura, alta, baixa e fechamento.
+vi-x2-12||Guarda só texto.|Guarda só os valores, separados por um sinal.|É para leitura: não guarda macro.|Salva a planilha sem as macros.
+vi-x2-2||Compara vários critérios de um mesmo item.|Mostra partes de um todo, em um só momento.|Mostra partes de um todo, em retângulos.|Mostra partes de um todo, como a pizza.
+vi-xl-2|O conteúdo da primeira célula fica.|Mesclar não junta os textos.||Fica o da esquerda, não o da direita.|Mesclar não junta os textos.
+vi-xl-6|6 não chega a 7.|SE devolve o texto escolhido, não FALSO.||SE devolve o texto escolhido, não VERDADEIRO.|6 passa de 5: vale o segundo teste.
+vk-eerro-1|A função responde VERDADEIRO ou FALSO, não repete o erro.|ÉERRO deixa de fora justamente o #N/D.|A função responde VERDADEIRO ou FALSO.||A função responde VERDADEIRO ou FALSO.
+vk-lucro-2|Calcula correlação entre dois conjuntos.|É rendimento de título com deságio.|Junta textos.||Tira caracteres não imprimíveis, não espaços.
+vu-x2-4|Confirma e desce para a célula de baixo.|Confirma e sobe; assim se quebra linha no Word.||Vai para a célula da direita.|Confirma e fica na mesma célula.
+vu-xl-11|Seria DIREITA.||Pediu 3 letras, não 1.|3 é a quantidade de letras, não o resultado.|Pega só as 3 primeiras letras.
+vu-xl-12||Começou na 3ª letra; é na 4ª.|Seria ESQUERDA com 3 letras.|Seria DIREITA com 3 letras.|Pegou 4 letras; são 3.
+vu-xl-17|Seria busca que não achou o valor.||Seria célula que foi excluída.|Seria tipo errado, como somar texto.|Seria divisão por zero.
+vu-xl-18|Seria nome de função errado.|O Excel não entende “dez” como 10.|Seria com a função SOMA, que ignora o texto.|Seria busca que não achou o valor.|
+vu-xl-20|Conta só as que têm número.|Conta as letras de um texto.||Conta as preenchidas.|Conta as que atendem a um critério.
+vu-xl-21|Extrai o dia de uma data.|Traz a data e também a hora.|Extrai o ano de uma data.|Monta uma data com ano, mês e dia.|
+vu-xl-9||SE devolve o texto escolhido, não FALSO.|SE devolve o texto escolhido, não o número.|Seria com E: no OU, o 9 já basta.|SE devolve o texto escolhido, não VERDADEIRO.
+wa-eerro-2|A função responde VERDADEIRO ou FALSO, não repete o erro.|Entre os erros, só o #N/D daria FALSO.|A função responde VERDADEIRO ou FALSO.|O erro de B2 é divisão por zero, e a função não o repete.|
+wc-x2-5|Cola só a aparência.|Não deixa célula vazia apagar o destino.||Cola só o resultado, sem a fórmula.|Cria uma fórmula que aponta para a origem.
+yf-x-1|SEERRO troca o erro pelo segundo argumento.|SEERRO mostra o texto escolhido, não FALSO.||SEERRO mostra o texto escolhido, não zero.|8 é só o valor de A1.
+yf-x-10|AGORA não leva argumento e traz a hora.|Falta o par de parênteses, e daria só o mês.|DATA pede ano, mês e dia.|DIA pede uma data e devolve só o dia.|
+yf-x-18|O & junta; ele não aparece no resultado.|As aspas só marcam o texto; não aparecem.|Seria sem o espaço entre aspas.|O & aceita texto; o erro seria com +.|
+yf-x-3|Seria DIREITA.|Começa na primeira letra, não na segunda.|Pegou 4 letras; são 3.||3 é a quantidade de letras, não o resultado.
+yf-x-4|Pegou só um caractere; são 2.|Esses estão no meio do texto.||Seria ESQUERDA.|Pegou 4 caracteres; são 2.
+yf-x-7|SE devolve o texto escolhido, não FALSO.|A fórmula não tem erro de tipo.|SE devolve o texto escolhido, não VERDADEIRO.||E exige as duas: 60 não chega a 75.
+yf-x-8|SE devolve o texto escolhido, não o número.||SE devolve o texto escolhido, não VERDADEIRO.|Seria com E: no OU, o 7 já basta.|SE devolve o texto escolhido, não FALSO.
+yf-x-9|Soma tudo, sem critério.|Conta células, não soma.|Calcula a média.|Busca um valor na tabela.|
+p10|Abre o Explorador.||Bloqueia o computador.|Abre o Gerenciador de Tarefas.|Mostra a Área de Trabalho.
+vi-net-10|Adiciona aos favoritos.|Abre nova guia.|Mostra os downloads.||Imprime.
+vi-net-15|Todos veem quem está no Cc.|É forma de responder, não campo de endereço.|É o título da mensagem.|Todos veem quem está no Para.|
+vi-net2-11|São complementos do navegador.|São arquivos enviados com o e-mail.|São endereços salvos pelo usuário.||São ligações para outras páginas.
+vi-net2-12|É o nome do site no endereço.|É a empresa que dá acesso à internet.|É o programa que abre as páginas.|É a regra de comunicação, como https.|
+vi-net2-9|Localiza palavra na página.|Abre o histórico.||Mostra os downloads.|Abre nova janela.
+vi-win-1|Arrastar não exclui.|Compactar é por comando próprio.|Atalho é com Alt pressionado.||Copia se for outra unidade, ou com Ctrl.
+vi-win-13|Só alterna entre janelas.|Abre o Explorador.||Fecha o programa.|Mostra a Área de Trabalho, sem pedir senha.
+vi-win-14||Cancela a ação.|Passa de um item da janela a outro.|Não seleciona arquivos.|Seleciona só os clicados, um a um.
+vi-win-15|Abre o Explorador.|Abre o Gerenciador de Tarefas.|Fecha o programa.|Abre o histórico da área de transferência.|
+vi-win-2|Cancela a ação.||Não seleciona arquivos.|Passa de um item da janela a outro.|Pega o intervalo inteiro, com os do meio.
+vk-chbar-2|Recarrega a página.|Para o carregamento.||Leva o cursor à barra de endereço.|Adiciona aos favoritos.
+vk-kernel-1|Liga a máquina e chama o sistema; fica na placa-mãe.|Cuida de um dispositivo só.||É memória física, não parte do sistema.|É a interface com o usuário.
+vk-modem-1|Acha o IP a partir do nome.|Só repete o sinal para as máquinas da rede.|Liga as máquinas da mesma rede.||Liga redes diferentes.
+vl-favor-1|Abre o histórico.|Mostra os downloads.|Localiza palavra na página.|Só com Shift: mostra a barra de favoritos.|
+wa-chbar-2|Abre o histórico.|Só com Shift: mostra a barra de favoritos.|Mostra os downloads.||Imprime.
+wa-nomearq-2|Acento pode.||Número pode.|Ponto pode.|Espaço pode.
+yf-j-2||Colunas mostram dados do arquivo no modo Detalhes.|Atalho aponta para um item.|Biblioteca reúne pastas em um só lugar.|Widgets mostram clima e notícias.
+yf-j-3||É cópia de segurança.|É programa.|É imagem de disco.|É documento do Word.
+yf-j-7|Mostra ícone com nome, tipo e tamanho, sem colunas.|Mostra a miniatura e o nome.||Mostra só o nome.|Mostra só os nomes, em lista.
+yf-n-2|Spam é propaganda; aqui querem a senha.|É baixar arquivo.||É cópia de segurança.|É barreira de proteção da rede.
+yf-n-3|Mostra propaganda.|Espiona o usuário.||É arquivo de preferências do site.|É barreira de proteção da rede.
+yf-n-4|É entrar com usuário e senha.||É cópia de segurança.|É assistir sem baixar o arquivo.|É o contrário: do computador para a rede.
+p25|Phishing depende de clicar em uma isca.||Smishing chega por SMS.|Spyware espiona o computador.|Worm se espalha sozinho pela rede.
+l8|Entrega máquinas virtuais, não programa pronto.|É plataforma para quem desenvolve.||É modelo de implantação, não de serviço.|É área isolada da rede, não nuvem.
+vk-nuvem-1|Privada é de uma organização só.|Pública é aberta a qualquer cliente.||Mensurado é o serviço; não é tipo de nuvem.|Híbrida junta dois ou mais tipos.
+vk-nuvem-2||Seria só a nuvem própria.|Seria só a do provedor.|Não está entre os quatro modelos de implantação do NIST.|Comunitária é de um grupo com o mesmo interesse.
+vk-paas-1|Ela só usaria um programa pronto, sem publicar o seu.|É modelo de implantação, não de serviço.|Ela teria de cuidar do sistema operacional.|É modelo de implantação, não de serviço.|
+vk-paas-2||É modelo de implantação, não de serviço.|É modelo de implantação, não de serviço.|É plataforma para quem desenvolve.|Entrega máquinas virtuais, não programa pronto.
+wa-nuvem-1|Pública é aberta a qualquer cliente.|Não está entre os quatro modelos de implantação do NIST.|Comunitária é de um grupo de organizações.|Híbrida junta dois ou mais tipos.|
+wa-nuvem-2||Híbrida junta dois ou mais tipos.|Comunitária é de um grupo com o mesmo interesse.|Local é o que fica na própria organização.|Privada é de uma organização só.
+vk-ppt-1|Encerra a apresentação.|Abre o Modo do Apresentador.|Não é o atalho do slide atual.||Começa do primeiro slide.
+vu-word-5|Imprimiria também 3 e 4, e deixaria a 6 de fora.|O traço vai da menor para a maior página: 5-7.|Imprimiria também 3 e 4.|A barra não separa páginas, e falta a 6.|
+wa-ppt-1|Começa do primeiro slide, no modo comum.|F7 faz a verificação ortográfica.||Não abre o Modo do Apresentador.|Começa do slide atual.
+wa-ppt-2|Seria com F5 sozinho.|Nada leva ao segundo slide.|É o seguinte; a exibição começa no selecionado.|É o último, não o selecionado.|
+e21|É público: o DNS do Google.||A faixa 200 é pública.|É IPv6.|Passou da faixa, que vai até 172.31.
+m34||Leu o critério como >20 e deixou a linha 5 fora.|Conta as linhas: seria CONT.SE.|Soma B1:B5 inteiro, sem critério.|Soma a coluna A, como se faltasse o 3º argumento.
+m35|Tratou tudo como travado.|Andou $C$1, que é travada.|Andou a coluna travada de $A2.|Andou só as linhas; faltou a coluna de B2.|
+p8|Não andou nada.||Andou a coluna A, que é travada.|Andou a linha travada e deixou a coluna B parada.|Tirou os cifrões; eles continuam na cópia.
+vi-xl-1|Contou a célula vazia como zero: 30 ÷ 3.|É só o valor de A3.|É a soma, não a média.||Só se não houvesse nenhum número.
+vi-xl-11||Andou a linha travada por $.|Não andou nada.|Andou as linhas, não as colunas.|Andou as colunas, não as linhas.
+vi-xl-3|É o valor de A3.|A alça soma de 5 em 5; não multiplica.||Repetiria o 5; duas células criam sequência.|Repetiria o 10; duas células criam sequência.
+vi-xl-4|É a soma deles: seria SOMASE.|São todas as células, sem o critério.|Contou as menores que 7.|Esqueceu o 9: contou só os iguais a 7.|
+vi-xl-7|É o primeiro e também o segundo: o repetido conta.|3 é a posição pedida, não o valor.||É o menor de todos.|Seria o terceiro se o 45 contasse uma vez só.
+vi-xl-8|Somou 2 + 3 antes de multiplicar.|Fez na ordem em que aparece: 5 × 4 = 20, ao quadrado.|Trocou a potência por vezes 2.|Multiplicou 3 × 4 antes da potência.|
+vi-xl-9|CONT.NÚM conta só 10 e 20: são 2, não 5.|Só há dois números, e a vazia não conta.|CONT.VALORES não conta a célula vazia: são 4.||Trocou a ordem das duas funções.
+vk-eerro-2|Testa se é número.|Testa se é texto.||Deixa de fora justamente o #N/D.|Só responde VERDADEIRO para o #N/D.
+vu-x2-5|Abre a ajuda.||Recalcula as fórmulas.|Cria um gráfico.|Edita a célula.
+vu-xl-1|Seria com dois-pontos: de A1 até A5.||Somou de A1 até A4.|Somou A1 e A2.|Só entram duas células: 3 + 1.
+vu-xl-10||O + soma números; com texto dá erro.|Junta sem o espaço: MariaSilva.|SOMA só soma números; aqui daria 0.|Ponto e vírgula separa argumentos; não junta textos.
+vu-xl-13|A cópia desceu; não andou de coluna.|Os cifrões continuam na cópia.||$B$2 está travada; não desce.|A5 é relativa: desce 3 linhas.
+vu-xl-14|A é relativa: anda 2 colunas.||Trocou: a coluna travada é a B.|$B está travada; não anda.|A cópia ficou na mesma linha.
+vu-xl-15|Juntou 2 + 1 antes de subtrair: 10 − 3.|Fez 10 − 4 e 2 + 1 antes de dividir.||Fez na ordem em que aparece: 6 ÷ 2 + 1.|A divisão é só 4 ÷ 2; o 10 fica fora dela.
+vu-xl-16||Soma 15 unidades, não 15%.|É desconto de 15%.|Dá só o acréscimo: 30.|Falta o sinal de vezes, e o % é do 15.
+vu-xl-2|Esqueceu de somar A4.|Somou também A3.|Somou só A1 e A4.|Trocou A4 por A3.|
+vu-xl-22|Contou também o dia 10.|Contou só os dias do meio.||Só se as duas datas fossem iguais.|Data é número: dá para subtrair.
+vu-xl-3|5 é a quantidade de células.||É o maior de todos.|É o primeiro e também o segundo: o repetido conta.|Seria o terceiro se o 7 contasse uma vez só.
+vu-xl-4|É o divisor.|É 17 − 5, uma subtração.|É a divisão com casas decimais.||É o quociente: o 5 cabe 3 vezes em 17.
+vu-xl-5||Seria subir até o inteiro.|Seria sem nenhuma casa.|Só cortou; a casa seguinte é 5, então sobe.|Seria com duas casas.
+vu-xl-6|Seria arredondar; INT vai para baixo.||Seria cortar com uma casa.|É a parte decimal, que INT descarta.|INT vai para baixo e não deixa casa decimal.
+vu-xl-7||É só a linha 3.|É a quantidade de linhas: seria CONT.SE.|Somou tudo, sem o critério.|É a soma dos valores de Penal.
+vu-xl-8|Incluiu o 10; seria com >=.|Somou os que não passam de 10.|Somou tudo, sem o critério.|É a quantidade: seria CONT.SE.|
+wa-eerro-1|Responde VERDADEIRO para qualquer erro.||Põe outro valor no lugar do erro; não testa.|Pega todos, menos o #N/D.|Testa se é número.
+wa-lucro-1|É rendimento de título com deságio.|Calcula correlação entre dois conjuntos.||Conta células que atendem a um critério.|Tira espaços extras de um texto só.
+wc-x2-1|O + soma números; com texto dá erro.|Junta sem o espaço.||Soma só números; com textos daria 0.|Ponto e vírgula separa argumentos; não junta textos.
+yf-x-11|Soma só 0,15 ao valor.|Falta o sinal de vezes.|Falta o sinal de vezes, e o % é do 15.||Divide por 0,15: o resultado passa de 200.
+yf-x-12|Desfaz um aumento de 10%.|Soma só 0,1.|Dá só o aumento: 20.||É desconto de 10%.
+yf-x-19|Célula vazia não soma nada.|Linha inteira se escreve 1:1 e 4:4.|Seria com A1:A3.||Seria com dois-pontos: A1:A4.
+yf-x-2||Só cortou; a casa seguinte é 5, então sobe.|Seria subir até o inteiro.|Seria com duas casas.|Seria sem nenhuma casa.
+yf-x-20|Ponto e vírgula separa argumentos.|O ponto é do LibreOffice.|Colchetes indicam outra pasta de trabalho.|Dois-pontos indicam intervalo.|
+yf-x-5|Contou as palavras.||Contou só o algarismo.|Contou só as letras.|Esqueceu o espaço.
+yf-x-6|É o maior de todos.|É o segundo maior.|Seria o segundo se o 3 contasse uma vez só.|2 é a posição pedida, não o valor.|
+vi-win-4||Ctrl+P imprime.|F3 pesquisa; não renomeia.|F5 atualiza, e Alt+F4 fecha a janela.|F4 abre a barra de endereço, e Alt+Tab alterna janelas.
+vk-nomearq-1||As aspas são proibidas.|A interrogação é proibida.|A barra é proibida.|Os dois-pontos são proibidos.
+vl-busca-1|filetype: é para tipo de arquivo.|O traço não é o sinal de intervalo.||Dois-pontos não são o sinal de intervalo.|São três pontos, e site: pede um domínio.
