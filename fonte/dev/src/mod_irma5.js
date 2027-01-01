@@ -33,7 +33,7 @@
     return !!o.mesma && (firme || o.f >= (!t.length || o.tema && !MR_LARGA.test(o.tema) ? .3 : .4));
   }
   // a própria questão, com as alternativas em outra ordem (para ele não marcar pela letra). Sem como embaralhar, ela volta como está
-  const mrOrigPode = it => { const L = hasAlts(it) ? LETTERS.filter(l => it.alternativas[l]) : []; return !!it.enunciado && L.length > 3 && L.includes(it.gabarito) && !it.est && !faltaParte(it) && !L.some(l => /\balternativas?\b|\b[A-E] e [A-E]\b|anteriores/.test(it.alternativas[l])); };
+  const mrOrigPode = it => { const L = hasAlts(it) ? LETTERS.filter(l => it.alternativas[l]) : []; return !!it.enunciado && L.length > 3 && L.includes(it.gabarito) && !it.est && !faltaParte(it) && !semContexto(it) && !L.some(l => /\balternativas?\b|\b[A-E] e [A-E]\b|anteriores/.test(it.alternativas[l])); };
   function espOrig(it){
     if (!mrOrigPode(it)) return null; const L = LETTERS.filter(l => it.alternativas[l]), m = shuffle(L.slice()); if (m.every((l, i) => l === L[i])) m.push(m.shift());
     const de = Object.fromEntries(L.map((l, i) => [l, m[i]])), para = l => L[m.indexOf(l)] || l, tr = s => String(s || "").replace(/\b(alternativas?|letras?|gabarito:?|op[çc][ãa]o) ([A-E])\b/gi, (t, a, l) => a + " " + para(l)).replace(/^([A-E])\)/gm, (t, l) => para(l) + ")");

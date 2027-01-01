@@ -88,7 +88,7 @@
     if (DISC_FORA_ESTUDO.has(it.disciplina)) return true;
     // 21/11/2026 (pedido dele: "o que não for relevante pra prova deve ser arquivado"): erro marcado fora_edital sai de toda revisão,
     // de qualquer prova; continua guardado no Caderno (apagar o campo no banco traz de volta)
-    if (it.fora_edital || semContexto(it)) return true;
+    if (it.fora_edital || semContexto(it) && !ctxVolta(it)) return true;
     if (!it.concurso) return false;
     const p = provaDe(it.concurso);
     if (!p || p.status !== "arquivada") return false;
@@ -321,6 +321,15 @@
     const v = !!faltaParte(it) || /texto(-base)?[^.\]]{0,80} n[ãa]o aparece/i.test(e) || (pt && e.length < 300 && (/^\s*\[Texto: [^\]]*\]/.test(e)
       || /\b(quadrinhos?|charge|tirinha)\b|(^|[^\wÀ-ÿ])(o autor|a autora|do autor|da autora)(?![\wÀ-ÿ])|\b(no|do|ao|pelo) texto\b|(º|°|o|\b(primeiro|segundo|terceiro|quarto|quinto|último)) par[áa]grafo/i.test(e)) && !/substitu[ií]|reescrit/i.test(e));
     semCtx.set(it, v); return v;
+  }
+  // 01/01/2027 (v727, pedido dele: "isso daí tinha que estar na revisão como erro"): o erro sem o texto volta à revisão quando o banco tem outra questão,
+  // completa, da mesma regra. Na tela entra só a outra; a que veio sem o texto nunca é mostrada. A lista fica neste aparelho para valer já na abertura.
+  const CTX_K = "cad-ctx-volta"; let ctxIds = new Set((() => { try { return JSON.parse(lsGet(CTX_K) || "[]"); } catch(_){ return []; } })()), ctxSemBanco = false;
+  const ctxVolta = it => !ctxSemBanco && ctxIds.has(it.id);
+  function ctxRefaz(){
+    if (typeof FD === "undefined" || !FD || !items.length) return; const n = new Set();
+    items.forEach(i => { if (i.dominada || i.exemplo || i.fora_edital || !semContexto(i)) return; try { if (espIrma(i, true)) n.add(i.id); } catch(_){} });
+    if (n.size === ctxIds.size && [...n].every(x => ctxIds.has(x))) return; ctxIds = n; lsSet(CTX_K, JSON.stringify([...n])); render();
   }
   if (window.__SEED) window.__semctx = () => Object.fromEntries(items.map(i => [i.id, status(i).k]));   // só no teste
   function hasAlts(it){ return it.alternativas && LETTERS.some(l => it.alternativas[l]); }
@@ -815,7 +824,7 @@
     if (!r.startedAt) r.startedAt = Date.now();
     if (!reviewing) reviewing = r;
     const it = r.it, st = it.etapa||0;
-    if (!r.mode) r.mode = wantsMirror(it) && !(semIa() && !mrOrigPode(it) && !espPronto(it)) ? "espelho" : "original";   // v725: sem outra questão da mesma regra, a própria, em outra ordem (mrTraz)
+    if (!r.mode) r.mode = semContexto(it) ? "espelho" : wantsMirror(it) && !(semIa() && !mrOrigPode(it) && !espPronto(it)) ? "espelho" : "original";   // v725: sem outra questão da mesma regra, a própria, em outra ordem (mrTraz)
     // 25/12: o banco de questões ainda não tinha carregado: se em seguida aparecer a questão irmã do erro de lei, ela entra no lugar (só nos primeiros segundos, antes de qualquer toque)
     if (r.mode === "original" && !r.espFd && typeof FD !== "undefined" && !FD && wantsMirror(it)){ r.espFd = 1; const t0 = Date.now(); fdLoad().then(() => { if (reviewing === r && !r.revealed && !r.pre && Date.now() - t0 < 4000 && espIrma(it, true)){ r.mode = null; renderReview(); } }, () => {}); }
     gdEntra(r);   // 31/12/2026 (v703): erro travado de RLM vem com a resolução por passos (mod_zguiado.js)
