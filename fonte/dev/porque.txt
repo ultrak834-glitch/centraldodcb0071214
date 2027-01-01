@@ -3788,3 +3788,303 @@ zb-cpp-1|Na linha colateral, vai só até o terceiro grau.|Impedimento não depe
 zb-cpp-2|A lei inclui o parente afim.||O cunhado já funcionou no processo.|Parentesco com quem atuou é impedimento, não suspeição.|Impedimento não depende das partes.
 zb-cf40-1|O § 5º reduz 5 anos.|O § 5º reduz 5 anos.||O § 5º reduz 5 anos.|O § 5º reduz 5 anos.
 zb-cf40-2|O ensino superior não está no § 5º.|Falta o ensino médio.|O superior não entra, e faltam os outros.||O § 5º fala de níveis de ensino, e o superior fica fora.
+zc-pd-01|O conceito fala em longo prazo e barreiras, não em incapacidade para o trabalho.|É o conceito de pessoa com mobilidade reduzida.||Falta a natureza intelectual, e o conceito não depende de atestado.|Só o de longo prazo, e a lei não pede perícia oficial.
+zc-pd-02|É biopsicossocial, e a equipe reúne várias profissões.||A análise documental é só um meio possível para o exame médico.|O exame médico é só uma parte da avaliação biopsicossocial.|Quem avalia é uma equipe, não um médico só.
+zc-pd-03|Entra na avaliação (inciso III).|Entra na avaliação (inciso IV).|Entra na avaliação (inciso II).|Entra na avaliação (inciso I).|
+zc-pd-04||O cordão é opcional; não há o que suprir.|A ausência do cordão não tira nenhum direito.|A prioridade continua em qualquer serviço.|Negar o direito por falta do cordão contraria a lei.
+zc-pd-05|O cordão é justamente das deficiências ocultas.|Pode pedir o atendente ou a autoridade competente.|A lei não impõe esse momento.||O símbolo não dispensa o documento.
+zc-pd-06||É a das vias e dos espaços públicos; aqui o obstáculo é do edifício.|É a dos sistemas e meios de transporte.|É atitude ou comportamento, não obstáculo de construção.|É a que dificulta o acesso às tecnologias.
+zc-pd-07|Arquitetônica é a que existe nos edifícios.|Atitudinal é comportamento, não obstáculo físico.||Essa é a dos sistemas e meios de transporte.|Tecnológica é a que dificulta o acesso às tecnologias.
+zc-pd-08|É a que existe nos edifícios.|É a das vias e dos espaços de uso coletivo.|É a dos sistemas e meios de transporte.|É a que dificulta o acesso às tecnologias.|
+zc-pd-09|É o ajuste pedido em cada caso, e não algo feito para todos.|São recursos que promovem a funcionalidade da pessoa com deficiência.|É poder alcançar e usar, com segurança e autonomia, espaços e serviços.||São objetos das vias, como postes, lixeiras e bancos.
+zc-pd-10|A lei não traz essa condição.||Pode ter custo; não pode ser desproporcional e indevido.|Basta que o ajuste seja requerido no caso.|Isso é desenho universal.
+zc-pd-11|A lei não usa esse nome.|São ajustes feitos em cada caso, sem ônus desproporcional.|São partes de obras, como pavimentação e iluminação pública.||Serve a todas as pessoas, sem adaptação.
+zc-pd-12|A lei fala em dificuldade por qualquer motivo.|Vale a dificuldade permanente ou a temporária.|Isso faz parte do conceito de pessoa com deficiência.|A lei inclui também gestante, lactante e pessoa com criança de colo.|
+zc-pd-13|Pode ser de fora da família e pode receber.||Técnicas de profissões regulamentadas ficam de fora.|Pode ser da família, e a remuneração é facultativa.|Na escola, atua o profissional de apoio escolar.
+zc-pd-14||Técnicas de profissões regulamentadas estão excluídas.|São todos os níveis e modalidades.|Ele cuida de alimentação, higiene e locomoção.|As instituições privadas também entram.
+zc-pd-15|Mobiliário urbano são objetos das vias.|Essas ampliam a autonomia e não são unidades do Suas para quem depende.||A lei não usa esse nome para essas unidades.|Reabilitação prepara para o trabalho; não é acolhimento.
+zc-pd-16|A lei fala em propósito ou efeito.|A lei não exige repetição.|Ofensa em público não é requisito.|Alcança a ação e a omissão.|
+zc-pd-17||O tipo de deficiência não muda a regra.|A lei não pede autorização de ninguém.|A acessibilidade não depende da vaga reservada.|A pessoa não é obrigada a usar o benefício.
+zc-pd-18|É a lista da mobilidade reduzida.||Falta a mulher.|Indígena e refugiado não estão na lista.|Faltam a criança e o adolescente; curatela não está na lista.
+zc-pd-19|A deficiência não afeta a capacidade civil.|A lei não exige autorização do juiz.|As duas coisas estão garantidas no mesmo inciso.||A lei não condiciona o casamento ao curador.
+zc-pd-20|A lei não traz essa ressalva.|O curador não pode autorizar o que a lei veda.||A lei veda e não abre exceção para o juiz.|A pessoa tem direito de conservar a fertilidade.
+zc-pd-21|A lei não exige companhia de ninguém.|A lei garante as duas condições.||A lei não separa pelo tipo de deficiência.|A igualdade de oportunidades impede essa preferência.
+zc-pd-22|É dever, não faculdade.|O dever alcança também quem não é da família.|O dever não depende da profissão.||O dever alcança qualquer pessoa.
+zc-pd-23|A lei manda remeter peças ao Ministério Público.|O destinatário é o Ministério Público.|O dever nasce do conhecimento do fato, sem pedido.|O juiz não promove ação penal.|
+zc-pd-24||Sociedade e família também respondem.|Faltam a sociedade e a família; o MP não está no artigo.|Para o Estado também é dever.|O dever é dos três ao mesmo tempo, sem ordem.
+zc-pd-25|Estende-se ao acompanhante.||Estende-se ao acompanhante.|Estende-se ao acompanhante.|Estende-se ao acompanhante.
+zc-pd-26|Proteção e socorro se estendem a ele.|Falta a tramitação processual.|Os dois se estendem a ele.|O acesso à informação se estende a ele.|
+zc-pd-27|A regra é a mesma nos dois.|Existe, mas condicionada aos protocolos.|Na emergência, a prioridade segue os protocolos médicos.||Depende dos protocolos, não de uma ordem.
+zc-pd-28||O assunto do processo não importa.|Vale como parte ou interessada, em todos os atos.|Os procedimentos administrativos também entram.|A lei inclui a interessada.
+zc-pd-29|As medidas cabem ao poder público.||A lei manda tratá-la como vulnerável nesses casos.|A lei não exige cadastro.|A deficiência não afeta a capacidade civil.
+zc-pd-30|A institucionalização forçada não é admitida.|Pode recusar as duas.||Ninguém pode obrigá-la ao tratamento.|Indicação médica não substitui o consentimento.
+zc-pd-31|Na curatela, o consentimento pode ser suprido na forma da lei.|Médico não consente no lugar do paciente.|A participação dela deve ser assegurada.|A curatela não dispensa o consentimento.|
+zc-pd-32|Todo tratamento exige.|A lei fala em todo procedimento.||A concordância da família não substitui a dela.|A pesquisa científica também exige.
+zc-pd-33|Vale também o benefício para outras pessoas com deficiência.|A autorização não basta; há requisitos.|Se há essa opção, a pesquisa não pode ser feita com ela.||É excepcional, mas não proibida.
+zc-pd-34||Indicação médica não basta.|A hipótese é risco de morte e emergência.|O tipo de deficiência não dispensa o consentimento.|O local do atendimento não dispensa o consentimento.
+zc-pd-35|O rito do art. 5º, § 3º, exige as duas Casas.||O instrumento foi um decreto legislativo.|Não houve medida provisória.|Foram ratificados por decreto legislativo, no rito do art. 5º, § 3º, da CF.
+zc-pd-36|As privadas de uso coletivo também entram.|O conceito não traz esse limite.|A lei inclui a zona rural.|A zona rural entra sem essa limitação.|
+zc-pd-37||É vedada nos dois exames.|O edital não pode prever o que a lei veda.|A vedação vale para todos.|A lei não ressalva cargos.
+zc-pd-38|As de direito privado também estão obrigadas.|A obrigação não espera a contratação.|A obrigação é de todas, com ou sem verba pública.||O número de empregados não importa aqui.
+zc-pd-39|A avaliação não define salário.||A lei não traz prazo de salário menor.|A lei garante igualdade, não valor maior.|O custo da adaptação não reduz o salário.
+zc-pd-40|Vale para todo o campo de trabalho.|A finalidade é o acesso ao trabalho, não a renda.||Aposentadoria não está nessa finalidade.|O trabalho é em ambiente inclusivo, em igualdade.
+zc-pd-41|Habilitação é justamente o processo de formação.|Habilitação é formação, não certificado de deficiência.|Aptidão plena não pode ser exigida.|Benefício não é habilitação.|
+zc-pd-42|Ela é concomitante com a inclusão na empresa.|A lei exige contrato de emprego prévio.||O tempo é determinado, e o contrato vem antes.|O contrato é obrigatório; o custeio não é requisito.
+zc-pd-43|Vale também na iniciativa privada.||É o modo de inclusão previsto na lei.|A deficiência não afeta a capacidade civil.|A adaptação razoável é obrigatória.
+zc-pd-44|A participação delas é possível.|O perfil e o interesse dela são respeitados.|É o contrário: maior dificuldade, maior prioridade.||As avaliações são periódicas.
+zc-pd-45||A obrigação vem da lei.|A entidade contratada também está obrigada.|É obrigatória, com ou sem pedido.|Vale no processo seletivo público e no privado.
+zc-pd-46|Vale a livre escolha dela.|O direito alcança todo trabalho.|O ambiente é acessível e inclusivo, não separado.|A escolha é da pessoa.|
+zc-cc-01|Para isso existe o agravo interno.||Não servem para rejulgar a causa.|Não dependem de outro recurso ser cabível.|Cabem contra qualquer decisão, inclusive interlocutória.
+zc-cc-02|A sentença existe e vale; só deixou de tratar de um ponto.|Contraditória é a que afirma e nega a mesma coisa.||Ilíquida é a que não fixa o valor.|Obscura é a decisão que não se consegue entender.
+zc-cc-03||O erro material basta sozinho.|O erro material é a quarta hipótese.|A lei dá os embargos para isso.|Embargos de declaração não têm preparo.
+zc-cc-04|É omissão, não contradição.|É omissão, e os embargos têm prazo de 5 dias.|A lei a chama de omissa e dá os embargos.||Ignorar a tese aplicável é omissão.
+zc-cc-05|Dois dias é o prazo de informações do servidor na ordem cronológica.||O prazo é metade disso.|Quinze é o prazo geral dos recursos.|Trinta é o prazo do juiz para a sentença.
+zc-cc-06|A decisão embargada é do relator.|Não há novo sorteio.|Decide quem proferiu a decisão.||O colegiado julga os embargos contra acórdão.
+zc-cc-07||Não há recurso novo; completam-se as razões em 5 dias.|A lei manda aproveitar o recurso.|Antes, ele precisa completar as razões.|O recurso continua no tribunal.
+zc-cc-08|A primeira apelação continua valendo.|Só nos exatos limites da modificação.||A lei permite completar ou alterar as razões.|São 15 dias, da intimação da decisão dos embargos.
+zc-cc-09|Nada precisa ser refeito.|A lei dispensa a ratificação.|Não depende da outra parte.|Recurso antecipado é válido.|
+zc-cc-10|A certidão também é obrigatória, porque prova o prazo.|Basta a decisão agravada e as peças da lista.|O rol não está na lista.|Essas peças são facultativas.|
+zc-cc-11|A dispensa vale para todos.||Nos autos eletrônicos, a lei dispensa.|O agravado não tem esse dever.|Três dias é o prazo para juntar cópia do agravo nos autos físicos.
+zc-cc-12|Deserção é falta de preparo, não de peça.|A falta precisa ser sanada.|Antes disso, precisa dar prazo para sanar.||Quem completa é o recorrente.
+zc-cc-13|O prazo é de 1 mês e conta da intimação do agravado.|O prazo é de 1 mês e conta da intimação do agravado.||O prazo é de 1 mês.|O prazo é de 1 mês.
+zc-cc-14||Há hipóteses de decisão monocrática.|O valor da causa não é critério.|A lei não deixa isso à escolha dele.|A concordância das partes não é critério.
+zc-cc-15|O credor indica bens, se possível, sem certidão.|O executado só fala depois de intimado.|A lei não pede essa prova.||Quem faz o cálculo é o próprio credor.
+zc-cc-16||Começa pelo valor pretendido pelo credor.|A lei não manda extinguir.|A execução é iniciada.|A penhora tem por base o que o juiz entender adequado.
+zc-cc-17|O prazo é de 30 dias.|O prazo é de 30 dias.|Quinze dias é o prazo do executado para pagar.||O prazo é metade disso.
+zc-cc-18|A lei prefere aceitar o cálculo do credor.|É o contrário: o cálculo dele vale.||A omissão do executado não pode favorecê-lo.|A lei não manda liquidar de novo.
+zc-cc-19|O executado não participa disso.|O advogado pode certificar, sob sua responsabilidade.|A lei dá essa faculdade ao advogado.|O advogado responde pessoalmente pelo que certifica.|
+zc-cc-20|A lei permite nos próprios autos.||Embargos são da execução de título extrajudicial.|Não é preciso outra ação.|Não precisa esperar o fim.
+zc-cc-21|A lei estende as regras às tutelas provisórias.|O réu não precisa concordar.|Não é preciso esperar a sentença.|Valem para qualquer tutela provisória.|
+zc-cc-22|O atraso não beneficia o executado.||O juiz cível não condena pelo crime; comunica ao MP.|O destinatário é o Ministério Público.|O processo de alimentos continua no cível.
+zc-cc-23||A lei não prevê isso.|Quem fixa o prazo é o juiz.|O prazo é fixado ao conceder a tutela.|A tutela específica é a própria entrega.
+zc-cc-24|O momento é a petição inicial.|A individualização vem antes, na inicial.||O momento é a petição inicial.|Aí já estaria definida.
+zc-cc-25||É extinção sem resolução do mérito.|Litispendência extingue sem resolução do mérito.|É extinção sem resolução do mérito.|É extinção sem resolução do mérito.
+zc-cc-26|Quem nomeia o perito é o juiz.|É preferência, não exclusividade.|A lei dá preferência aos técnicos oficiais.||Não há sorteio de servidores.
+zc-cc-27|As próprias partes têm ciência.||As duas partes têm ciência.|O perito pode indicar, mas as partes são cientificadas.|A lei garante a ciência das partes.
+zc-cc-28|Renda e instrução não estão no artigo.|A parte não antecipa o depoimento.|O parentesco é perguntado na audiência.|Os outros dados também vão no rol, se possível.|
+zc-cc-29|No caso de impossibilidade moral, não é preciso.|Não depende da concordância dele.||O parentesco, aqui, justifica a prova.|O parentesco é caso previsto de prova testemunhal.
+zc-cc-30|Como questão principal, vai para o dispositivo.|A coisa julgada alcança essa declaração.||É decidida no próprio processo.|Vem na sentença.
+zc-cc-31|Só em casos como liquidação de sociedade e sucessão de sócio.|A lei admite as duas formas.|Pode ser de ofício.||A integral depende de requerimento e de caso previsto em lei.
+zc-cc-32|A escrituração é indivisível.||Valem, e são lidos em conjunto.|A escrituração é indivisível.|Ninguém escolhe só uma parte.
+zc-cc-33|Basta a conversão e a verificação.|Perícia não é requisito.|A lei pede conversão e verificação da autenticidade.|Não depende da outra parte.|
+zc-cc-34||No processo civil, a parte pode ser obrigada a exibir.|Vale para documento ou coisa.|A ordem pode ser dirigida à própria parte.|A exibição serve para instruir a causa.
+zc-cc-35|Se a parte tivesse a cópia, não pediria a exibição.|A multa não faz parte do pedido.||A ordem existe justamente quando não há entrega.|A lei não pede testemunhas.
+zc-cc-36|Terceiros também têm o dever.||É dever, não faculdade.|Ninguém se exime dele.|Terceiros também têm o dever.
+zc-cc-37|Vale para a precatória, a rogatória e o auxílio direto.|Pode ser juntada aos autos a qualquer momento.|Uma coisa não depende da outra.|Suspende se pedida antes do saneamento e imprescindível.|
+zc-cc-38|A regra é a publicidade.|É o contrário: a regra é ser pública.|A publicidade não depende das partes.||Há exceções, como o segredo de justiça.
+zc-cc-39||O laudo é entregue antes da audiência.|A lei não prevê essa leitura.|A contestação já foi apresentada.|Primeiro vem o pregão.
+zc-cc-40||O réu não precisa concordar.|Entram no mesmo processo.|A inclusão não depende de declaração do autor.|Entram enquanto durar a obrigação.
+zc-cc-41|A parte deposita as despesas.|O meio eletrônico basta.|É praticado de ofício.||O depósito é na origem, no deprecante.
+zc-cc-42|As partes não assinam a carta.|Basta o resumo substancial.|A lei não pede confirmação postal.|A autenticidade é o ponto que a lei destaca.|
+zc-cc-43|A assinatura não dá ciência a ninguém.||Conclusão é ato interno do cartório.|O que conta é a comunicação à pessoa.|Nesse momento ninguém foi intimado.
+zc-cc-44|A deficiência não exige curador.|A lei não dá prazo em dobro por esse motivo.||O artigo trata de acessibilidade, não de custas.|É o contrário: o meio eletrônico deve ser acessível.
+zc-cc-45|Antes vêm as providências preliminares e o saneamento.|Não há cálculo a fazer nessa fase.|Testemunhas são ouvidas na instrução.||O julgamento antecipado depende das hipóteses da lei.
+zc-cc-46||Alegar no prazo não cria impedimento que não existe.|Só geraria se o irmão já estivesse no processo antes do juiz.|Parentesco com o advogado é tema de impedimento.|Irmão entra, até o terceiro grau.
+zc-cc-47|O caso descrito é de impedimento.|A lei alcança o escritório, mesmo sem atuação dela.|O mandato a membro do escritório também conta.|Não é preciso que ela assine.|
+zc-cc-48|A prova da ofensa só confirma a provocação.||O prazo não salva a alegação provocada.|Quem provoca não pode se beneficiar.|Gera, mas não quando é provocada.
+zc-cc-49|Basta a inimizade com o advogado.|A lei trata como suspeição.||Inimizade é suspeição, e impedimento não depende de alegação.|Inimizade é causa de suspeição.
+zc-cc-50|O incidente precisa ir ao tribunal.|São 15 dias, e quem julga é o tribunal.|Quem julga é o tribunal.||Isso ele faz quando reconhece a suspeição.
+zc-cc-51|A lei indica o substituto legal.|O relator declara o efeito do incidente, não a tutela.||A suspeição dele está em discussão.|A lei indica o substituto legal.
+zc-cc-52|O juiz pode recorrer.||O tribunal já decidiu; os autos vão ao substituto.|O incidente não aplica pena disciplinar.|Anulam-se os atos praticados já com o motivo presente.
+zc-cc-53|Precisa ser na primeira oportunidade.|Aí já seria tarde.|É um incidente, processado em separado.|Quinze dias é o prazo da alegação contra o juiz.|
+zc-cc-54||O CPC traz a regra para o processo civil.|O incidente corre sem suspender o processo.|Alcançam o MP, os auxiliares e outros sujeitos imparciais.|O escrivão também é auxiliar da justiça.
+zc-cc-55|Não está entre as exceções.||A vista é ao procurador, não à parte.|Não está entre as exceções.|Não está entre as exceções.
+zc-cc-56|Não dependem de pedido.|São do escrivão ou chefe de secretaria.|Não são atos do oficial.|São praticados de ofício, sem despacho.|
+zc-cc-57|A lei manda designar outro servidor.|A audiência segue com o substituto.||A ata não é tarefa da parte.|O distribuidor não cancela audiência.
+zc-cc-58||Não há mudança de cartório.|A lei manda nomear alguém.|A escolha é do juiz.|O ato não fica parado.
+zc-cc-59|Quem decide é o juiz; o servidor informa em 2 dias.|Basta reclamar nos autos.|A reclamação é ao juiz, nos próprios autos.||Não há decisão judicial a agravar.
+zc-cc-60|A parte não é punida por isso.|O processo continua no mesmo ofício.|A lei manda apurar a falta do servidor.|Antes da pena vem o processo administrativo disciplinar.|
+zc-cc-61|A consulta é pública.|É o contrário: consulta pública.|A lei manda deixar à consulta do público.||Fica disponível de forma permanente.
+zc-cc-62|A lei pede duas testemunhas.|A lei fala em testemunhas, sempre que possível.||Bastam duas testemunhas.|A lei fala em duas testemunhas.
+zc-cc-63||É tarefa dele (inciso VI).|É tarefa dele (inciso III).|É tarefa dele (inciso IV).|É tarefa dele (inciso V).
+zc-cc-64|A culpa também basta.||A lei não exige que a culpa seja grave.|A responsabilidade dele não é objetiva.|A lei não pede condenação penal.
+zc-cc-65|Também pode ser pedida antes do pedido principal.|Ela é provisória.|Também cabe no curso do processo.|As duas cabem dos dois modos.|
+zc-cc-66||O advogado não garante a dívida da parte.|A lei prevê dispensa, não pagamento pelo Estado.|Pode ser exigida, conforme o caso.|O hipossuficiente pode ser dispensado.
+zc-cc-67|Pode vir muito antes da sentença.|A justificação prévia é admitida.||Pode ser concedida antes de ouvir o réu.|A lei não traz essa condição.
+zc-cc-68|Não há conversão.|Não há julgamento do pedido.|A lei manda extinguir.||O aditamento é necessário.
+zc-cc-69|Esse é o passo da tutela cautelar antecedente.||A lei não prevê essa conversão.|Antes, dá prazo para emendar.|Quinze dias é o prazo do aditamento, quando concedida.
+zc-cc-70|Com novo fundamento, pode.|Dois anos é o prazo para rever a tutela estabilizada.|Custas não mudam a regra.||Só com novo fundamento.
+zc-cc-71|O juiz não depende da concordância.||A lei não limita o número de vezes.|O próprio juiz pode revogar.|Pode ser revogada antes.
+zc-cc-72|É fase do mesmo processo, com intimação.|Os 15 dias são para pagar, depois da intimação.|O credor precisa requerer.|Quem requer é o exequente.|
+zc-cc-73||Não está entre os casos de citação.|Não está entre os casos de citação.|O processo já existe; ele é intimado.|O processo já existe; ele é intimado.
+zc-cc-74|O advogado não define o juízo.|As opções são só as da lei.||Essa opção é só para quem cobra alimentos.|A lei não traz esse critério.
+zc-cc-75|Quem leva é o exequente, com a certidão.||Primeiro corre o prazo de 15 dias.|Vale para qualquer decisão condenatória.|É preciso trânsito em julgado e fim do prazo para pagar.
+zc-cc-76|Quem arbitra a caução é o juiz.|A lei fala em caução suficiente e idônea.|A garantia é a caução, não a concordância.|Com caução, pode levantar antes.|
+zc-cc-77|O percentual é o mesmo.|A lei diz que são devidos também no provisório.||Os dois são devidos.|A caução é para levantar dinheiro.
+zc-cc-78|É feita nos próprios autos.|O efeito suspensivo depende de decisão e de garantia.|Independe de penhora.||Nem a expropriação fica impedida.
+zc-cc-79||O limite são três prestações.|O limite são três prestações.|Conta do ajuizamento da execução.|O limite são três prestações.
+zc-cc-80|A prisão não paga a dívida.||A cobrança segue no mesmo cumprimento.|A lei não prevê isso.|A prisão não reduz a dívida.
+zc-cc-81|Cabe também na fase de conhecimento.|O valor é devido ao exequente.|O valor e a periodicidade podem mudar.||Independe de requerimento.
+zc-cc-82||Como fiscal da ordem jurídica também pode.|Como parte também pode.|Não precisa de autorização.|O recurso dele é independente.
+zc-cc-83|A juntada pode demorar e não prejudica a parte.|A lei considera o dia em que foi postado.||A assinatura não prova o envio.|A distribuição é ato do tribunal.
+zc-cc-84|Eles já saíram intimados.|A intimação se deu na audiência.|A intimação se deu na audiência.|O que conta é a intimação do advogado.|
+zc-cc-85|Não está entre os dispensados.||A revelia não dispensa o preparo.|A lei fala nos entes públicos e nas autarquias.|Ele recolhe como qualquer recorrente.
+zc-cc-86|O dobro é para quem não comprovou nada.|São 5 dias.|A lei dá prazo para completar.||A deserção só vem se ele não completar.
+zc-cc-87|Essa é a regra do agravo de instrumento.|A petição vai ao juízo que sentenciou.|Turma recursal é dos Juizados.|Ainda não há relator.|
+zc-cc-88|Segue a regra: efeito suspensivo.|Segue a regra: efeito suspensivo.||Segue a regra: efeito suspensivo.|Segue a regra: efeito suspensivo.
+zc-cc-89||O prazo é o da resposta ao recurso do réu.|A lei não dobra o prazo.|O prazo é o da resposta ao recurso do réu.|Há prazo: o das contrarrazões.
+zc-cc-90||A lei vai só até 5%.|Essa é a multa por não pagar em 15 dias.|Esse é o teto dos primeiros embargos protelatórios.|Esse é o teto da reiteração de embargos protelatórios.
+zc-cp-01|A lei não prevê essa suspensão.||Basta restabelecer a ordem no local.|A ordem dos atos cabe ao próprio juiz.|Pode ir além e requisitar a força pública.
+zc-cp-02|Ser credor ou devedor da parte é causa de suspeição.|Basta ser credor da parte.|O valor da dívida não muda nada.|Competência não depende da relação com a parte.|
+zc-cp-03|É impedimento: parente que é parte (art. 252, IV).|É impedimento (art. 252, I).||É impedimento (art. 252, II).|É impedimento (art. 252, III).
+zc-cp-04|A competência do juízo não muda.|A lei trata esse caso como suspeição.|Basta o parente responder a ela.||A ação de parente até o terceiro grau também conta.
+zc-cp-05|A lei cita sócio, acionista e administrador.||A recusa vem durante o processo.|Qualquer das partes pode recusar.|O escrivão não afasta juiz.
+zc-cp-06|O afastamento vem do parentesco por afinidade.|A lei não deixa isso à escolha do réu.|A falta de filhos não libera o padrasto.||O padrasto continua impedido, mesmo sem descendentes.
+zc-cp-07|A ação pública é privativa do MP.|A polícia investiga; não promove a ação.|A falta de advogado da vítima não é critério.|Não depende de autorização judicial.|
+zc-cp-08|Ele não pode funcionar no processo.|A lei o afasta sem depender de pedido.||Não atua em nenhuma fase.|A regra alcança os órgãos do MP.
+zc-cp-09||Os dois são funcionários da justiça.|Valem em qualquer processo criminal.|Alcançam os serventuários e funcionários da justiça.|Uma suspeição não depende da outra.
+zc-cp-10|A lei pede motivo relevante, não substituto.|O motivo relevante é admitido.||O patrocínio é obrigatório, salvo motivo relevante.|O réu que não é pobre paga honorários, mas a nomeação vale.
+zc-cp-11|Ninguém é processado sem defensor.|Isso ocorre quando ele não prova o impedimento.|A lei não pede essa concordância.||A lei não prevê multa nesse caso.
+zc-cp-12|Primeiro, ele pode escolher outro de confiança.|A falta é do advogado, não dele.|Ninguém é julgado sem defensor.|A lei não trata disso.|
+zc-cp-13|Quem indica é o próprio acusado.||A dispensa é para a indicação feita no interrogatório.|A lei fala no interrogatório.|A lei fala no interrogatório.
+zc-cp-14||A lei manda fazer por mandado.|A precatória é para quem está fora do território do juiz.|O edital é para quem não foi encontrado.|Assim se intima o defensor constituído.
+zc-cp-15|Está na lista do art. 352.||Está na lista do art. 352.|Está na lista do art. 352.|Está na lista do art. 352.
+zc-cp-16|O próprio juízo expede.|A lei não traz essa condição.|A lei não traz essa condição.|A lei não traz essa condição.|
+zc-cp-17|A citação vale, com a recusa certificada.|O réu foi encontrado e citado.|A recusa da contrafé não autoriza condução.||A lei pede só a declaração na certidão.
+zc-cp-18|A lei não prevê essa forma.|Passa pelo chefe do serviço, não diretamente.||Rogatória é para quem está no estrangeiro.|Edital é para quem não foi encontrado.
+zc-cp-19||O réu preso é citado em pessoa.|O réu preso é citado em pessoa.|O paradeiro dele é conhecido.|Hora certa é para quem se oculta.
+zc-cp-20||O caso é de carta rogatória.|Edital é para quem não é encontrado.|O caso é de carta precatória.|Hora certa é para quem se oculta.
+zc-cp-21|Só se for o caso, com os requisitos do art. 312.|O processo continua suspenso.|Não há julgamento durante a suspensão.||A prova urgente pode ser antecipada.
+zc-cp-22|Isso vale para a citação por edital.|Citação pessoal não suspende o processo.||A ausência do réu não extingue o processo.|Ninguém é julgado sem defensor.
+zc-cp-23|A lei fala em suspender, não em interromper.||A lei não prevê isso.|A suspensão vai até o cumprimento da carta.|O prazo fica suspenso.
+zc-cp-24|É intimado por publicação no órgão oficial.|É intimado por publicação no órgão oficial.|É intimado por publicação no órgão oficial.|A lei não prevê intimação dele.|
+zc-cp-25|A intimação pessoal é do defensor nomeado.|A exigência vale para qualquer acusado.||A lei exige o nome do acusado, sob pena de nulidade.|O número não substitui o nome do acusado.
+zc-cp-26|O edital não é a forma prevista aqui.|A lei traz outros meios, sem esperar.|O próprio escrivão pode intimar.|A lei não prevê essa saída.|
+zc-cp-27|A lei não faz essa distinção.|A lei não exige a publicação.|A lei admite essa forma.||A lei não faz essa distinção.
+zc-cp-28|Esse é o procedimento ordinário.||Infração de menor potencial ofensivo segue o sumaríssimo.|O limite da lei é 4 anos.|O critério é a pena privativa de liberdade.
+zc-cp-29||A fonte subsidiária é o ordinário.|A lacuna é preenchida pelo ordinário.|A fonte subsidiária é o ordinário.|A lei define a fonte.
+zc-cp-30|Não está no artigo da prioridade.|Não está no artigo da prioridade.|Não está no artigo da prioridade.|Não está no artigo da prioridade.|
+zc-cp-31|A absolvição não gera custas para ela.||A isenção é total, salvo má-fé.|A má-fé é a exceção.|Ela nem chega a pagar.
+zc-cp-32|A lei manda rejeitar.|Quem rejeita é o próprio juiz.|O juiz não refaz a denúncia.||Absolvição sumária vem depois da resposta e por outros motivos.
+zc-cp-33|É absolvição sumária (art. 397, I).|É absolvição sumária (art. 397, II).||É absolvição sumária (art. 397, IV).|É absolvição sumária (art. 397, III).
+zc-cp-34||Não se espera a sentença.|A regra é processar em apartado.|Fica no mesmo juízo.|A lei manda separar.
+zc-cp-35|Pode, pelo art. 396-A.|Pode, pelo art. 396-A.||Pode, pelo art. 396-A.|Pode, pelo art. 396-A.
+zc-cp-36|A excludente não muda a competência.||Se a causa é manifesta, absolve desde logo.|A lei não prevê essa suspensão.|A rejeição vem antes, e por outros motivos.
+zc-cp-37|A lei não prevê interrogatório escrito.|O paradeiro dele é conhecido.|O interrogatório é ato do próprio acusado.|A apresentação cabe ao poder público.|
+zc-cp-38|As provas são produzidas numa só audiência.|O juiz pode indeferir o que só atrasa.|Quem decide é o juiz da causa.||A decisão é do juiz.
+zc-cp-39||O esclarecimento não depende disso.|Basta o requerimento da parte.|O perito não escolhe.|É preciso requerer antes.
+zc-cp-40|A proteção não depende da presença dela.|A vedação é para todas as partes.|O que a lei veda é o conteúdo.||A lei veda falar de fatos alheios à apuração.
+zc-cp-41|A lei não pede essa concordância.|A lei não exige troca.||O juiz pode ouvi-la de ofício (art. 209).|A parte pode desistir.
+zc-cp-42||Ele também fala na audiência.|A defesa ganha igual período.|Ele fala depois do MP, por 10 minutos.|Ele tem tempo próprio, de 10 minutos.
+zc-cp-43|Quem avalia é o juiz, por esses dois motivos.||Não é motivo previsto.|A presença de assistente não é o critério.|A prisão não é o critério.
+zc-cp-44|O presidente do tribunal não participa.|As partes também assinam.|O termo é assinado pelo juiz e pelas partes.|A lei fala em juiz e partes.|
+zc-cp-45||A pronúncia já está preclusa.|O Conselho é sorteado na sessão.|A lei não prevê essa remessa.|Elas depõem em plenário.
+zc-cp-46|São 5 dias, contados antes do sorteio dos jurados.||São 5 dias.|São 5 dias, contados antes do sorteio.|São 5 dias.
+zc-cp-47|Não estão na lista.|Só se for arrolado como testemunha.||A OAB é intimada para o sorteio dos jurados.|São convocados os sorteados.
+zc-cp-48|A lei já traz o critério.|A defesa pode recusar, mas não escolhe quem fica.|O primeiro sorteado permanece.||A idade não é critério.
+zc-cp-49|O impedimento não depende das partes.|A isenção depende do cargo, da idade ou de justo motivo.|A lei não exige morar junto.|Podem ser alistadas; só não servem juntas.|
+zc-cp-50|Filhos não mudam a regra.|O aviso não afasta o impedimento.|A regra vale para qualquer julgamento.||A lei estende o impedimento à união estável.
+zc-cp-51|É justamente o que a lei quer evitar.|O motivo do novo julgamento não importa.||O impedimento não depende das partes.|O voto é sigiloso e não muda a regra.
+zc-cp-52|A organização é local.|As partes não escolhem os períodos.|O MP não define as sessões.|A lista traz nomes, não datas.|
+zc-cp-53||Ele pode decidir no próprio dia, antes da abertura.|A lista é anual e vem muito antes.|Seria tarde demais.|O limite é a abertura dos trabalhos.
+zc-cp-54|Ela nem chegou a depor.||A lei prevê multa e a ação penal.|A multa não prejudica a ação penal.|A lei não prevê isso.
+zc-cp-55|Sete é o Conselho; para abrir, são 15.||A causa é dos jurados.|O mínimo de 15 não depende das partes.|Os suplentes são sorteados e convocados.
+zc-cp-56|A lei manda registrar em ata.|O registro é imediato, com a convocação.||Já foram sorteados.|O MP não aprova nomes.
+zc-cp-57|A lei não prevê isso.|A lei prevê exclusão e multa.|A lei não prevê prisão por isso.|A multa também está prevista.|
+zc-cp-58|Ele lê a cédula, mas não recusa.|O jurado não se recusa; pede dispensa antes.|Ele fala depois da defesa.||A recusa é da defesa e, depois, do MP.
+zc-cp-59||Entre coautores, a preferência é de quem está preso.|O número de recusas não define a ordem.|É o contrário: o autor vem primeiro.|A idade não é critério.
+zc-cp-60||A fórmula da lei é “Assim o prometo”.|O jurado não antecipa o voto.|A fórmula da lei é “Assim o prometo”.|A fórmula da lei é “Assim o prometo”.
+zc-cp-61|A sentença só vem depois da votação.|O inquérito não está entre as peças entregues.||O voto é sigiloso.|A lei fala na pronúncia e no relatório.
+zc-cp-62|A inquirição vem antes dos debates.||Cada um pergunta por si.|A lei prevê a pergunta direta.|Assim perguntam os jurados.
+zc-cp-63|Não é esse o critério da lei.|A limitação vale para os dois lados.|A pronúncia não pode ser usada como argumento de autoridade.||A lei define quais peças podem ser lidas.
+zc-cp-64|O pedido, sozinho, não basta.|Antecedentes não são critério.|Jurado não decide sobre algemas.|O tipo de crime não é critério.|
+zc-cp-65|A lei não manda destruir nada.|Ela vai para os autos.|A lei manda que conste dos autos.|A lei prevê a transcrição.|
+zc-cp-66||Com mais de um acusado, soma-se 1 hora.|A lei soma 1 hora a 1 hora e meia; não dobra.|1 hora e meia mais 1 hora dá 2 horas e meia.|Uma hora é o acréscimo, não o total.
+zc-cp-67|Réplica e tréplica têm 1 hora cada.||Isso só com mais de um acusado.|Esse é o tempo da fala inicial.|Réplica e tréplica têm 1 hora cada.
+zc-cp-68|A resposta não afasta a proibição.|A consequência é a nulidade.|Ler a peça não libera o argumento.||O que a lei veda é usá-la como argumento de autoridade.
+zc-cp-69|São 3 dias úteis.|A lei fala em dias úteis.||O prazo da lei é de 3 dias úteis.|São 3 dias úteis.
+zc-cp-70|A lei só prevê o pedido da folha.|O pedido pode ser feito a qualquer momento.||O pedido passa pelo juiz presidente.|Os jurados não se comunicam sobre o processo.
+zc-cp-71|A qualificadora é o último quesito.|A diminuição vem antes da qualificadora.|A autoria é o segundo quesito.||A autoria vem antes da absolvição.
+zc-cp-72|O quesito é genérico, sem a tese.||Só depois, se houver condenação.|A qualificadora vem no fim.|A lei traz a pergunta sobre absolver.
+zc-cp-73|Cada crime e cada acusado têm a sua série.|A ausência não tira os quesitos.|Cada série traz todos os quesitos.|Todos os crimes são votados.|
+zc-cp-74||Jurado não sentencia.|O próprio presidente sentencia.|A lei não prevê recurso de ofício aqui.|Não há novo júri.
+zc-cp-75|Outro motivo de prisão é a ressalva da lei.|A lei não pede essa concordância.|A absolvição leva à soltura imediata.|Não há fiança nem espera.|
+zc-cp-76|Os incidentes também constam.|O voto é sigiloso.||A ata registra as ocorrências da sessão.|O voto é sigiloso.
+zc-cp-77|A lei fala em administrativa e penal.||A lei prevê também a penal.|A lei fala em administrativa e penal.|A lei não prevê isso.
+zc-cp-78||Não há condenação sem processo.|A decisão é do juiz presidente.|A lei permite prosseguir sem ele.|O julgamento prossegue.
+zc-cp-79|São 3 minutos, acrescidos ao tempo de quem falava.||O tempo é acrescido, não descontado.|São 3 minutos.|São 3 minutos.
+zc-cp-80|O adiamento por esse motivo é uma só vez.|Jurado julga; não defende.|Ninguém é julgado sem defensor.||A lei manda comunicar o fato à OAB.
+zc-cp-81|A nova data é na mesma reunião.|A falha do transporte não solta o réu.|Seria preciso pedido assinado pelos dois.||Isso vale para o acusado solto e intimado.
+zc-cp-82||Com recurso pendente, nem é admitido.|O motivo é válido, mas é preciso esperar o recurso.|Desaforamento é decidido pelo tribunal.|A lei não admite o pedido nessa fase.
+zc-cp-83|Fica na mesma região, e o réu não escolhe.|O critério é a distância.||A preferência é pela mais próxima.|A escolha não é do MP.
+zc-cp-84|Maior de 70 pode pedir a dispensa.|O limite é só para quem pede a dispensa.|Basta a idade e o pedido.|A isenção por idade depende de pedido.|
+zc-cp-85|A exclusão olha os 12 meses anteriores.|A lei o exclui da lista.|A exclusão não depende da vontade dele.|As partes não decidem isso.|
+zc-cp-86|A lei não pede concordância.|Quem compareceu é ouvido no próprio dia.||A presença dela deve ser aproveitada.|A ordem da lei é mantida em qualquer caso.
+zc-cp-87|A decisão é do próprio juiz.||O rito depende da pena do crime.|A regra vale também no sumário.|O rito não tira do juiz esse poder.
+zc-cp-88|Ele certifica e reproduz o que há nos registros.|O escrivão não sentencia.|A lei manda restaurar.||Quem ouve testemunha é o juiz.
+zc-cp-89||O réu não escolhe.|A lei manda fazer na primeira instância.|Restauração é judicial.|A lei manda fazer na primeira instância.
+zc-cp-90||O acordo é sobre o teor dos autos.|O acordo das partes sobre os pontos é registrado.|O registro é obrigatório.|O juiz da restauração registra.
+zc-cp-91|A lei não pede essa concordância.||O recurso já interposto vale.|O erro do funcionário não prejudica a parte.|A falha não foi dele.
+zc-cp-92|Ela não é parte.|Jurado não recorre.|Ele não é parte.||Ele não é parte.
+zc-cp-93|O termo nos autos também é aceito.|O próprio réu pode assinar.||A lei prevê petição ou termo.|A petição também é aceita.
+zc-cp-94|A idade é motivo pessoal.|O motivo pessoal não se estende.|Motivo que não fosse pessoal aproveitaria.|A lei não divide o efeito.|
+zc-cp-95|Ela cabe contra a decisão que denega recurso.|Apelação cabe contra a impronúncia e a absolvição sumária.|Ela pressupõe condenação com trânsito em julgado.||Cabem contra decisão não unânime de segunda instância.
+zc-cp-96|Esse recurso é do processo civil.||Ela cabe contra a decisão que denega recurso.|O prazo é de 5 dias.|O caso está na lista do sentido estrito.
+zc-cp-97|O caso está na lista do sentido estrito.|Esse recurso não existe mais.||Embargos só esclarecem ou suprem omissão.|Ela é a favor do condenado, depois do trânsito em julgado.
+zc-cp-98|O escrivão não corrige decisão.|O caso está na lista do sentido estrito.|Ainda não há pena em execução.|A lei prevê recurso em sentido estrito.|
+zc-cp-99|O prazo desse caso é de 20 dias.|Cinco dias é a regra dos demais casos.|O prazo desse caso é de 20 dias.|O prazo desse caso é de 20 dias.|
+zc-cp-100||O recurso sobe sem novos arrazoados.|Basta a simples petição.|O juiz já não pode mais modificá-la.|A lei dá a ela o recurso, se cabível.
+zc-cp-101|O julgamento pelo júri fica suspenso.|A lei suspende só o julgamento.|A prisão é decidida à parte.||A lei não prevê isso.
+zc-cp-102|A lei fala em traslado.|O recurso não espera o júri.||Nos próprios autos só se todos recorrerem e estiverem intimados.|O recurso dos outros não depende dele.
+zc-cp-103||O prazo é de 5 dias.|O prazo é de 5 dias.|Dois dias é o prazo das razões.|O prazo é de 5 dias.
+zc-cp-104|A competência continua com o júri.||Quem decide o mérito é o júri.|A lei admite um novo julgamento por esse motivo.|Esse motivo leva a novo julgamento.
+zc-cp-105|O erro é só na pena.|Novo júri é para decisão contrária à prova.|O próprio tribunal corrige.|A votação não tem defeito.|
+zc-cp-106|Ela cabe contra a decisão que denega recurso.|A lei define qual é.||A apelação absorve o outro.|Cabendo apelação, ele não pode ser usado.
+zc-cp-107|Dois dias é o prazo das razões no sentido estrito.||Cinco dias é o prazo para interpor a apelação.|Oito dias é o prazo nos processos por crime.|Quinze dias é o prazo do ofendido que não se habilitou.
+zc-cp-108|A lei permite arrazoar na instância superior.|A lei não pede essa concordância.|As razões são apresentadas lá.||O pedido é permitido.
+zc-cp-109||A lei diz que são comuns.|A lei diz que são comuns.|Essa regra é do processo civil.|A lei já define.
+zc-cp-110|O desacordo parcial limita os embargos.|Cabem, mas limitados ao ponto.||A lei não traz essa condição.|São cabíveis contra decisão desfavorável ao réu.
+zc-cp-111||A lei não manda refazer.|O critério é o favor do réu.|O resultado é proclamado de imediato.|A lei já define o resultado.
+zc-cp-112|O relator decide sozinho.|Sem as condições da lei, nem vai a julgamento.|Dois dias é o prazo para opor os embargos.||A lei manda indeferir.
+zc-cp-113|A revisão não agrava a situação do réu.|A revisão é de processo findo.|Não é hipótese de revisão.|A revisão só serve à sentença condenatória.|
+zc-cp-114|O ascendente está na lista.||O descendente está na lista.|Está na lista.|Está na lista.
+zc-cp-115|O cumprimento da pena não afasta a indenização.|O procurador pode pedir.|O tipo de pena não é critério.||O tempo não afasta a indenização.
+zc-cp-116|Não há acórdão.|O recurso já foi interposto; o problema é o seguimento.|Ela é de processo findo.|Não se discute competência.|
+zc-cp-117||A lei prevê suspensão.|Essa é a multa do jurado faltoso.|São 30 dias.|A lei prevê suspensão.
+zc-cp-118|Uma coisa não depende da outra.|O limite é o prazo da lei.||O remédio é o habeas corpus.|O excesso de prazo torna a prisão ilegal.
+zc-cp-119|É ilegal (art. 648, VI).||É ilegal (art. 648, VII).|É ilegal (art. 648, IV).|É ilegal (art. 648, V).
+zc-cp-120|A lei fala em renovar o processo.|A nulidade leva à renovação.||Os atos nulos são refeitos.|Não depende dele.
+zc-cp-121|Vale seja qual for a autoridade.||O juiz decide dentro da sua jurisdição.|A ordem não depende dela.|A lei manda passar imediatamente.
+zc-cp-122|O alvará é para o preso.|O detentor é conhecido.|A lei prevê mandado de prisão.||A lei prevê mandado de prisão.
+zc-cp-123|A grave enfermidade justifica a falta.|O pedido continua.|Ele pode ir até o paciente.|Prejudicado é quando a coação já cessou.|
+zc-cp-124||Salvo-conduto é para quem está só ameaçado.|A lei manda cessar na hora.|A prova documental basta.|Os que há já mostram a ilegalidade.
+zc-cp-125|O próprio juiz arbitra.|A lei manda arbitrar a fiança.|A recusa torna a coação ilegal.|Nesse caso, ele fixa o valor da fiança.|
+zc-cp-126||Não há nenhuma falta punível.|A falta pode ser suprida.|A decisão é do colegiado.|Ele age logo que recebe a petição.
+zc-cp-127|Ele leva a petição ao colegiado.||O pedido é do tribunal.|O pedido precisa ser apreciado.|Nesse caso, as diligências são dispensadas.
+zc-cp-128|A ordem é do tribunal.|O MP não lavra a ordem.||Quem lavra é o secretário do tribunal.|O carcereiro é o destinatário.
+zc-cp-129|A lei não prevê esse retorno.|A concessão não põe fim ao processo.|A lei não prevê suspensão.||O andamento não depende de pedido.
+zc-ou-01|Depende da lei, não do pedido.|Só quando a lei prevê.|A lei admite a intervenção em certos casos.|O tipo de réu não é o critério.|
+zc-ou-02|A proposta é de pena que não é de prisão.|A audiência busca acordo, não prisão.||A vítima não é punida.|O Juizado trata de menor potencial ofensivo.
+zc-ou-03||A tentativa vem no início da audiência.|É feita na própria audiência.|A lei não exige pedido.|A lei reabre a oportunidade.
+zc-ou-04|A causa é cível.|A lei remete ao CPC.|A lei remete ao CPC.||A Fazenda não escolhe a regra.
+zc-ou-05|Juizado é órgão do Judiciário.||O Executivo não instala Juizado.|Esses cuidam dos Juizados Federais.|Quem instala é o Tribunal de Justiça.
+zc-ou-06|Quem resolve a divergência é o STJ.||O CNJ não julga recurso de processo.|A divergência não anula o processo.|Nos Juizados não há apelação ao TJ.
+zc-ou-07||O suporte é do Judiciário.|As partes não mantêm o serviço.|O MP não mantém Juizado.|A OAB não mantém Juizado.
+zc-ou-08|O CPC e a Lei 10.259 também se aplicam.|A lei indica outras três leis.|Essas leis não estão na lista.||O CPP não está na lista.
+zc-ou-09|A posse vem depois da nomeação.|O chefe não escolhe entre os aprovados.||O que conta é a classificação.|A idade não define a ordem.
+zc-ou-10|A dispensa é só do atestado de saúde.|A dispensa é só do atestado de saúde.|A dispensa é só do atestado de saúde.|A dispensa é só do atestado de saúde.|
+zc-ou-11|A lei não pede isso.|A estabilidade depende de tempo, não de pedido inicial.|A lei não pede isso.||A lei não pede isso.
+zc-ou-12|O funcionário não escolhe.|O que conta é a vaga na lotação.|O que conta é a vaga na lotação.|O que conta é a vaga na lotação.|
+zc-ou-13|Ele não define as regras.||O que vale é o convênio.|São institutos diferentes.|A lei remete ao convênio.
+zc-ou-14||Não se trata de licença.|Férias são outro instituto.|Não há prejuízo de vencimentos.|A ausência decorre do mandato.
+zc-ou-15|A licença é sem vencimento.|A lei não divide o tempo.||Conta para todos os efeitos, salvo para receber.|Conta, salvo para receber.
+zc-ou-16|Também conta para promoção por antiguidade.|A lei manda contar.||A lei não prevê isso.|A lei fala em antiguidade.
+zc-ou-17|Pode determinar as duas.||Pode determinar as duas.|Pode determinar as duas.|Pode determinar as duas.
+zc-ou-18||O defensor não executa a decisão.|A lei indica quem decidiu.|O processo é administrativo.|A lei indica quem decidiu.
+zc-ou-19|O selo de coleção tem crime próprio.|Esse crime trata do selo que autentica atos oficiais.|Não se trata de documento.||Selo de coleção não é documento particular.
+zc-ou-20|O documento não foi destruído nem ocultado.|É deixar de responsabilizar subordinado por indulgência.|Exige patrocinar interesse privado perante a administração.|Exige interesse ou sentimento pessoal.|
+zc-ou-21|A habilitação é emitida pelo poder público.||O documento não é de outra pessoa.|O documento inteiro é falso, não só a declaração.|Os dados são dele; falso é o documento.
+zc-ou-22||Ninguém se fez passar por outra pessoa.|A certidão é documento público.|A forma é verdadeira; falso é o conteúdo.|Nada foi destruído ou ocultado.
+zc-ou-23|A pena é a da falsificação.|A pena acompanha a do documento usado.||A lei não reduz a pena.|A lei não aumenta a pena.
+zc-ou-24|Nada foi fabricado nem alterado.|O documento é verdadeiro.|Há documento, e ele é de outra pessoa.||Nenhuma declaração falsa foi inserida em documento.
+zc-ou-25|Nenhum documento foi mostrado.|Nada foi escrito em documento.|Nada foi fabricado nem alterado.|Nenhum documento foi mostrado.|
+zc-ou-26|Guardar o objeto já é crime.|Guardar o petrecho é crime próprio e consumado.|Nenhum papel foi falsificado ainda.||Possuir ou guardar basta.
+zc-ou-27|Não há declaração falsa em documento.|O símbolo não é documento falso.|O crime é o uso indevido do símbolo.|Falsa identidade é de pessoa.|
+zc-ou-28|Ninguém se fez passar por outra pessoa.||Esse crime é do médico no exercício da profissão, não em função pública.|A forma do atestado é verdadeira.|Ninguém fabricou nem alterou o papel.
+zc-ou-30||Utilizar também é crime.|Não é preciso ser aprovado.|A lei não exige pagamento.|Qualquer pessoa pode cometer; ser funcionário aumenta a pena.
+zc-ou-31|Um terço é o aumento da fraude em certame.|O aumento é de sexta parte.||Nesse crime, o aumento é de um terço.|O aumento é de sexta parte.
+zc-ou-32|Ele quis ficar com o dinheiro.|Ele não pediu nem aceitou vantagem em troca de ato.|Ele não cobrou tributo indevido.||Ele não exigiu nada.
+zc-ou-33|A metade é para quem paga depois da sentença irrecorrível.|A prisão do ladrão não é requisito.|A lei não traz essa fração aqui.|No peculato culposo, a reparação conta.|
+zc-ou-34||Exige interesse ou sentimento do próprio funcionário.|Ele não patrocinou interesse perante a administração.|O beneficiado não é subordinado dele.|Ele não exigiu nada.
+zc-ou-35|A omissão por indulgência é crime.|Quando o motivo é indulgência com subordinado, o crime é outro.||Ninguém pediu nem influenciou.|Ele não patrocinou interesse privado.
+zc-ou-36|Ela não é funcionária.||Esse crime é de funcionário público.|Nesse crime, a influência é sobre juiz, jurado, MP, funcionário de justiça, perito ou testemunha.|Ela não ofereceu vantagem ao funcionário.

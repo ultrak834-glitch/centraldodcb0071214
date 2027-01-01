@@ -36,7 +36,7 @@
     ["Refazer o que errou", "QConcursos, no filtro de erradas", "Volta outra questão da mesma regra, para você acertar pela regra e não por lembrar da letra", 1, "revisao", "Abrir"],
     ["Avisar questão com erro", "Estratégia, em “Reportar erro na questão”", "Um toque tira a questão do seu treino na hora e a põe na fila de correção", 1, "", ""],
     ["Revisão espaçada", "Gran, na Revisão Inteligente", "Por erro, por artigo, por regra e por frase, em 1, 3, 7 e 15 dias", 0, "revisao", "Abrir"],
-    ["Edital verticalizado", "QConcursos e Estudei", "Cada assunto com o seu acerto e quanto rende na prova", 0, "edital", "Abrir"],
+    ["Edital verticalizado", "QConcursos e Estudei", "Cada assunto com o seu acerto e quanto rende na prova. Nas leis, artigo por artigo: o que já foi certo, o que tem erro e o que falta responder", 0, "edital", "Abrir"],
     ["Lei comentada", "Gran e JurisHand", "Mapa da lei artigo por artigo, lacunas, quadro de prazos e regras de 1 linha", 0, "mapalei", "Abrir"],
     ["Simulado", "Todas", "20 questões, prova inteira no tempo do edital ou impressa em A4", 0, "sim", "Abrir"],
     ["Redação corrigida por IA", "Gran", "Pelos critérios da VUNESP, com foto da folha manuscrita", 0, "redacao", "Abrir"]].map(x => x).concat(n ? [["Questões sob medida", "", `${n.toLocaleString("pt-BR")} só do seu edital, mais as que você erra no QConcursos`, 0, "", ""]] : []); };

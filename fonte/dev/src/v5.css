@@ -871,3 +871,6 @@ V5 .cb-c{display:grid;gap:8px;margin:6px 0 12px}V5 .cb-c p{margin:0;font-size:16
 html.leit-on .lt-bt+[data-ti-copia]{display:none!important}
 .prow .pm{max-width:none;margin:0}
 span.pp{margin:0;padding:0;border:0;border-radius:0;background:none;display:inline}
+/* V5 v711: artigos do edital na lista e na página do assunto */
+.ed-ml{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:8px;min-height:48px;padding:10px 12px;border-radius:12px;background:var(--sf2,rgba(128,128,128,.12));color:var(--muted);font-size:14.5px}.ed-ml b{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}.ed-ml i{display:block;height:6px;border-radius:3px;background:rgba(128,128,128,.22);overflow:hidden}.ed-ml em{display:block;height:100%;min-width:3px;background:var(--ok,#2e9e5b);border-radius:3px}
+.ed-ml:focus-visible{outline:2px solid var(--primary);outline-offset:1px}.as-ml{gap:10px}.as-ml h4{display:flex;justify-content:space-between;gap:10px}.as-ml h4 span{font-weight:400;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}.as-ml .hint{margin:0}.as-ml>.btn{justify-self:start}

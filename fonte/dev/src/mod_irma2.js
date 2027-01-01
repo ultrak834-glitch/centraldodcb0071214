@@ -42,8 +42,9 @@
     ["uniao", /dois conjuntos|interse[çc][ãa]o.{0,40}(soma|total)|(soma|total).{0,40}interse[çc][ãa]o/i, "vp-dia-6 vp-dia-7 vw-dia-5 vw-dia-6 wf-dia-2 wl-dia-7 wl-dia-8"]);
   { const mais = {negse:"yg-e-1 wh-est-1", morgan:"rlmv-1-q4 vw-est-1 vw-est-2 yg-e-3 yg-e-6 wh-est-3 wh-est-7", equiv:"rlmv-1-q1 vp-est-1 vp-est-2 vw-est-5 vw-est-6 yg-e-2 wh-est-2 wh-est-4 wh-est-5"}; IR_TEMA.forEach(x => { if (mais[x[0]]) x[2] = (x[2] + " " + mais[x[0]]).trim(); }); }
   let irIdx = null;   // chave -> questões
-  function irTemas(it){ const t = `${it.assunto || ""} ${it.regra || ""} ${it.gatilho || ""}`.replace(/\s+/g, " ");
-    return IR_TEMA.map(x => { const m = x[1].exec(`${it.regra || ""} ${it.gatilho || ""}`.replace(/\s+/g, " ")), n = m ? null : x[1].exec(t); return m ? [x[0], m.index] : n ? [x[0], 1000 + n.index] : null; }).filter(Boolean).sort((a, b) => a[1] - b[1]).map(x => x[0]); }
+  const irTc = new Map();   // v711: a chave sai do texto; os erros são relidos do banco a cada mudança, e o texto é o mesmo
+  function irTemas(it){ const r = `${it.regra || ""} ${it.gatilho || ""}`.replace(/\s+/g, " "), t = `${it.assunto || ""} ${r}`.replace(/\s+/g, " "), c = irTc.get(t); if (c) return c;
+    const L = IR_TEMA.map(x => { const m = x[1].exec(r), n = m ? null : x[1].exec(t); return m ? [x[0], m.index] : n ? [x[0], 1000 + n.index] : null; }).filter(Boolean).sort((a, b) => a[1] - b[1]).map(x => x[0]); irTc.set(t, L); return L; }
   // v710: @xxx é o assunto inteiro (largo: ser do mesmo assunto não basta para ser a mesma regra); @@extrapola são as questões de texto em que duas ou mais alternativas caem por ir além dele
   const irAlem = q => q.tx && /^(int|pv)$/.test(q.as || "") && Object.values(q.p || {}).filter(v => /^(Extrapola|Generaliza|Exagera|Vai além)/.test(v)).length > 1;
   function irIdxDe(){

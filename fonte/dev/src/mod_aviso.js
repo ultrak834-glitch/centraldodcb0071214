@@ -8,7 +8,8 @@
   const AV_IC = `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.300"/><path d="M10 6.200v4.600M10 13.700v.01"/></svg>`;   // não é bandeira: bandeira é o Marcar do simulado
   const avDoBanco = id => FD && FD.questoes.find(q => q.id === id), avPausa = ms => new Promise(z => setTimeout(z, ms));
   function avResumo(t){ let h = 5381; for (const c of String(t || "").replace(/\s+/g, " ").trim()) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return "g" + h.toString(36); }
-  const avId = q => q.est ? "est" + q.est.id : q.banco || avResumo(q.enunciado), avRef = q => q.est || q.banco ? "" : `${q.ger || "ia"} | ${clip(String(q.enunciado || "").replace(/\s+/g, " "), 220)} | gabarito ${q.gabarito}`;
+  const avId = q => q.est ? "est" + q.est.id : q.banco || avResumo(q.enunciado + " " + Object.values(q.alternativas || {}).map(String).sort().join(" ")),   // montada na hora: muitas dividem o enunciado, então as alternativas entram no resumo
+    avRef = q => q.est || q.banco ? "" : `${q.ger || "ia"} | ${clip(String(q.enunciado || "").replace(/\s+/g, " "), 220)} | gabarito ${q.gabarito}: ${clip(String((q.alternativas || {})[q.gabarito] || ""), 120)}`;
   const avBox = id => id === "teste" ? $("sheet-body") : $(id), avLimpa = () => { irIdx = null; evL = null; ulC = null; ulLoteC = null; miMemo = null; miCob = null; mlQ = null; };
   function avAplica(){   // banco e estado chegam em ordens diferentes: roda nos dois
     if (!FD || !estLoaded) return; const s = new Set(Object.keys(est.af || {}).filter(k => k.startsWith("av.")).map(k => k.slice(3))); let m = false;

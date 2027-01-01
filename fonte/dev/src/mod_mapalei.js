@@ -16,8 +16,8 @@
     return mlQ = m;
   }
   // assuntos de lei do edital, sem repetir trecho (o art. 5º aparece em dois assuntos)
-  function mlTrechos(){
-    const c = alvo(), vis = new Set(), out = []; Object.keys(EDITAL[c] || {}).filter(d => DISC_LEGAL.test(d)).forEach(d => incDe(c, d).forEach(([a, p]) => {
+  function mlTrechos(tudo){   // tudo: inclui o Estatuto da Pessoa com Deficiência, que o edital põe em Atualidades (Mapa, Regras de 1 linha e Edital; nunca a revisão)
+    const c = alvo(), vis = new Set(), out = []; Object.keys(EDITAL[c] || {}).filter(d => DISC_LEGAL.test(d) || (tudo && DISC_FORA_ESTUDO.has(d))).forEach(d => incDe(c, d).forEach(([a, p]) => {
       const ns = ML_NS.find(([re]) => re.test(a)); (ns ? [{lei:ns[1]}] : refsDe(a).filter(r => r.lei && fdTem(r.lei))).slice(0, 1).forEach(r => { const fx = r.faixas && r.faixas.length ? r.faixas : null, id = r.lei + "|" + (fx ? fx.map(([x, y]) => keyArt(Object.assign({p:""}, x)) + "-" + keyArt(Object.assign({p:""}, y))).join(",") : "*"); if (vis.has(id)) return; vis.add(id); out.push({id, d, a, p, lei:r.lei, fx}); }); }));
     return out;
   }
@@ -33,19 +33,21 @@
     l.forEach((qs, k) => { if (!mlTem(t, mlK(k))) return; r.arts++; if (qs.some(q => mlCerta(q) !== null)) r.vistos++; qs.forEach(q => { if (vis.has(q.id)) return; vis.add(q.id); const c = mlCerta(q); r.q++; if (c === null) r.novas.push(q); else { r.resp++; if (c) r.ok++; else r.erradas.push(q); } }); });
     er.forEach((v, k) => { const [lei, a] = k.split("|"); if (lei === t.lei && mlTem(t, mlK(a))) r.no += v.length; }); return r;
   }
-  function mapaLeiAbre(id, art, modo){ folhaAbrir({tipo:"mapalei", id:id || "", art:art || "", modo:modo || "", dados:null}); fdLoad().then(() => { if (folha && folha.tipo === "mapalei"){ folha.manter = true; folhaRender(); } }, () => {}); }
+  function mapaLeiAbre(id, art, modo, asK){ folhaAbrir({tipo:"mapalei", id:id || "", art:art || "", modo:modo || "", asK:asK || "", dados:null}); fdLoad().then(() => { if (folha && folha.tipo === "mapalei"){ folha.manter = true; folhaRender(); } }, () => {}); }
   function mlRender(t, b){
     const p = folha; t.textContent = "Mapa da lei"; if (!FD || !estLoaded){ b.innerHTML = `<p class="hint">Abrindo as leis do edital…</p>`; return; }
-    const T = mlTrechos(), er = mlErros(); if (!T.length){ b.innerHTML = `<p class="hint">A prova da vez não tem lei seca guardada na Central.</p>`; return; }
+    const T = mlTrechos(true), er = mlErros(); if (!T.length){ b.innerHTML = `<p class="hint">A prova da vez não tem lei seca guardada na Central.</p>`; return; }
     if (p.modo === "regras"){ t.textContent = "Regras de 1 linha"; const x = p.id && ulAcha(p.id); return x ? ulRender(x, b) : ulLista(b); }   // mod_umalinha.js
     if (p.id) return mlTrecho(T.find(x => x.id === p.id) || T[0], b, er);
     const by = new Map(); T.forEach(x => { const r = mlResumo(x, er); if (!r.q && !r.no) return; if (!by.has(x.d)) by.set(x.d, []); by.get(x.d).push([x, r]); });
     let tot = 0, vis = 0; by.forEach(l => l.forEach(([, r]) => { tot += r.arts; vis += r.vistos; }));
     b.innerHTML = `<div class="ml"><p class="cam-t"><b>${vis ? `${vis} de ${tot}` : tot}</b><span>${vis ? "artigos com questão pronta já respondidos." : "artigos do edital com questão pronta."}</span></p>${[...by].map(([d, l]) => `<section data-disc="${esc(d)}"><h4>${esc(d)}</h4>${l.map(([x, r]) => `<button type="button" class="ed-a" data-ml-t="${esc(x.id)}"><i class="as-${r.erradas.length || r.no ? "fraco" : r.vistos === r.arts ? "firme" : r.vistos ? "meio" : "novo"}"></i><span><b>${esc(x.a)}</b><small>${r.vistos} de ${r.arts} artigos · ${r.q} questões${r.resp ? ` · ${Math.round(r.ok / r.resp * 100)}% certas` : ""}${r.no ? ` · ${r.no} erro${r.no > 1 ? "s" : ""} no Caderno` : ""}</small></span></button>`).join("")}</section>`).join("")}</div>`;
   }
+  // artigos do trecho que existem no texto de hoje (sem os revogados e os vetados)
+  const mlVivos = (x, f) => f.arts.map(a => ({a, k:rotKey(a[0])})).filter(o => o.k && !o.k.p && mlTem(x, o.k) && o.a[1].length && !/^Art\S*\s*[\d.]+\S*\s*[-–.]*\s*\(?(revogad|vetad)/i.test(o.a[1][0][0]) && o.a[1][0][0].replace(/^Art\S*\s*[\d.]+\S*[\s.:–-]*/i, "").length > 3);
   function mlTrecho(x, b, er){
     const p = folha; if (!p.dados || p.dados.id !== x.lei){ b.innerHTML = `<p class="hint">Abrindo o texto da lei…</p>`; leiDados(x.lei).then(f => { if (folha === p){ p.dados = f || {id:x.lei, arts:[]}; p.manter = true; folhaRender(); } }, () => { if (folha === p) b.innerHTML = `<p class="notice">Sem conexão com o texto da lei agora.</p><div class="row"><button type="button" class="btn" data-ml-t="">Voltar</button></div>`; }); return; }
-    const l = mlQuestoes().get(x.lei) || new Map(), r = mlResumo(x, er), todos = p.dados.arts.map(a => ({a, k:rotKey(a[0])})).filter(o => o.k && !o.k.p && mlTem(x, o.k) && o.a[1].length && !/^Art\S*\s*[\d.]+\S*\s*[-–.]*\s*\(?(revogad|vetad)/i.test(o.a[1][0][0]) && o.a[1][0][0].replace(/^Art\S*\s*[\d.]+\S*[\s.:–-]*/i, "").length > 3), so = todos.length > 100 && !p.tudo, arts = so ? todos.filter(o => l.has(o.k.n + (o.k.s || "")) || er.has(x.lei + "|" + o.k.n + (o.k.s || "")) || o.k.n + (o.k.s || "") === p.art) : todos;
+    const l = mlQuestoes().get(x.lei) || new Map(), r = mlResumo(x, er), todos = mlVivos(x, p.dados), so = todos.length > 100 && !p.tudo, arts = so ? todos.filter(o => l.has(o.k.n + (o.k.s || "")) || er.has(x.lei + "|" + o.k.n + (o.k.s || "")) || o.k.n + (o.k.s || "") === p.art) : todos;
     const cod = o => o.k.n + (o.k.s || ""), est1 = o => mlEstado(l.get(cod(o)) || [], er.get(x.lei + "|" + cod(o)));
     const at = p.art && arts.find(o => cod(o) === p.art); let det = "";
     if (at){
@@ -57,7 +59,7 @@
         <div class="row">${i > 0 ? `<button type="button" class="btn ghost sm" data-ml-a="${cod(arts[i - 1])}">← Art. ${arts[i - 1].k.n}</button>` : ""}${i < arts.length - 1 ? `<button type="button" class="btn ghost sm" data-ml-a="${cod(arts[i + 1])}">Art. ${arts[i + 1].k.n} →</button>` : ""}</div></div>`;
     }
     const RT = {ok:"certo", no:"com erro", meio:"em parte", novo:"falta responder", sem:"só o texto"}, n10 = Math.min(10, r.novas.length), nE = Math.min(15, r.erradas.length);
-    b.innerHTML = `<div class="ml"><button type="button" class="lnk" data-ml-t="">← Todas as leis</button><h3>${esc(x.a)}</h3>${ulModo(x)}
+    b.innerHTML = `<div class="ml">${p.asK ? `<button type="button" class="lnk" data-as-k="${esc(p.asK)}">← Voltar ao assunto</button>` : `<button type="button" class="lnk" data-ml-t="">← Todas as leis</button>`}<h3>${esc(x.a)}</h3>${ulModo(x)}
       <div class="row">${n10 ? `<button type="button" class="btn primary" data-ml-l="novas">${n10} dos artigos que falta ver</button>` : ""}${nE ? `<button type="button" class="btn" data-ml-l="erradas">Refazer ${nE > 1 ? `as ${nE} erradas` : "a errada"}</button>` : ""}</div>
       <div class="ml-g" role="group" aria-label="Artigos">${arts.map(o => { const s = est1(o); return `<button type="button" class="ml-${s}" data-ml-a="${cod(o)}" aria-pressed="${cod(o) === p.art}" aria-label="Artigo ${cod(o)}, ${RT[s]}">${o.k.n.toLocaleString("pt-BR")}${esc(o.k.s || "")}</button>`; }).join("")}</div>
       <p class="ml-lg" aria-hidden="true">${["ok", "meio", "no", "novo", "sem"].map(s => `<span><i class="ml-${s}"></i>${RT[s]}</span>`).join("")}</p>${so ? `<button type="button" class="btn ghost sm" data-ml-tudo>Mostrar os ${todos.length} artigos</button>` : ""}${det}</div>`;
@@ -73,15 +75,15 @@
   $("sheet-body").addEventListener("click", e => {
     const p = folha; if (!p || p.tipo !== "mapalei") return; const z = e.target.closest("button"); if (!z) return; const d = z.dataset;
     if (d.mlT != null){ p.id = d.mlT; p.art = ""; p.tudo = false; p.dados = p.dados || null; folhaRender(); return; }
-    const x = mlTrechos().find(t => t.id === p.id); if (!x) return;
+    const x = mlTrechos(true).find(t => t.id === p.id); if (!x) return;
     if (d.mlA != null){ p.art = p.art === d.mlA && z.closest(".ml-g") ? "" : d.mlA; p.manter = true; folhaRender(); return; }
     if (d.mlTudo != null){ p.tudo = true; p.manter = true; folhaRender(); return; }
     let qs = null, nome = x.a.split(" — ")[0];
     if (d.mlL) qs = mlLote(x, d.mlL); else if (d.mlQ){ const t = (mlQuestoes().get(x.lei) || new Map()).get(p.art) || []; qs = d.mlQ === "todas" ? t : t.filter(q => mlCerta(q) === (d.mlQ === "novas" ? null : false)); nome = `${nome.split(",")[0]}, art. ${p.art}`; }
-    if (qs && qs.length) abrirTeste({ids:qs.map(q => q.id), nome, volta:{id:p.id, art:p.art}});
+    if (qs && qs.length) abrirTeste({ids:qs.map(q => q.id), nome, volta:{id:p.id, art:p.art, asK:p.asK || ""}});
   });
   document.addEventListener("click", e => {
     const x = e.target.closest && e.target.closest("[data-mapalei]"); if (!x) return; e.preventDefault();
-    const v = x.dataset.mapalei || ""; mapaLeiAbre(...v.split("#"));
+    const [id, art, modo] = (x.dataset.mapalei || "").split("#"); mapaLeiAbre(id, art, modo, x.dataset.mlVolta);
   });
-  if (window.__SEED) window.__ml = {mlTrechos, mlQuestoes, mlResumo, mlErros, mlLote, est:() => est};   // só no teste
+  if (window.__SEED) window.__ml = {mlTrechos, mlQuestoes, mlResumo, mlErros, mlLote, est:() => est, sem:async () => { const out = []; for (const t of mlTrechos(true)){ const v = mlVivos(t, await leiDados(t.lei)), l = mlQuestoes().get(t.lei) || new Map(); out.push([t.d, t.a, t.lei, v.length, v.map(o => o.k.n + (o.k.s || "")).filter(k => !l.has(k))]); } return out; }};   // só no teste
