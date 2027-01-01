@@ -24,6 +24,7 @@ inj = {
   'AULAS': rd('src/aulas.json'),   # 07/11/2026: aulas do Estratégia por assunto do TJ-SP e da PM SC (mod_aulas.js)
   'BIZUS': rd('src/bizus.json'),   # 22/12/2026: bizus prontos (dev/gen_bizus.py, mod_bizu.js)
   'MUDOU': rd('src/mudou.json').replace('</', '<\\/'),   # 01/01/2027: o que mudou na lei do edital (dev/mudou.py, mod_mudou.js)
+  'GLOS': rd('src/glossario.json').replace('</', '<\\/'),   # 01/01/2027: Palavras (dev/glossario.py, mod_tela_palavras.js)
   'PROVAS': json.dumps(json.load(open('src/provas.json', encoding='utf8')), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
 }
 for k, v in inj.items():

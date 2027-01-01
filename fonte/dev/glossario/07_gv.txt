@@ -1,0 +1,56 @@
+# gv|Palavras de lei
+prescindir|Prescindir|prescind(ir/e/em/iu/ível/íveis)|Dispensar, não precisar.|o ato prescinde de despacho: não precisa dele||imprescindivel|Prescindível é dispensável; imprescindível é indispensável.
+imprescindivel|Imprescindível|imprescindíve(l/is)|Indispensável, que não pode faltar.|a citação é imprescindível||prescindir|
+facultado|Facultado|facultad[oa]s?;faculta-se;facultativ[oa]s?;é facultado|Permitido, mas não obrigatório.|pode levar advogado, se quiser||defeso|Facultado: pode. Defeso ou vedado: não pode. Cumpre ou incumbe: deve.
+defeso|Defeso|é defeso;defes[oa] (ao/à/em)|Proibido.|é defeso fumar aqui||facultado|
+vedado|Vedado|vedad[oa]s?;veda-se;é vedado|Proibido.|é vedado ao juiz julgar além do pedido||facultado|Vedado: não pode. Facultado: pode, se quiser.
+incumbir|Incumbir|incumb(e/em/irá/ir/ência/ido)|Caber a alguém, ser dever de alguém.|incumbe ao réu provar que pagou||facultado|Incumbe: é dever. Faculta-se: é escolha.
+ressalvado|Ressalvado|ressalvad[oa]s?;ressalva(s)?|Exceto, menos no caso de.|ressalvados os casos da lei: esses ficam de fora|||
+cominar|Cominar|comin(ar/a/ada/adas/ado/ados)|Ameaçar com uma pena; é a pena escrita na lei.|a lei comina reclusão de 2 a 12 anos||aplicar-pena|Cominada é a pena da lei; aplicada é a que o juiz deu.
+aplicar-pena|Pena aplicada|-|Pena que o juiz fixou na sentença.|o juiz deu 3 anos||cominar|
+elidir|Elidir|elid(ir/e/em/ida/ido)|Eliminar, afastar.|a prova elide a presunção|||
+ilidir|Ilidir|ilid(ir/e/em/ida/ido)|Rebater, derrubar com argumento ou prova.|o recibo ilide a cobrança||elidir|As duas afastam: elidir elimina; ilidir rebate.
+anuencia|Anuência|anu(ência/ir/iu/ído)|Concordância.|desistir do recurso sem a anuência do outro||revelia-de|
+revelia-de|À revelia|à revelia|Sem a presença ou sem o conhecimento da pessoa.|foi julgado à revelia||anuencia|Com anuência: a pessoa concordou. À revelia: nem participou.
+outorgar|Outorgar|outorg(ar/a/ada/ado/adas/ados/ante/ado)|Dar, conceder.|outorgar poderes ao advogado|||
+outrem|Outrem|outrem|Outra pessoa.|em proveito próprio ou de outrem|||
+ulterior|Ulterior|ulterior(es)?|Que vem depois.|indenização ulterior: paga depois||previo|Prévio vem antes; ulterior vem depois.
+previo|Prévio|prévi[oa]s?;previamente|Que vem antes.|prévia autorização do juiz||ulterior|
+concomitante|Concomitante|concomitante(s/mente)?|Ao mesmo tempo.|dois pedidos feitos juntos|||
+incontinenti|Incontinenti|incontinenti|Na hora, imediatamente.|a cópia é enviada na hora|||
+idoneo|Idôneo|in?idône[oa]s?;in?idoneidade|Adequado e digno de confiança; inidôneo é o contrário.|jurado de notória idoneidade|||
+notorio|Notório|notóri[oa]s?;notoriamente|Que todo mundo sabe.|fato notório não precisa de prova|||
+protelatorio|Protelatório|protelatóri[oa]s?;procrastinatóri[oa]s?;protelar|Feito só para atrasar.|recurso sem razão, para ganhar tempo|||
+insanavel|Insanável|insanáve(l/is);sanáve(l/is);sanar|Que não tem conserto; sanar é consertar.|vício insanável anula o processo|||
+irrecorrivel|Irrecorrível|irrecorríve(l/is)|De que não cabe recurso.|decisão irrecorrível do relator|||
+preterir|Preterir|preteri(r/do/da/dos/das/ção)|Deixar para trás quem tinha a vez.|chamar o 5º colocado antes do 4º|||
+precipuo|Precípuo|precípu[oa]s?;precipuamente|Principal.|a função precípua do STF é guardar a Constituição|||
+perquirir|Aferir|afer(ir/ido/ida/ição/e/em)|Medir, verificar.|aferir a pontualidade do servidor|||
+subsistir|Subsistir|subsist(ir/e/em/ência/ente)|Continuar a existir ou a valer.|o resto da sentença subsiste|||
+exaurir|Exaurir|exaur(ir/ido/ida/iu/imento)|Esgotar.|exauridos os recursos, não há o que fazer|||
+acolher|Acolher|acolh(er/ido/ida/imento/endo)|Aceitar o pedido ou o argumento.|o juiz acolhe o pedido do autor||rejeitar|Acolher ou rejeitar o pedido é julgar o mérito.
+rejeitar|Rejeitar|rejeit(ar/ado/ada/ados/adas/ando)|Negar o pedido ou o argumento.|o juiz rejeita a alegação||acolher|
+deferir|Deferir|deferi(r/do/da/dos/das/mento)|Conceder o que foi pedido.|o juiz defere a perícia||indeferir|Deferir é conceder; indeferir é negar. Diferir é adiar.
+indeferir|Indeferir|indeferi(r/do/da/dos/das/mento)|Negar o que foi pedido.|o juiz indefere a prova inútil||deferir|
+prover|Dar provimento|(dar/dado/dá/deu/negar/negado/nega/negou)(-lhe)? provimento;recursos? (não )?providos?;improvid[oa]s?|Aceitar o recurso; negar provimento é recusá-lo.|o tribunal reforma a sentença||conhecer|Conhecer: aceitar examinar. Prover: dar razão a quem recorreu.
+conhecer|Conhecer do recurso|não conhec(er/ido/ida/e);conhec(er/erá/ido/imento) d[oae]s? (recurso/matéria/pedido/apelação)|Aceitar examinar o recurso, porque ele cumpre os requisitos.|está no prazo e com preparo||prover|
+proferir|Proferir|profer(ir/ida/ido/idas/idos/e/irá)|Dizer ou publicar a decisão.|o juiz profere a sentença|||
+interpor|Interpor|interp(or/osto/osta/ostos/ostas/osição)|Apresentar o recurso.|interpor apelação em 15 dias|||
+ajuizar|Ajuizar|ajuiz(ar/ada/ado/adas/ados/amento);propositura|Levar o pedido à Justiça, entrar com a ação.|ajuizar a cobrança|||
+pleitear|Pleitear|pleit(ear/eia/eado/eada/o/os)|Pedir, requerer.|o servidor pleiteia a licença|||
+requerer|Requerer|-|Pedir formalmente à autoridade.|requerer certidão||requisitar|Requerer é pedir; requisitar é mandar, com força de lei.
+requisitar|Requisitar|requisit(ar/ado/ada/a/ará/ção);requisiç(ão/ões)|Exigir com autoridade legal.|o juiz requisita documentos ao banco||requerer|
+arguir|Arguir|argu(ir/ida/ido/ição/irá/iu);argüir|Alegar, apontar no processo.|arguir a nulidade da citação|||
+suscitar|Suscitar|suscit(ar/ado/ada/a/ando)|Levantar um assunto ou um problema.|suscitar a falsidade do documento|||
+ensejar|Ensejar|ensej(ar/a/o/ado)|Dar motivo ou oportunidade.|a falta grave enseja suspensão|||
+obstar|Obstar|obst(ar/a/ado/áculo/am)|Impedir.|nada obsta a nova ação|||
+incidir|Incidir|incid(ir/e/em/irá/irão/ência)|Recair sobre, aplicar-se.|a multa incide sobre o que falta pagar|||
+infringir|Infringir|infring(ir/e/ência/indo)|Desrespeitar uma regra.|infringir dever funcional||infligir|Infringir é violar a regra; infligir é aplicar a pena.
+infligir|Infligir|inflig(ir/e/ida/ido/indo)|Aplicar castigo ou pena.|infligir suspensão ao servidor||infringir|
+coagir|Coagir|coag(ir/ido/ida/e);coação|Forçar alguém com ameaça ou violência.|obrigar a testemunha a mentir|||
+compelir|Compelir|compel(ir/ido/ida)|Obrigar.|ninguém é compelido a se associar|||
+eximir|Eximir-se|exim(ir/ir-se/e/ido)|Livrar-se de uma obrigação.|a testemunha não pode eximir-se de depor|||
+dirimir|Dirimir|dirim(ir/e/ido/ida)|Resolver uma dúvida ou um conflito.|dirimir o conflito de terras|||
+extrinseco|Fungível|(in)?fungíve(l/is)|Que pode ser trocado por outro igual; infungível é o que não pode.|dinheiro é fungível; um quadro, não|||
+litigio|Litígio|litígios?;litigantes?;lides?;litigios[oa]s?|Disputa levada à Justiça.|vizinhos brigam na Justiça pelo muro|||
+foro|Foro|foros?|Lugar ou justiça que pode julgar o caso.|o foro é o da comarca do réu|||

@@ -1,0 +1,89 @@
+# lp|Português
+sujeito|Sujeito|-|Termo de quem o verbo fala e com quem ele concorda.|CHEGARAM as cartas: o que chegou? as cartas||objeto-direto|O sujeito manda no verbo; o objeto só completa o sentido dele.
+sujeito-indeterminado|Sujeito indeterminado|sujeitos? indeterminados?|Alguém praticou a ação, mas a frase não diz quem.|“Precisa-se de escreventes”||oracao-sem-sujeito|Indeterminado: alguém existe. Sem sujeito: ninguém faz a ação, como em “há vagas” e “choveu”.
+oracao-sem-sujeito|Oração sem sujeito|oraç(ão/ões) sem sujeito;sujeito inexistente;verbos? impessoa(l/is);impessoa(l/is)|O verbo não fala de ninguém e fica no singular: haver (existir), fazer (tempo) e chover.|“Faz dois anos”; “havia vagas”||sujeito-indeterminado|
+nucleo-sujeito|Núcleo do sujeito|núcleos?( do sujeito)?|Palavra principal do sujeito, com quem o verbo concorda.|“A LISTA de nomes sumiu”|||
+objeto-direto|Objeto direto|objetos? diretos?;verbos? transitivos? diretos?;transitivo direto|Completa o verbo SEM preposição obrigatória.|“Li o processo”||objeto-indireto|Direto: sem preposição. Indireto: o verbo exige preposição.
+objeto-indireto|Objeto indireto|objetos? indiretos?;verbos? transitivos? indiretos?;transitivo indireto|Completa o verbo COM preposição exigida por ele.|“Obedeço ao regulamento”||objeto-direto|
+intransitivo|Verbo intransitivo|(verbos? )?intransitiv[oa]s?|Verbo que já tem sentido completo.|“O prazo acabou”||objeto-direto|Intransitivo não pede complemento; transitivo pede.
+verbo-ligacao|Verbo de ligação|verbos? de ligação|Verbo que liga o sujeito a uma qualidade ou a um estado.|“A sala ESTÁ cheia”||predicativo|O verbo liga; o predicativo é a qualidade ligada.
+predicativo|Predicativo|predicativos?( do (sujeito/objeto))?|Qualidade ou estado que o verbo atribui ao sujeito ou ao objeto.|“A prova parecia DIFÍCIL”||adjunto-adnominal|O predicativo passa pelo verbo; o adjunto adnominal fica grudado no nome.
+adjunto-adnominal|Adjunto adnominal|adjuntos? adnomina(l/is)|Palavra que caracteriza o nome e faz parte do mesmo bloco dele.|“A prova DIFÍCIL acabou”||complemento-nominal|Adnominal: quem faz ou possui (“a crítica DO JUIZ”). Complemento nominal: quem recebe a ação (“a crítica AO JUIZ”).
+complemento-nominal|Complemento nominal|complementos? nomina(l/is)|Termo com preposição que completa um nome, e não um verbo.|“Tenho medo DE ERRAR”||adjunto-adnominal|
+adjunto-adverbial|Adjunto adverbial|adjuntos? adverbia(l/is);locuç(ão/ões) adverbia(l/is)|Circunstância: tempo, lugar, modo, causa.|“ONTEM, o prazo acabou”|||
+aposto|Aposto|apostos?|Explica ou resume um nome, em geral entre vírgulas.|“O juiz, AUTOR DA SENTENÇA, saiu”||vocativo|O aposto explica; o vocativo chama.
+vocativo|Vocativo|vocativos?|Chama a pessoa com quem se fala; sempre com vírgula.|“DOUTOR, o processo chegou”||aposto|
+voz-passiva|Voz passiva|vo(z/zes) passivas?( analítica/ sintética)?;passiva (analítica/sintética)|O sujeito sofre a ação.|“A carta FOI LIDA” ou “LEU-SE a carta”||voz-ativa|Ativa: o sujeito faz. Passiva: o sujeito sofre.
+voz-ativa|Voz ativa|voz ativa|O sujeito pratica a ação.|“O juiz leu a carta”||voz-passiva|
+apassivadora|Partícula apassivadora|(partículas?/pronomes?) apassivador(a/as/es)?|O “se” que põe a frase na passiva; o verbo concorda com o sujeito.|“VENDEM-SE casas”: casas são vendidas||indeterminacao|Dá para trocar por “são vendidas”? Apassivadora, e o verbo concorda. Não dá? Índice de indeterminação, e o verbo fica no singular.
+indeterminacao|Índice de indeterminação do sujeito|índices? de indeterminação( do sujeito)?|O “se” de verbo com preposição, intransitivo ou de ligação; o verbo fica no singular.|“PRECISA-SE de escreventes”||apassivadora|
+agente-passiva|Agente da passiva|agentes? da passiva|Quem faz a ação na voz passiva, com “por” ou “pelo”.|“A carta foi lida PELO JUIZ”|||
+pronome-relativo|Pronome relativo|pronomes? relativos?;relativ[oa]s? “?que”?|Retoma o nome que vem antes; troca-se por “o qual”.|“O processo QUE chegou” = o qual chegou||conjuncao-integrante|Troque o “que”: coube “o qual”, é relativo; coube “isso”, é conjunção integrante.
+conjuncao-integrante|Conjunção integrante|conjunç(ão/ões) integrantes?|O “que” ou o “se” que abre oração com valor de “isso”.|“Quero QUE venhas” = quero isso||pronome-relativo|
+oracao-substantiva|Oração subordinada substantiva|(oraç(ão/ões) )?(subordinadas? )?substantivas? (subjetivas?/objetivas?/predicativas?/completivas?/apositivas?);oraç(ão/ões) (subordinadas? )?substantivas?|Oração que vale por “isso” e faz papel de sujeito, objeto ou complemento.|“É preciso QUE ESTUDES” = isso é preciso||oracao-adjetiva|Substantiva: troca por “isso”. Adjetiva: fala de um nome que já apareceu.
+oracao-adjetiva|Oração subordinada adjetiva|oraç(ão/ões) (subordinadas? )?adjetivas?|Oração com pronome relativo, que caracteriza um nome.|“o livro QUE COMPREI”||oracao-substantiva|
+restritiva|Oração adjetiva restritiva|(adjetivas? )?restritivas?|SEM vírgula: fala só de uma parte.|“Os alunos que estudam passam”: só os que estudam||explicativa|Sem vírgula, restringe a alguns; com vírgula, fala de todos.
+explicativa|Oração adjetiva explicativa|adjetivas? explicativas?|COM vírgula: vale para todos os de que se fala.|“Os alunos, que estudam, passam”: todos estudam||restritiva|
+oracao-coordenada|Oração coordenada|oraç(ão/ões) coordenadas?;coordenadas? (sindéticas?/assindéticas?);coordenação|Oração que não depende da outra para ter estrutura completa.|“Estudou e passou”||oracao-subordinada|A coordenada é independente; a subordinada é um pedaço da outra.
+oracao-subordinada|Oração subordinada|oraç(ão/ões) subordinadas?( adverbia(l/is))?|Oração que é um pedaço da outra: sujeito, complemento, qualidade ou circunstância.|“Saiu QUANDO CHOVEU”||oracao-coordenada|
+adversativa|Conjunção adversativa|adversativ[oa]s?|Liga ideias opostas: mas, porém, contudo, todavia, entretanto.|“Estudou, MAS não passou”||concessiva|As duas mostram contraste: “mas” liga orações independentes; “embora” pede verbo no subjuntivo.
+concessiva|Conjunção concessiva|concessiv[oa]s?;concessão|Admite um obstáculo que não impede o fato: embora, ainda que, mesmo que, conquanto.|“EMBORA chovesse, saiu”||adversativa|
+causal|Conjunção causal|(conjunç(ão/ões)/relaç(ão/ões)/valor/orações?) causa(l/is)|Mostra o motivo: porque, já que, visto que, uma vez que, como (no começo).|“COMO choveu, não saiu”||consecutiva|Causal traz o motivo; consecutiva traz o resultado.
+consecutiva|Conjunção consecutiva|consecutiv[oa]s?|Mostra o resultado: tão… que, tanto… que, de modo que.|“Estudou TANTO QUE passou”||causal|
+conclusiva|Conjunção conclusiva|conclusiv[oa]s?|Mostra a conclusão: logo, portanto, por isso, pois (depois do verbo).|“Estudou; LOGO, passou”||explicativa-conj|Conclusiva: o que se tira do fato. Explicativa: a justificativa do que se disse.
+explicativa-conj|Conjunção explicativa|conjunç(ão/ões) explicativas?|Justifica o que se disse antes: porque, que, pois (antes do verbo).|“Entre, POIS está frio”||conclusiva|
+condicional-conj|Conjunção condicional|(conjunç(ão/ões)/relaç(ão/ões)/valor) condiciona(l/is)|Põe uma condição: se, caso, desde que, contanto que, a menos que.|“CASO chova, não vou”|||
+conformativa|Conjunção conformativa|conformativ[oa]s?|De acordo com: conforme, segundo, como, consoante.|“Fez CONFORME o edital pede”|||
+proporcional|Conjunção proporcional|(conjunç(ão/ões)/relaç(ão/ões)/ideia) (de )?proporciona(l/is);proporcionalidade|Duas coisas mudam juntas: à medida que, à proporção que, quanto mais… mais.|“À MEDIDA QUE lia, entendia”|||
+final|Conjunção final|(conjunç(ão/ões)/orações?/relaç(ão/ões)) fina(l/is);finalidade|Mostra o objetivo: para que, a fim de que.|“Estudou PARA QUE passasse”|||
+temporal|Conjunção temporal|(conjunç(ão/ões)/relaç(ão/ões)/orações?) tempora(l/is)|Mostra quando: quando, enquanto, assim que, logo que.|“ASSIM QUE chegou, leu”|||
+conectivo|Conectivo|conectivos?;conectores?;nexos? coesivos?|Palavra que liga partes do texto e mostra a relação entre elas.|mas, portanto, embora, além disso|||
+coesao|Coesão|coes(ão/iv[oa]s?)|A amarração entre as partes do texto, com pronomes, conectivos e sinônimos.|“O juiz saiu. ELE volta às 15h.”||coerencia|Coesão é a costura das palavras; coerência é o sentido sem contradição.
+coerencia|Coerência|coerên(cia/te)|O texto faz sentido e não se contradiz.|não dizer que choveu no dia seco||coesao|
+anafora|Anáfora|anáfor(a/as/ico/ica);anafóric[oa]s?;retom(a/am/ada)|Palavra que retoma o que já foi dito.|“Li o edital e guardei-O”||catafora|Anáfora olha para trás; catáfora, para a frente.
+catafora|Catáfora|catáfor(a/as);catafóric[oa]s?|Palavra que anuncia o que ainda vai ser dito.|“Só quero ISTO: passar”||anafora|
+elipse|Elipse|elipses?;elíptic[oa]s?;zeugma|Palavra que foi tirada porque dá para entender sem ela.|“Eu leio; ela, não” (não lê)|||
+regencia|Regência|regências?( verba(l/is)/ nomina(l/is))?;termo regente;termo regido|Saber se a palavra pede preposição e qual.|quem assiste, assiste A um filme||concordancia|Regência: qual preposição. Concordância: singular ou plural, masculino ou feminino.
+concordancia|Concordância|concordâncias?( verba(l/is)/ nomina(l/is))?|Combinar o verbo com o sujeito e o adjetivo com o nome.|“FAZEM falta as regras”||regencia|
+crase|Crase|-|Encontro da preposição “a” com o artigo “a”; aparece no acento de “à”.|“Vou à praia” = vou ao mar||regencia|A regência diz se há a preposição “a”; a crase junta esse “a” com o artigo.
+proclise|Próclise|próclises?|Pronome ANTES do verbo, puxado por palavra como não, que, quando, já.|“Não ME diga”||enclise|Próclise antes; mesóclise no meio; ênclise depois.
+enclise|Ênclise|ênclises?|Pronome DEPOIS do verbo; é a regra no começo da frase.|“Diga-ME a verdade”||proclise|
+mesoclise|Mesóclise|mesóclises?|Pronome no MEIO do verbo no futuro.|“Dir-TE-ei amanhã”||enclise|Verbo no futuro não aceita ênclise: ou próclise, ou mesóclise.
+subjuntivo|Modo subjuntivo|(modo )?subjuntivos?|Modo da dúvida, do desejo e da hipótese.|“Talvez ele VENHA”||indicativo|Indicativo: certeza. Subjuntivo: dúvida ou hipótese. Imperativo: ordem ou pedido.
+indicativo|Modo indicativo|modo indicativo;do indicativo|Modo da certeza.|“Ele VEM amanhã”||subjuntivo|
+imperativo|Modo imperativo|(modo )?imperativos?|Modo da ordem, do pedido e do conselho.|“VENHA cedo”||subjuntivo|Subjuntivo: hipótese ou desejo. Imperativo: ordem, pedido ou conselho.
+preterito-perfeito|Pretérito perfeito|pretéritos? perfeitos?|Ação passada e terminada.|“Li o edital ontem”||preterito-imperfeito|Perfeito: terminou. Imperfeito: durava ou se repetia.
+preterito-imperfeito|Pretérito imperfeito|pretéritos? imperfeitos?|Ação passada que durava ou se repetia.|“Eu LIA todo dia”||preterito-perfeito|
+mais-que-perfeito|Pretérito mais-que-perfeito|(pretérito )?mais-que-perfeito|Ação passada ANTERIOR a outra também passada.|“Quando cheguei, ele já SAÍRA”||preterito-perfeito|Perfeito: passou. Mais-que-perfeito: passou antes de outro fato passado.
+futuro-preterito|Futuro do pretérito|futuros? do pretérito|Ação que dependia de uma condição, ou modo educado de falar.|“Eu IRIA se pudesse”|||
+formas-nominais|Formas nominais|formas? nomina(l/is);infinitiv[oa]s?;gerúndios?;particípios?|Infinitivo (ler), gerúndio (lendo) e particípio (lido).|“LIDO o edital, comecei”|||
+locucao|Locução|locuç(ão/ões)|Duas ou mais palavras que valem por uma.|“por causa de”, “à noite”, “vou sair”|||
+preposicao|Preposição|-|Liga palavras: a, de, em, com, por, para, sem, sob, sobre.|“café SEM açúcar”|||
+adverbio|Advérbio|-|Muda o verbo, o adjetivo ou outro advérbio; não varia no plural.|“Elas chegaram CEDO”||adjetivo|O advérbio não varia; o adjetivo acompanha o nome no plural e no feminino.
+adjetivo|Adjetivo|-|Dá qualidade ao nome e concorda com ele.|“provas LONGAS”||adverbio|
+sinonimo|Sinônimo|sinôni(mo/mos/ma/mia)|Palavra de sentido parecido.|célere e rápido||antonimo|Sinônimo: parecido. Antônimo: contrário.
+antonimo|Antônimo|antôni(mo/mos/ma/mia)|Palavra de sentido contrário.|prolixo e conciso||sinonimo|
+paronimo|Parônimos|parôni(mo/mos/mas/mia);homôni(mo/mos/mas/mia)|Palavras parecidas na escrita ou no som, com sentidos diferentes.|eminente (ilustre) e iminente (quase acontecendo)|||
+polissemia|Polissemia|polissemia;polissêmic[oa]s?|A mesma palavra com sentidos diferentes, conforme a frase.|“banco” da praça e “banco” de dinheiro|||
+denotacao|Denotação|denotaç(ão/ões);sentido (próprio/literal/denotativo);(?<!palavra )denotativ[oa]s?|Sentido próprio, o do dicionário.|“A pedra é dura”||conotacao|Denotação: ao pé da letra. Conotação: figurado.
+conotacao|Conotação|conotaç(ão/ões);conotativ[oa]s?;sentido figurado|Sentido figurado.|“A vida é dura”||denotacao|
+metafora|Metáfora|metáfor(a/as);metafóric[oa]s?|Comparação sem “como”.|“A sala era um forno”||comparacao-fig|Com “como”, comparação; sem “como”, metáfora.
+comparacao-fig|Comparação (figura)|-|Aproxima duas coisas com “como” ou “tal qual”.|“Quente COMO um forno”||metafora|
+metonimia|Metonímia|metonímias?|Troca por proximidade: o autor pela obra, a parte pelo todo.|“Li Machado de Assis”||metafora|Metáfora: semelhança. Metonímia: proximidade, como autor e obra.
+ironia|Ironia|ironi(a/as/camente);irônic[oa]s?|Dizer o contrário do que se pensa.|“Que pontual!”, para quem atrasou|||
+eufemismo|Eufemismo|eufemismos?|Jeito suave de dizer algo duro.|“Ele partiu”, em vez de morreu||hiperbole|Eufemismo suaviza; hipérbole exagera.
+hiperbole|Hipérbole|hipérboles?|Exagero de propósito.|“Já li isso mil vezes”||eufemismo|
+antitese|Antítese|antíteses?|Duas ideias opostas lado a lado.|“riso e choro”||paradoxo|Antítese põe opostos lado a lado; paradoxo os junta na mesma coisa.
+paradoxo|Paradoxo|paradox(o/os/al/ais)|Junta ideias que parecem impossíveis ao mesmo tempo.|“o silêncio barulhento”||antitese|
+personificacao|Personificação|personificaç(ão/ões);prosopopeia|Dar ação de gente a coisa ou bicho.|“O relógio me olhava”|||
+pleonasmo|Pleonasmo|pleonasmos?;redundân(cia/cias/te)|Repetir a mesma ideia.|“subir para cima”|||
+pressuposto-tx|Pressuposto|pressupost[oa]s?|Informação que a frase carrega como certa, marcada por uma palavra.|“Ele PAROU de fumar”: antes fumava||subentendido|Pressuposto está marcado na frase; subentendido depende de quem lê.
+subentendido|Subentendido|subentendid[oa]s?|Ideia insinuada, que não está marcada na frase.|“Está frio aqui”: feche a janela||pressuposto-tx|
+inferencia|Inferência|inferênci(a/as);infer(ir/e-se/em);depreend(er/e-se)|Conclusão que o texto permite tirar, mesmo sem dizer com essas palavras.|guarda-chuva molhado: choveu||extrapolacao|Inferência: o texto prova. Extrapolação: vai além do que o texto diz.
+extrapolacao|Extrapolação|extrapol(a/ar/ação/am)|Afirmar mais do que o texto diz.|o texto fala de um caso e a alternativa, de todos||inferencia|
+parafrase|Paráfrase|paráfrases?;reescrita|Dizer a mesma coisa com outras palavras.|“é proibido” e “não se permite”|||
+tese|Tese|teses?|O ponto de vista que o texto defende.|“A leitura deveria ser diária”||argumento-tx|A tese é a opinião; o argumento é o porquê.
+argumento-tx|Argumento|argumentos?;argumentaç(ão/ões)|A razão que sustenta a tese.|dados, exemplos, causas||tese|
+discurso-direto|Discurso direto|discursos? diretos?|A fala aparece com as palavras da própria pessoa.|Ele disse: “Vou sair.”||discurso-indireto|Direto: a fala exata. Indireto: alguém conta o que foi dito.
+discurso-indireto|Discurso indireto|discursos? indiretos?|Alguém conta a fala com as suas palavras.|Ele disse que ia sair||discurso-direto|
+verbo-auxiliar|Verbo auxiliar|verbos? auxiliar(es)?|O primeiro verbo da locução, que recebe a flexão.|“DEVE haver vagas”|||

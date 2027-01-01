@@ -85,8 +85,8 @@
   // 21/11/2026 (auditoria v118): cada abertura ganha um número; render que chega depois de trocar de folha é descartado
   let folhaSeq = 0;
   const folhaDepois = () => { const s = folhaSeq; return () => { if (s === folhaSeq) folhaRender(); }; };
-  function folhaAbrir(f){ folhaSeq++; folha = f; $("sheet").hidden = false; document.documentElement.classList.add("travado"); folhaRender(); $("sheet-x").focus(); }
-  function folhaFechar(){ fila = false; if (folha && folha.tipo === "ouvido") ouvPara(); folhaSeq++; folha = null; $("sheet").classList.remove("fb-sh"); $("sheet").hidden = true; document.documentElement.classList.remove("travado"); render(); }
+  function folhaAbrir(f){ if (folha && /^ouv/.test(folha.tipo) && folha !== f) ouvPara(); folhaSeq++; folha = f; $("sheet").hidden = false; document.documentElement.classList.add("travado"); folhaRender(); $("sheet-x").focus(); }
+  function folhaFechar(){ fila = false; if (folha && /^ouv/.test(folha.tipo)) ouvPara(); folhaSeq++; folha = null; $("sheet").classList.remove("fb-sh"); $("sheet").hidden = true; document.documentElement.classList.remove("travado"); render(); }
   $("sheet-x").addEventListener("click", folhaFechar);
   $("sheet-body").addEventListener("scroll", () => { const b = $("sheet-body"), p = b.firstElementChild; if (!p || !p.classList.contains("fx-prog")) return; const m = b.scrollHeight - b.clientHeight; p.style.setProperty("--p", m > 0 ? Math.min(100, b.scrollTop / m * 100).toFixed(1) + "%" : "100%"); }, {passive:true});
   $("sheet").addEventListener("click", e => { if (e.target === $("sheet")) folhaFechar(); });
@@ -120,6 +120,8 @@
     if (folha.tipo === "dia"){ dgRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_diagrama.js
     if (folha.tipo === "copia"){ const b = $("sheet-body"); cpmRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 31/12: mod_copia.js
     if (folha.tipo === "faz"){ qfRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Quem faz?
+    if (folha.tipo === "ouvelei"){ const b = $("sheet-body"); olRender($("sheet-t"), b); return; }   // 01/01/2027: Ouvir a lei
+    if (folha.tipo === "pal"){ palRender($("sheet-t"), $("sheet-body")); return; }   // 01/01/2027: Palavras
     if (folha.tipo === "mudou"){ muRender($("sheet-t"), $("sheet-body")); return; }   // 01/01/2027: O que mudou na lei
     if (folha.tipo === "circ"){ ciRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_circuito.js
     if (folha.tipo === "rev"){ rzRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Revise o texto
