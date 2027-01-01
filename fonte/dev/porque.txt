@@ -4903,3 +4903,228 @@ zg-es-159|Conta da PUBLICAÇÃO ou da intimação pessoal.|DEZ dias é o prazo d
 zg-es-160|É SEMPRE por intermédio de advogado.||Seguem-se as normas do PROCESSO administrativo.|Basta INDICAR as que pretende produzir.|Em desacordo com a lei, é INDEFERIDO.
 zg-im-60||A PERDA só vem com o trânsito em julgado.|A SUSPENSÃO só vem com o trânsito em julgado.|A lei PERMITE as tutelas provisórias.|A ação não é penal; cabem as tutelas do CPC.
 zg-im-61|A lei remete ao CPC.||A lei remete ao CPC.|A lei remete ao CPC.|A lei remete ao CPC.
+zh-col-01||Não há ênclise no futuro: encerrar-se-á.|“Jamais” atrai o pronome: jamais lhe disseram.|Não se inicia frase com pronome átono: Avisaram-nos.|O relativo “que” atrai o pronome: que me entregaram.
+zh-col-02|O futuro não aceita o pronome depois do verbo.|Depois do “r”, o pronome vira “los”: convocá-los-á.||Erra o pronome e põe ênclise no futuro.|Convocar alguém é transitivo direto: pede “os”.
+zh-col-03|Depois do “r”, o pronome vira “los”: incomodá-los.|“Os vizinhos” é plural: “os” ou “los”.|A forma “los” só aparece depois do verbo.|Incomodar alguém é transitivo direto: “os”, não “lhes”.|
+zh-col-04|O futuro não aceita ênclise: queixar-se-ão.||Na locução verbal, o infinitivo não flexiona.|Responder a alguém pede “lhes”, não “os”.|“Ninguém” atrai o pronome: ninguém lhes respondeu.
+zh-col-05|“Tudo” é pronome indefinido e atrai o pronome.|“Talvez” é advérbio e atrai o pronome.|A conjunção “que” atrai o pronome.||O interrogativo “quem” atrai o pronome.
+zh-col-06|Os prazos são discutidos: o plural está correto.|Em I, o advérbio “agora” atrai o pronome.|Com vírgula depois do advérbio, não há atração.|O “se” é apassivador; “nos” mudaria o sentido.|
+zh-col-07|O pronome pode ficar depois do auxiliar: correto.|Ênclise ao auxiliar: correta.||“Já” atrai o pronome para antes do auxiliar: correto.|“Não” atrai o pronome para antes do auxiliar: correto.
+zh-col-08||“Convidou ele” é uso coloquial: convidou-o.|Os dois pronomes estão trocados.|“Ele” não serve de complemento na norma-padrão.|Convidar pede “o”; explicar algo a alguém pede “lhe”.
+zh-col-09|“Os autos” é objeto direto; “ao banco”, indireto.||Trocou “ao cartório” e pôs “banco” no plural.|Depois do “r”, o pronome vira “los”.|Trocou “as custas”, e não “ao banco”.
+zh-col-10|“Nos” não retoma “os autores”.|Conhecer pede objeto direto: “os”, não “lhes”.|Depois de “s”, o pronome vira “los”, e o “s” cai.||O “s” final do verbo cai antes de “los”.
+zh-col-11|Com “nós”, o pronome é “nos”, não “se”.||Antes de “nos”, o “s” do verbo cai: reunimo-nos.|O futuro não aceita ênclise: reunir-nos-emos.|Pronome átono não inicia frase.
+zh-col-12|Oxítona terminada em “o” leva acento: compô-los.|O “i” tônico em hiato leva acento: distribuí-los.|Oxítona terminada em “e” leva acento: recebê-los.|O pronome “los” é átono e não leva acento.|
+zh-col-13|O radical do futuro é “dir-”, e “ninguém” exige próclise.|Com “ninguém”, a próclise vence a mesóclise.||O futuro do pretérito não aceita ênclise.|A forma verbal é “diria”, sem divisão.
+zh-col-14||Muda a pessoa para “vós” e mantém a ênclise.|“Não” atrai o pronome para antes do verbo.|Passou a ordem para mais de uma pessoa.|O imperativo negativo de “você” é “envie”.
+zh-col-15|“Não” atrai o pronome: não nos avisaram.|O relativo “que” atrai o pronome: que se queixam.|“Em” + gerúndio exige próclise: em se tratando.||“Sempre” atrai o pronome: sempre se lembram.
+zh-col-16|“Que” é pronome relativo: retoma “colega”.|Nessa pergunta, “quando” é advérbio interrogativo.|“Nada” é pronome indefinido.||“Nunca” é advérbio.
+zh-col-17|A causa é o advérbio “aqui”.|A causa é o interrogativo “quem”.||A causa é a palavra negativa “ninguém”.|Aqui “que” é conjunção integrante, não relativo.
+zh-col-18||Parecia curto para ele: não indica posse.|Pediu silêncio a ele: objeto indireto.|Contou a verdade a ele: objeto indireto.|Deu folga a ele: objeto indireto.
+zh-col-19|O “r” cai antes de “la”: oferecê-la.|Trocou os papéis: oferece a sala aos leitores.|“Ela” não serve de objeto direto na norma-padrão.|A coisa oferecida pede “a”, não “lhe”.|
+zh-col-20|“Não” impede o pronome logo depois do auxiliar.||O “se” vira condição, e o sentido muda.|O pronome liga-se ao verbo, não ao nome.|Com “não”, a mesóclise é proibida, e o tempo mudou.
+zh-col-21|“Quando” atrai o pronome: quando lhe perguntaram.|“Ninguém” atrai o pronome: ninguém lhe perguntou.|O relativo “que” atrai o pronome: que se calou.||Pronome átono não inicia frase: Perguntou-se.
+zh-col-22|Antes de infinitivo, o sujeito é “eu”: para eu conferir.|Depois da preposição “entre”, usa-se “mim”.|Depois da preposição “entre”, usa-se “mim”.|O certo é “para eu conferir” e “entre mim e ele”.|
+zh-col-23|Quem sai é objeto direto de “mandar”: mandou-o sair.||O “se” não retoma a pessoa que recebeu a ordem.|Repete o pronome e usa “ele” como objeto.|Com “mandar”, usa-se o pronome oblíquo: mandou-o sair.
+zh-col-24||Depois de “com”, o certo é “comigo e com ela”.|O certo é “comigo”.|Sem palavra de reforço, usa-se “conosco”.|Com “dois”, “todos” ou “mesmos”, usa-se “com nós”.
+zh-col-25|Pronome de tratamento leva verbo e pronomes à 3ª pessoa.|“Teu” e “te” são de 2ª pessoa.||“Vosso” é de 2ª pessoa: o certo é “seu”.|“Receberás” é de 2ª pessoa: receberá.
+zh-pon-01|Separa “razão” de “das chuvas”.||Abre a vírgula antes de “que” e não a fecha.|O aposto “sexta-feira” abre a vírgula e não fecha.|Separa o sujeito do verbo “foram”.
+zh-pon-02|Isolam conjunção deslocada.|Isolam adjunto adverbial de tempo.||Separam itens de uma enumeração.|As vírgulas isolam um vocativo.
+zh-pon-03|Restringe: só o que faltou.|Restringe: só os de capa azul.|Restringe: só as que alagaram.||Restringe: não serve qualquer colega.
+zh-pon-04|As vírgulas isolam “após o jantar”.|A vírgula separa orações de sujeitos diferentes.|As vírgulas isolam um aposto.|A repetição do “e” é que traz as vírgulas.|
+zh-pon-05||Introduzem a lista do que é essencial.|Introduzem uma enumeração.|Introduzem o aposto que diz qual é a certeza.|Introduzem uma citação.
+zh-pon-06|Desloca o isolamento: “tombado” deixa de fazer parte dele.|Abre a vírgula e não fecha.|Junta “em 1982” a “será restaurado”.||Dois-pontos e ponto e vírgula não isolam o trecho.
+zh-pon-07|Oração adverbial antecipada pede vírgula.||A vírgula antes de “mas também” está correta.|A vírgula separa orações em sequência.|As vírgulas isolam a conjunção deslocada.
+zh-pon-08||Esse é o sentido da frase sem vírgulas.|Contraria “apresentados fora do prazo”.|Isso se entende da frase sem vírgulas.|A vírgula não troca “não serão” por “serão”.
+zh-pon-09|Separa orações, a segunda com verbo subentendido.|Separa orações sem vírgula interna.|Separa a oração que traz a conclusão.|Separa orações que se opõem.|
+zh-pon-10|Destacam a palavra de que se fala.|Marcam palavra estrangeira.||Marcam o título de uma obra.|Reproduzem as palavras do aviso.
+zh-pon-11|Advérbio curto: vírgula facultativa.|Adjunto curto: vírgula facultativa.|Adjunto curto: vírgula facultativa.|Com a principal primeiro, a vírgula é facultativa.|
+zh-pon-12|Nas duas, fala-se sobre André.|É o contrário: com vírgula, é vocativo.||A vírgula cria um vocativo e muda o sentido.|Em II, só se diz que André chegou.
+zh-pon-13|“Pois” introduz a explicação.||“Pois” introduz a explicação.|Antes da oração, “pois” explica a ordem.|“Pois” introduz o motivo.
+zh-pon-14|Separa o sujeito do verbo.|Falta a vírgula antes de “isto é”.|Separa o verbo do predicativo.||Falta a vírgula depois de “isto é”.
+zh-pon-15||Separa “segundo” de “o relatório”.|Separa “será” de “votado”.|Separa o sujeito “o gasto” do verbo.|Abre a oração explicativa e não fecha.
+zh-pon-16|Não há enumeração.|Não há citação: é a fala da própria pessoa.||Quem marca a troca de fala é o travessão.|O tom é de insegurança.
+zh-pon-17|Ninguém fala com as chaves.|“As chaves” não explica “portaria”.|O verbo está presente: deixei.||O sujeito é “eu”; “as chaves” é objeto.
+zh-pon-18|Falta a vírgula que abre a intercalação.||Abre com travessão e fecha com vírgula.|Separa “disse” de “o mediador”.|Falta a vírgula que fecha a intercalação.
+zh-pon-19||A vírgula separa a oração adversativa.|As vírgulas isolam um aposto.|As vírgulas separam ações em sequência.|A vírgula separa o vocativo.
+zh-pon-20|Finalidade antecipada: vírgula correta.|As vírgulas isolam expressão intercalada.|Oração adverbial antecipada: vírgula correta.|Oração reduzida antecipada: vírgula correta.|
+zh-pon-21|Oração intercalada exige as vírgulas.||Isolam aposto: não podem sair.|Sem as vírgulas, a oração passaria a restringir.|Conjunção deslocada fica entre vírgulas.
+zh-cra-01|“Daqui a” indica tempo futuro, sem artigo: a duas horas.|“Pedido” é masculino: a pedido.|“Das… às”: a hora final também leva acento.||“Devido a” + “a greve” = devido à greve.
+zh-cra-02|O acento muda o sentido da frase.|Está trocado: com acento, indica o meio.|“Mão” é feminino e aceita artigo.|Sem acento, “a mão” é o objeto direto.|
+zh-cra-03|Antes de “todas” não há artigo: a todas as idosas.|“Idosos” é masculino: a idosos da região.||Falta a preposição de “voltado a”: às pessoas.|Singular antes de plural: a pessoas ou às pessoas.
+zh-cra-04||“Junho” é masculino; e “zero hora” pede crase.|“De segunda a sexta”: sem artigo no “de”, sem crase no “a”.|“Junho” é masculino, e “de… a” sem artigo não leva crase.|Hora determinada leva crase: à zero hora.
+zh-cra-05||Nas duas, a preposição se une ao “a” que vale “aquela”.|“Contrária a” + “a que o chefe defende” = à que.|“Há” é do verbo haver e não cabe na frase.|“Igual a” + “a de Lia” = à de Lia.
+zh-cra-06|Locução feminina: acento obrigatório.|“Assistir a” + “a sessão”: obrigatório.|“Voltar a” + “a sala”: obrigatório.|Locução feminina: acento obrigatório.|
+zh-cra-07|“De madrugada” indica tempo; não determina “casa”.||Sem determinante, não há artigo nem crase.|“Casa” é o próprio lar, sem determinante: a casa.|Sem determinante, não há artigo nem crase.
+zh-cra-08|“Respeito” é masculino.|Visitar é transitivo direto: “a” é só artigo.|Antes de verbo não há crase.||“Ela” não aceita artigo.
+zh-cra-09|“Há” é do verbo haver e não cabe na frase.|Ser feminina é condição para haver crase.||A letra inicial não tem a ver com a crase.|Anexa-se algo a algo: anexado ao processo.
+zh-cra-10||O certo é “todas as vezes”.|“Todas as vezes”: só artigo, sem preposição.|As duas formas estão trocadas.|“Às vezes” (de vez em quando) leva acento.
+zh-cra-11|Antes do relativo “que”, só a preposição: a que.|“Quem” não aceita artigo: a quem.|“Texto” é masculino: a cujo texto.|Citar é transitivo direto: a qual, sem preposição.|
+zh-cra-12|“Pouco” não aceita crase: daqui a pouco.||“À procura de” é locução feminina e leva acento.|Tempo futuro: daqui a; tempo passado: há anos.|“Ir a” + “a rua” = à rua.
+zh-cra-13|“À medida que” leva acento.|“À noite” leva acento.|“Às vezes” (de vez em quando) leva acento.||“Às pressas” leva acento.
+zh-cra-14|Vem do nome “fiel a” + artigo.|Vem do nome “paralela a” + artigo.||Vem do verbo “agradar a” + artigo.|Vem do verbo “voltar a” + artigo.
+zh-cra-15|“Esta” não aceita artigo: a esta seção.|“Você” não aceita artigo: a você.|Esse pronome de tratamento não aceita artigo.||“Ela” não aceita artigo: a ela.
+zh-cra-16|Reunião determinada: à reunião marcada ontem.|Falta a preposição: às audiências.||Festa determinada: à festa.|Falta a preposição: às reuniões.
+zh-cra-17|Antes de verbo não há crase: a partir.||“A vacina” é objeto direto: só artigo.|“Quem” não aceita artigo: a quem.|“Moradores” é masculino: a moradores.
+zh-cra-18|As três estão trocadas: à autoridade, a que, a trabalhar.|Antes do relativo “que”, só a preposição de “referir-se a”.|Antes de verbo não há crase: a trabalhar.|“Entregar a” + “a autoridade” = à autoridade.|
+zh-reg-01||Culminar pede “em”: culminou em multa.|Implicar, no sentido de causar, é transitivo direto.|Acarretar é transitivo direto: acarretou multa.|Resultar pede “em”: resultou em multa.
+zh-reg-02||Confiar pede “em”, não “de”.|Confiar pede “em”: em cujo laudo.|Depois de “cujo” não há artigo.|Falta “cujo”, que liga o dono à coisa.
+zh-reg-03|“Aceder a” + “o pedido” = ao pedido.|Nenhum dos três verbos pede “em” nesse sentido.|“Proceder a” + “a leitura” = à leitura.||“Aludir a” + “as falhas” = às falhas.
+zh-reg-04|Simpatizar pede “com”.|Opor-se pede “a”: à outra.|Simpatizar não é pronominal.|Opor-se é pronominal: não me oponho.|
+zh-reg-05|Direto é só o conteúdo: respondeu que sim.||Responder a alguém: respondeu-lhe.|Responder não pede “em”.|Responder não pede “com” nesse sentido.
+zh-reg-06|Muda o sentido: a reforma é que gostaria deles.|O verbo pede “a”, não “em”.||No sentido de satisfazer, pede “a”.|O verbo pede “a”, não “com”.
+zh-reg-07|Ficaram dois objetos indiretos.|Ficaram dois objetos indiretos: o réu entra sem preposição.|Falta “de”: cientificou o réu de que a data mudou.|Falta “de” antes de “a nova data”.|
+zh-reg-08|Contrário pede “a”: contrário à lei.|Compatível pede “com”.||Passível pede “de”; alheio pede “a”.|Passível pede “de”.
+zh-reg-09|Antes de verbo não há crase.||“Preferível” já traz a comparação: dispensa “do que”.|“Preferível” já traz a comparação: dispensa “mais que”.|O segundo termo vem com “a”.
+zh-reg-10|Visar, no sentido de ter como objetivo, pede “a”.|Aspirar, no sentido de desejar, pede “a”.|Precisar pede “de”.||Depender pede “de”: de que dependemos.
+zh-reg-11||Aspirar, no sentido de desejar, pede “a”.|Visar, no sentido de ter como objetivo, pede “a”.|Proceder, no sentido de realizar, pede “a”.|Assistir, no sentido de ver, pede “a”.
+zh-reg-12|Constar pede “de” ou “em”, não “a”.||Residir pede “em”: na Rua Sete.|Falta a preposição: dos autos ou nos autos.|Residir pede “em”: na Rua Sete.
+zh-reg-13|Falta a preposição de “responder a”.|Ler o ofício: o pronome seria “o”.||Responder a algo não aceita “o”.|Ler é direto; responder pede “a”.
+zh-reg-14|No sentido de ter implicância, pede “com”.|No sentido de acarretar, não há preposição.|“Com” é do sentido de ter implicância.||No sentido de acarretar, não há preposição.
+zh-reg-15|Morar pede “em”: onde mora.|Estar pede “em”: onde estava.|Ir pede “a”: aonde foi.|Época é tempo: a época em que serviu.|
+zh-reg-16||Com “de”, o verbo é pronominal: esqueceu-se do prazo.|Falta o “se”, e paga-se a multa, não “pela” multa.|Paga-se algo (a multa) a alguém (ao banco).|Com “se”, falta “de”: do prazo.
+zh-con-01|O sujeito é “uma dúvida”: surgiu.|Com “haver” (= existir), o auxiliar fica no singular.|O sujeito é “fatos”: ocorreram.|O sujeito é “dúvidas”: surgiram.|
+zh-con-02|Os dois verbos têm o mesmo sujeito: a análise.|O núcleo do sujeito é “análise”, no singular.||O núcleo do sujeito é “análise”, no singular.|O núcleo do sujeito é “análise”, no singular.
+zh-con-03||“Cada um dos” leva o verbo ao singular.|“Nenhum dos” leva o verbo ao singular.|“Algum dos” leva o verbo ao singular.|“Qualquer dos” leva o verbo ao singular.
+zh-con-04|Com “estar”, é adjetivo e varia: baratas.||Com “ser”, é adjetivo e varia: são caras.|Com “custar”, “caro” é advérbio e não varia.|As duas formas estão trocadas.
+zh-con-05|A locução é “a sós”.|No sentido de “somente”, “só” não varia.|No sentido de “somente”, “só” não varia.||No sentido de “sozinhas”, varia: sós.
+zh-con-06|Cor que vem de substantivo (cinza) não varia.||No composto, só o último adjetivo varia.|Varia só o último: verde-claras.|“Claro” é adjetivo e varia: verde-claras.
+zh-con-07||Como auxiliar, “haver” varia: haviam sido.|Os núcleos são dois, e o auxiliar “haver” varia.|“Que” retoma mala e relógios: furtados.|Com “mala” e “relógios”, vale o masculino plural.
+zh-con-08|O sujeito é “duas assinaturas”: faltam.|O sujeito é “dois minutos”: bastaram.|O sujeito é “três cadeiras”: sobraram.|O sujeito é “os autos”: chegaram.|
+zh-con-09|O sujeito é “onze horas”: soaram.|“Uma hora” é singular: já é uma hora.||O sujeito é “o sino”: deu.|O sujeito é “onze horas”: deram.
+zh-con-10|Vale para os dois: estragam.|Vale para os dois: prejudicam.|Vale para os dois: fazem.||Vale para os dois: derrubam.
+zh-con-11|“Visto” não entra nessa expressão.|Mistura “haja vista” com “tendo em vista”.|A expressão é “haja vista”, com “vista”.||“Vista” não varia nessa expressão.
+zh-con-12|O sujeito é “os interessados”: ficam cientes.|“Cópias” é feminino: inclusas.||O sujeito é “as cópias”: seguem inclusas.|“Incluso” e “ciente” variam com o nome.
+zh-con-13||Na locução verbal, o infinitivo não flexiona.|O sujeito é “nós”: conferirmos.|Na locução verbal, o infinitivo não flexiona.|Na locução verbal, o infinitivo não flexiona.
+zh-con-14|Existir tem sujeito: devem existir provas.||Existir tem sujeito: hão de existir provas.|“Que” retoma “provas”: foram juntadas.|Com “haver” (= existir), o auxiliar fica no singular.
+zh-con-15|Passou o verbo para o plural, e não a expressão.|Pronome átono não inicia frase.|“As novas regras” é o sujeito: anunciaram-se.|“Nas” repete o termo e tira o “se” apassivador.|
+zh-con-16||Quem agradece é mulher: obrigada.|“Mesmo” concorda com “elas”: mesmas.|“Mesmo” concorda com “ela”: mesma.|“Próprio” concorda com “ela”: própria.
+zh-vb-01|São do imperfeito e pediriam “faríamos”.||O futuro do subjuntivo de querer é quiser.|O futuro do subjuntivo de caber é couber.|São infinitivos; o futuro do subjuntivo é couber, quiser.
+zh-vb-02|“Caso” pede subjuntivo: comparecesse.|“Caso” pede “compareça”; “comparecer” vai com “se”.|“Compareça” combina com “será”.||“Comparecesse” combina com “seria”.
+zh-vb-03|Isso seria “recebi uma mensagem”.|Isso seria “receberia” ou “se recebesse”.||Isso seria “vou receber”.|Isso seria “tinha recebido”.
+zh-vb-04|É o presente histórico: fato passado.|Indica verdade permanente.|Indica ação habitual.|Indica fato que ocorre na hora da fala.|
+zh-vb-05|Indica a consequência de uma hipótese.|Indica futuro em relação a um fato passado.||Indica futuro em relação a um fato passado.|Indica informação não confirmada.
+zh-vb-06|O futuro não aceita ênclise.|Mudou o tempo: é presente.|Mudou o tempo: é passado.||O sujeito “as novas regras” é plural.
+zh-vb-07||Mudou o tempo: é o imperfeito.|Sumiu quem praticou a ação: a perícia.|Mudou o tempo: “tinham sido” pede “tinha recolhido”.|Trocou os papéis e manteve a voz passiva.
+zh-vb-08|Faltam os acentos: provêm, mantém.||No singular, “mantém” leva acento agudo.|“Proveem” é do verbo prover (fornecer): provêm.|No plural, “provêm” leva circunflexo.
+zh-vb-09|“Leem” não leva acento.|“Creem” e “leem” perderam o circunflexo com o Acordo.|O plural de “lê” é “leem”.|O plural tem dois “e”: creem, leem.|
+zh-vb-10|“Tiver” é futuro e não combina com “calou”.||“Embora” pede subjuntivo, não futuro do pretérito.|“Embora” não vai com infinitivo.|“Embora” pede subjuntivo: tivesse.
+zh-vb-11|Com “ter”, usa-se a forma longa: prendido.|Com “ser”, usa-se a forma curta: solto.|Com “ser”, usa-se a forma curta: preso.||Com “ter”, prendido; com “ser”, solto.
+zh-vb-12||Com “ter”, o particípio não varia.|“Chego” não é particípio: chegado.|Os particípios são chegado e trazido.|“Trago” não é particípio: trazido.
+zh-vb-13|A frase trata do passado, não do futuro.|“Se eu soubesse” mostra que não sabia.||As duas formas verbais indicam o que não ocorreu.|“Teria avisado” mostra que não avisou.
+zh-vb-14|O futuro do subjuntivo de ver é “vir”: quando você vir.|O certo é “vir” e “diga”.|“Quando” pede futuro do subjuntivo: vir.|Com “você”, o imperativo é “diga”.|
+zh-vb-15|Intervir segue “vir”: veio, interveio.||Conter segue “ter”: tiveram, contiveram.|“Contêram” não existe: contiveram.|As duas formas corretas são interveio e contiveram.
+zh-vb-16|Com “perguntou”, “trará” passa a “traria”.|“Trará” vira “traria”; “hoje” vira “naquele dia”.||Pergunta indireta se introduz com “se”.|Muda a pessoa e o tempo errados: ele traria.
+zh-coe-01|“Por enquanto” indica tempo provisório.|“Conquanto” indica concessão, não causa.|“Contanto que” indica condição.|“Portanto” indica conclusão.|
+zh-coe-02|A hora não é o motivo de a sessão continuar.|Não há condição: já era tarde.|Não indica o momento em que algo começou.||Não há finalidade.
+zh-coe-03||II não impõe condição: diz o motivo.|II não contraria nada: explica a decisão.|Está trocado: “à medida que” é proporção.|I não diz para quê: mostra o andamento.
+zh-coe-04||No sentido de “caso não”, escreve-se separado.|No sentido de “defeito”, escreve-se junto.|No sentido de “a não ser”, escreve-se junto.|No sentido de “do contrário”, escreve-se junto.
+zh-coe-05|“Quer chova” inclui os dias de chuva.|Não há relação de causa.|Abre também com chuva.||São alternativas, não fatos simultâneos.
+zh-coe-06|A causa é “falou alto”, que vem antes.||Nenhuma das duas marca o momento.|Não há comparação entre dois termos.|“Ouviram” é fato; “ouvissem” é intenção.
+zh-coe-07|Introduz pergunta indireta: de que modo.|Introduz exemplo: tais como a manga.|Indica comparação: igual a um atleta.|Indica causa: já que chovia.|
+zh-coe-08|Indica tempo: durante a chuva.|Indica ações ao mesmo tempo.||Indica tempo: durante o prazo.|Indica tempo: durante a fila.
+zh-coe-09|Nada se diz do resultado da ajuda.|“Até” destaca o que foge do comum.|Nada indica que fosse dever dele.|Não há ideia de proibição.|
+zh-coe-10|O fato é positivo: “graças a” cabe bem.|O fato é positivo: “graças a” cabe bem.|O fato é positivo: “graças a” cabe bem.||O fato é positivo: “graças a” cabe bem.
+zh-coe-11|“Isso” retoma o que já foi dito.||“Nesse” retoma “na sexta”.|“Essa” retoma o que já foi dito.|“Tal” retoma o que já foi dito.
+zh-coe-12|“Dele” só pode ser de Rui.|“Desta” aponta para Rute.||“Delas” é das duas.|O nome diz de quem é o irmão.
+zh-coe-13||Junta um nome a um infinitivo.|Junta um nome a uma oração com “que”.|Junta um infinitivo a um nome.|Junta nomes a um infinitivo.
+zh-coe-14|Não há oposição entre as partes.|A neblina é o motivo, não a conclusão.|“Embora” indica concessão.|A neblina é um fato, não uma condição.|
+zh-coe-15||Indica a causa da parada.|Indica a causa da parada.|Indica a causa da parada.|A falta de dinheiro causou o adiamento.
+zh-coe-16|“Afins” significa “parecidos”.||“Fim” é masculino: sem crase.|A locução é “a fim de”, no singular.|Junto, “afim” significa “parecido”.
+zh-coe-17|Retoma a ação de unificar, não os cadastros.|“A” é artigo, e “unificação” é substantivo.||O verbo virou nome: unificou, unificação.|O termo retoma a ação, não o tribunal.
+zh-coe-18|“A sala” é o que foi examinado.|O contexto diz quem examinou.|“A porta” é o que foi fotografado.||Examinar, fotografar e sair têm sujeito.
+zh-coe-19|Uma ação não provoca a outra.||Nenhuma ação depende da outra.|O “mas” faz parte da expressão, que soma.|As duas ações ocorrem; não há alternativa.
+zh-coe-20|Indica tempo: continua lá.|Indica tempo: até agora.|Indica tempo recente.||Indica tempo: até este momento.
+zh-coe-21||Indica conclusão, e não oposição.|Indica explicação do que foi dito.|Indica conclusão, e não oposição.|Indica acréscimo, e não oposição.
+zh-coe-22|Completa o verbo “esperava”: é objeto.|Explica a ordem: pois faltam cadeiras.||Caracteriza “cadeiras”: é oração adjetiva.|É o sujeito de “é provável”.
+zh-mix-01|O sujeito é “mais servidores”: faltam.|“Faltar a” + “a equipe” = à equipe.|O sujeito é “dois servidores”: faltam.|O certo é “faltam” e “à equipe”.|
+zh-mix-02|Referir-se pede “a”: a que se refere.||O relativo “que” atrai o pronome: se refere.|Referir-se pede “a”, não “de”.|“Não” atrai o pronome: não me interessa.
+zh-mix-03||Assistir, no sentido de ver, pede “a”: à audiência.|Assistir, no sentido de ver, não pede “em”.|Antes de “todas” não há artigo: a todas.|Obedecer pede “a”: às orientações.
+zh-mix-04|O sujeito é “recursos”: admitem-se.|“Não” atrai o pronome: não se admitem.|Erra a concordância e a colocação do “se”.||O sujeito “recurso” é singular: admite.
+zh-mix-05|“Ter” no lugar de “haver” é uso coloquial.|“Respeito” é masculino: a respeito.||Haver, no sentido de existir, não varia, e o tempo mudou.|Existir tem sujeito: existem dúvidas.
+zh-mix-06|Fazer, com tempo decorrido, não varia: faz.|“Ir a” + “a cidade” = à cidade.|Nascer pede “em”: onde nasci.|Ir pede “a”: vou à cidade.|
+zh-mix-07|Haver, no sentido de existir, não varia: houver.|O futuro do subjuntivo de haver é “houver”.|Depois da vírgula, o pronome não abre a oração.||“Elas” não serve de objeto direto: envie-as.
+zh-mix-08|“Embora” pede subjuntivo: haja.|“Menas” não existe: menos.|Haver, no sentido de existir, não varia: haja.|“Muitos” é pronome indefinido e atrai o “se”.|
+zh-mix-09|Referir-se pede “a”: a que se refere.|Pronome átono não inicia frase.||“Lhe” e “de que”: dois objetos indiretos.|Com “o”, falta “de”: informo-o de que.
+zh-mix-10||“Que” retoma “os autos”: estavam.|Separa sujeito e verbo, e erra a concordância.|O particípio concorda com “os autos”: devolvidos.|Abre a oração explicativa e não fecha.
+zh-mix-11|Chegar pede “a”: ao fórum.||Trabalhar com alguém: com quem trabalho.|Hora determinada leva crase: às oito.|O sujeito é “as pessoas”: chegam.
+zh-mix-12|Fazer, com tempo, contamina o auxiliar: deve fazer.||Enviar algo a alguém: lhes enviei.|“Meses” não leva acento.|“Que” atrai o pronome: que lhes enviei.
+zh-est-01|Negou a condição, e não a frase.|Trocou o grupo: a frase fala de quem confessa.|Negar “todo” é “algum não”, e não “nenhum”.||Equivale a “nenhum”: nega mais do que o necessário.
+zh-est-02|É a forma com “ou”, que equivale à frase.|A negação do “se… então” não é outro “se… então”.|É a contrapositiva, que equivale à frase.|Negar “algum começou” é “nenhum começou”.|
+zh-est-03||Contraria a frase.|Pode ser verdade, mas a frase não garante isso.|Negou sem inverter a ordem.|É a volta da frase: pode haver bacharel que não advoga.
+zh-est-04|Se não tivesse sido intimada, o “ou” seria verdadeiro.|Nesse caso, a afirmação seria verdadeira.||Se o prazo tivesse vencido, o “ou” seria verdadeiro.|O “ou” só é falso se as duas partes forem falsas: use “e”.
+zh-est-05|F ou F é falso.||O “e” é falso quando uma das partes é falsa.|V → F é o único caso em que o “se… então” é falso.|F ou F é falso.
+zh-est-06|Esquece o caso de ninguém faltar.|Esquece o caso de faltar um só.|Diz quantos vieram, e não quantos faltaram.|Com dois faltando, a frase original seria verdadeira.|
+zh-est-07|Com “e”, nenhum número serviria.|Não negou nenhuma das partes.||Faltou o “igual”: 5 e 10 também negam a frase.|Com “e”, nenhum número serviria.
+zh-arg-01||Com Beto oficial, Caio não seria perito, e ele é.|Ana escrevente obriga Beto a ser oficial.|Com Beto oficial, Caio não seria perito, e ele é.|Dora não é juíza: pelo “ou”, Caio é perito.
+zh-arg-02|Ela recebe adicional, e ninguém do arquivo recebe.|Receber adicional já exclui o arquivo.|Quem trabalha à noite recebe.||Nada se diz sobre os outros.
+zh-arg-03|Choveu: ela levou um dos dois, e não foi a capa.|A terceira frase diz que ela não levou a capa.|Sem a capa, o “ou” obriga o guarda-chuva.||Nenhuma frase fala em ficar em casa.
+zh-arg-04||Repetir o termo não garante a conclusão.|Outras pessoas também podem digitar rápido.|A segunda premissa diz que ele digita rápido.|A premissa é dada como verdadeira; o erro é outro.
+zh-arg-05|Premissa falsa não torna inválida a forma do argumento.|As duas premissas bastam para a conclusão.||A validade não depende de a conclusão ser verdadeira no mundo.|A conclusão é falsa: tubarões não voam.
+zh-arg-06|É uma só proposição com “ou”.|Pergunta não é proposição nem argumento.|São duas informações ligadas por “e”.|É uma só proposição condicional.|
+zh-arg-07|Ser amiga de um servidor não a põe na vara.||Outros cursos não levam a este.|Não diz nada sobre Lia.|Assim, a primeira premissa não se aplica a ela.
+zh-arg-08|O juiz não viajou: a sentença sai.||Se tivesse viajado, a audiência teria sido adiada.|A audiência não adiada mostra que ele não viajou.|O juiz não viajou, pois a audiência não foi adiada.
+zh-arg-09||Posso ter ido de ônibus.|Posso ter ido a pé.|Um dos dois caminhos foi usado.|Só um dos caminhos já satisfaz as frases.
+zh-arg-10|O “se… então” falso obriga Ana a ter ido.|O “se… então” falso obriga Ana e Beto a terem ido.||Com Beto e sem Caio, Davi tem de ter ido.|O “se… então” falso mostra que Beto foi.
+zh-dia-01|Talvez todos tenham sido restaurados: não é garantido.|Só os restaurados estão proibidos; nem todos o são.|A frase fala em alguns.|Pode haver livro restaurado em outra sala.|
+zh-dia-02|O “todo” não vale na volta.|Nada se diz sobre médicos fora do concurso.|Contraria a primeira afirmação.||Pode haver concursado médico.
+zh-dia-03||É a parte que não fala nenhum dos dois.|Somou 60 + 45 e esqueceu os 20% que não falam nenhum.|É a parte que fala só inglês: 60 − 25.|Fez 60 − 45, que não mede a interseção.
+zh-dia-04|Com 5, a soma passaria de 86 pessoas.|É o número de pessoas que não leem nenhum.|Usou as 100 pessoas, sem tirar as 14 que não leem nenhum.|Subtraiu as interseções, mas errou a soma final.|
+zh-dia-05|Fez 22 − 18, que não mede a interseção.||É o número de pessoas sem relógio: 30 − 22.|É o número de pessoas sem óculos: 30 − 18.|É o maior número possível, não o menor.
+zh-dia-06|O enunciado o põe fora dos escreventes.|Estagiários ficam fora do conjunto dos concursados.|O enunciado o põe fora dos escreventes.||Os dois conjuntos não se tocam.
+zh-dia-07|Pode haver quem não seja uma coisa nem outra.|Pode haver quem não seja uma coisa nem outra.||Diz o contrário da frase.|Diz menos que a frase: ela fala de todos.
+zh-dia-08|Tirou os três leitores só uma vez.|Somou os três leitores em vez de tirá-los.||Tirou os três leitores só duas vezes.|Somou 15 + 12 + 10 e contou três vezes quem lê os três.
+zh-seq-01|O F termina na posição 21.|O G termina na posição 28.|O J só começa na posição 46.||O I só começa na posição 37.
+zh-seq-02|É o 19º termo: 19 × 19 + 1.||Subtraiu 1 em vez de somar.|É 20 × 20, sem somar 1.|É o 21º termo: 21 × 21 + 1.
+zh-seq-03|É o número de palitos, não de triângulos.|Usaria 43 palitos.|Usaria 39 palitos.|Dividiu 41 por 3, como se não houvesse lado em comum.|
+zh-seq-04||É o 14º termo.|Seria o 17º termo, da outra sequência.|É o 18º termo.|É o 15º termo, da outra sequência.
+zh-seq-05|Dobrou o último termo.|Somou 27 outra vez, mas a diferença triplica.|Multiplicou por 3 e não subtraiu 1.||Subtraiu 2 em vez de 1.
+zh-seq-06|Contou os dias da semana, e não os sábados.|Esqueceu o dia 3 ou o dia 31.||Contou só do dia 10 ao dia 24.|Nenhum mês tem seis sábados.
+zh-seq-07||Seria o dia 2 de janeiro seguinte.|Contou três dias a mais.|O ano tem 52 semanas e 1 dia: começa e termina no mesmo dia.|Sábado será o dia 1º de janeiro do ano seguinte.
+zh-seq-08|Dobrou o último termo.||Somou só os dois anteriores: 13 + 24.|Somou 24 + 7 e esqueceu o 13.|Errou a soma 7 + 13 + 24.
+zh-rel-01|A de Família é de Beto.|As três pistas fecham todas as varas.|A Fazenda é de Ada, a única que sobrou para ela.|A Cível sobra para Ciro, que não está na Criminal.|
+zh-rel-02|O relógio é de Mia: ela não levou a bolsa nem o livro.|Quem pagou com Pix levou o livro.|O livro foi pago com Pix.|O livro foi pago com Pix.|
+zh-rel-03|Duda é a terceira, entre Beto e Ana.|Enzo é o primeiro.||Caio é o quinto, logo atrás de Ana.|Beto é o segundo, duas posições à frente de Ana.
+zh-rel-04|Em frente a Leo está Maya.|Em frente a Júlia está Ivo.|Em frente a Maya está Leo.||Em frente a Ivo está Júlia.
+zh-rel-05||Mentiriam Ana, Caio e Davi: três mentiras.|Com Davi, haveria três mentiras: só Ana serve.|Mentiriam Caio e Davi: duas mentiras.|Mentiriam Beto e Caio: duas mentiras.
+zh-rel-06|Mentiriam Ana e Caio: duas mentiras.||Mentiriam Ana e Davi: duas mentiras.|Com Ana, haveria duas mentiras: só Beto serve.|Mentiriam Ana e Davi: duas mentiras.
+zh-rel-07|Ele pode mentir: aí os tipos são diferentes, e Yara diz a verdade.|Nos dois casos possíveis, Yara diz a verdade.||Nesse caso, seriam do mesmo tipo, e a fala seria verdadeira.|Ele pode dizer a verdade, junto com Yara.
+zh-rel-08||Beto e Caio só cabem juntos nas casas 4 e 5.|A casa 5 é de Caio, à direita de Beto.|Essas são as casas de Beto e Caio.|A casa 4 é de Beto, vizinho de Caio.
+zh-rel-09|Dora não ficou com o aluguel: ela julgou o dano.|Ana julgou o divórcio: não ficou com dano, aluguel nem furto.|Beto julgou o furto.||A segunda é de Beto, um dia antes do divórcio.
+zh-rel-10|Somou 12 + 9 + 1, contando Rui três vezes.||Tirou Rui duas vezes da soma.|Contou só quem está à frente de Rui.|Somou 12 + 9 e contou Rui duas vezes.
+zh-rel-11|Domingo foi anteontem.|Terça é hoje: dois dias depois de domingo.|Quinta é depois de amanhã.|Segunda foi ontem.|
+zh-rel-12|Rita foi a última, não Vera.||Sara chegou antes de Vera.|Téo chegou depois de Ugo.|Téo chegou entre Ugo e Sara, e não depois dela.
+zh-rel-13||O pai do pai de Rui seria o avô.|O pai de um primo não é filho do pai de Rui.|Rui não tem irmãos, logo não tem esse sobrinho.|O pai de Rui não é filho do pai de Rui.
+zh-rel-14|Lia está na outra ponta.|Entre Téo e Ivo está Noé.|Ivo está na ponta: só tem um vizinho.||Mel está entre Lia e Téo.
+zh-rel-15|Seriam verdadeiras as três.|Seriam verdadeiras as duas primeiras.||Seriam verdadeiras as duas últimas.|Nenhuma seria verdadeira.
+zh-mn-01|Divide 96 e 144, mas não é o maior.|É o MDC de 100 e 150, sem descontar as sobras.|Divide 96 e 144, mas não é o maior.|Não divide 144.|
+zh-mn-02|4 + 5 + 7 = 16, que não é múltiplo de 9.|4 + 9 + 7 = 20, que não é múltiplo de 9.|4 + 8 + 7 = 19, que não é múltiplo de 9.||4 + 6 + 7 = 17, que não é múltiplo de 9.
+zh-mn-03||Fez 0,3 × 0,2 = 0,006: errou as casas decimais.|Somou 0,2 + 0,14 antes de multiplicar por 0,3.|Fez 0,3 × 0,2 = 0,6: errou as casas decimais.|Somou 0,5 + 0,14, trocando a multiplicação por soma.
+zh-mn-04|7/10 = 0,70, menor que 0,75.||8/11 é cerca de 0,727, menor que 0,75.|5/7 é cerca de 0,714, menor que 0,75.|2/3 é cerca de 0,667, a menor de todas.
+zh-ms-01|Trocou o sentido das duas diferenças.|Tirou 5 minutos de 9h e esqueceu o atraso do relógio.|Esqueceu os 5 minutos que ele pensa que há de adianto.|É a hora que o relógio marcava.|
+zh-ms-02|É o número de fases, não de jogos.|A campeã não é eliminada: são 31 eliminadas.||Faltou a final.|São só os jogos da primeira fase.
+zh-ms-03|Somou as 45 páginas ao total já completo.|É o que faltava depois do sábado: 3/4 do livro.|É o que foi lido no domingo: 2/3 de 135.||Subtraiu 1/4 e 2/3 do total: sobraria 1/12.
+zh-ms-04|É a parte da vara B: 2/5 de 120.||Tirou 2/5 dos 180, e não dos demais.|É o que sobrou para B e C juntas.|É a parte da vara A: 1/3 de 180.
+zh-mp-01||Errou as horas: usou 25 horas por máquina, e não 30.|Esqueceu de ajustar as horas por dia.|Esqueceu de ajustar os dias.|Esqueceu que são quatro impressoras, e não cinco.
+zh-mp-02|É o total da equipe, e não o acréscimo.|Com 11 servidores, ainda passaria de 10 dias.|Com 10 servidores, o serviço levaria 12 dias.|Somou os 5 dias a menos como se fossem servidores.|
+zh-mp-03|Em 1 hora e meia, percorreria 135 km.|Seriam 2 horas: 180 km.||Percorreria 165 km.|Leu 1,66 hora como 1 hora e 6 minutos.
+zh-mp-04|É a parte de Ana.|As duas partes não somariam R$ 10.000,00 na proporção 2 para 3.||Dividiu em partes iguais.|Seria a razão 1 para 4, e não 2 para 3.
+zh-mj-01|Errou o fator: 1,10 × 1,20 = 1,32.||É só a parte do segundo aumento em pontos: 20% de 110.|É só o que passa da soma dos percentuais.|Somou os percentuais, mas o segundo incide sobre o novo preço.
+zh-mj-02|É o rendimento de 10 meses.|Usou 18% ao mês, e não ao ano.|Usou 1,8% ao mês em vez de 1,5%.|É o rendimento de um ano inteiro.|
+zh-mj-03|Com 12% a mais, daria 1.747,20.|Com 12% a mais, daria 1.568.|Subtraiu 12 reais, e não 12%.||Tirou 12% de 1.680, mas os 12% são do valor antigo.
+zh-mj-04||É o total de erros.|Calculou 25% das 28 questões certas.|Calculou um terço dos 12 erros.|Calculou 25% das 40 questões da prova.
+zh-mm-01|Com 70, a nota final seria 61, mais do que o necessário.|Com 60 na redação, a nota final seria 57.|Com 62,5, a nota final seria 58.|Seria a resposta se os pesos fossem iguais.|
+zh-mm-02|É a diferença entre as médias, e não o número.|Somou 18 + 2, sem considerar os outros números.|Somou as duas médias.||Usou a diferença 74 − 64, com a soma errada.
+zh-me-01||Encheu os 8 bancos com 4 pessoas, sem deixar um vazio.|É o número de bancos.|Com 20 pessoas, as duas condições não fecham.|São só as pessoas sentadas de 3 em 3.
+zh-me-02|É a idade que Ana tinha há 4 anos.||Fez a conta do triplo com as idades de hoje.|Com 32 e 16, há 4 anos seriam 28 e 12: não é o triplo.|É a idade de Bia.
+zh-me-03|Fez 6 − 2, mas o que falta se soma.|Com esse preço, faltaria R$ 1,50, e não R$ 2,00.||É o que sobra, e não o preço.|É o dinheiro que Caio tem.
+zh-mg-01|É o comprimento da diagonal.||É o lado menor.|É o caminho pelos dois lados.|É a diferença entre os lados.
+zh-mg-02|É a parte que está vazia.|É a capacidade total da caixa.||Errou a conversão: 1 litro = 1.000 cm³.|É metade da capacidade, não dois terços.
+zh-mg-03|Somou 10% + 10%, mas os fatores se multiplicam.|Errou o fator: 1,1 × 1,1 = 1,21.|É o aumento do lado, e não da área.||Seria o dobro da área.
+zh-mg-04||Com 4 m por 7 m, a área seria de 28 m².|Com 5,5 m por 8,5 m, a área passaria de 40 m².|É a soma de um comprimento e uma largura: falta dobrar.|É o número da área.
+zh-mt-01|É a média dos três meses informados.|É a diferença entre junho e a média.|É a média, e não o valor que falta.|É a soma dos três meses informados.|
+zh-mt-02|É o aumento de fevereiro para março.|É quanto março representa de janeiro.|Dividiu a diferença por 70, e a base é janeiro.|É a diferença de 30 audiências, e não o percentual.|
+zh-mt-03|É a medida do setor em graus.||É o número de processos cíveis.|É a metade do total: seriam 180 graus.|É o número de processos criminais.
+zh-mt-04|É o tempo do meio da tabela, e não a média.|Fez a média de 5, 10 e 20, sem as quantidades.|É o número de pessoas que esperaram 10 minutos.||Somou 5 + 10 + 20, sem dividir nem usar as quantidades.
+zh-mt-05||É a parte dos demais setores da tarde.|Dividiu os 20 da tarde pelos 40 do total.|É o número de servidores, e não o percentual.|Dividiu 8 pelo total de 40 servidores.
+zh-mt-06|É o que foi usado na 4ª semana.|É o estoque do fim da 2ª semana.||É o que foi comprado, e não o que foi usado.|É o aumento do estoque, sem contar o que foi comprado.

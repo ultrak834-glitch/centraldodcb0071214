@@ -7,7 +7,7 @@
 import json,re,sys,unicodedata,random,hashlib
 from collections import Counter
 R='/root/w/b/'; gr='--grava' in sys.argv; arqs=[a for a in sys.argv[1:] if not a.startswith('--')]
-F=json.load(open(R+'fichas.json',encoding='utf-8')); Q=F['questoes']; G={'LEI':'LS','TJ':'TJ','RLM':'RLM','TI':'TI','LP':'LP'}
+F=json.load(open(R+'fichas.json',encoding='utf-8')); Q=F['questoes']; G={'LEI':'LS','TJ':'TJ','RLM':'RLM','RLMV':'RLM','TI':'TI','TIV':'TI','LP':'LP','LPV':'LP'}
 DIA='01/01/2027'; NOME={'LEI-CF':'Constituição Federal','LEI-CP':'Código Penal','LEI-CPP':'Código de Processo Penal','LEI-CPC':'Código de Processo Civil','LEI-13146':'Lei 13.146/2015','LEI-9099':'Lei 9.099/1995','LEI-12153':'Lei 12.153/2009','LEI-SP10261':'Lei 10.261/1968','LEI-8429':'Lei 8.429/1992'}
 def nz(s): return re.sub(r'\s+',' ',re.sub(r'[^\w\s]',' ',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode())).strip()
 N=[]; cur=None
@@ -61,7 +61,7 @@ for q in N:
     else:
         er=[x for x in A if x[1] is not None]; h.shuffle(er); m=min(pos[c] for c in 'ABCDE'); pc=h.choice([c for c in 'ABCDE' if pos[c]==m]); ordem=er; ordem.insert('ABCDE'.index(pc),cer[0])
     g='ABCDE'[[x[1] is None for x in ordem].index(True)]; pos[g]+=1
-    o={'id':i,'g':G[q['fi'].split('-')[0] if not q['fi'].startswith('LEI') else 'LEI'],'e':q['e'],'a':[x[0] for x in ordem],'gab':g,'c':q['c'],'fi':q['fi'],'src':f"{NOME.get(q['fi'],'Texto oficial guardado na Central')}{' (texto oficial da Central)' if q['fi'] in NOME else ''}; item escrito para este treino em {DIA}"}
+    o={'id':i,'g':G[q['fi'].split('-')[0] if not q['fi'].startswith('LEI') else 'LEI'],'e':q['e'],'a':[x[0] for x in ordem],'gab':g,'c':q['c'],'fi':q['fi'],'src':(f"{NOME.get(q['fi'],'Texto oficial guardado na Central')}{' (texto oficial da Central)' if q['fi'] in NOME else ''}; item escrito para este treino em {DIA}" if L else f'Item escrito para este treino em {DIA}'+(', com a resposta conferida por cálculo' if q['fi'].startswith('RLM') else ''))}
     if q['as']: o['as']=q['as']
     o['p']={'ABCDE'[j]:x[1] for j,x in enumerate(ordem) if x[1]}
     out.append(o); pq.append('|'.join([i]+[x[1] or '' for x in ordem]))
