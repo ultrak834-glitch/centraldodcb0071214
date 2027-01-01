@@ -15,6 +15,7 @@
     [.42, "Misturar assuntos parecidos", "O ganho vem dos assuntos que se confundem, como concussão e corrupção. Em bloco parece mais fácil e rende menos.", "Brunmair e Richter, 2019", "https://pubmed.ncbi.nlm.nih.gov/31556629/", "circuito", "Circuito"],
     [.25, "Escrever à mão", "Ganho pequeno sobre digitar. Vale para o que é literal: prazo, regra e gatilho.", "Flanigan e colegas, 2024", "https://scholars.georgiasouthern.edu/en/publications/typed-versus-handwritten-lecture-notes-and-college-student-achiev/", "copia", "Cópia à mão"]];
   const MET_N = [["Acertar uma vez não basta", "O que segura é acertar de novo em outros dias. Um erro só recebe alta depois de passar pelo ciclo inteiro.", "Rawson e Dunlosky, 2022", "https://journals.sagepub.com/doi/full/10.1177/09637214221100484"],
+    ["Repetir logo em seguida engana", "Repetindo na hora, 23% ficaram; com quatro itens no meio, 68%. Por isso a regra errada volta no mesmo lote só oito questões depois.", "Maddox e Balota, 2015", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4480221"],
     ["Dormir entre duas sessões", "Com uma noite no meio, reaprender levou metade das tentativas.", "Mazza e colegas, 2016", "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html"],
     ["Reler e grifar", "Estão entre as técnicas que menos rendem, embora deem a sensação de que a matéria entrou.", "Dunlosky e colegas, 2013", "https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html"],
     ["Trocar de resposta com um motivo", "“Fique com a primeira” é mito. Em 1.561 provas, 51% das trocas foram da errada para a certa e 25% da certa para a errada.", "Kruger e colegas, 2005", "https://www.apa.org/monitor/apr05/instincts"],
@@ -32,6 +33,8 @@
     ["Depois da prova", "Gran e Estratégia, com ranking e recurso", "Suas respostas contra o gabarito, com os mínimos do edital, o texto do recurso e os prazos contados", 1, "diaprova", "Abrir"],
     ["Riscar alternativas", "AMBOSS (medicina)", "Um toque risca. Se a riscada era a certa, o resultado avisa, e Seus números somam quantas vezes isso acontece", 1, "", ""],
     ["Troca de resposta", "UWorld (medicina)", "No fim do simulado, quantas trocas viraram certas e quantas deixaram de ser", 1, "", ""],
+    ["Refazer o que errou", "QConcursos, no filtro de erradas", "Volta outra questão da mesma regra, para você acertar pela regra e não por lembrar da letra", 1, "revisao", "Abrir"],
+    ["Avisar questão com erro", "Estratégia, em “Reportar erro na questão”", "Um toque tira a questão do seu treino na hora e a põe na fila de correção", 1, "", ""],
     ["Revisão espaçada", "Gran, na Revisão Inteligente", "Por erro, por artigo, por regra e por frase, em 1, 3, 7 e 15 dias", 0, "revisao", "Abrir"],
     ["Edital verticalizado", "QConcursos e Estudei", "Cada assunto com o seu acerto e quanto rende na prova", 0, "edital", "Abrir"],
     ["Lei comentada", "Gran e JurisHand", "Mapa da lei artigo por artigo, lacunas, quadro de prazos e regras de 1 linha", 0, "mapalei", "Abrir"],
@@ -59,7 +62,7 @@
   function metNumeros(){
     const d = metDados(), L = lembraHtml(), bar = (t, p, n) => `<li><span>${t}</span><i><em style="width:${Math.round(p * 100)}%"></em></i><b>${Math.round(p * 100)}%</b><small>${n}</small></li>`, m = d.pv.length >= 3 ? d.pv.slice(-6).reduce((s, x) => s + (x[2] - x[3]) / x[4] * 100, 0) / Math.min(6, d.pv.length) : null;
     const h = `${L}${d.l.length > 1 ? `<div class="lbr dd"><div class="lbr-h"><b>Acerto nas revisões, por matéria</b><span>da que menos segura para a que mais</span></div><ol>${d.l.map(x => `<li data-disc="${esc(x.d)}"><span>${esc(v5Curto(x.d))}</span><i><em style="width:${Math.round(x.p * 100)}%"></em></i><b>${Math.round(x.p * 100)}%</b></li>`).join("")}</ol></div>` : ""}
-      ${d.c[1] >= 10 ? `<p class="met-f"><b>Quando você diz que tem certeza, acerta ${Math.round(d.c[0] / d.c[1] * 100)}%</b> (${d.c[1]} revisões). ${d.c[0] / d.c[1] < .8 ? "Certeza não é sinal de que dá para pular a revisão." : "Sua certeza é confiável."}</p>` : ""}${m != null ? `<p class="met-f"><b>Nos simulados, você prevê ${Math.round(Math.abs(m))} pontos percentuais a ${m > 0 ? "mais" : "menos"} do que faz.</b></p>` : ""}${rsNumeros()}`;
+      ${d.c[1] >= 10 ? `<p class="met-f"><b>Quando você diz que tem certeza, acerta ${Math.round(d.c[0] / d.c[1] * 100)}%</b> (${d.c[1]} revisões). ${d.c[0] / d.c[1] < .8 ? "Certeza não é sinal de que dá para pular a revisão." : "Sua certeza é confiável."}</p>` : ""}${m != null ? `<p class="met-f"><b>Nos simulados, você prevê ${Math.round(Math.abs(m))} pontos percentuais a ${m > 0 ? "mais" : "menos"} do que faz.</b></p>` : ""}${rsNumeros()}${gfNumeros()}`;
     return h.trim() ? h : `<p class="hint">Aqui aparece o que as suas revisões mostram: quanto você lembra depois de 1, 7 ou 30 dias, e em que matéria a memória segura menos. Precisa de 60 revisões.</p>`;
   }
   function metCompara(){

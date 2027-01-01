@@ -197,7 +197,7 @@
       }
       est = {cx:Object.assign({}, d && d.cx), qa:Object.assign({}, d && d.qa), lidas:Object.assign({}, d && d.lidas), pm:Object.assign({}, d && d.pm), ar:Object.assign({}, d && d.ar), ca:Object.assign({}, d && d.ca), bz:Object.assign({}, d && d.bz), bzm:Object.assign({}, d && d.bzm), en:(d && Array.isArray(d.en) ? d.en : []).slice(), rt:Object.assign({}, d && d.rt), ul:Object.assign({}, d && d.ul), af:Object.assign({}, d && d.af), fav:Object.assign({}, d && d.fav)}; estLoaded = true; try { v5Tempo(); } catch(_){}
       try { if (d) lsSet("est-espelho", JSON.stringify(Object.assign({at:+d.at || 0}, est))); } catch(_){}
-      if (!folha) renderFichas();
+      avAplica(); if (!folha) renderFichas();
     }, () => {});
     // 28/11/2026: o bloco de 25/11 que gravava faz_prova:false no TRF3 saiu: o cadastro do TRF3 não está mais no provas.json, e o
     // documento dele no banco (sem nome, data e edital) é ignorado por montarProvas

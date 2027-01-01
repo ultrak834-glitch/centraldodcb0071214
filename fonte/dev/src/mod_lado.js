@@ -5,13 +5,28 @@
   const ldY = {}, ldT = {};   // ldY: onde a leitura parou em cada texto; ldT: {tela: {tx, k, rev}}
   let ldAnt = "", ldRaf = 0;
   const ldChave = tx => tx.textContent.trim().slice(0, 80);
+  // onde a pergunta começa numa questão em blocos (prova real): depois da fonte “(Autor. Jornal, data. Adaptado)”, das notas e do vocabulário;
+  // sem fonte, em “Considere…”, nas passagens citadas ou no último bloco. 0 = não há texto que valha separar.
+  const LD_FT = /^\([\s\S]{6,300}\)\.?$/, LD_NT = /^(?:\*|[¹²³⁴⁵⁶⁷⁸⁹]|Vocabul[áa]rio|Gloss[áa]rio)/i;
+  function ldCorta(L, soFonte){
+    const n = L.length, t = L.map(s => String(s || "").replace(/[\ue000-\uf8ff\u00ad]/g, "").trim()); let i = -1;
+    for (let k = 0; k < n - 1; k++) if (LD_FT.test(t[k]) && !/par[áa]grafo\)|linhas? \d/i.test(t[k]) && /Adaptad|https?:|www\.|Dispon|\d{4}|[A-ZÀ-Ú][a-zà-ú]+,/.test(t[k])) i = k + 1;
+    if (i < 0){ if (soFonte) return 0; i = n - 1; const c = t.findIndex((s, k) => k > 0 && k >= n - 7 && /^(?:Considere|Observe|Leia (?:as |os |a frase|o trecho)|Para responder)/i.test(s)); if (c > 0) i = c; else while (i > 1 && (/^(?:…|\.\.\.|[–—])/.test(t[i - 1]) || /par[áa]grafo\)\.?$/i.test(t[i - 1]))) i--; }
+    else if (LD_NT.test(t[i])){ const v = /^(?:Vocabul|Gloss)/i.test(t[i]); i++; while (i < n - 1 && (LD_NT.test(t[i]) || v && /^[^.:?]{2,40}:\s/.test(t[i]))) i++; }
+    return i > 0 && i < n && t.slice(0, i).join("").length >= LD_MIN ? i : 0;
+  }
+  // [texto, pergunta] de um enunciado que traz os dois no mesmo campo
+  const ldParte = (e, est) => { e = String(e || "").trim(); const m = /^Leia o texto[^\n]*\n\n([\s\S]{200,})\n\n([^\n]{6,420})$/.exec(e) || /^([\s\S]{500,})\n\n([\s\S]{10,420})$/.exec(e); if (m) return [m[1].trim(), m[2]]; const L = e.split("\n"), i = L.length > 2 ? ldCorta(L, !est) : 0; return i ? [L.slice(0, i).join("\n").trim(), L.slice(i).join("\n").trim()] : null; };
   function ldPoe(id){
     const box = $(id); if (!box) return; box.classList.remove("lado"); delete ldT[id]; let tx = [...box.children].find(x => x.classList.contains("textbase"));
-    // erro guardado com o texto no mesmo campo: o último parágrafo é a pergunta
-    if (!tx && id === "review" && reviewing && reviewing.it && reviewing.mode !== "espelho"){ const it = reviewing.it, m = /^([\s\S]{500,})\n\n([\s\S]{10,420})$/.exec(String(it.enunciado || "").trim()), s = m && [...box.children].find(x => x.classList.contains("stem"));
-      if (s){ tx = document.createElement("div"); tx.className = "textbase"; tx.innerHTML = pvTexto(m[1].trim(), Object.assign({disc:it.disciplina}, it, {enunciado:m[2]}), reviewing.revealed); s.before(tx); s.innerHTML = figTx(m[2]); } }
+    // erro guardado (ou questão irmã do banco) com o texto no mesmo campo: o último parágrafo é a pergunta
+    if (!tx && id === "review" && reviewing && reviewing.it){ const it = reviewing.it, mq = reviewing.mode === "espelho" ? reviewing.mq : it, t = ldParte(mq && mq.enunciado, it.est && mq === it), s = t && [...box.children].find(x => x.classList.contains("stem"));
+      if (s){ tx = document.createElement("div"); tx.className = "textbase"; tx.innerHTML = pvTexto(t[0], Object.assign({disc:it.disciplina}, mq, {enunciado:t[1]}), reviewing.revealed); s.before(tx); s.innerHTML = figTx(t[1]); } }
+    // questão real que veio das aulas: os blocos do texto saem de dentro do enunciado
+    const qe = id === "g-play" && run && run.qs[run.idx]; if (!tx && qe && qe.est){ const s = [...box.children].find(x => x.classList.contains("eb-st")), c = s ? [...s.children] : [], i = ldCorta(c.map(x => x.textContent));
+      if (i){ tx = document.createElement("div"); tx.className = "textbase eb-tx"; Object.assign(tx.dataset, s.dataset); tx.append(...c.slice(0, i)); s.before(tx); if (/Portugu/i.test(qe.disc)) gfNos(tx); } }
     if (!tx || tx.textContent.length < LD_MIN){ ldVe(); return; }
-    const w = document.createElement("div"); w.className = "ld-q"; while (tx.nextSibling) w.appendChild(tx.nextSibling); tx.after(w); box.classList.add("lado"); tx.tabIndex = 0; tx.setAttribute("role", "region"); tx.setAttribute("aria-label", "Texto da questão");
+    const w = document.createElement("div"); w.className = "ld-q"; while (tx.nextSibling) w.appendChild(tx.nextSibling); tx.after(w); box.classList.toggle("lado", innerWidth < 1100 || box.clientWidth > 800); tx.tabIndex = 0; tx.setAttribute("role", "region"); tx.setAttribute("aria-label", "Texto da questão");
     const k = ldChave(tx), mk = tx.querySelector("mark.prv-t"), rev = !!w.querySelector(".verdict"); ldT[id] = {tx, k, rev};
     tx.scrollTop = mk && ldY[k + "!"] !== mk.textContent ? Math.max(0, mk.offsetTop - 70) : ldY[k] || 0; if (mk) ldY[k + "!"] = mk.textContent; ldVe();   // respondeu: o texto vai até o primeiro trecho marcado
   }
@@ -37,7 +52,7 @@
     const o = rpLd0.apply(this, arguments); try {
       const r = run, q = r && r.qs[r.idx]; ldPoe("g-play");
       // segunda questão do mesmo texto no celular: abre já na pergunta, com o texto na faixa
-      if (q && q !== ldAnt && innerWidth < 900 && q.texto_base && ldAnt && ldAnt.texto_base === q.texto_base && !q.picked){ const s = document.querySelector("#g-play .stem"); requestAnimationFrame(() => { if (s && s.isConnected) window.scrollTo(0, Math.max(0, scrollY + s.getBoundingClientRect().top - 64)); }); }
+      const bs = x => x && (x.texto_base || x.est && x.est.b) || ""; if (q && q !== ldAnt && innerWidth < 900 && bs(q) && bs(ldAnt) === bs(q) && !q.picked){ const s = document.querySelector("#g-play .stem"); requestAnimationFrame(() => { if (s && s.isConnected) window.scrollTo(0, Math.max(0, scrollY + s.getBoundingClientRect().top - 64)); }); }
       ldAnt = q || "";
     } catch(_){} return o; };
   const rrLd0 = renderReview0; renderReview0 = function(){ const o = rrLd0.apply(this, arguments); try { ldPoe("review"); } catch(_){} return o; };

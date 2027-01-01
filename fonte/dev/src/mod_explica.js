@@ -4,7 +4,7 @@
   // aparecer (autoexplicação: Bisra e colegas, 2018, 64 estudos, g = 0,55, com resposta aberta). Escrever, falar em voz alta ou pular: um toque.
   // Grava em erros/<id>.exp = [{d:dia, t:texto} | {d, v:1 (falou)}], as 3 últimas; não mexe em etapa, data nem histórico.
   const EX_K = "cad-explica", exOn = () => lsGet(EX_K) !== "0";
-  const exRegra = r => (r.it && r.it.regra) || (r.mq && r.mq.regra) || "";
+  const exRegra = r => r.mode === "espelho" && r.mq ? rvPrim(r.it, r.mq) : (r.it && r.it.regra) || "";   // v710: a mesma regra que vem primeiro na tela
   const exPede = r => !!(r && r.revealed && (r.acertou === false || r.chute) && !r.pratica && r.gd !== "passos" && !r.exOk && !readOnly && exRegra(r) && exOn());
   // o que a regra tem de decisivo: número, palavra que muda o sentido, termo em maiúsculas e o resto; compara com o que ele escreveu
   const EX_MUDA = /^(salvo|exceto|vedad|nunca|somente|apenas|proib|obrig|facult|depend|indepen|dispens|sem|nao|nem|pode|podem|deve|devem|antes|depois|mesmo|ainda|prescin|imprescin|gratuit|oficio|unic|exclus)/;
@@ -43,7 +43,7 @@
       return;
     }
     const rg = box.querySelector(".rule"), tx = r.exOk === "t" && r.exTx, ant = !tx && exUlt(r.it), regra = exRegra(r); if (!rg) return;
-    if (tx){ const c = exCompara(tx, regra), d = document.createElement("div"); d.className = "ex-r"; d.innerHTML = `<p><small>Você escreveu</small>${esc(tx)}</p><p class="ex-v">${exVolta(c)}</p>`; rg.before(d); rg.innerHTML = c.html; }
+    if (tx){ const c = exCompara(tx, regra), d = document.createElement("div"); d.className = "ex-r"; d.innerHTML = `<p><small>Você escreveu</small>${esc(tx)}</p><p class="ex-v">${exVolta(c)}</p>`; rg.before(d); const rt = rg.querySelector(".rv-rt"); rg.innerHTML = (rt ? rt.outerHTML : "") + c.html; }
     else if (ant && (r.it.exp || []).length){ const d = document.createElement("p"); d.className = "hint ex-a"; d.textContent = `Em ${br(ant.d)} você explicou assim: “${ant.t}”`; rg.after(d); }
   }
   async function exFeito(k){

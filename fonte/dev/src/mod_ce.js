@@ -43,6 +43,7 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
     return o.bases = bases;
   }
   async function ceGerar(o, signal){
+    if (o.velhas) o.ancs = o.velhas;
     if (semIa()){   // 09/12/2026 (Modo sem IA): afirmações do texto literal; a errada tem uma palavra-chave trocada
       const itens = await semIaCE(o);
       if (!itens.length) throw {code:"sem_ia_vazio", motivo:"Modo sem IA: o Certo/Errado sai da lei seca literal (Direito e Legislação) das tabelas oficiais de atalhos (Informática) da tabela-verdade (Raciocínio Lógico: negação e equivalência) e do banco fechado de frases da norma-padrão (Português: crase, regência, concordância, colocação e pontuação)."};
@@ -95,22 +96,24 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
   const ceDuv = x => !!x.check && x.check.gab !== x.gab;
   function ceNovo(o, pinta, fim){
     const r = {o, itens:[], idx:0, gen:true, err:null, conf:null, aviso:"", ctl:new AbortController(), pinta, fim, fechado:false};
-    ceGerar(o, r.ctl.signal).then(async g => { r.itens = g.itens; r.aviso = g.aviso; await ceConferir(r); r.gen = false; r.pinta(); })
+    // v710: primeiro as questões da própria Central (na hora); o caminho antigo só entra se faltar
+    cbGerar(o).catch(() => []).then(l => { if (l.length) return {itens:l, aviso:""}; if (!sample && !semIa()) throw {code:"sampling_disabled"}; r.lento = true; if (!r.fechado) r.pinta(); return ceGerar(o, r.ctl.signal).catch(async e => { const s = e && e.code === "cancelled" || semIa() ? [] : await semIaCE(o).catch(() => []); if (s.length) return {itens:s, aviso:""}; throw e; }); }).then(async g => { r.itens = g.itens; r.aviso = g.aviso; await ceConferir(r); r.gen = false; r.pinta(); })
       .catch(e => { r.gen = false; if (!e || e.code !== "cancelled") r.err = (e && e.code) ? e : {code:"upstream_error"}; r.pinta(); });
     return r;
   }
   function ceHtml(r){
+    if (r.gen && !r.lento) return `<div class="gen-wait"><span class="dot" aria-hidden="true"></span><div><b>Abrindo as afirmações</b></div></div>`;
     if (r.gen) return `<div class="gen-wait"><span class="dot" aria-hidden="true"></span><div><b>Montando ${r.o.n} afirmações</b><div class="hint">${esc(r.o.rotulo)}. Cada item é conferido na fonte (ou na conta) e por dois julgamentos independentes antes de aparecer: leva de 40 s a 2 min.</div></div></div><div class="row"><button class="btn ghost sm" type="button" data-ce="fechar">Cancelar</button></div>`;
     if (r.err) return `<div class="notice">Não saiu: ${esc(errMsg(r.err))}</div><div class="row"><button class="btn primary" type="button" data-ce="denovo">Tentar de novo</button><button class="btn ghost" type="button" data-ce="fechar">Fechar</button></div>`;
     const tot = r.itens.length;
     if (r.idx >= tot){
-      const val = r.itens.filter(x => !ceDuv(x)), ok = val.filter(x => x.resp === x.gab).length, duv = tot - val.length, miss = val.filter(x => x.resp !== x.gab && !x.saved).length;
+      const val = r.itens.filter(x => !ceDuv(x)), ok = val.filter(x => x.resp === x.gab).length, duv = tot - val.length, miss = val.filter(x => x.resp !== x.gab && !x.saved && !x.de).length;
       return `<div class="result"><div><div class="score">${ok}/${val.length}</div><div class="hint">acertos${duv ? ` · ${duv} com gabarito em dúvida, fora da nota` : ""}${r.conf === "indo" ? " · ainda conferindo gabaritos" : ""}</div></div>
         <div class="ce-list">${r.itens.map((x,i) => `<button type="button" class="ce-dot ${ceDuv(x) ? "nul" : x.resp === x.gab ? "ok" : "no"}" data-ce="ir" data-i="${i}" aria-label="Item ${i + 1}: ${ceDuv(x) ? "em dúvida" : x.resp === x.gab ? "acertou" : "errou"}">${i + 1}</button>`).join("")}</div>
         ${miss ? `<p class="hint" style="margin:0">${miss} erro${miss > 1 ? "s ainda não foram" : " ainda não foi"} para o caderno. Toque no número para rever e salvar.</p>` : ""}
         <div class="row">${miss ? `<button class="btn primary" type="button" data-ce="salvartodos">Mandar os ${miss} erros para o caderno</button>` : ""}<button class="btn ${miss ? "" : "primary"}" type="button" data-ce="fechar">${r.o.origem === "checkin" ? "Fechar o check-in" : "Novo bate-pronto"}</button></div></div>`;
     }
-    const x = r.itens[r.idx], resp = x.resp, ok = resp === x.gab;
+    const x = r.itens[r.idx], resp = x.resp, ok = resp === x.gab; if (x.bq) return cbHtml(r, x);
     let h = `<div class="meta"><span class="chip">${esc(r.o.conc)} · ${esc(r.o.banca)}</span><span>${esc(x.disc)}</span>${x.tema ? `<span>·</span><span>${esc(x.tema)}</span>` : ""}<span class="chip ex">${r.idx + 1} de ${tot}</span>${baseChip(x)}${x.check ? (ceDuv(x) ? `<span class="chip warn">gabarito em dúvida</span>` : `<span class="chip done">gabarito conferido</span>`) : r.conf === "indo" ? `<span class="chip">conferindo…</span>` : ""}</div>`;
     if (r.aviso && r.idx === 0) h += `<div class="notice">${esc(r.aviso)}</div>`;
     h += `<div class="stem">${esc(x.af)}</div>
@@ -129,7 +132,7 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
   async function ceSalvar(r, x){
     if (!db || readOnly || x.saved) return;
     const t = today();
-    const doc = {criado_em:t, concurso:r.o.conc, banca:r.o.banca, disciplina:x.disc, assunto:x.tema || r.o.rotulo,
+    const doc = x.bq ? cbDoc(r, x) : {criado_em:t, concurso:r.o.conc, banca:r.o.banca, disciplina:x.disc, assunto:x.tema || r.o.rotulo,
       enunciado:"Julgue a afirmação (Certo ou Errado):\n\n" + x.af, alternativas:{A:"Certo", B:"Errado"},
       marcada:x.resp === "C" ? "A" : "B", gabarito:x.gab === "C" ? "A" : "B", causa:x.resp === x.gab ? "chute" : "conteudo",
       regra:x.regra || x.just, explicacao:x.just, fonte:baseFonte(x), qid:"", origem:r.o.origem, etapa:0, dominada:false, proxima_revisao:addDays(t, 1), historico:[]};
@@ -142,11 +145,11 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
   }
   async function ceClick(r, b){
     const a = b.dataset.ce, x = r.itens[r.idx];
-    if (a === "resp" && x && !x.resp){ x.resp = b.dataset.v; r.pinta(); ceLog(r, x); }
-    else if (a === "prox"){ r.idx++; r.pinta(); if (r.idx >= r.itens.length && r.fim) r.fim(r); }
+    if (a === "resp" && x && !x.resp){ x.resp = b.dataset.v; r.pinta(); ceLog(r, x); if (x.bq && !x.de && x.resp !== x.gab && autoOn()){ await ceSalvar(r, x); if (x.saved && !r.fechado) r.pinta(); } }
+    else if (a === "prox"){ r.idx++; r.pinta(); if (r.idx >= r.itens.length && r.fim) r.fim(r); const c = $(r.o.origem === "checkin" ? "h-checkin" : "gen-play"), y = c ? c.getBoundingClientRect().top : 0; if (c && (y < 0 || y > innerHeight * .5)) c.scrollIntoView({block:"start"}); }
     else if (a === "ir"){ r.idx = +b.dataset.i; r.pinta(); }
     else if (a === "salvar" && x){ b.disabled = true; await ceSalvar(r, x); if (x.saved) toast("Salvo no caderno. Primeira revisão amanhã."); r.pinta(); }
-    else if (a === "salvartodos"){ b.disabled = true; for (const it of r.itens) if (!ceDuv(it) && it.resp !== it.gab && !it.saved) await ceSalvar(r, it); toast("Erros salvos no caderno."); r.pinta(); }
+    else if (a === "salvartodos"){ b.disabled = true; for (const it of r.itens) if (!ceDuv(it) && it.resp !== it.gab && !it.saved && !it.de) await ceSalvar(r, it); toast("Erros salvos no caderno."); r.pinta(); }
     else if (a === "denovo"){ r.refazer(); }
     else if (a === "fechar"){ if (r.ctl) r.ctl.abort(); r.fechado = true; r.fechar(); }
   }
@@ -165,7 +168,7 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
     return [...dias].sort().pop() || null;
   }
   function temasDoDia(dia){
-    const fichas = [], temas = [], discs = new Set();
+    const fichas = [], temas = [], ass = [], discs = new Set();
     PLANX.forEach(day => day.items.forEach((x, ii) => {
       if (feitoEm(day.d, ii) !== dia || !["ficha","bloco","q","extra","folha","base","rev"].includes(x.k)) return;
       discsDoCodigo(x.d, concDoDia(day)).forEach(d => { const e = discNoAlvo(concDoDia(day), d); if (e) discs.add(e); });
@@ -181,10 +184,12 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
         const e = discNoAlvo(nx.c || alvo(), nx.disc, nx.a);
         if (e) discs.add(e);
         ((nx && nx.fx) || []).forEach(id => { const f = fichaById(id); if (f && f[2] && !fichas.some(y => y[0] === id)) fichas.push(f); });
-        if (nx.a) temas.push(`${nx.disc}: ${nx.a}`);
+        if (nx.a){ temas.push(`${nx.disc}: ${nx.a}`); ass.push({disc:e || nx.disc, tema:nx.a}); }
       }
     }
-    return {fichas: fichas.slice(0, 5), temas: temas.slice(0, 4), err: shuffle(err.slice()).slice(0, 6), discs:[...discs]};
+    // v710: o que ele respondeu no Treino nesse dia também é assunto estudado
+    treinos.forEach(t => { if (t.criado_em !== dia || t.via_nucleo || trCE(t)) return; const e = discNoAlvo(t.concurso, t.disciplina, t.assunto); if (e && t.assunto && !ass.some(a => a.tema === t.assunto)){ discs.add(e); ass.push({disc:e, tema:t.assunto}); } });
+    return {fichas: fichas.slice(0, 5), temas: temas.slice(0, 4), ass, err: shuffle(err.slice()).slice(0, 6), discs:[...discs]};
   }
   function ckIniciar(){
     const dia = ultimoEstudo(), T = temasDoDia(dia), a = alvo(), cfg = CONC[a];
@@ -198,6 +203,8 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
       extra:partes.join("\n\n")};
     const pick = t => discs.find(d => String(t || "").includes(d)) || discs.find(d => DISC_LEGAL.test(d)) || discs[0];
     o.ancs = [...T.temas.map(t => ({disc:pick(t), tema:t})), ...T.fichas.map(f => ({disc:pick(f[1]), tema:f[1]})), ...T.err.map(i => ({disc:i.disciplina, tema:i.assunto, extra:{fonte:i.fonte, regra:i.regra}}))];
+    // v710: um erro do dia, um assunto do dia, e assim por diante; nada estudado com questão que sirva, a disciplina do dia
+    { const E = T.err.map(i => ({it:i})), A = shuffle(T.ass), l = []; while (E.length || A.length){ if (E.length) l.push(E.shift()); if (A.length) l.push(A.shift()); } o.velhas = o.ancs; o.ancs = l.concat(discs.map(d => ({disc:d, tema:""}))); }
     const pinta = () => renderCheckin();
     ck = ceNovo(o, pinta, r => { const val = r.itens.filter(x => !ceDuv(x)); savePlano(today(), p => { p.checkin = {n:val.length, ok:val.filter(x => x.resp === x.gab).length, dia}; }); });
     ck.refazer = ckIniciar; ck.fechar = () => { ck = null; renderCheckin(); };
@@ -207,7 +214,7 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
     const el = $("h-checkin"), t = today();
     if (ck){ el.hidden = false; setH(el, `<div class="ag-top"><span class="eyebrow">Check-in · ${esc(ck.o.rotulo.replace("Check-in de ", "o que você estudou em "))}</span></div>` + ceHtml(ck)); return; }
     const feito = plano[t] && plano[t].checkin;
-    if (!sample || !db || !planoLoaded || readOnly || feito || lsGet("cad-ck-off") === t || PLANX[todayIdx()].d !== t || PLANX[todayIdx()].cls === "exam"){ el.hidden = true; return; }
+    if (!db || !planoLoaded || readOnly || feito || lsGet("cad-ck-off") === t || PLANX[todayIdx()].d !== t || PLANX[todayIdx()].cls === "exam"){ el.hidden = true; return; }
     const dia = ultimoEstudo();
     if (!dia){ el.hidden = true; return; }
     // 08/12/2026: check-in de estudo velho (mais de 3 dias) só ocupa a tela; quem volta de uma pausa começa pela Sessão
@@ -231,7 +238,7 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
   function altRender(){
     const box = $("g-play");
     $("g-nav").hidden = true; $("g-stop").hidden = true;
-    if (!alt){ renderPlay(); return; }
+    if (!alt){ renderPlay(); return; } if (lsGet("v5-tudo") !== "1") document.body.classList.add("v5-play");   // v710: tela própria, como o treino
     if (alt.tipo === "ce"){ $("g-progress").textContent = alt.r.gen || alt.r.err ? "" : alt.r.idx >= alt.r.itens.length ? "Bate-pronto concluído" : `Bate-pronto · ${alt.r.idx + 1} de ${alt.r.itens.length}`; box.innerHTML = ceHtml(alt.r); return; }
     $("g-progress").textContent = "Socorro";
     let h = `<div class="meta"><span class="chip">${esc(alt.conc)} · ${esc(alt.banca)}</span><span>${esc(alt.tema)}</span></div>`;
@@ -255,8 +262,7 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
     }).join("");
   }
   function startCE(){
-    if (!sample && !semIa()){ toast(sampleChecked ? GERR.sampling_disabled : "O Claude ainda está conectando. Tente de novo em alguns segundos."); return; }
-    if (run && run.ctl) run.ctl.abort(); run = null; altFechar();
+    if (run && run.ctl) run.ctl.abort(); run = null; altFechar(); const mix = G.ceMix && G.conc === alvo() ? certeiroPlano(10) : []; G.ceMix = false;   // v710: o botão do Treino mistura as matérias
     const cfg = CONC[G.conc], n = +$("g-ceqtd").value, esc2 = chosenAssuntos();
     let temas = esc2;
     if (!temas.length){ const sx = sorteador(G.conc, G.disc); temas = []; for (let i = 0; i < n; i++){ const a = sx(); if (a && !temas.includes(a)) temas.push(a); } }
@@ -265,9 +271,11 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
       intro: temas.length ? `Disciplina: ${G.disc}. Distribua os itens por estes assuntos, que são os que a banca mais cobra${esc2.length ? " ou que o candidato escolheu" : ""} (mais itens para os primeiros da lista):\n${temas.map(t => "- " + t).join("\n")}` : `Disciplina: ${G.disc}. Escolha os assuntos que a banca ${cfg.banca} mais cobra nessa disciplina para este cargo.`,
       extra: errs.length ? "Regras em que o candidato já errou (inclua 2 ou 3 itens que testem estas regras por outro ângulo):\n" + errs.map(i => `- ${i.assunto}: ${clip(i.regra, 200)}`).join("\n") : ""};
     o.ancs = (temas.length ? temas : Array.from({length:Math.min(4, n)}, () => null)).map(t => ({disc:G.disc, tema:t})).concat(errs.slice(0, 2).map(i => ({disc:G.disc, tema:i.assunto, extra:{fonte:i.fonte, regra:i.regra}})));
+    o.velhas = o.ancs; o.ancs = errs.slice(0, 3).map(i => ({it:i})).concat(o.ancs.filter(a => !a.extra));
+    if (mix.length){ o.ancs = o.velhas = mix.map(x => ({disc:x.disc, tema:x.assunto})); o.discs = [...new Set(mix.map(x => x.disc))]; o.rotulo = "Várias matérias"; }
     if (G.disc === "Atualidades"){ const fx = atualTexto(10); o.ctx = fx; o.extra = [o.extra, fx ? fx + "\nCada item sobre um destes fatos ou sobre o Estatuto da Pessoa com Deficiência; não acrescente dados que não estejam nos resumos." : ATUAL_SEM].filter(Boolean).join("\n\n"); }
     const r = ceNovo(o, () => altRender(), null);
-    r.refazer = startCE; r.fechar = () => { alt = null; renderPlay(); };
+    r.refazer = startCE; r.fechar = () => { alt = null; document.body.classList.remove("v5-play"); renderPlay(); const p = $("g-form").closest(".panel"); if (p) p.scrollIntoView({block:"start"}); };
     alt = {tipo:"ce", r};
     altRender();
     if (matchMedia("(max-width:900px)").matches) $("gen-play").scrollIntoView({behavior:"smooth", block:"start"});
@@ -310,6 +318,6 @@ Regras: cada item de Direito ou Legislação traz "base" (o código da base, ex.
     const b = e.target.closest("button"); if (!b || !alt) return;
     if (b.dataset.ce && alt.tipo === "ce"){ e.stopPropagation(); ceClick(alt.r, b); }
     else if (b.dataset.soc === "parar"){ if (alt.ctl) alt.ctl.abort(); }
-    else if (b.dataset.soc === "fechar"){ altFechar(); renderPlay(); }
+    else if (b.dataset.soc === "fechar"){ altFechar(); document.body.classList.remove("v5-play"); renderPlay(); }
     else if (b.dataset.soc === "treinar"){ const a = alt; altFechar(); G.conc = a.conc; G.disc = a.disc; G.sel = new Set(); $("g-custom").value = a.tema; setMode("assunto"); renderPicker(); startRun(); }
   });

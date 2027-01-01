@@ -39,13 +39,14 @@
     b.innerHTML = `<div class="nt">${N.length || F.length ? `<div class="row">${N.length ? `<button type="button" class="btn primary" data-ntl="treina">Puxar da memória · ${N.length}</button>` : ""}${F.length ? `<button type="button" class="btn${N.length ? "" : " primary"}" data-ntl="refaz">Refazer as guardadas · ${F.length}</button>` : ""}</div>` : ""}
       ${N.length > 5 ? `<input class="nt-b" type="search" data-ntl-b placeholder="Procurar nas anotações" aria-label="Procurar nas anotações" value="${esc(p.b)}">` : ""}
       ${N.length ? [...D].map(([d, l]) => `<section data-disc="${esc(d)}"><h4>${esc(d)}</h4><ul class="nt-l">${l.map(c => `<li><b>${esc(c.f)}</b><p>${esc(c.v)}</p><button type="button" class="lnk" data-ntl="tira" data-k="${esc(c.k)}">Apagar</button></li>`).join("")}</ul></section>`).join("") || `<p class="hint">Nenhuma anotação com isso.</p>` : `<p class="empty"><strong>Nenhuma anotação ainda</strong>Depois do gabarito, toque em Anotar: a nota vira um flashcard e volta até você saber.</p>`}
-      ${F.length ? `<section><h4>Questões guardadas</h4><ul class="nt-l">${F.slice(0, 60).map(q => `<li><p>${esc(clip(String(q.e).replace(/\s+/g, " "), 170))}</p><button type="button" class="lnk" data-ntl="solta" data-k="${esc(q.id)}">Tirar</button></li>`).join("")}</ul></section>` : ""}</div>`;
+      ${F.length ? `<section><h4>Questões guardadas</h4><ul class="nt-l">${F.slice(0, 60).map(q => `<li><p>${esc(clip(String(q.e).replace(/\s+/g, " "), 170))}</p><button type="button" class="lnk" data-ntl="solta" data-k="${esc(q.id)}">Tirar</button></li>`).join("")}</ul></section>` : ""}${avListaHtml()}</div>`;
     b.scrollTop = p.manter ? y : 0; p.manter = false;
   }
   $("sheet-body").addEventListener("click", async e => {
     const p = folha, z = p && p.tipo === "notas" && e.target.closest("[data-ntl]"); if (!z) return; const k = z.dataset.ntl;
     if (k === "treina"){ await fdLoad(); abrirFlash({ficha:"MEU-" + NT_ID.slice(0, 6).toUpperCase()}); }
     else if (k === "refaz"){ const ids = Object.entries(est.fav || {}).sort((a, c) => a[1] < c[1] ? -1 : 1).map(x => x[0]).filter(i => FD && FD.questoes.some(q => q.id === i)).slice(0, 20); if (ids.length) abrirTeste({ids, nome:"Questões guardadas"}); }
+    else if (k === "avisada"){ await avDevolve(z.dataset.k, ""); p.manter = true; folhaRender(); toast("Ela voltou a entrar."); }
     else if (k === "solta"){ delete (est.fav ||= {})[z.dataset.k]; estSalvar(); p.manter = true; folhaRender(); }
     else if (k === "tira"){ const cards = ((ntLote() || {}).cards || []).map(c => c.k === z.dataset.k && !c.off ? {off:true, k:"", f:"", v:""} : c); if (await ntGrava(cards)){ p.manter = true; folhaRender(); toast("Anotação apagada."); } }
   });

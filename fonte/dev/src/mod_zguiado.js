@@ -95,7 +95,7 @@
     if (!it || !/racioc|l[óo]gic/i.test(it.disciplina || it.disc || "")) return ""; const g = String(it.ger || "").split(":")[0]; if (/^(cd|ci|oc|rf|as|or|a4|mc)$/.test(g)) return g;
     const a = String(it.assunto || ""), r = [it.regra, it.gatilho].join(" ");
     if (/verdades?\b.*mentira/i.test(a)) return /cita[çc]|refer[êe]ncia/i.test(a) || /s[óo] se citar|s[óo] é verdadeira se citar/i.test(r) ? "ci" : it.ger === "vm:a" || /culpado/i.test(r) ? "vc" : /(s[óo]|apenas) (1|uma) (etiqueta |afirma[çc][ãa]o )?(é )?fals/i.test(r) ? "rf" : "";
-    if (/argumenta/i.test(a) && /antecedente|consequente|v[áa]lid|premissa|p→q/i.test(r)) return "cd";
+    if (/argumenta/i.test(a) && /antecedente|consequente|v[áa]lid|premissa|p→q/i.test(r)) return /silogismo|todo a é b|“?algum”? é|conjuntos/i.test(r) && !/antecedente|consequente|p→q/i.test(r) ? "" : "cd";
     if (/associa|ordena[çc]/i.test(a) && !/condiciona|contagem/i.test(a)) return /\bmente|contradiz/i.test(r) ? "vc" : /circular|mesa/i.test(a + " " + r) ? "mc" : /andar|posi[çc]|rela[çc][õo]es de ordem/i.test(r) ? "a4" : /ordena[çc]/i.test(a) && !/associa/i.test(a) ? "or" : /estado|parentesco/i.test(r) ? "" : "as";
     return /equival/i.test(a) && /disjun|\bou\b/i.test(a) ? "oc" : "";
   }

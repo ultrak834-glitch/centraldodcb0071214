@@ -272,16 +272,23 @@
   function ptTema(ass){ const k = Object.keys(PT_ASS).find(k => PT_ASS[k].test(ass || "")); return k || null; }
   // 16/12/2026: assunto do QC com dois temas ("Colocação Pronominal, Pronomes pessoais oblíquos"): sorteia entre eles
   const ptTemas = ass => Object.keys(PT_ASS).filter(k => PT_ASS[k].test(ass || ""));
-  function ptQuestao(tema, nAlts){
-    const T = PT_PARES[tema], its = T.it.slice().sort(() => Math.random() - 0.5).slice(0, nAlts), inv = espDuro || Math.random() < 0.3;
+  // v710: no espelho de um erro, a frase-alvo sai da mesma regra que ele errou (antes saía de qualquer regra do tema: o erro de “precisa-se de” voltava com “são onze horas”)
+  function ptAlvo(T, a){
+    const R = new Set([...isPal(a && a.regra), ...isAsp(a && a.regra), ...isPal(a && a.gatilho)]), ja = new Set(Object.values((a && a.alternativas) || {}).map(String)); if (!R.size) return null;
+    const l = T.it.map(p => { const B = new Set([...isPal(p[2]), ...isAsp(p[2]), ...isPal(p[3])]); let n = 0; R.forEach(w => { if (B.has(w)) n++; }); return {p, n:n / R.size, v:ja.has(p[0]) || ja.has(p[1]), s:Math.random()}; }).filter(x => x.n >= .4).sort((x, y) => x.v - y.v || y.n - x.n || x.s - y.s);
+    return l[0] || null;
+  }
+  function ptQuestao(tema, nAlts, alvo){
+    const T = PT_PARES[tema], av = alvo && ptAlvo(T, alvo), its = (av ? [av.p] : []).concat(T.it.filter(p => !av || p !== av.p).sort(() => Math.random() - 0.5)).slice(0, nAlts), inv = espDuro || Math.random() < 0.3;
     const alts = its.map((p, i) => ({p, ok:i === 0, s:(i === 0) !== inv ? p[0] : p[1]})).sort(() => Math.random() - 0.5);
     return {T, inv, alts, alvo:its[0]};
   }
   function siPortugues(r, slot, ger){
     const tg = String(ger || "").split(":")[1], ts = ptTemas(slot.assunto), TL = ["crase", "reg", "conc", "col", "pont", "rel", "pron", "verb", "orto", "vic"];
     if (tg === "rs" || (!tg && (ts.length ? ts.some(t => t === "col" || t === "pron") && Math.random() < 0.5 : (!slot.assunto || slot.inc) && Math.random() < 0.18))) return siReescrita(r, slot);   // v434
-    const tema = (tg && PT_PARES[tg] ? tg : null) || (ts.length ? ts[Math.floor(Math.random() * ts.length)] : null) || (!slot.assunto || slot.inc ? TL[Math.floor(Math.random() * TL.length)] : null); if (!tema) return null;
-    const L = LETTERS.slice(0, r.cfg.alts), g = ptQuestao(tema, L.length), gab = L[g.alts.findIndex(a => a.ok)], a0 = g.alvo;
+    const maisPerto = slot.alvo && !tg && ts.length > 1 ? ts.map(t => [t, (ptAlvo(PT_PARES[t], slot.alvo) || {n:0}).n]).sort((a, b) => b[1] - a[1])[0] : null;   // dois temas no mesmo assunto: fica o da regra que ele errou
+    const tema = (tg && PT_PARES[tg] ? tg : null) || (maisPerto && maisPerto[1] ? maisPerto[0] : null) || (ts.length ? ts[Math.floor(Math.random() * ts.length)] : null) || (!slot.assunto || slot.inc ? TL[Math.floor(Math.random() * TL.length)] : null); if (!tema) return null;
+    const L = LETTERS.slice(0, r.cfg.alts), g = ptQuestao(tema, L.length, slot.alvo), gab = L[g.alts.findIndex(a => a.ok)], a0 = g.alvo;
     return {base:null, prova:"", textoProva:"", check:{gabarito:gab, semIa:true}, checks:null, doutrina:false, ctxLei:"", banco:null, semIa:true, ptpar:true, ger:`pt:${tema}`,
       disc:slot.disc, banca:r.cfg.banca, assunto:slot.assunto && !slot.inc && (ts.length || (tg && PT_PARES[tg])) ? String(slot.assunto) : g.T.ass, pedido:String(slot.assunto || ""), inc:!slot.assunto,
       texto_base:"", enunciado:`Assinale a alternativa em que ${g.T.nome} ${g.inv ? "em desacordo" : "de acordo"} com a norma-padrão da língua portuguesa.`,

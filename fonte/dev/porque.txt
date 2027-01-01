@@ -3712,3 +3712,79 @@ xc-8-13|São 5 dias, não 10.||São 5 dias, não 30.|São 5 dias, não 15.|São 
 xc-lc-4|São até 90 dias, não 60.|São até 90 dias, não 30.|São até 90 dias, não 120.|São até 90 dias, não 180.|
 vu-win-4|Asterisco no lugar errado: acha arquivos chamados “pdf”.|# não é curinga de pesquisa.||@ não é curinga de pesquisa.|? vale por um caractere só: acharia “a.pdf”, não todos.
 vn-ri-14|É membro do Conselho; quem preside é o Presidente.||É membro do Conselho; quem preside é o Presidente.|É membro do Conselho; quem preside é o Presidente.|O Ouvidor nem é membro do Conselho.
+zb-orfa-1|Joga a legenda para uma página nova, mas não a prende à tabela.|Cuida de linha solta dentro de um mesmo parágrafo.||Impede que a legenda se divida, mas não a prende à tabela.|Só impede a separação de palavras com hífen.
+zb-orfa-2||Prende este parágrafo ao seguinte; não cuida das linhas dele.|Faz o parágrafo começar em página nova.|Só tira a numeração das linhas do parágrafo.|Só impede a separação de palavras com hífen.
+zb-orfa-3|Prende o parágrafo ao seguinte, mas ele ainda pode se dividir.||Evita uma linha solta, mas aceita dividir em duas e três.|É alinhamento do texto, não quebra de página.|É recuo do texto, não quebra de página.
+zb-orfa-4|Troca as duas primeiras.|Órfãs/viúvas ainda deixa o parágrafo se dividir.|Troca a primeira com a última.||Nenhuma das três está no lugar.
+zb-afav-1|Calado fala pouco, e pode ser gentil.|Quem exige muito pode ser gentil.||É falta de atenção, não gentileza.|Severo vai para o mesmo lado de ríspido.
+zb-afav-2|Falar pouco não é ser rude.||Nada na frase fala de cansaço.|Desconfiança não aparece na frase.|A palavra fala do jeito de responder, não da agenda dele.
+zb-afav-3|Os dois falam pouco.|Os dois tratam bem.|Os dois são curtos no que dizem.||Os dois se alongam.
+zb-hipo-1|Inépcia é não saber fazer; aqui ele finge.|Franco diria a verdade na frente do colega.||Ingênuo acredita; ele sabe que mente.|Modéstia é não se gabar.
+zb-hipo-2|Ele não fingiu nada.|Malícia pede intenção de prejudicar.|Cinismo é descaso de quem sabe o que faz.|Prudente teria conferido antes.|
+zb-hipo-3||Não se fala de incapacidade.|Tímido não riria com os outros.|Sincero diria o mesmo nos dois momentos.|Ele prestou atenção: riu de cada frase.
+zb-sinex-1||Baixo custo não é de graça.|Troca manutenção por instalação.|Fácil manutenção não é dispensar manutenção.|Apostar é confiar, não desconfiar.
+zb-sinex-2|Alto índice de acerto não é nunca falhar.|“Pode ser” virou “já foi”.|Troca acerto por rapidez.||Às vezes é pouco: o índice é alto.
+zb-sinex-3|Reduzir é o contrário de prorrogar.||Isso seria irrecusável.|Encerrado é vencido, não improrrogável.|Isso seria prazo imediato.
+zb-isso-1|“Antes do cartório” não faz sentido.|Vem depois de “disso”, não antes.|Vem depois de “disso”, não antes.|O que mudou foi digitalizá-los, não os processos.|
+zb-isso-2||Está invertido.|A vírgula muda quem recebe.|Diz que todos fizeram.|Estão certas: a oração é explicativa.
+zb-isso-3|Está invertido.||“Só” aqui não é sozinho, nem fala de pressa.|“Só” não conta quantas vezes.|Nas duas ele assinou.
+zb-adjr-1|Fortuito é por acaso; o texto fala de momento certo.|Tardio chegaria depois da procura.|Ninguém discordou no texto.||Precipitado seria antes da hora, com falhas.
+zb-adjr-2|Não houve briga nem confusão.||Nada diz que era segredo.|Durou duas horas.|Nada foi decidido.
+zb-dados-1|O texto não fala de reforma.|É a frase que o autor rebate.||O número mostra procura, não a causa da falta.|Nenhuma outra cidade aparece.
+zb-dados-2||É o que vem depois de “apesar de”: o autor concede, mas os números provam outra coisa.|Boa vontade aparece como insuficiente, sem elogio.|O texto fala de separar o lixo, não de quanto se gera.|Não há custo nenhum no texto.
+zb-trocon-1|Como indica causa.|A relação é a mesma, mas conquanto pede “fosse”.||Se indica condição.|Portanto indica conclusão.
+zb-trocon-2|Inverte: a prorrogação viraria a causa da queda.|Embora indica concessão.|Para que indica finalidade.||Porém indica oposição.
+zb-cujo-1|Não há artigo depois de cujo: cujo prazo.|Ler não pede “de”: cujos livros eu li.|Não há artigo depois de cuja: cuja mesa.|Não há artigo, e a concordância é com páginas: cujas páginas.|
+zb-cujo-2|Falta o “em” de confiar.||Não há artigo depois de cujos.|Confiar pede “em”, não “de”.|“Em que” não diz de quem são os resultados.
+zb-avista-1||Falta a crase da locução feminina.|Acerca de é o mesmo que sobre.|Há cerca de fala de tempo.|Em vez de é o mesmo que no lugar de.
+zb-avista-2|Distância: a cerca de dois quilômetros.|Tempo passado: há cerca de dois anos.||Falou sobre crase: acerca de crase.|Acordo sobre o valor: acerca do valor.
+zb-separt-1|Passiva: mesas são vendidas.|Verbo com preposição: sujeito indeterminado.|É conjunção: troque por “isto”.||É reflexivo: cortou a si mesmo.
+zb-separt-2|O sujeito é “os jurados”, e ele pratica a ação.|O sujeito está na frase: os jurados.||No reflexivo cabe “a si mesmos”; aqui não cabe.|Não há hipótese nenhuma.
+zb-imper-1|São formas do indicativo ou de “tu”.||“Te” é de “tu”.|“Fala” é de “tu”.|“Ouve” é de “tu”.
+zb-imper-2|Está tudo no indicativo.|Recomeçamos e plantamos são do indicativo.|Desistimos é do indicativo.|Plantamos é do indicativo.|
+zb-lhe-1||Concedeu a ele: liga-se ao verbo.|Agradou a ele: liga-se ao verbo.|Entregaram a ele: liga-se ao verbo.|Obedeceu a ele: liga-se ao verbo.
+zb-lhe-2|Ela lavou o rosto de outra pessoa.|Não indica quem fez a ação.|Não indica companhia.||Não indica direção.
+zb-advcau-1|Está invertido.|Pausadamente diz como, não quando.||“De frio” diz por quê, não como.|O frio não era o objetivo.
+zb-advcau-2|De ônibus é o meio.|De política é o assunto.|De mansinho é o modo.|De madrugada é o tempo.|
+zb-busca-1|“Tipo:” não é operador, e faltam as aspas.||site: filtra o endereço, não o tipo de arquivo.|“Intype:” não existe.|O menos exclui páginas com a palavra.
+zb-busca-2|Para excluir, usaria o sinal de menos.|site: limita ao próprio endereço.|Faltam as aspas, e nada fala do título.||filetype: olha o tipo do arquivo, não a palavra.
+zb-silo-1|Todo A é B não dá todo B é A.|Escrevente está dentro de concursado, e estagiário fica fora.|Contraria a segunda afirmação.||Estagiário está fora do círculo dos concursados.
+zb-silo-2||Outros atletas podem nadar.|Pode não haver nenhum.|Só se sabe de algum fumante.|Pode ser que todo nadador seja atleta.
+zb-silo-3|O artista professor pode não ser pintor.|Ele também pode ser pintor.|Todo A é B não dá todo B é A.|Só se sabe de algum professor.|
+zb-argval-1|A conclusão pode ser verdadeira por sorte.|Só quando as premissas também são verdadeiras.|A conclusão pode ser verdadeira: só não ficou provada.||Premissa é verdadeira ou falsa; válido é o argumento.
+zb-argval-2|Premissa verdadeira não torna a forma válida.||Aparecer na premissa não prova que aconteceu.|A validade não depende de a premissa ser verdadeira.|Basta para atrasar, mas não é a única causa.
+zb-doisc-1|Os dois nasceram em Minas Gerais.|Os dois nasceram em São Paulo.||Beto já é o irmão de Ana.|São dois pares: todos têm irmão.
+zb-doisc-2|Os dois nasceram na Bahia.||Renata é a irmã de Paulo.|A pista da irmã resolve a dúvida.|São dois pares: Marcos tem irmão.
+zb-assoc-1|O 1º é do arquivo, e Ana não está nele.|Célia ficou com o arquivo.|A contadoria é de Bruno, no 3º.|O protocolo é de Ana, no 2º.|
+zb-assoc-2|Alves não foi na segunda.|Brito veio depois de Costa: quinta.||Dias foi na terça.|A última pista decide entre os dois.
+zb-assoc-3|Pode ser a segunda ou a quarta.||Pode ser o segundo ou o quarto.|Mara ficou em quinto.|Luís foi o primeiro: não vem depois de ninguém.
+zb-mesa-1|Ana e Bia são vizinhas: não cabe ninguém.|Bia e Caio são vizinhos: não cabe ninguém.|Caio e Davi são vizinhos: não cabe ninguém.|Davi e Eva são vizinhos: não cabe ninguém.|
+zb-mesa-2|Rita está entre os dois.|Pode ser, mas ele também pode estar ao lado de Vítor.||Pode ser, mas ele também pode estar ao lado de Úrsula.|O enunciado proíbe.
+zb-mesa-3||Júlia está na frente de Ivo.|Nina está na frente de Leo.|Leo está do mesmo lado da mesa.|Ivo está ao lado dela.
+zb-avos-1|18 é a metade de 36.|30 é um terço de 90.||Tirou só as 36 da primeira.|Tirou só as 12 da segunda.
+zb-avos-2||Esqueceu os 4 a mais de Beto.|Somou os 4 ao resto, em vez de dar a Beto.|Usou 4 no lugar de 14 para Beto.|Tirou só os 30 de Ana.
+zb-chapeu-1||O boné de Caio está com Beto.|Ninguém usa o próprio boné.|A frase verdadeira mostra quem fala: Caio.|Cada um usa o boné de outro do grupo.
+zb-chapeu-2|Aí a frase seria verdadeira.|Ninguém usa o próprio crachá.|Testar quem fala resolve a dúvida.||Cada um usa o crachá de outro do grupo.
+zb-ouou-1|As duas juntas tornam a frase falsa.||Seria assim com um “ou” só.|As duas juntas tornam a frase falsa.|O enunciado diz que ele viaja.
+zb-ouou-2|Na segunda frase, só uma parte pode ser verdadeira.|Se não é médica, é juíza.||Se não é médica, é juíza.|A segunda frase resolve Pedro.
+zb-perc-1|Somou 0,25 e 0,10 metro.|No comprimento, somou 0,10 metro.||Na largura, somou 0,25 metro.|Aplicou 25% sobre 5 m e 10% sobre 4 m.
+zb-perc-2|Dá só os 8%, sem o valor inicial.|É desconto de 8%.|É aumento de 80%.||Deixa o valor 8 vezes maior.
+zb-mmc-1|São 48 h: só Rui volta.|São 72 h: só Sônia volta.|São 120 h: nenhum dos dois volta.||São 168 h, que não dão ciclos inteiros de 48 nem de 72.
+zb-mmc-2|É quantos plantões o outro faz depois do de hoje.|É o plantão do outro vigia: 180 ÷ 60 + 1.|Esqueceu de contar o de hoje.||Usou 360 h, que não é o menor múltiplo.
+zb-contraex-1|Com x = −1, o dobro é −2, que é menor.|Com x = 0,5, o quadrado é 0,25.|Com x = −4, a metade é −2, que é maior.||Nenhum quadrado de número real é negativo.
+zb-contraex-2|9 não é primo.|Exemplos a favor não derrubam a frase.||São infinitos, e basta um.|15 não é primo.
+zb-venn-1||Somou o miolo: 17 fazem dois ou mais.|Tirou o miolo uma vez só: 25 − 4.|Somou os pares com o miolo dentro de cada um.|É quem faz ao menos um curso.
+zb-venn-2|Contou só quem lê X e Z sem Y.|Esqueceu quem lê X e Z sem Y.|É quem lê Y: 12 + 5 + 8 + 3.||Tirou só os 12 que leem apenas Y.
+zb-venn-3|57 − 22 + 3 daria 38, não 40.||57 − 22 + 7 daria 42, não 40.|É 57 − 40: falta descontar os pares.|É a soma dos pares.
+zb-agenda-1|Daria só 4h30 de atendimento.||Esqueceu as duas pausas de 15 minutos.|Esqueceu o almoço.|Não descontou nenhuma pausa.
+zb-agenda-2|É o começo da 2ª reunião.|Esqueceu a pausa depois da 1ª.||Contou a pausa de 20 minutos duas vezes.|É o fim do almoço.
+zb-agenda-3|Descontou quatro intervalos.||Descontou só dois intervalos.|Descontou só um intervalo.|Não descontou os intervalos.
+zb-serq-1|São onze horas.||Três dias é pouco.|Hoje é primeiro de março.|Dez reais é suficiente.
+zb-serq-2||Inverte as três.|Quinze dias é muito: fica no singular.|São duas horas.|São dez quilômetros.
+zb-serq-3|Certa: meia-noite é singular.|Certa: concorda com duas.|Certa: é muito fica no singular.||Certa: a distância segue o número.
+zb-cf-1|Ministério Público e Defensoria não estão no inciso.|Falta o juiz competente.|O delegado não está no inciso.||Falta o juiz competente.
+zb-imp-1|A regra é não responder.|Há exceção: participação e benefícios diretos.||Sem participação, não responde.|A lei não pede que o sócio seja agente público.
+zb-cpp-1|Na linha colateral, vai só até o terceiro grau.|Impedimento não depende das partes, e primo não entra.|Primo é quarto grau, e o caso seria de impedimento, não de suspeição.|A lei não pede concordância.|
+zb-cpp-2|A lei inclui o parente afim.||O cunhado já funcionou no processo.|Parentesco com quem atuou é impedimento, não suspeição.|Impedimento não depende das partes.
+zb-cf40-1|O § 5º reduz 5 anos.|O § 5º reduz 5 anos.||O § 5º reduz 5 anos.|O § 5º reduz 5 anos.
+zb-cf40-2|O ensino superior não está no § 5º.|Falta o ensino médio.|O superior não entra, e faltam os outros.||O § 5º fala de níveis de ensino, e o superior fica fora.

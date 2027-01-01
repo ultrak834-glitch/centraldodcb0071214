@@ -29,7 +29,7 @@
   let memo = lsGet("cad-memo") === "1";
   function fdLoad(){
     return fdP ||= fetch("fichas.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error("http"); return r.json(); })
-      .then(d => { FD = d; fdErr = false; if (typeof entMesclar === "function") entMesclar(d); setTimeout(() => { try { v5Tempo(); } catch(_){} }, 0); return d; })   // 09/12/2026: + o que ele trouxe pela Entrada (mod_entrada.js)
+      .then(d => { FD = d; fdErr = false; if (typeof entMesclar === "function") entMesclar(d); avAplica(); setTimeout(() => { try { v5Tempo(); } catch(_){} }, 0); return d; })   // 09/12/2026: + o que ele trouxe pela Entrada (mod_entrada.js)
       .catch(e => { fdP = null; fdErr = true; throw e; });
   }
   // 11/12/2026: sem internet, o aviso oferece tentar de novo aqui mesmo (antes mandava para o Raio-X, que também precisa de internet)
@@ -203,7 +203,7 @@
       return;
     }
     if (f.lei) corpo = (f.arts.length > 12 ? `<div class="lsrch"><input type="search" id="lei-busca" placeholder="Procurar: art. 9, deserção, 30 dias…" autocomplete="off" aria-label="Procurar nesta lei seca"><span class="hint" id="lei-res" aria-live="polite"></span></div>` : "") + `<div class="arts">${f.arts.map(([lab, ls]) => `<section class="art"><h4>${esc(lab)}</h4>${typeof bzNaLei === "function" ? bzNaLei(id, lab) : ""}${ls.map(([tx, n]) => `<p>${esc(tx)}${n ? ` <span class="nota">(${esc(n)})</span>` : ""}</p>`).join("")}</section>`).join("")}</div><p class="hint">Texto literal. ${esc(f.fonte || "")}${f.url ? ` · <a class="lnk" href="${esc(f.url)}" target="_blank" rel="noopener">abrir a fonte ↗</a>` : ""}</p>`;
-    else corpo = `<ul class="flist${memo ? " mem" : ""}">${(f.l || []).map(l => `<li>${kBold(l)}</li>`).join("")}</ul>${f.inc ? `<p class="hint">${esc(f.inc)}</p>` : ""}`;
+    else corpo = `<ul class="flist${memo ? " mem" : ""}">${(f.l || []).map(l => `<li>${kBold(l)}</li>`).join("")}</ul>${f.inc && !(/VUNESP/i.test(BANCA[alvo()] || "") && /\b(FGV|AOCP)\b/.test(f.inc)) ? `<p class="hint">${esc(f.inc)}</p>` : ""}`;
     // 09/12/2026 (Ficha 2.0): barra de leitura no alto, ações grudadas embaixo (antes só no fim do texto; na lei seca, a 260 mil px).
     // Veio do passo "ler só o erro" da Sessão (folha.ses): o botão principal marca a leitura e volta ao painel do dia.
     const ses = folha.ses;
@@ -447,7 +447,7 @@
     $("f-sessoes").innerHTML = `<button class="sess sess-dia" type="button" data-sess="dia"><b>▶ Flashcards do dia</b><span>${nRev ? `<em>${nRev} para revisar</em> · ` : ""}${nNov} novos${gVez() ? ` (${esc(GN[gVez()])} primeiro)` : ""}</span></button>
       ${fxa ? `<button class="sess sess-agora" type="button" data-ficha="${esc(fxa.id)}"><b>📖 Ficha do assunto de agora</b><span>${esc(fxa.id)} · ${esc(clip(fxa.t, 70))}</span></button>` : ""}
       <button class="sess" type="button" data-edital><b>☑ Edital na mão</b><span>todos os assuntos: o que falta, o fraco e o firme</span></button>
-      <button class="sess" type="button" data-sess="qs" ${qNov ? "" : "disabled"}><b>🎯 10 questões-espelho</b><span>${qNov} ainda sem resposta</span></button>
+      <button class="sess" type="button" data-sess="qs" ${qNov ? "" : "disabled"}><b>🎯 10 questões-espelho</b><span>${qNov.toLocaleString("pt-BR")} ainda sem resposta</span></button>
       <button class="sess" type="button" data-sess="par"><b>⇄ Pares confundíveis</b><span>os conceitos que a banca troca</span></button>
       <button class="sess" type="button" data-sess="rev" ${nErr ? "" : "disabled"}><b>🔁 Pilha “Para revisar”</b><span>${nErr} ${nErr === 1 ? "cartão errado" : "cartões errados"}</span></button>
       <button class="sess" type="button" data-sess="qerr" ${qErr ? "" : "disabled"}><b>✗ Questões que errei</b><span>${qErr} para refazer</span></button>`;

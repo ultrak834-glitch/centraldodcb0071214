@@ -41,7 +41,7 @@
   // no Caderno: aparece com 3 erros no dia, ou com qualquer número quando o lote acaba
   function rpBotao(){
     const box = $("lote-box"); if (!box) return; let b = $("rp-abre"); const n = rpLista().length, resta = batch().length;
-    if (!n || resta && n < 3){ if (b) b.remove(); return; }
+    if (!n || resta && (n < 3 || rcOn()) || !resta && document.querySelector("#review [data-repasse]")){ if (b) b.remove(); return; }
     if (!b){ b = document.createElement("button"); b.id = "rp-abre"; b.type = "button"; b.className = "du-abre"; b.dataset.repasse = ""; }
     const m = Math.min(n, RP_LOTE), h = `<b>Repasse do dia · ${n} ${n > 1 ? "erros" : "erro"} de hoje</b><span>Refazer até acertar uma vez, ainda hoje. Cerca de ${Math.max(1, Math.ceil(m * .7))} min. Não muda as datas.</span>`; if (b._h !== h) b.innerHTML = b._h = h;
     const antes = resta ? $("review") : box; if (antes.nextElementSibling !== b) antes.after(b);

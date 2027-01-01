@@ -11,7 +11,7 @@
     m.forEach(o => o.h.forEach(x => { if (x[1] > 0 && x[0] >= l60){ o.n += +x[1]; o.ok += +x[2] || 0; } }));
     const acha = (it, d) => { const k = d + "|" + (it.assunto || ""); return m.get(m.has(k) ? k : TI ? tiAssuntoDe(it, d) : ""); };
     items.forEach(i => { if (i.exemplo || i.dominada || errArq(i)) return; const d = grupoFila(i); if (!d || !disc.has(d)) return; const o = acha(i, d); if (o){ o.err.push(i); if (isReincidente(i)) o.reinc++; } });
-    treinos.forEach(t => { if (t.via_nucleo || (t.criado_em || "") < l60) return; const d = discNoAlvo(t.concurso, t.disciplina, t.assunto); if (!disc.has(d)) return; const o = acha({assunto:t.assunto}, d); if (!o) return; const n = +t.feitas > 0 ? +t.feitas : 1; o.n += n; o.ok += +t.feitas > 0 ? +t.acertos || 0 : t.acertou ? 1 : 0; });
+    treinos.forEach(t => { if (t.via_nucleo || trCE(t) || (t.criado_em || "") < l60) return; const d = discNoAlvo(t.concurso, t.disciplina, t.assunto); if (!disc.has(d)) return; const o = acha({assunto:t.assunto}, d); if (!o) return; const n = +t.feitas > 0 ? +t.feitas : 1; o.n += n; o.ok += +t.feitas > 0 ? +t.acertos || 0 : t.acertou ? 1 : 0; });
     m.forEach(o => { o.p = o.n ? o.ok / o.n : null; o.st = !o.n && !o.err.length && !o.h.length ? "novo" : (o.n >= 5 && o.p < .6) || o.reinc >= 2 || o.err.length >= 5 ? "fraco" : nucSuperado({h:o.h}) || (o.n >= 10 && o.p >= .8 && !o.reinc) ? "firme" : "meio"; });
     asCache = {sig, m}; return m;
   }

@@ -5,7 +5,7 @@
   const RS_IC = `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="5" cy="5.400" r="2.400"/><circle cx="5" cy="14.600" r="2.400"/><path d="M7 6.800 17 15.200M7 13.200 17 4.800"/></svg>`;
   function rsDe(id){   // a questão aberta em cada tela: {o: onde guarda, alts, gab, aberta}
     if (id === "g-play"){ const r = run, q = r && r.qs[r.idx]; if (!q || !q.alternativas || G.mode === "red" || (typeof altAtivo === "function" && altAtivo())) return null; return {o:q, alts:q.alternativas, gab:anulada(q) ? "" : q.gabarito, pick:q.picked, aberta:r.cfg.mode === "sim" ? !r.finished : !q.picked}; }
-    const r = reviewing; if (!r || !r.it) return null; const q = r.mode === "espelho" && r.mq ? r.mq : r.it, k = (r.mode || "") + "|" + (r.mq && r.mode === "espelho" ? r.mq.enunciado : ""); if (r.rsK !== k){ r.rsK = k; r.rs = []; r.rsOk = false; }
+    const r = reviewing; if (!r || !r.it) return null; const q = r.mode === "espelho" && r.mq ? r.mq : r.it, k = (r.mode || "") + "|" + (r.mq && r.mode === "espelho" ? r.mq.enunciado : ""); if (r.rsK !== k){ r.rsK = k; r.rs = []; r.rsOk = false; r.gf = []; r.gfOk = false; }
     return q.alternativas ? {o:r, alts:q.alternativas, gab:q.gabarito, pick:r.picked, aberta:!r.revealed} : null;
   }
   const rsNo = id => { const b = $(id), a = b && b.querySelector(".alts"); return a && a.querySelector("button.alt") ? a : null; };

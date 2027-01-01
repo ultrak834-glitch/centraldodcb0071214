@@ -37,8 +37,11 @@
     let d = it.disciplina; try { d = discNoAlvo(it.concurso, it.disciplina, it.assunto) || d; } catch(_){}
     // 25/12/2026 (v445): o mesmo conteúdo com outro nome de disciplina (o erro trazido do QConcursos vem com o nome de lá)
     if (/^no[çc][õo]es de inform/i.test(d)) d = "Informática"; else if (/^legisla/i.test(d) && /10\.?261|8\.?429/.test(`${it.assunto || ""} ${it.regra || ""} ${it.fonte || ""}`)) d = "Direito Administrativo";
-    let m = null, n = 1;
-    BZ.forEach(b => { if (b.d !== d && b.d !== it.disciplina && !(b.d2 && (b.d2 === d || b.d2 === it.disciplina))) return; const k = bzCasa(b, it); if (k > n){ n = k; m = b; } });
+    let m = null, n = 1; const L = BZ.filter(b => b.d === d || b.d === it.disciplina || b.d2 && (b.d2 === d || b.d2 === it.disciplina));
+    // 01/01/2027 (v710): fora da lei, o bizu tem de falar da mesma regra; sem um que fale, não aparece nenhum
+    const nt = isNotas(it, L, b => [b.t, b.s, b.r, b.g, (b.it || []).map(x => x[1]).join(" "), b.a].join(" "));
+    if (nt){ n = 0; L.forEach((b, i) => { const k = bzCasa(b, it), v = nt[i]; if (!(v >= .42 || k > 2 && v >= .05 || k > 1 && v >= .15)) return; const x = v + (k > 1 ? .15 + Math.min(.25, k * .05) : 0); if (x > n){ n = x; m = b; } }); return m; }
+    L.forEach(b => { const k = bzCasa(b, it); if (k > n){ n = k; m = b; } });
     return m;
   }
 
@@ -127,7 +130,7 @@
     if (b){
       const tr = `<div class="row"><button type="button" class="btn sm" data-bz-um="${esc(b.id)}">Treinar este bizu</button>${b.l ? `<button type="button" class="btn sm ghost" data-bz-lei="${esc(b.l)}">📖 Ler na lei</button>` : ""}<button type="button" class="btn sm ghost" data-bz-abre>Todos os bizus</button></div>`;
       return errou ? `<div class="bz-erro"><span class="nuc-lbl">💡 Bizu para fixar</span>${bzCartao(b)}${tr}</div>`
-        : `<details class="bz-erro bz-fecha"><summary>💡 Bizu: <b>${esc(b.s)}</b></summary>${bzCartao(b)}${tr}</details>`;
+        : `<details class="bz-erro bz-fecha"><summary><span>💡 Bizu: <b>${esc(b.s)}</b></span></summary>${bzCartao(b)}${tr}</details>`;
     }
     if (!it.id || readOnly || (typeof semIa === "function" && semIa()) || !sample || !(it.regra || it.explicacao)) return "";   // sem id (questão do Treino ainda fora do Caderno): só o bizu pronto
     const st = bzGer.get(it.id);
@@ -403,4 +406,4 @@ ${ds.map(d => { const ld = l.filter(b => b.d === d), as = [...new Set(ld.map(b =
     else if (x.hasAttribute("data-bz-abre")) bizusAbre({lista:true});
     else bizusAbre();
   });
-  if (window.__SEED) window.__bz = {todos:() => bzTodos().map(b => b.id), doErro:it => (bzDoErro(it) || {}).id || "", vence:() => bzVence()};
+  if (window.__SEED) window.__bz = {todos:() => bzTodos().map(b => b.id), bz:() => bzTodos(), casa:bzCasa, doErro:it => (bzDoErro(it) || {}).id || "", vence:() => bzVence()};

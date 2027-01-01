@@ -127,7 +127,7 @@
     });
     for (const [k, r] of Object.entries(nuc.tp || {})){ if (!NUC_POR_K.has(k)) continue; const h = (r.h || []).filter(x => x[1] > 0); if (h.length) pt(k).nuc = h; }
     treinos.forEach(t => {
-      if (t.via_nucleo || (t.criado_em || "") < lim60) return;
+      if (t.via_nucleo || trCE(t) || (t.criado_em || "") < lim60) return;
       const d = discNoAlvo(t.concurso, t.disciplina, t.assunto); if (!ed[d]) return;
       const k = tiAssuntoDe({assunto:t.assunto}, d); if (!k) return;
       const o = pt(k, d), n = +t.feitas > 0 ? +t.feitas : 1; o.trN += n; o.trOk += +t.feitas > 0 ? (+t.acertos || 0) : (t.acertou ? 1 : 0);
@@ -150,7 +150,7 @@
     // Só questões do TJ-SP dos últimos 60 dias (Sessão, Treino e blocos do plano); nada de prova arquivada.
     const M = {}, soma = (d, n, ok) => { if (!ed[d] || !(n > 0)) return; const m = M[d] ||= {d, n:0, ok:0}; m.n += n; m.ok += ok; };
     for (const [k, r] of Object.entries(nuc.tp || {})){ const s = NUC_POR_K.get(k); if (s) (r.h || []).forEach(x => { if (x[0] >= lim60) soma(s.disc, +x[1], +x[2] || 0); }); }
-    treinos.forEach(t => { if (!t.via_nucleo && t.concurso === alvo() && (t.criado_em || "") >= lim60){ const n = +t.feitas > 0 ? +t.feitas : 1; soma(t.disciplina, n, +t.feitas > 0 ? (+t.acertos || 0) : (t.acertou ? 1 : 0)); } });
+    treinos.forEach(t => { if (!t.via_nucleo && !trCE(t) && t.concurso === alvo() && (t.criado_em || "") >= lim60){ const n = +t.feitas > 0 ? +t.feitas : 1; soma(t.disciplina, n, +t.feitas > 0 ? (+t.acertos || 0) : (t.acertou ? 1 : 0)); } });
     blocosLancados().forEach(b => { if (b.c !== alvo() || b.dia < lim60) return; const ds = b.disc ? [b.disc] : discsDoCodigo(b.d, b.c); ds.forEach(d => soma(d, b.n / ds.length, b.ok / ds.length)); });
     Object.values(M).forEach(r => {
       r.est = r.ok / r.n;

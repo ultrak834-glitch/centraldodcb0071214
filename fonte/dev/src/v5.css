@@ -347,6 +347,7 @@ V5 #lote-box{order:9}
 V5 .red-regras{border:0!important;border-radius:13px!important;background:var(--s2)!important;padding:13px 15px!important}
 @media (max-width:899px){
   V5 #g-play>.meta>.chip:first-child{display:none}
+  V5 #review>.meta>.chip.today{display:none}
   V5 #review>.meta,V5 #g-play>.meta{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;white-space:nowrap}V5 :is(#review,#g-play)>.meta>*{flex:none}
   V5 .v5-ret{flex-wrap:wrap}V5 .v5-ret>div{flex:1 1 100%}V5 .v5-ret .btn{flex:1}
 }
@@ -599,12 +600,12 @@ V5 .bz-dia .row{align-items:center}V5 .bz-ics{display:inline-flex;gap:2px;margin
 #du-abre+#cl-abre{margin-top:0}
 
 /* v433: figuras das sequências (mod_figura.js) */
-.fg{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px;margin:2px 0 16px;color:var(--ink)}
-.fg figure{margin:0;display:grid;justify-items:center;gap:6px}
-.fg figcaption{font-size:12px;color:var(--muted)}
-.fg svg{max-width:100%;height:auto;fill:currentColor}
-.fg line{stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.fg rect{stroke:#7b7f8c;stroke-width:1.2}.fg rect.b{fill:#f4f4f1}.fg rect.p{fill:#101218}
+div.fg{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px;margin:2px 0 16px;color:var(--ink)}
+div.fg figure{margin:0;display:grid;justify-items:center;gap:6px}
+div.fg figcaption{font-size:12px;color:var(--muted)}
+div.fg svg{max-width:100%;height:auto;fill:currentColor}
+div.fg line{stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+div.fg rect{stroke:#7b7f8c;stroke-width:1.2}div.fg rect.b{fill:#f4f4f1}div.fg rect.p{fill:#101218}
 .fg-q{border-collapse:collapse;margin:2px 0 16px;color:var(--ink)}
 .fg-q td{width:78px;height:46px;border:1px solid var(--line);text-align:center;font-size:17px;letter-spacing:1px}
 .fg-q td.q{font-weight:700;font-size:20px}
@@ -801,7 +802,7 @@ V5 .alt.cut{opacity:.42;text-decoration:line-through;cursor:default}
 .crt-h,.crt-m{position:absolute;transform:translateX(-50%);display:grid;justify-items:center;font-style:normal;text-align:center;white-space:nowrap;line-height:1.15}.crt-h{top:0}.crt-h b{font-size:18px}.crt-h small,.crt-m small{font-size:12.5px;color:var(--muted);font-weight:500}.crt-m{top:54px;padding-top:9px}.crt-m::before{content:"";position:absolute;top:-16px;width:2px;height:20px;border-radius:2px;background:var(--ink)}.crt-m b{font-size:15px}.crt-m.c b{color:var(--primary)}.crt-m.c::before{background:var(--primary)}
 .crt p{margin:0;font-size:15px;line-height:1.5}.crt .hint{font-size:13.5px}
 .lbr{display:grid;gap:10px;background:var(--surface);border-radius:var(--r,16px);padding:18px}.lbr-h{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lbr-h b{font-size:15px;font-weight:600}.lbr-h span{font-size:13.5px;color:var(--muted)}.lbr ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}.lbr li{display:grid;grid-template-columns:118px minmax(0,1fr) 42px;gap:12px;align-items:center;font-size:14.5px}.lbr li i{height:12px;border-radius:5px;background:var(--sunken,var(--s3));overflow:hidden}.lbr li em{display:block;height:100%;border-radius:5px;background:var(--primary)}.lbr li b{text-align:right;font-variant-numeric:tabular-nums}.lbr p{margin:0}
-#gen-play.pv-on #g-nav,#gen-play.pv-on #ens-bar{display:none!important}.pv{display:grid;gap:14px;justify-items:center;text-align:center;padding:22px 8px}.pv label{font-size:21px;line-height:1.3;font-weight:650;text-wrap:balance}.pv output{font-size:46px;font-weight:750;line-height:1}.pv output small{font-size:18px;color:var(--muted);font-weight:600}.pv input{width:min(440px,100%);height:44px;accent-color:var(--primary)}.pv .row{justify-content:center}.pv-r{margin:0;font-size:16px;line-height:1.5}
+#gen-play.pv-on #g-nav,#gen-play.pv-on #ens-bar{display:none!important}#gen-play .pv{display:grid;gap:14px;justify-items:center;text-align:center;padding:22px 8px}#gen-play .pv label{font-size:21px;line-height:1.3;font-weight:650;text-wrap:balance}#gen-play .pv output{font-size:46px;font-weight:750;line-height:1}#gen-play .pv output small{font-size:18px;color:var(--muted);font-weight:600}#gen-play .pv input{width:min(440px,100%);height:44px;accent-color:var(--primary)}#gen-play .pv .row{justify-content:center}.pv-r{margin:0;font-size:16px;line-height:1.5}
 .nuc-kpi:has(.crt) .nuc-k{grid-column:1/-1}
 /* 31/12/2026: Método (mod_metodo.js) */
 .met{display:grid;gap:16px}.met-i{margin:0;font-size:16px;line-height:1.5;max-width:66ch}.met h4{margin:8px 0 0;font-size:16px}.met a{color:var(--muted);font-size:13.5px}
@@ -835,3 +836,38 @@ V5 #ld-top{position:fixed;z-index:30;top:0;left:0;right:0;padding-top:env(safe-a
 /* 01/01/2027 (v709): bloco com mais de 60 questões (PRF) vira barra contínua: 120 casas não cabem no celular */
 V5 .v5m-c.fin .v5m-d{gap:0}V5 .v5m-c.fin .v5m-d i{min-width:0;border:0;border-radius:0;background:var(--dc);opacity:.22}V5 .v5m-c.fin .v5m-d i.on{opacity:1}
 V5 .v5m-c.fin .v5m-d i:first-child{border-radius:5px 0 0 5px}V5 .v5m-c.fin .v5m-d i:last-child{border-radius:0 5px 5px 0}
+/* 01/01/2027 (v710): a frase que prova. Amarelo = o que ele marcou; azul (prv-t) = o que decide */
+V5 .gf{border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+V5 .gf.on{background:color-mix(in srgb,#f5c542 27%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,#f5c542 27%,transparent)}
+V5 .gf-a .gf{cursor:pointer}
+@media (hover:hover){V5 .gf-a .gf:hover:not(.on){background:color-mix(in srgb,var(--ink) 9%,transparent)}}
+V5 .textbase.gf-h::before{content:"Toque na frase que prova a resposta";display:block;margin:0 0 8px;font-size:13px;line-height:1.35;color:var(--muted)}
+V5 .gf-v{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--ink)}V5 .gf-v::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:color-mix(in srgb,var(--primary) 70%,transparent)}V5 .gf-v.ok::before{background:#f5c542}
+V5 .eb-tx>:first-child{margin-top:0}V5 .eb-tx>:last-child{margin-bottom:0}
+/* 01/01/2027 (v710): avisar questão com problema (mod_aviso.js) */
+V5 .av-b{position:sticky;right:0;z-index:1;margin-left:auto;flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:10px;background:var(--surface);color:var(--muted);cursor:pointer}V5 .av-b svg{fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+V5 .av-b[aria-expanded="true"]{background:var(--s2);color:var(--ink)}@media (hover:hover){V5 .av-b:hover{background:var(--s2);color:var(--ink)}}
+V5 .av-p{display:grid;gap:12px;margin:8px 0 14px;padding:14px 16px;border-radius:14px;background:var(--s2)}V5 .av-p>b{font-size:16px;line-height:1.3}V5 .av-p .hint,V5 .av-p .av-r{margin:0}V5 .av-p .av-r{font-size:15.500px;line-height:1.5}V5 .av-p .row{gap:8px;flex-wrap:wrap}
+V5 .av-l{display:flex;flex-wrap:wrap;gap:8px}V5 .av-l .btn{min-height:44px;background:var(--surface)!important;color:var(--ink)!important;border-color:transparent!important}
+V5 .av-on{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:10px 0 0;padding:12px 16px;border-radius:14px;background:var(--s2);font-size:15px;line-height:1.4}
+/* 01/01/2027 (v710): a correção em ordem, a gaveta "Mais desta questão" e a repescagem da revisão */
+V5 .rv-tudo{margin:16px 0 6px;border:0;border-radius:14px;background:var(--panel-2,rgba(128,128,128,.12))}V5 .rv-tudo>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;min-height:54px;padding:10px 16px}V5 .rv-tudo>summary::-webkit-details-marker{display:none}V5 .rv-tudo>summary b{font-size:15.5px;font-weight:650}V5 .rv-tudo>summary small{grid-column:1;font-size:13px;line-height:1.35;color:var(--muted)}
+V5 .rv-tudo>summary::after{content:"";grid-column:2;grid-row:1/span 2;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-5px 4px 0 0;opacity:.6}V5 .rv-tudo[open]>summary::after{transform:rotate(-135deg);margin-top:5px}
+V5 .rv-tc{display:grid;gap:14px;padding:4px 16px 16px;min-width:0}V5 .rv-tc>*{margin:0!important;min-width:0}V5 .rv-tc .btn.ghost{background:var(--surface);color:inherit}
+V5 .rv-rt{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:3px}V5 .rule.rv-r2{background:var(--panel-2,rgba(128,128,128,.12))!important;margin-top:10px}
+V5 .rv-dis{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}V5 .rv-dis>span{flex:1 1 100%;color:var(--muted)}V5 #review .rv-dis .dis-btn,V5 #g-play .rv-dis .dis-btn{margin:0!important;min-width:44px;min-height:40px;font-size:15px!important;padding:6px 10px!important;border-radius:11px}
+V5 .rp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 4px;padding:11px 14px;border-radius:13px;background:var(--amber-soft,rgba(217,154,38,.16))}V5 .rp-top b{display:block;font-size:15px}V5 .rp-top span{font-size:14px;line-height:1.4;color:var(--ink-2)}V5 .rp-top .btn{flex:none}V5 .rp-pl{text-align:center;margin:8px 0}
+V5 .bz-fecha{margin:10px 0;border:0;border-radius:14px;background:var(--panel-2,rgba(128,128,128,.12));padding:0}V5 .bz-fecha>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;min-height:50px;padding:10px 16px;font-size:14.5px;line-height:1.4}V5 .bz-fecha>summary::-webkit-details-marker{display:none}V5 .bz-fecha>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-5px 4px 0 0;opacity:.6}V5 .bz-fecha[open]>summary::after{transform:rotate(-135deg);margin-top:5px}V5 .bz-fecha>:not(summary){margin-left:14px;margin-right:14px}V5 .bz-fecha[open]{padding-bottom:12px}V5 .rv-tc .bz-fecha,V5 .rv-tc .rv-teo,V5 .rv-tc .lbase,V5 .rv-tc .box{background:var(--surface)!important}
+/* 01/01/2027 (v710): Certo ou Errado com uma alternativa por vez */
+V5 .cb-p{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--s2);border:1.5px solid transparent}V5 .cb-p small{display:block;color:var(--muted);font-size:13.5px;margin-bottom:4px}V5 .cb-p p{margin:0;font-size:17px;line-height:1.5}
+V5 .cb-p.right{border-color:var(--green);background:var(--green-soft)}V5 .cb-p.wrong{border-color:var(--red);background:var(--red-soft)}
+V5 .cb-p+.ce-btns .ce-b{min-height:54px}V5 .cb-p+.ce-btns .ce-b:not(:disabled){background:var(--s2)!important}
+V5 .meta:has(>.ens-mk)>.av-b{order:2;margin-left:0;position:static}
+.lac-pe::after{content:"";position:absolute;left:0;right:0;top:100%;height:30px;background:var(--surface)}
+V5 .cb-c{display:grid;gap:8px;margin:6px 0 12px}V5 .cb-c p{margin:0;font-size:16px;line-height:1.5}V5 .cb-de{margin:8px 0 0}
+/* 01/01/2027 (v710): com a proposta, a conferência ou a nota na tela, a redação fica com a coluna larga; e o fim das rodadas no celular tem botões da mesma largura */
+@media (min-width:1100px){.v5 body:not(.v5-play):not(.v5-foco) .gen-grid:has(#gen-play.red-on :is(.red-tempo,.red-conf,.red-res)){grid-template-columns:minmax(300px,1fr) minmax(0,1.6fr)!important}}
+@media (max-width:640px){V5 #sheet-body :is(.pm-fim,.bz-fim)>.row{display:grid;grid-template-columns:1fr;gap:8px;align-items:stretch}V5 #sheet-body :is(.pm-fim,.bz-fim)>.row>.btn{width:100%;min-height:48px;justify-content:center}}
+html.leit-on .lt-bt+[data-ti-copia]{display:none!important}
+.prow .pm{max-width:none;margin:0}
+span.pp{margin:0;padding:0;border:0;border-radius:0;background:none;display:inline}
