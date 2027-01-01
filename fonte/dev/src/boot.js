@@ -173,13 +173,14 @@
       let d = snap.exists ? dbCopia(snap.data()) : null;
       if (!d || !d.tp || !Object.keys(d.tp).length){
         let e = null; try { e = JSON.parse(lsGet("nuc-espelho") || "null"); } catch(_){}
-        if (e && e.tp && Object.keys(e.tp).length && !(d && +d.at >= +e.at)){ nuc = {tp:e.tp, ses:e.ses || {}, ult:e.ult || "", teo:e.teo || {}}; if (Array.isArray(e.avTot)) nuc.avTot = e.avTot; if (typeof e.focoTot === "number") nuc.focoTot = e.focoTot; if (e.plano && typeof e.plano === "object") nuc.plano = e.plano; if (e.hd && typeof e.hd === "object") nuc.hd = e.hd; if (e.hlog && typeof e.hlog === "object") nuc.hlog = e.hlog; if (e.hext && e.hext.t0) nuc.hext = e.hext; if (e.hdbg && typeof e.hdbg === "object") nuc.hdbg = e.hdbg; nucLoaded = true; nucCache = null; toast("Recuperei o histórico da Sessão guardado neste aparelho."); nucGravar(); return; }
+        if (e && e.tp && Object.keys(e.tp).length && !(d && +d.at >= +e.at)){ nuc = {tp:e.tp, ses:e.ses || {}, ult:e.ult || "", teo:e.teo || {}}; if (Array.isArray(e.avTot)) nuc.avTot = e.avTot; if (typeof e.focoTot === "number") nuc.focoTot = e.focoTot; if (e.plano && typeof e.plano === "object") nuc.plano = e.plano; if (e.hd && typeof e.hd === "object") nuc.hd = e.hd; if (e.hlog && typeof e.hlog === "object") nuc.hlog = e.hlog; if (e.hext && e.hext.t0) nuc.hext = e.hext; if (e.sem && typeof e.sem === "object") nuc.sem = e.sem; if (e.hdbg && typeof e.hdbg === "object") nuc.hdbg = e.hdbg; nucLoaded = true; nucCache = null; toast("Recuperei o histórico da Sessão guardado neste aparelho."); nucGravar(); return; }
       }
       nuc = {tp:Object.assign({}, d && d.tp), ses:Object.assign({}, d && d.ses), ult:(d && d.ult) || "", teo:Object.assign({}, d && d.teo)}; nucLoaded = true; nucCache = null;   // teo: teoria dirigida lida (mod_teoria.js)
       if (d && Array.isArray(d.avTot)) nuc.avTot = d.avTot.slice();
       if (d && d.plano && typeof d.plano === "object") nuc.plano = Object.assign({}, d.plano);   // 16/12/2026: plano de cada dia (dia perdido não pula)
       if (d && d.hd && typeof d.hd === "object") nuc.hd = JSON.parse(JSON.stringify(d.hd));   // 17/12/2026 (v272): horas por fonte
       if (d && d.hlog && typeof d.hlog === "object") nuc.hlog = JSON.parse(JSON.stringify(d.hlog));   // 28/12/2026 (v699): trechos do dia
+      if (d && d.sem && typeof d.sem === "object"){ nuc.sem = JSON.parse(JSON.stringify(d.sem)); ssAplica(); }   // 31/12/2026: Minha semana
       if (d && d.hext && d.hext.t0) nuc.hext = Object.assign({}, d.hext);   // link aberto, ainda sem volta (outro aparelho ou página recarregada)
       if (d && d.hdbg && typeof d.hdbg === "object") nuc.hdbg = JSON.parse(JSON.stringify(d.hdbg));   // 30/12/2026 (v700): diário dos sinais de hoje, por aparelho
       if (d && typeof d.focoTot === "number") nuc.focoTot = d.focoTot;   // horas líquidas acumuladas (v212)   // 09/12/2026: total acumulado do QConcursos (v208) sumia na leitura e voltava a ser só a soma dos últimos 30 dias
@@ -192,9 +193,9 @@
       // 08/12/2026: como na Sessão: documento vazio ou sumido não zera as caixas dos flashcards; volta a cópia deste aparelho (est-espelho)
       if (!d || !d.cx || !Object.keys(d.cx).length){
         let e = null; try { e = JSON.parse(lsGet("est-espelho") || "null"); } catch(_){}
-        if (e && e.cx && Object.keys(e.cx).length && !(d && +d.at >= +e.at)){ est = {cx:e.cx, qa:e.qa || {}, lidas:e.lidas || {}, pm:e.pm || {}, ar:e.ar || {}, ca:e.ca || {}, bz:e.bz || {}, bzm:e.bzm || {}, en:e.en || [], rt:e.rt || {}, ul:e.ul || {}, af:e.af || {}}; estLoaded = true; toast("Recuperei o progresso dos flashcards guardado neste aparelho."); estSalvar(); if (!folha) renderFichas(); return; }
+        if (e && e.cx && Object.keys(e.cx).length && !(d && +d.at >= +e.at)){ est = {cx:e.cx, qa:e.qa || {}, lidas:e.lidas || {}, pm:e.pm || {}, ar:e.ar || {}, ca:e.ca || {}, bz:e.bz || {}, bzm:e.bzm || {}, en:e.en || [], rt:e.rt || {}, ul:e.ul || {}, af:e.af || {}, fav:e.fav || {}}; estLoaded = true; toast("Recuperei o progresso dos flashcards guardado neste aparelho."); estSalvar(); if (!folha) renderFichas(); return; }
       }
-      est = {cx:Object.assign({}, d && d.cx), qa:Object.assign({}, d && d.qa), lidas:Object.assign({}, d && d.lidas), pm:Object.assign({}, d && d.pm), ar:Object.assign({}, d && d.ar), ca:Object.assign({}, d && d.ca), bz:Object.assign({}, d && d.bz), bzm:Object.assign({}, d && d.bzm), en:(d && Array.isArray(d.en) ? d.en : []).slice(), rt:Object.assign({}, d && d.rt), ul:Object.assign({}, d && d.ul), af:Object.assign({}, d && d.af)}; estLoaded = true; try { v5Tempo(); } catch(_){}
+      est = {cx:Object.assign({}, d && d.cx), qa:Object.assign({}, d && d.qa), lidas:Object.assign({}, d && d.lidas), pm:Object.assign({}, d && d.pm), ar:Object.assign({}, d && d.ar), ca:Object.assign({}, d && d.ca), bz:Object.assign({}, d && d.bz), bzm:Object.assign({}, d && d.bzm), en:(d && Array.isArray(d.en) ? d.en : []).slice(), rt:Object.assign({}, d && d.rt), ul:Object.assign({}, d && d.ul), af:Object.assign({}, d && d.af), fav:Object.assign({}, d && d.fav)}; estLoaded = true; try { v5Tempo(); } catch(_){}
       try { if (d) lsSet("est-espelho", JSON.stringify(Object.assign({at:+d.at || 0}, est))); } catch(_){}
       if (!folha) renderFichas();
     }, () => {});

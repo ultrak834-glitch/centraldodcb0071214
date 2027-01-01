@@ -26,7 +26,7 @@
     const feitas = (it.historico || []).filter(h => h.tipo === "espelho" && h.enunciado).map(h => String(h.enunciado).slice(0, 100)), vez = o => feitas.lastIndexOf(o.q.e.slice(0, 100)); l.sort((a, b) => vez(a) - vez(b) || b.n - a.n); if (!leg && vez(l[0]) >= 0 && semIa() && espAssTipo(it)) return null;   // todas já feitas: o gerador do assunto traz uma nova
     const q = l[0].q, L = LETTERS.slice(0, q.a.length), ord = shuffle(L.map((_, i) => i)), gi = "ABCDE".indexOf(q.gab);
     return {base:null, prova:"", textoProva:"", check:{gabarito:L[ord.indexOf(gi)]}, checks:null, doutrina:false, ctxLei:"", texto_base:"", enunciado:q.e, alternativas:Object.fromEntries(L.map((x, i) => [x, String(q.a[ord[i]])])), gabarito:L[ord.indexOf(gi)],
-      comentarios:Object.fromEntries(L.map(x => [x, ""])), regra:String(q.c || ""), fonte:l[0].fora || !leg ? "Questão pronta da Central, da mesma regra" : "Questão pronta da Central, do mesmo artigo", aviso:"", banco:q.id, mapa:Object.fromEntries(L.map((x, i) => [x, LETTERS[ord[i]]])), irma:true, local:true};
+      comentarios:Object.fromEntries(L.map((x, i) => [x, String((q.p || {})[LETTERS[ord[i]]] || "")])), regra:String(q.c || ""), fonte:l[0].fora || !leg ? "Questão pronta da Central, da mesma regra" : "Questão pronta da Central, do mesmo artigo", aviso:"", banco:q.id, mapa:Object.fromEntries(L.map((x, i) => [x, LETTERS[ord[i]]])), irma:true, local:true};
   }
   // no artigo aberto dentro do erro: todas as questões prontas dele, as mais parecidas primeiro
   function irmaBtn(c, regra){

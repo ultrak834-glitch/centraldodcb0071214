@@ -25,7 +25,7 @@
   }
   const CX_DIAS = [1, 2, 4, 7, 15];   // intervalo, em dias, depois de acertar em cada caixa
   let FD = null, fdP = null, fdErr = false;
-  let est = {cx:{}, qa:{}, lidas:{}, pm:{}, ar:{}, ca:{}, bz:{}, bzm:{}, en:[], rt:{}, ul:{}, af:{}}, estLoaded = false, estSujo = 0, estT = null;
+  let est = {cx:{}, qa:{}, lidas:{}, pm:{}, ar:{}, ca:{}, bz:{}, bzm:{}, en:[], rt:{}, ul:{}, af:{}, fav:{}}, estLoaded = false, estSujo = 0, estT = null;
   let memo = lsGet("cad-memo") === "1";
   function fdLoad(){
     return fdP ||= fetch("fichas.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error("http"); return r.json(); })
@@ -86,7 +86,7 @@
   let folhaSeq = 0;
   const folhaDepois = () => { const s = folhaSeq; return () => { if (s === folhaSeq) folhaRender(); }; };
   function folhaAbrir(f){ folhaSeq++; folha = f; $("sheet").hidden = false; document.documentElement.classList.add("travado"); folhaRender(); $("sheet-x").focus(); }
-  function folhaFechar(){ fila = false; if (folha && folha.tipo === "ouvido") ouvPara(); folhaSeq++; folha = null; $("sheet").hidden = true; document.documentElement.classList.remove("travado"); render(); }
+  function folhaFechar(){ fila = false; if (folha && folha.tipo === "ouvido") ouvPara(); folhaSeq++; folha = null; $("sheet").classList.remove("fb-sh"); $("sheet").hidden = true; document.documentElement.classList.remove("travado"); render(); }
   $("sheet-x").addEventListener("click", folhaFechar);
   $("sheet-body").addEventListener("scroll", () => { const b = $("sheet-body"), p = b.firstElementChild; if (!p || !p.classList.contains("fx-prog")) return; const m = b.scrollHeight - b.clientHeight; p.style.setProperty("--p", m > 0 ? Math.min(100, b.scrollTop / m * 100).toFixed(1) + "%" : "100%"); }, {passive:true});
   $("sheet").addEventListener("click", e => { if (e.target === $("sheet")) folhaFechar(); });
@@ -103,6 +103,9 @@
     if (!folha) return;
     // 19/11/2026 (revisão completa): a Busca (Ctrl+K) e o Backup montam o próprio conteúdo. Antes, abertos antes de o fichas.json
     // carregar, o painel virava "Carregando… Abrindo o material." para sempre (e a busca dava erro de JS).
+    $("sheet").classList.toggle("fb-sh", folha.tipo === "branca" && /^(mapa|falta)$/.test(folha.tela));
+    if (folha.tipo === "metodo"){ metRender($("sheet-t"), $("sheet-body")); return; }   // 31/12: mod_metodo.js
+    if (folha.tipo === "branca"){ fbRender($("sheet-t"), $("sheet-body")); return; }   // 31/12: mod_tela_branco.js
     if (folha.tipo === "ouvido"){ ouvRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_ouvido.js
     if (folha.tipo === "edital" || folha.tipo === "assunto"){ const b = $("sheet-body"), y = b.scrollTop; (folha.tipo === "edital" ? edRender : asRender)($("sheet-t"), b); b.scrollTop = folha.manter ? y : 0; folha.manter = false; return; }   // 22/12: mod_assunto.js
     if (folha.tipo === "lacuna"){ const b = $("sheet-body"); lacRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 22/12: mod_lacuna.js
@@ -118,6 +121,8 @@
     if (folha.tipo === "faz"){ qfRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Quem faz?
     if (folha.tipo === "circ"){ ciRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_circuito.js
     if (folha.tipo === "rev"){ rzRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Revise o texto
+    if (folha.tipo === "notas"){ ntRender($("sheet-t"), $("sheet-body")); return; }   // 31/12: mod_notas.js
+    if (folha.tipo === "semana"){ ssRender($("sheet-t"), $("sheet-body")); return; }   // 31/12: mod_semana.js
     if (folha.tipo === "gui"){ gdRender($("sheet-t"), $("sheet-body")); return; }   // 31/12: mod_zguiado.js
     if (folha.tipo === "sup"){ hpRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Suponha e confira
     if (folha.tipo === "ana"){ anRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Redação por dentro
@@ -354,9 +359,9 @@
     const tcm = r && it.conf ? TQ_CONF[(r === q.gab ? "ok" : "no") + it.conf] : "";
     b.innerHTML = `<div class="meta"><span class="chip">${esc(GN[q.g] || q.g)}</span>${q.fi ? `<button type="button" class="lnk" data-fir="${esc(q.fi)}">ficha ${esc(q.fi)}</button>` : ""}<span class="chip ex">${f.pos + 1} de ${f.qs.length}</span></div>
       <div class="stem">${esc(q.e)}</div>
-      <div class="alts">${q.a.map((tx, i) => { const l = LETTERS[i]; const cls = r ? (l === q.gab ? "right" : l === r ? "wrong" : "") : l === pre ? "sel" : ""; return `<button class="alt ${cls}" type="button" data-tq="resp" data-l="${l}" ${r ? "disabled" : ""}><span class="let">${l}</span><span>${esc(tx)}</span></button>`; }).join("")}</div>
+      <div class="alts">${q.a.map((tx, i) => { const l = LETTERS[i]; const cls = r ? (l === q.gab ? "right" : l === r ? "wrong" : "") : l === pre ? "sel" : ""; return `<button class="alt ${cls}" type="button" data-tq="resp" data-l="${l}" ${r ? "disabled" : ""}><span class="let">${l}</span>${r && (q.p || {})[l] && (l === r || l === q.gab || it.todas) ? `<span class="abody"><span>${esc(tx)}</span><span class="acom">${esc(q.p[l])}</span></span>` : `<span>${esc(tx)}</span>`}</button>`; }).join("")}</div>
       ${pre ? `<div class="g-conf g-acts tq-conf" role="group" aria-label="Quanta certeza?"><span class="gc-t">Antes do gabarito: quanta certeza na <b>${esc(pre)}</b>?</span><div class="gc-b"><button class="btn primary" type="button" data-tq="conf" data-c="c">✔ Certeza</button><button class="btn" type="button" data-tq="conf" data-c="d">≈ Dúvida</button><button class="btn" type="button" data-tq="conf" data-c="x">🎲 Chute</button></div></div>` : ""}
-      ${r ? `<div class="verdict ${r === q.gab ? "ok" : "no"}">${r === q.gab ? "Acertou" : "Errou"}</div>${tcm ? `<div class="g-cmsg${r === q.gab && it.conf !== "x" ? "" : " no"}${r !== q.gab && it.conf === "c" ? " hiper" : ""}">${tcm}</div>` : ""}<div class="rule">${esc(q.c)}</div>
+      ${r ? `<div class="verdict ${r === q.gab ? "ok" : "no"}">${r === q.gab ? "Acertou" : "Errou"}</div>${tcm ? `<div class="g-cmsg${r === q.gab && it.conf !== "x" ? "" : " no"}${r !== q.gab && it.conf === "c" ? " hiper" : ""}">${tcm}</div>` : ""}${!it.todas && Object.keys(q.p || {}).some(l => l !== r && l !== q.gab) ? `<div><button class="btn ghost sm" type="button" data-tq="todas">Por que as outras caem</button></div>` : ""}<div class="rule">${esc(q.c)}</div>${dvBar(it, dvDoTeste(it))}
         <div class="row"><button class="btn primary" type="button" data-tq="prox">${f.pos + 1 < f.qs.length ? "Próxima" : "Ver resultado"}</button>${it.saved ? `<span class="chip done">No caderno · revisão amanhã</span>` : tqVai(it) ? `<button class="btn" type="button" data-tq="salvar">Mandar para o caderno</button>` : ""}</div>` : ""}`;
   }
   const TQ_CONF = {okc:"Certeza e acertou: regra firme.", okd:"Acertou na dúvida: releia a regra abaixo antes de seguir.", okx:"<b>Acertou no chute:</b> a regra ainda não está firme. Mande para o Caderno.",
@@ -402,6 +407,7 @@
       tqResponder(it, ds.l);
     }
     else if (ds.tq === "conf"){ const it = folha.qs[folha.pos]; if (it.resp || !it.pre) return; tqResponder(it, it.pre, ds.c); }
+    else if (ds.tq === "todas"){ folha.qs[folha.pos].todas = true; folha.manter = true; folhaRender(); }
     else if (ds.tq === "prox"){ folha.pos++; folhaRender(); }
     else if (ds.tq === "salvar"){ b.disabled = true; await testeSalvar(folha.qs[folha.pos]); toast("Salvo no caderno. Primeira revisão amanhã."); folha.manter = true; folhaRender(); }
     else if (ds.tq === "salvartodos"){ b.disabled = true; for (const it of folha.qs) if (tqVai(it)) await testeSalvar(it); toast("Erros salvos no caderno."); folhaRender(); }

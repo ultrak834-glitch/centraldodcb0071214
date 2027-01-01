@@ -20,7 +20,9 @@
   // e registrar o bloco já conta como dia estudado. Se sobrar energia, ele escolhe mais tempo e a escolha vale só naquele dia
   // (nuc-min-dia); o tempo dos outros dias (nuc-min) não muda. Dia mínimo novo: acrescente a data aqui.
   const NUC_DIAS_MIN = {"2026-12-01":"inventário dos depósitos", "2026-12-02":"inventário dos depósitos"};
-  const nucMinPadrao = T => NUC_DIAS_MIN[T] ? 30 : nucMinSalvo();
+  // 31/12/2026: tempo de cada dia da semana (Minha semana, mod_semana.js); cópia no aparelho, porque aqui o banco ainda não chegou. Folga abre com 30 min
+  const nucMinSemana = T => { try { const s = JSON.parse(lsGet("nuc-sem") || "null"); return s && Array.isArray(s.m) ? (NUC_MIN.includes(+s.m[new Date(T + "T12:00:00-03:00").getUTCDay()]) ? +s.m[new Date(T + "T12:00:00-03:00").getUTCDay()] : 30) : 0; } catch(_){ return 0; } };
+  const nucMinPadrao = T => NUC_DIAS_MIN[T] ? 30 : nucMinSemana(T) || nucMinSalvo();
   let nucMin = nucMinDia() || nucMinPadrao(today());
   // 08/12/2026 (Modo Volta): 3 dias ou mais sem registro na Sessão (antes de hoje) = hoje é dia de volta: 30 min, lote curto do
   // Caderno (10) e sem a barra de energia. Vale o dia inteiro, mesmo depois de registrar; amanhã volta ao tempo dele.
@@ -883,7 +885,7 @@
       ${NUC_DIAS_MIN[T] ? `<p class="nuc-av">Hoje é dia mínimo (${esc(NUC_DIAS_MIN[T])}): a sessão abre com 30 min, revisão curta e 1 bloco, e isso já conta como dia estudado. Se sobrar energia, escolha mais tempo acima; vale só para hoje.</p>` : ""}
       ${rf ? `<div class="nuc-rf"><b>Reta final · fase ${rf} de 3: ${RF_NOME[rf]}</b><span class="hint"> até ${br(rf === 1 ? addDays(RF.af, -1) : rf === 2 ? addDays(RF.vesp, -1) : RF.prova)}</span><p class="hint">${RF_REG[rf]}</p></div>`
         : T < RF.ini && nucDias(T, RF.ini) <= 45 ? `<p class="hint">A reta final começa em ${br(RF.ini)} (faltam ${nucDias(T, RF.ini)} dias). Veja abaixo o que muda.</p>` : ""}
-      <div class="nuc-lh"><span class="nuc-lbl">Plano de hoje</span><span class="hint">${NUC_ROT[nucMin] || ""}${s.keys.length ? ` · ${s.keys.length} bloco${s.keys.length > 1 ? "s" : ""} de assunto` : ""}</span></div>
+      <div class="nuc-lh"><span class="nuc-lbl">Plano de hoje</span><span class="hint">${ssHora(T) ? ssHr(ssHora(T)) + " · " : ""}${NUC_ROT[nucMin] || ""}${s.keys.length ? ` · ${s.keys.length} bloco${s.keys.length > 1 ? "s" : ""} de assunto` : ""}</span></div>
       <ol class="nuc-l">${li}</ol>
       ${nucAvHtml(T)}
     </div>
@@ -891,11 +893,13 @@
       ${nucMisHtml(T)}
       ${nucSemHtml(T)}
       ${nucRetHtml()}
+      ${lembraHtml()}
       ${nucInsHtml()}
       <div class="nuc-kpi">
         <div class="nuc-k nuc-pg"><span class="nuc-kl">Edital <button type="button" class="lnk" data-edital>ver todos</button></span><span class="nuc-kv"><b>${pg.vistos} de ${pg.tot}</b> assuntos</span><span class="nuc-pgb"><i style="width:${pgPct}%"></i></span>${pgMais ? `<small>${pgMais}</small>` : `<small>já passaram por você</small>`}</div>
-        ${pts ? `<div class="nuc-k"><span class="nuc-kl">Projeção</span><span class="nuc-kv"><b>${pts.est} de ${pts.tot}</b> pts</span><span class="nuc-pgb"><i style="width:${pts.pct}%"></i></span><small>${pts.pct}% com o que você já lançou</small></div>` : ""}
+        ${pts ? `<div class="nuc-k"><span class="nuc-kl">Projeção</span><span class="nuc-kv"><b>${pts.est} de ${pts.tot}</b> pts</span>${corteHtml() || `<span class="nuc-pgb"><i style="width:${pts.pct}%"></i></span><small>${pts.pct}% com o que você já lançou</small>`}</div>` : ""}
       </div>
+      ${ssCardHtml(T)}
       ${nucDatasHtml(T)}
       ${typeof teoriaPainelHtml === "function" ? teoriaPainelHtml(T) : ""}
       <details class="nuc-d nuc-mais"><summary>Ritmo, pontos em risco, mapa e reta final</summary>
@@ -904,7 +908,7 @@
         ${typeof nucRadarFechamentoHtml === "function" ? nucRadarFechamentoHtml(T) : ""}
         ${typeof nucPontosEmbutidoHtml === "function" ? nucPontosEmbutidoHtml() : ""}
         <details class="nuc-d"><summary>Mapa por disciplina</summary><p class="hint">Barra: assuntos já vistos. Percentual: acerto na última vez de cada um. A ordem é a do peso na prova (questões da Vunesp de 2025, fonte em cada bloco do calendário).</p>${nucMapaHtml()}</details>
-        <details class="nuc-d"><summary>Por que a sessão é montada assim</summary>${NUC_PQ.map(p => `<p><b>${p[0]}.</b> ${p[1]} <a href="${p[2]}" target="_blank" rel="noopener">${p[3]}</a></p>`).join("")}<p class="hint">Limite honesto: esses estudos medem retenção em aulas e laboratório, não aprovação em concurso. O que eles garantem é que o tempo sentado rende mais; o tempo sentado continua sendo com você.</p></details>
+        <details class="nuc-d"><summary>Por que a sessão é montada assim</summary>${NUC_PQ.map(p => `<p><b>${p[0]}.</b> ${p[1]} <a href="${p[2]}" target="_blank" rel="noopener">${p[3]}</a></p>`).join("")}<p class="hint">Limite honesto: esses estudos medem retenção em aulas e laboratório, não aprovação em concurso. O que eles garantem é que o tempo sentado rende mais; o tempo sentado continua sendo com você.</p><p><button type="button" class="btn sm" data-metodo="funciona">Todas as técnicas, com o estudo de cada uma</button></p></details>
         ${RF_DET()}
       </details>
       ${(() => { const {u, n, lembra} = nucBkInfo(T); return lembra ? `<p class="hint nuc-bk">${u ? `Último backup há ${n} dias.` : "Você ainda não baixou um backup neste aparelho."} <button type="button" class="lnk" data-nuc-bk>Baixar agora</button> (1 arquivo, guarda tudo).</p>` : ""; })()}
@@ -951,14 +955,14 @@
         const v = +b.dataset.nucFoco; if (nucFocoAdd(v, true)) toast(`+${v} min de foco. Hoje: ${nucFmtH(+(nuc.ses[today()] || {}).foco || 0)}.`); return; }
       if (b.dataset.nucMin){
         nucMin = +b.dataset.nucMin;
-        if (NUC_DIAS_MIN[today()] || nucVoltaHoje()) lsSet("nuc-min-dia", today() + "|" + nucMin);   // 08/12/2026: no dia de volta, também só hoje   // 28/11/2026: em dia mínimo, a escolha vale só hoje
+        if (NUC_DIAS_MIN[today()] || nucVoltaHoje() || nucMinSemana(today())) lsSet("nuc-min-dia", today() + "|" + nucMin);   // 08/12/2026: no dia de volta, também só hoje   // 28/11/2026: em dia mínimo, a escolha vale só hoje
         else { lsSet("nuc-min", String(nucMin)); lsSet("nuc-min-dia", ""); }
         nucCache = null; renderHoje(); return;
       }
       if (b.dataset.nucEn){
         nucEnergia = b.dataset.nucEn; nucEnergiaAuto = false; lsSet("cad-nuc-energia", nucEnergia); lsSet("cad-nuc-energia-dia", today());
         if (nucEnergia === "baixa" && nucMin > 30){ nucMin = 30; lsSet("nuc-min-dia", today() + "|30"); }
-        else if (nucEnergia !== "baixa" && nucMinDia() && !NUC_DIAS_MIN[today()]){ lsSet("nuc-min-dia", ""); nucMin = nucMinSalvo(); }
+        else if (nucEnergia !== "baixa" && nucMinDia() && !NUC_DIAS_MIN[today()]){ lsSet("nuc-min-dia", ""); nucMin = nucMinPadrao(today()); }
         nucCache = null; renderHoje(); return;
       }
       if (b.dataset.nucFeito){ const [k, j] = nucKAg(b.dataset.nucFeito); if (k){ nucPsSet(today(), k, +j, true); renderHoje(); } return; }

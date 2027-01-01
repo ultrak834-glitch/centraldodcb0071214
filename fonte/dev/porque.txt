@@ -1,0 +1,1164 @@
+# 31/12/2026: por que cada alternativa cai, escrito à mão. Uma linha por questão: id|A|B|C|D|E (vazio na certa). Aplicar com: python3 dev/porque.py
+# crase
+vt9-5|“A” não retoma nada: é pedido por “voltar”. Quem volta, volta A algum lugar.|Depois dele já vem o artigo “um”; dois artigos não ficam juntos.|Depois dele vem “um cartório”, e não um verbo.||Tempo decorrido se escreve com “há”: há um ano.
+vp-cra-1||“Vossa Senhoria” não aceita artigo: entregou a Vossa Senhoria.|“Ela” não aceita artigo: entregou a ela.|“Uma” já é artigo; não cabe outro: a uma moradora.|“Quem” não aceita artigo: a quem atendeu.
+vp-cra-3|Obrigatória: referir-se A + A professora.|Obrigatória: hora certa, às oito.||Obrigatória: dirigir-se A + aquele.|Obrigatória: locução feminina, à espera de.
+vp-cra-4|Assistir (ver) pede “a”: assistiram à sessão.|Locução feminina: às pressas.|Devido A + A chuva: devido à chuva.|Locução feminina de tempo: à noite.|
+vp-cra-6|“Prazo” é masculino: a prazo.|“Pé” é masculino: a pé.||“Cada” não aceita artigo: a cada uma.|“Esta” não aceita artigo: a esta.
+vp-cra-7|Vem do nome: direito A + A defesa.|Vem do nome: favorável A + A autora.||Vem do verbo: responder A + A pergunta.|Vem do nome: referência A + A lei.
+vp-cra-9|“Lápis” é masculino: a lápis.|“Para” já é a preposição; o “as” de “as 14 h” é só artigo.|Plural sem artigo: a queixas.||Antes de verbo não há crase.
+vg-cra-2|Palavras repetidas: folha a folha.|“Todas” não aceita artigo antes: a todas as perguntas.||“Esta” não aceita artigo: a esta vara.|Antes de verbo: começou a digitar.
+vg-cra-5|Obrigatória: dirigir-se A + A sala.|Obrigatória: favorável A + A autora.|Obrigatória: hora certa, às nove.||Obrigatória: locução feminina, à disposição de.
+vg-cra-6||“Essa” não aceita artigo: a essa proposta.|“A” no singular diante de plural, sem artigo: a propostas.|“Qualquer” não aceita artigo: a qualquer proposta.|“Uma” já é artigo: a uma proposta.
+vs-cra-1|Distância com número masculino: a dois quarteirões.||“Ela” não aceita artigo: pertence a ela.|Antes de verbo: a partir das nove.|“Pé” é masculino: a pé.
+vs-cra-5|Locução feminina: às pressas.|Referir-se A + A sentença: à sentença.|Obedecer A + A ordem: à ordem.||Dedicar-se A + A leitura: à leitura.
+vs-cra-6|Volto DE Portugal: foi a Portugal.|Volto DE Roma: foi a Roma.|Volto DE Curitiba: foi a Curitiba.|Volto DE Brasília: foi a Brasília.|
+vs-cra-9|Assinar não pede “a”: assinei aquele documento.|Guardar não pede “a”: guardei aquele documento.|Ler não pede “a”: li aquele processo.||Ver não pede “a”: vi aquele processo.
+vs-cra-10|O número não decide: “voltou a casa”, também no singular, fica sem crase.|Não basta ser feminina: sem determinante, “casa” vem sem artigo.|É o contrário: no próprio lar, sem determinante, não há crase.|“À casa dos pais” é lugar, não modo.|
+vt62-6|“À moda antiga” indica modo.|“Às pressas” indica modo.||“Às dez” indica hora.|“À noite” indica tempo.
+vt68-6|Antes de verbo: passou a reler.|“Um” já é artigo, e masculino: a um cliente.|“Todos” é masculino e não aceita artigo antes: a todos.|“Ela” não aceita artigo: respondeu a ela.|
+vt71-7|O sujeito é “fechar a filial”; “à loja” completa “permitido”.|Não é lugar: é a quem se permite fechar.|Fechar não pede “a”: fecha-se a filial.|Início de frase não dá crase: “A loja fechou”.|
+vt72-5|“De segunda A sexta”: sem artigo no primeiro, sem crase no segundo.|Antes de verbo: a partir.|“Todos” é masculino: a todos.||Palavras repetidas: cara a cara.
+vt75-7|Vem do verbo: agradecer A + AS visitas.|Vem do nome: referência A + AS etiquetas.|“À moda de” indica modo.|Vem do verbo: pertencer A + A tia.|
+vt80-7||“Uma” já é artigo.|“A” no singular diante de plural: não há artigo.|Antes de verbo não há crase.|“Toda” não aceita artigo antes.
+vt84-6|“Aumento” pede “de”; aqui o “a” vem do verbo.|“Reforma” pede “de”: reforma do prédio.|“Direção” é o sujeito de “atribua” e não pede preposição.||“Parte” pede “de”: parte desse aumento.
+vt92-4||“Ser” não pede preposição; o trecho diz em que horas a coleta será feita.|A palavra é feminina e está escrita: horas.|O plural não decide: “a altas horas” não leva acento.|Número não dá crase: “de 7 a 11 pessoas”.
+we-cra-1|“Ele” não aceita artigo: a ele.|Antes de verbo: começou a digitar.|“Toda” não aceita artigo antes e “pé” é masculino: a toda pressa e a pé.|“Cada” não aceita artigo: a cada testemunha.|
+we-cra-5|Obrigatória: voltar A + A sala.|Obrigatória: enviar A + A cliente.|Obrigatória: hora certa, à uma hora.||Obrigatória: locução feminina, às pressas.
+we-cra-8|Está certa: dia da semana com artigo, às segundas-feiras.|Está certa: locução feminina, às claras.|Está certa: DAS 9h ÀS 17h, artigo dos dois lados.|Está certa: sujeito A + A alteração.|
+we-cra-9|Antes de “que” há crase quando o “a” vale “aquela”.||“Sala” está no singular: semelhante à (sala) que visitamos.|“Semelhante” pede “a”: semelhante a algo.|“Há” indica tempo; aqui se compara uma sala com outra.
+we-cra-10||“Prazo” é masculino: a prazo.|Palavras repetidas: frente a frente.|“Fundo” é masculino: a fundo. E “na medida em que” indica causa, não tempo.|Palavras repetidas: linha a linha.
+we-cra-11|Vir depois de verbo não decide: “voltaram a terra” também vem e fica sem crase.||“Ir” pede “a”: ir a algum lugar.|Aceita quando vem especificada: a terra dos avós.|“Há” indica tempo ou existência; aqui é o lugar para onde foram.
+we-cra-12|“Tudo” não aceita artigo.||“Esta” não aceita artigo.|“Uma” já é artigo.|Plural sem artigo: a audiências.
+we-cra-14|Não há “à moda de” escondido: a cavalo.|Não há “à moda de” escondido: a prazo.|“Um” já é artigo: a um colega.||Não há “à moda de” escondido: a lápis.
+vt106-7|Começar por vogal não tem efeito na crase.|“À água” completa “reservada”; não é locução.||Não é lugar: é aquilo a que a seriedade se reserva.|“Tratar”, aqui, não pede preposição: tratar o assunto.
+# regência
+p3|Preferir X a Y, sem “mais” nem “do que”: prefiro estudar a dormir.|Assistir (ver) pede “a”: assisti ao jogo.||Chegar pede “a”: cheguei a casa.|Implicar (acarretar) não tem preposição: implicou atrasos.
+lpv-5-q1|Preferir X a Y: prefere atender pessoalmente a atender por telefone.||Implicar (acarretar) não tem preposição: implica novos custos.|Obedecer pede “a”: obedecer ao regimento.|Conhecer não pede “a”: eu o conheço.
+vp-reg-1|Obedecer pede “a”: obedeceu ao regulamento.|Assistir (ver) pede “a”: assistiu ao julgamento.|Chegar pede “a”: chegou ao fórum.|Visar (desejar) pede “a”: visa a um cargo.|
+vp-reg-2||Implicar não leva “em” nesse sentido: implicou o adiamento.|Acarretar não leva preposição: acarretou o adiamento.|Resultar pede “em”: resultou no adiamento.|Ocasionar não leva preposição: ocasionou o adiamento.
+vp-reg-3|“Do que” não cabe: a leitura À televisão.|“Antes” sobra: preferir já quer dizer querer antes.|“Mais” sobra: preferir já quer dizer querer mais.||Dois erros: “mais” e “do que”.
+vp-reg-4|Aspirar (desejar) pede “a”: o cargo A QUE ele aspira.|Gostar pede “de”: o livro DE QUE gosto.||Confiar pede “em”: a pessoa EM QUE confio.|Assistir (ver) pede “a”: o filme A QUE assistimos.
+vp-reg-6|Apto pede “a” ou “para”: apta a depor.|Aversão pede “a” ou “por”: aversão a perguntas.||Análogo pede “a”: análogo a outro.|Compatível pede “com”: compatível com a lei.
+vp-reg-7|Sem pronome, sem “de”: esqueci o prazo.|Com pronome, com “de”: esqueci-me do prazo.||Com pronome, com “de”: lembrei-me do prazo.|Sem pronome, sem “de”: lembrei o prazo.
+vp-reg-8|Aqui é sorver o ar.|Aqui é sugar o pó.|O sentido é desejar, mas falta o “a”: aspira ao cargo.|O sentido é desejar, mas a preposição é “a”, não “por”.|
+vt37-4|Gostar pede “de”.||Confiar pede “em”.|Obedecer pede “a”.|Precisar pede “de”.
+vt50-6|Quem se refere, refere-se A, não EM.|Falta a preposição: referir-se pede “a”.||Quem se refere, refere-se A, não DE.|“Cuja” indica posse e vem colada a um substantivo: cuja duração.
+vg-reg-1||Precisar não pede “com”.|Precisar não pede “em”.|Precisar não pede “a”.|Falta a preposição: precisar DE.
+vg-reg-3|Aqui é dar visto, assinar.|Com sentido de objetivo, a preposição é “a”, não “de”.|Aqui é mirar.|Com sentido de objetivo, a preposição é “a”, não “em”.|
+vg-reg-4|Dois complementos com preposição: aos colegas e da mudança.|Avisar não pede “com”.|Dois complementos sem preposição: os colegas e a mudança.|Avisar não pede “em”.|
+vg-reg-6|Residente pede “em”: residente na Rua das Flores.||Favorável pede “a”: favorável ao pedido.|Compatível pede “com”: compatível com a lei.|Acessível pede “a”: acessível a todos.
+vs-reg-1|Chegar pede “a”: chegou à casa do juiz.|Voltar pede “a”: voltou ao cartório.|Ir pede “a”: foi ao fórum.|Chegar pede “a”: chegou ao fórum.|
+vs-reg-2|Falta o “a”: obedecer ao regulamento.||Falta o “a”: desobedeceu ao juiz.|Falta a crase: obedecem às regras.|Falta a crase: desobedeceu à ordem.
+vs-reg-4|Aqui é socorrer, sem preposição.|Aqui é cuidar, sem preposição.||Aqui é ver, com “a”.|Aqui é ver, com “a”.
+vs-reg-5|Obedecer pede “a”: a regra A QUE obedeço.|Gostar pede “de”: o livro DE QUE gosto.|Aspirar (desejar) pede “a”: o cargo A QUE aspiro.||Assistir (ver) pede “a”: o filme A QUE assisti.
+vs-reg-7|Dois complementos com preposição: ao cliente e do atraso.|Dois com preposição: ao cliente e de que atrasou.|Dois sem preposição: o cliente e o atraso.|“Informei” pede a pessoa: falta dizer a quem.|
+vs-reg-11|O sujeito não pode ser a pessoa: custou ao professor aceitar o fato.|O sujeito não pode ser a pessoa: custou-lhes crer no fato.||O sujeito não pode ser a pessoa: custou-nos entender o texto.|O sujeito não pode ser a pessoa: custou-me crer.
+vt61-6|Trocou os complementos: aproxima-se algo DE algo, não A algo.|A preposição é “de”, não “para”.|A preposição é “de”, não “por”.||A preposição é “de”, não “em”.
+vt65-4||O sujeito é “eventuais problemas”; “à qual” retoma a quem se comunica.|O relativo é feminino: a qual, a administração.|Só há crase se o verbo pedir “a”: “a administração, a qual funciona cedo” fica sem.|Não é lugar: é a quem os problemas são comunicados.
+vt73-6|“Do que” não cabe: prefiro a verdade à mentira.||“Muito mais” sobra: preferir já traz essa ideia.|Dois erros: “mais” e “do que”.|“Antes” e “que” não cabem: prefiro a verdade à mentira.
+ye-reg-1|Referir-se não pede “sobre”. Quem confunde pensa em “falar sobre”.|Referir-se não pede “com”.|Falta a preposição: referir-se A.|Referir-se não pede “em”.|
+ye-reg-2|“Responder por” é ser responsável: responde pelos atos.||“No” indicaria onde se escreveu, não o que foi respondido.|“Com” indicaria o meio da resposta.|Falta o “a”: responder ao questionário.
+ye-reg-3||Perdoar não pede “em”.|Perdoar não pede “por”: a pessoa vem com “a”.|Trocou: a pessoa leva “a” e a coisa vem sem preposição: perdoou a taxa aos devedores.|Perdoar não pede “com”.
+ye-reg-4|Assistir (ver) não pede “em”.||“Cuja” indica posse e vem colada a um substantivo.|Assistir (ver) não pede “de”.|Falta a preposição: assistir A.
+ye-reg-5|“Cujo trabalho” seria o trabalho do setor; aqui “trabalho” é verbo.|Trabalhar não pede “a” para lugar.|Falta a preposição: trabalho EM um setor.||Trabalhar não pede “de” para lugar.
+ye-reg-6||Orgulho pede “de”, não “em”.|Orgulho pede “de”, não “para”.|Orgulho pede “de”, não “a”.|Orgulho pede “de”, não “sobre”.
+ye-reg-7|Residente pede “em”, não “por”.|Residente pede “em”, não “para”.|É a mais usada em petição, mas a norma pede “em”: na Rua.||Falta a preposição: residente NA Rua.
+ye-reg-8|Proibir não leva “com”. Quem confunde pensa em “fazer com que”.|Proibir algo: sem “a” antes do “que”.||Proibir algo: sem “de” antes do “que”.|Proibir algo: sem “em” antes do “que”.
+ye-reg-9|A construção é “fazer com que”, não “de que”.|A construção é “fazer com que”, não “em que”.|A construção é “fazer com que”, não “a que”.|A construção é “fazer com que”, não “para que”.|
+ye-reg-10|Lembrar-se pede “de”, não “a”.||Sem pronome, sem “de”: lembrei que a audiência era às dez.|Com pronome, falta o “de”: lembrei-me de que.|Lembrar-se pede “de”, não “em”.
+ye-reg-11|Proceder A é realizar, dar andamento.||Aqui é agir, comportar-se.|Proceder DE é vir de um lugar.|Proceder A é realizar.
+ye-reg-12|Aqui é desejar.|Aqui é desejar, pretender.|Aqui é desejar.||Aqui é desejar, exigir.
+wj-reg-1|Sem pronome, sem “de”: esqueceu o prazo.|“Do que” não cabe: preferiu café a chá.|Aspirar (desejar) pede “a”: aspirava ao cargo.||Falta o “a”: obedeceu ao regulamento.
+wj-reg-4|Visar (objetivo) pede “a”, não “de”.||Visar (objetivo) pede “a”, não “com”.|Visar (objetivo) pede “a”, não “por”.|Visar (objetivo) pede “a”, não “em”.
+wj-reg-5|Residente pede “em”: residente na Rua das Flores.|Ansioso pede “por” ou “para”: ansioso por chegar.|Favorável pede “a”: favorável à nova prova.|Ojeriza pede “a”: ojeriza a atrasos.|
+# concordância
+p1|Haver (existir) não vai para o plural: havia muitas denúncias.|Fazer (tempo) não vai para o plural: faz três meses.|Com “de”, o sujeito é indeterminado: precisa-se de novos agentes.||O auxiliar de haver (existir) também fica no singular: deve haver.
+l5|“Anexo” concorda com “cópias”: seguem anexas.|Sem artigo não varia: é proibido entrada. Com artigo, concorda: é proibida a entrada.|“Meio” (um pouco) não varia: meio preocupada.||“Menos” não varia: menos viaturas.
+m48|“Anexo” devia ser “anexas”: concorda com “fotografias”.|“Meia” devia ser “meio”: advérbio não varia.|“Mesmo” devia ser “mesma”, e “faziam”, “fazia”.|“Faziam” devia ser “fazia”, e Marta diz “obrigada”.|
+m180|No composto de cor, só o último elemento varia: verde-escuras.|“Meia” concorda com “hora”, subentendida: meio-dia e meia.|“Incluso” concorda com “certidões”: seguem inclusas.||Concorda com quem agradece, a escrivã: muito obrigada.
+vt7-5|Distância: a dez quilômetros.|Tempo futuro: daqui a dois meses.|Tempo futuro: daqui a pouco.|Distância: a duas quadras.|
+vt12-5|O auxiliar também fica no singular: devia haver.|O auxiliar também fica no singular: pode haver.|Haver (existir) fica no singular: houve discussões.|Haver (existir) fica no singular: havia muitos moradores.|
+vt22-4||Tratar DE: sujeito indeterminado, sempre no singular.|Precisar DE: sujeito indeterminado, sempre no singular.|Confiar EM: sujeito indeterminado, sempre no singular.|Viver não tem objeto: sujeito indeterminado, sempre no singular.
+vt25-4|Não é existir: troque por “fazia onze anos”.||“Eu” é o sujeito de “morava”, não de “havia”.|Obrigação seria “havia de morar”.|Futuro seria “dali a onze anos”.
+vp-con-1||Haver (existir) fica no singular: houve outras cópias.|O auxiliar também fica no singular: deve haver.|O auxiliar também fica no singular: há de haver.|Haver (existir) fica no singular: havia outras cópias.
+vp-con-2|O auxiliar de fazer (tempo) fica no singular: já deve fazer.|O auxiliar de fazer (tempo) fica no singular: vai fazer.|Fazer (tempo) fica no singular: fazia três meses.|Haver (tempo) fica no singular: havia três meses.|
+vp-con-4|“Os editais” é o sujeito: publicaram-se.|“Computadores e impressoras” é o sujeito: consertam-se.|“Móveis usados” é o sujeito: vendem-se.|“Salas” é o sujeito: alugam-se.|
+vp-con-5|“Nenhum dos” pede singular: foi digitalizado.|“Cada um dos” pede singular: foi digitalizado.|O sujeito é “os processos”; o que está entre vírgulas não conta: foram digitalizados.|“Mais de um” pede singular: foi digitalizado.|
+vp-con-6|“As certidões” é o sujeito: seguem.||“Anexo” concorda com “certidões”: anexas.|“Em anexo” não varia: seguem em anexo.|“Anexo” é adjetivo e concorda: anexas.
+vp-con-7||Sem artigo não varia: é proibido entrada.|Com artigo, concorda: está proibida a entrada.|Com artigo, concorda: ficou proibida a entrada.|Com artigo, concorda: é proibida a entrada.
+vp-con-8|Troque por “muito”: muito curtos, bastante curtos.|Troque por “muito”: muito satisfeitas, bastante satisfeitas.|Troque por “muito”: falaram muito, falaram bastante.||Troque por “muito”: muitos motivos, bastantes motivos.
+vp-con-9||O que vem entre vírgulas não conta: o diretor participou.|O núcleo é “um”: participou.|Com “quem”, o verbo vai para a 3ª pessoa do singular: fomos nós quem elaborou.|Com “que”, o verbo segue o antecedente: fui eu que elaborei.
+vp-con-10|Com o artigo “os”, verbo no plural: os Estados Unidos assinaram.|O erro está no fim: chegam amanhã mais dois.||O pronome aparece duas vezes: se inscreveram.|Por cento + nome no plural: faltaram.
+vt40-5|Haver (existir) não tem sujeito; “garrafas” é objeto.||“Têm” no lugar de “há” é da fala, não da norma-padrão.|O singular está certo, mas o motivo não: o verbo não concorda com “água”.|Nada na troca leva o fato para o passado.
+vt41-5||Mudou o tempo do verbo e manteve o “de”, que saiu na troca.|Pronome átono não abre a frase: ouvem-se.|“Vários ruídos” é o sujeito: ouvem-se.|O pronome se liga ao verbo, nunca ao substantivo.
+vt43-5|Repetição no passado é o imperfeito: via.||Hipótese seria “visse” ou “veria”.|Futuro visto do passado seria “veria”.|O que continua no presente seria “tenho visto”.
+vg-con-1||Fazer (tempo) fica no singular: faz dois dias.|“Dois dias” é o sujeito: restaram.|Haver (existir) fica no singular: houve dois adiamentos.|“Dois dias” é o sujeito: faltam.
+vg-con-3|“Mais de um” pede singular: pediu.|“Nenhum dos” pede singular: pediu.|“Menos de dois” pede plural: pediram.|“Cada um dos” pede singular: pediu.|
+vg-con-5|Sem artigo não varia: é necessário paciência.|“Meio” (um pouco) não varia: meio cansadas.||“Anexo” concorda com “cópias”: seguem anexas.|Com artigo, concorda: é proibida a saída.
+vk-anexo-1|“Anexo” e “bastante” concordam: anexas as certidões e bastantes documentos.|“Menos” não varia: menos verbas.|“Mesmo” e “anexo” concordam: as servidoras mesmas, as atas anexas.||“Meio” (um pouco) e “menos” não variam.
+vk-anexo-2|“Novo”, no singular, fica só com o caderno.|“Nova” fica só com a caneta.||“Nova” fica só com a caneta.|“Novas” fica só com as canetas; o caderno é masculino.
+vk-aposto-1|O núcleo é “os escreventes”: organizaram.|O núcleo é “o juiz”: organizou.|O núcleo é “a juíza”: chegou.||O núcleo é “as servidoras”: chegaram.
+vl-haver-1||O auxiliar fica no singular: pode haver.|O auxiliar fica no singular: deve haver.|Haver (existir) fica no singular: havia falhas.|Haver (existir) fica no singular: houve falhas.
+vl-haver-2||Mudou o tempo do verbo e faltou o plural.|Quem varia é o auxiliar, não o infinitivo.|“Outras testemunhas” é o sujeito de “existir”: devem.|Só o auxiliar varia; o infinitivo não.
+vs-con-1|Fazer (tempo) fica no singular: faz dois anos.||Haver (existir) fica no singular: houve dois recursos.|O auxiliar de fazer (tempo) fica no singular: deve fazer dez dias.|Haver (existir) fica no singular: havia muitas dúvidas.
+vs-con-2|“Cada um dos” só aceita o singular.|“Os presentes” só aceita o plural.|“Todos os presentes” só aceita o plural.|“Nenhum dos” só aceita o singular.|
+vs-con-4|Liga-se ao verbo (falaram muito): não varia.|Liga-se ao adjetivo (muito curtos): não varia.|Liga-se ao adjetivo (muito completos): não varia.||Liga-se ao advérbio (muito cedo): não varia.
+vs-con-6||“Menos de dois” pede plural: faltaram.|“Mais de dois” pede plural: faltaram.|“Cerca de dez” pede plural: faltaram.|“Mais de um” pede singular: faltou.
+vt51-6||Fato imaginado seria “chegassem”.|O que ainda ocorre iria para o presente: chegam.|Passado anterior a outro seria “tinham chegado”.|Uma única vez seria “chegaram”.
+vt59-4|“Motoristas” está em outro período e é objeto de “irrita”.||Diminuir tem sujeito, escrito logo depois.|“Semáforos” está em outro período.|O sujeito está escrito: os atropelamentos.
+vz-indet-2|“Assuntos urgentes” é o sujeito: discutem-se.|“Os documentos” é o sujeito: analisam-se.|Com “de”, singular: trata-se de.||Com “de”, singular: necessita-se de.
+vz-indet-3|Reflexivo seria agir sobre si: “ele se feriu”.|Não há condição: “caso” não cabe no lugar.|“Viver” existe sem o “se”: eu vivo bem.|“Nesta cidade” é lugar, e “viver” não tem voz passiva.|
+wa-anexo-1|“Próprio”, de reforço, concorda: elas próprias.|“Mesmo”, de reforço, concorda: elas mesmas.|“Menos” não varia: menos listas.|“Meio” (um pouco) não varia: meio cansadas.|
+wa-aposto-1|O núcleo é “a diretora”: assinou.|O núcleo é “os chefes”: assinaram.||O núcleo é “a diretora”: assinou.|O núcleo é “a diretora”: assinou.
+vt63-6|Fazer (tempo) fica no singular: faz dois anos.||“Mais de um” pede singular: cometeu.|Misturou os números: dormia e cometia, ou dormiam e cometiam.|Haver (existir) fica no singular: houve participantes.
+vt69-5|“40% dos resíduos” pede plural: foram reduzidos.|“Dias fixos” é o sujeito: passaram a existir.|“Que” retoma “moradores”: que separavam.|“Informações” é o sujeito: faltavam.|
+vt72-6|“Os setores” é o sujeito: indiquem.|“Todo setor” pede singular: indique.|“Mais de um” pede singular: indique.|“Cada um dos” pede singular: indique.|
+vt74-7|“Tribunais” é o sujeito: existem.|“Duas semanas” é o sujeito: faltavam.|“Processos” é o sujeito: sobraram.|“Poucos minutos” é o sujeito: bastavam.|
+vt76-7|“Cada um dos” pede singular: já usa.|“Nenhum dos” pede singular: usa.|“Muitos” pede plural: usam.||“Dos que” pede plural: vão.
+ye-con-1|“Muitos atrasos” é o sujeito: ocorreram.||“As encomendas” é o sujeito: chegaram.|“Vários incidentes” é o sujeito: aconteceram.|“Novas ideias” é o sujeito: surgiram.
+ye-con-2||O auxiliar de haver (existir) fica no singular: deve haver.|Haver (existir) fica no singular: haverá.|O auxiliar fica no singular: pode haver.|O auxiliar fica no singular: há de haver.
+ye-con-3|“Soluções melhores” é o sujeito: existirão.|Com existir, o auxiliar varia: devem existir.|Com existir, o auxiliar varia: podem existir.|Com existir, o auxiliar varia: hão de existir.|
+ye-con-4|“Terrenos” é o sujeito: vendem-se.|“Relógios antigos” é o sujeito: consertam-se.||“Salas comerciais” é o sujeito: alugam-se.|Os dois verbos têm sujeito no plural: dão-se, aceitam-se.
+ye-con-5|“Dois milhões” pede plural: foram gastos.|O particípio também fica no singular: foi gasto.|O verbo também vai para o plural: foram gastos.||“Um milhão” pede singular nos dois: foi gasto.
+ye-con-6|“Quem” pede 3ª pessoa: entregou. E falta o plural em “os documentos”.||O verbo ser concorda com “eu”: fui eu.|O verbo ser concorda com “eu”: fui eu.|“Quem” pede 3ª pessoa: quem entregou.
+ye-con-8|“As contas” pede plural: quites.|“O devedor” pede singular: quite.|“Os relatórios” pede plural: quites.||“Eu e ela” pede plural: quites.
+ye-con-9|“Alerta” não varia: ficaram alerta.||“Menos” não varia: menos atentos.|“Meio” (um pouco) não varia: meio assustadas.|“Bastante” (muito) não varia antes de adjetivo: bastante atentos.
+ye-con-10|Ser com peso + “muito”: singular, cinco quilos é muito.|Ser com preço + “pouco”: singular, dez reais é pouco.||Ser com medida + “suficiente”: singular, três metros é suficiente.|Ser com tempo + “pouco”: singular, duas horas é pouco.
+ye-con-12|O sujeito tem dois núcleos: são citados.||Masculino e feminino juntos pedem o masculino: citados.|O sujeito tem dois núcleos: são citados.|Verbo no plural pede particípio no plural: citados.
+ye-lac-7|Sem artigo não varia: é necessário clareza. E quem entende, entende algo: as.|“Elas” não pode ser objeto: não as entendeu.|“Explicado” concorda com “as regras”; e “lhes” não é objeto direto.||“Necessária” só com artigo, e “explicada” devia estar no plural.
+vt84-4||“Livros” já é retomado por “alguns”; o verbo não tem sujeito.|Não há particípio depois dele: “havia” está sozinho.|“Cinco” está dentro da expressão de tempo e não manda no verbo.|“Alguns” é o sujeito de “voltaram”.
+vt88-6|“Quarenta volumes” é o sujeito: contaram-se.||Haver (existir) fica no singular: havia.|“Quarenta volumes” é o sujeito: foram contados.|O auxiliar de haver fica no singular: devia haver.
+vt89-5||Aqui é verbo: troque por “faz anos”.|O verbo não tem sujeito; “processo” é retomado por “esse”.|Futuro pede “a”: daqui a anos.|“Esse” é o sujeito de “foi arquivado”.
+vt91-3|“Vende-se” devia ser “vendem-se”, e “caipira” varia.||“Caipira” é adjetivo e varia: caipiras.|“Concertar” com C é de música ou acordo; arrumar é com S.|Os dois verbos têm sujeito no plural: vendem-se, consertam-se.
+vt98-6|Não há sujeito algum, nem simples nem composto.||É pretérito imperfeito, e o tempo não explica o singular.|Haver (existir) não concorda com nada.|“Semestre” está em outro termo; haver (existir) não tem sujeito.
+# colocação pronominal
+l6|Pronome átono não abre a frase: informaram-me.|“Não” atrai o pronome: não me informaram.||Nunca pronome depois de particípio: tinha-se feito.|“Quando” atrai o pronome: quando o encontrarem.
+m179|Depois de som nasal, o/a vira no/na: fazem-no.|Depois de -r, a letra cai: refazê-lo.||Depois de -r, a letra cai: entregá-lo.|Depois de som nasal, o/a vira no/na: trazem-no.
+lpv-5-q2|Pronome átono não abre a frase: informaram-me.|“Ninguém” atrai o pronome: ninguém me avisou.||Depois de futuro não há ênclise: dir-se-ia.|“Que” relativo atrai o pronome: que nos informou.
+vt29-4|Depois de som nasal viraria “nos”: venderam-nos.|“Relógios” não aparece no trecho; “os” já é o pronome no lugar dele.||“Lhes” é “a eles”; quem vende, vende algo: os.|“Eles” só serve de sujeito; aqui é objeto.
+vp-col-1|“Não” atrai o pronome: não se admitem.|“Jamais” atrai o pronome: jamais se admitirão.|Pronome átono não abre a frase: admitem-se.||“Nunca” atrai o pronome: nunca se admitiram.
+vp-col-2||“Que” relativo atrai o pronome: que se resolveram.|“Aqui”, sem vírgula, atrai o pronome: aqui se resolvem.|“Tudo” atrai o pronome: tudo se resolveu.|“Quando” atrai o pronome: quando se resolveram.
+vp-col-3|Depois de futuro não há ênclise: enviar-lhe-ia.|Pronome átono não abre a frase: enviar-lhe-ei.|“Não” atrai o pronome: não lhe enviarei.||Depois de futuro não há ênclise: enviar-lhe-ei.
+vp-col-8|Gerúndio não tem mesóclise: tratando-se.|Gerúndio não tem mesóclise: em se tratando.|“Em” + gerúndio pede o pronome antes: em se tratando.|Pronome átono não abre a frase: tratando-se.|
+vt45-5||O pronome continua depois do verbo, e o tempo mudou para o futuro do pretérito.|O pronome nunca se liga a substantivo.|“Não” atrai o pronome: não se sentou.|A ordem é “não se”, com a palavra que atrai primeiro.
+vg-col-1|“Quem”, em pergunta, atrai o pronome: quem lhe entregou?|“Não” atrai o pronome: não lhe entregaram.||“Jamais” atrai o pronome: jamais lhe entregariam.|Pronome átono não abre a frase: entregaram-me.
+vg-col-4|O pronome entra no meio do verbo, não antes do fim: avisar-se-ão.|Falta o plural: os interessados, avisar-se-ão.|Pronome átono não abre a frase.||Depois de futuro não há ênclise.
+vg-col-5|“Não” obriga a próclise.|“Quando” obriga a próclise.|“Que” relativo obriga a próclise.|“Ninguém” obriga a próclise.|
+vk-lhe-1||“Lhe” = a ele: entregou a carta a ele.|“Lhe” = a ele: disse a verdade a ele.|“Lhe” = a ele: obedece a ele.|“Lhe” = a ele: não interessa a ele.
+vk-lhe-2|Não há finalidade: o vento não batia para beneficiar alguém.||“Vento” é o sujeito e não pede complemento.|O objeto direto seria “o”; quem bate, bate no rosto de alguém.|Reflexivo seria o vento bater em si mesmo.
+vk-oblq-2|Nunca pronome depois de particípio: ninguém o havia avisado.|“Ele” não pode ser objeto: o.|“Ninguém” atrai o pronome, e “lhe” e “ele” repetem a mesma pessoa.||“Ninguém” é o sujeito, e quem avisa, avisa alguém: o.
+vt58-5||Está no pretérito perfeito: contei.|Com futuro seria mesóclise: contar-lhe-ei.|Palavra negativa pediria o contrário: não lhe contei.|Relativo pediria o contrário: que lhe contei.
+vt64-5|“O” é objeto: bati o carimbo.||Palavra negativa levaria o pronome para antes: não o bati.|“Bati” é pretérito perfeito.|A frase é afirmativa; e pergunta com “quem” ou “que” pediria próclise.
+ye-lac-6|Falta o “a” de pedir A alguém, e “que” atrai o pronome: os guardassem.|“Revisasse” e “guardasse” deviam estar no plural: eles.||Não há crase antes de “eles”, que também não serve de objeto.|Não há crase antes de “eles”; e “pediu” leva ao passado: revisassem.
+vt79-6|“Não” atrai o pronome: não os limpava.||Pronome átono não abre a frase: limpava-os.|“Quando” atrai o pronome: quando os limpava.|“Sempre” atrai o pronome: sempre os limpava.
+wc-col-3|Pronome átono não abre a frase.|Depois de futuro não há ênclise.|“Jamais” atrai o pronome: jamais se avisarão.||“Não” atrai o pronome: não se avisarão.
+wc-col-4|“Que” atrai o pronome: que o proteja.|Desejo com sujeito antes do verbo pede próclise: Deus o proteja.|Pronome átono não abre a frase.||“Que” atrai o pronome: que Deus o proteja.
+wc-col-5||“Me” é o pronome atraído, não o que atrai.|Substantivo depois do verbo não atrai pronome.|O tempo passado não obriga a próclise: avisaram-me ontem.|“Da” vem depois do verbo e não atrai pronome.
+wc-col-6||Nunca pronome depois de particípio: não me tinham avisado.|Pronome átono não abre a frase.|“Não” atrai o pronome: não me tinham avisado.|Nunca pronome depois de particípio: tinham-me avisado.
+wc-col-7|Quem atrai é “talvez”, advérbio.|Quem atrai é “não”, negação.||Quem atrai é “sempre”, advérbio.|Quem atrai é “quem”, mas em pergunta: interrogativo.
+wj-col-1|Pronome átono não abre a frase: explicaram-me.||“Quando” atrai o pronome: quando me explicaram.|“Ninguém” atrai o pronome: ninguém lhe explicou.|“Já” atrai o pronome: já me explicaram.
+wj-col-3|Sujeito sem palavra atrativa: também cabe “chamou-me”.|Sujeito sem palavra atrativa: também cabe “atrasou-se”.|Sujeito sem palavra atrativa: também cabe “emocionou-se”.||Sujeito sem palavra atrativa: também cabe “ajudaram-nos”.
+wj-col-4|“Em” é preposição, não negação.||O “se” vem depois quando nada o atrai: tratando-se.|Gerúndio sozinho pede ênclise: tratando-se.|É o contrário: depois de vírgula costuma vir ênclise, e aqui a próclise vem antes dela.
+wj-col-5|Pronome átono não abre a frase.|“Não” impede o pronome preso ao auxiliar: não lhe deve entregar.||Nunca pronome depois de particípio: tinha-lhe entregado.|“Nunca” atrai o pronome: nunca lhe tinha entregado.
+# verbos
+l1|O futuro do subjuntivo de intervir é “intervier”.|O futuro do subjuntivo de ver é “vir”: quando eu vir.||“Caso” pede presente do subjuntivo: mantenha.|O futuro do subjuntivo de propor é “propuser”.
+l2|Hábito no passado é o imperfeito: deixava.|Ordem é imperativo: deixe.|Anterior a outro passado é “tinha deixado” ou “deixara”.||Futuro certo é “deixará”.
+vk-futsub-2|O futuro do subjuntivo de querer é “quiser”.||De dispor é “dispuser”.|De trazer é “trouxer”.|De manter é “mantivermos”.
+vk-pessoa-1|Misturou as pessoas: “cales”, “fales” e “insistas” são de tu.|“Te” é de tu; com você, “se”.||“Fala” e “insista” misturam tu e você: fale e insista.|São formas do presente do indicativo: “cala”, “fala”, “insiste”.
+vk-pessoa-2|São formas do presente do indicativo; ordem de nós vem do subjuntivo.||“Estudamos” é indicativo: estudemos.|O pronome de nós é “nos”.|Iludir e persistir fazem o subjuntivo com A: iludamos, persistamos.
+vk-dever-1|Obrigação: é intimado e tem de ir.||Dívida: não há outro verbo depois.|Obrigação do servidor.|Obrigação de todos.
+vk-vozat-1|“Ampliava” viria de “eram ampliados”.||“Amplia” viria de “são ampliados”.|Continua passiva, agora com “se”.|“Tinha ampliado” viria de “tinham sido ampliados”.
+vo-disc-3||Nada mudou: o presente vira imperfeito e “esta” vira “aquela”.|O presente vira imperfeito, não perfeito: conhecia.|Falta o “que”, e o tempo é o imperfeito.|O presente vira imperfeito, e “esta” vira “aquela”.
+vo-disc-4|“Entregaria” viria de futuro (entregarei), não de ordem.||“Entregava” viria de presente, e “amanhã” vira “no dia seguinte”.|Falta o “que” depois de “ordenou”.|Faltou levar para o passado: entregasse, no dia seguinte.
+vo-disc-5|O verbo está certo, mas “no dia seguinte” vira “amanhã”.||O tempo e o dia não batem com “voltaria no dia seguinte”.|O verbo também muda: voltaria vira voltarei.|“Voltei” é passado; a ideia é de futuro.
+vq-pv-1|De querer, o futuro do subjuntivo é “quiser”.||De vir, é “vier”: quando ele vier.|De ver, é “vir”: quando eu vir o juiz.|De poder, é “puder”; de querer, “quiser”.
+vq-pv-3|“Sairia” é futuro do pretérito.|“Saía”, com acento, é pretérito imperfeito.|“Saiu” é pretérito perfeito.||“Sairá”, com acento no fim, é futuro.
+vq-pv-5|“Neste momento” mostra ação de agora.||Lei da natureza: verdade permanente.|“Amanhã” mostra presente com valor de futuro próximo.|Fato de 1988: presente histórico.
+vq-pv-6|“Ia chegar” aponta para depois, não para antes.|“Terá chegado” é passado visto do futuro.||“Acabava chegando” indica repetição.|“Estava chegando” é ação em andamento.
+vq-pv-8|Trocou os papéis: as provas não examinam ninguém.||“São” viria de “examina”.|“Seriam” viria de “examinaria”.|“Foram” viria de “examinou”.
+vq-pv-9|“São” viria de “redige”.|“Seriam” viria de “redigiria”.|Continua ativa e trocou os papéis.|“Foram” viria de “redigiu”.|
+vq-pv-10|Dá: a mudança será feita.|Dá: a mudança foi pedida.||Dá: a mudança era discutida.|Dá: a mudança foi aprovada.
+wa-vozat-2||“Foram assinados” viria de “assinou”.|“Seriam assinados” viria de “assinaria”.|“Eram assinados” viria de “assinava”.|“Têm sido assinados” viria de “tem assinado”.
+wa-dever-2|“Está assinando” é ação em andamento.|“Vai assinar” é futuro.|“Costuma assinar” é hábito.|“Precisa assinar” é necessidade.|
+vt65-6|Depois de “recomendou que” vem subjuntivo, não indicativo.|“Armazenarão” é futuro; a recomendação está no passado.|“Armazenarem” é futuro do subjuntivo: serve com “quando” ou “se”.|“Armazenavam” é indicativo; recomendação pede subjuntivo.|
+ye-lac-9|De trazer e propor, o futuro do subjuntivo é “trouxer” e “propuser”.|De propor é “propuser”; e “encerraria” pede “trouxesse”.|De trazer é “trouxer”.||Misturou “trouxesse” com “propuser”: os dois “se” pedem o mesmo tempo.
+vt93-4|Não há conselho: “imagino que” mostra suposição.||Pretérito do subjuntivo seria “dormisse” e “lesse”.|Futuro do indicativo seria “dormirá” e “lerá”.|Presente do indicativo seria “dorme” e “lê”.
+# pontuação
+vt26-5|Cada oração tem o seu sujeito: telas, baterias, programas.|Não há “que”, e nenhuma depende da outra.|“Baterias” e “programas” não explicam “telas”: são outros exemplos.||São orações com verbo, não expressões de tempo ou lugar.
+vt27-5|Vocativo chama alguém; aqui ninguém é chamado.||O sujeito de “lamenta” está lá atrás: “quem a escreve”.|As duas orações estão completas; incompleta pediria reticências.|Fala viria com dois-pontos e aspas.
+vp-pon-1|Separou o sujeito (o juiz) do verbo.|Separou o sujeito (o juiz do caso) do verbo.||Separou o sujeito (a ata da audiência) do verbo.|Separou o verbo do objeto: assinou a ata.
+vp-pon-2||“Fizeram” está no passado: já fizeram.|“Serão promovidos” é afirmação, sem dúvida.|O texto não diz que não influi: diz quem são eles.|Esse é o sentido SEM as vírgulas.
+vp-pon-3|Um único réu pediria as vírgulas: “o réu, que confessou, recebeu”.||Sem vírgulas, só parte do grupo confessou.|Pelo menos um confessou: o que recebeu a pena menor.|A frase não fala do crime.
+vp-pon-4|Separa a circunstância de tempo deslocada.||Isolam “cansado”, que qualifica o autor.|Separa o vocativo: chama o autor.|Separa orações ligadas por “mas”.
+vp-pon-5|Anunciam uma citação.|Anunciam uma lista.|Anunciam uma fala.|Anunciam uma lista.|
+vp-pon-6||A vírgula depois de “digitou” separa o verbo do objeto.|Falta a segunda vírgula, depois de “chefe”.|“Segundo o chefe” é um bloco só: a vírgula o partiu.|Falta a primeira vírgula, antes de “segundo”.
+vp-pon-7||Não há oposição: o público vaiou porque a sessão atrasou.|A segunda é consequência, não explicação.|O verbo está escrito: vaiou.|São duas orações, não itens de uma lista.
+vp-pon-8||“Especialista” está no dicionário.|A palavra é portuguesa.|Ninguém fala na frase: é palavra escolhida pelo autor.|Não há nome de livro, filme ou música.
+vp-pon-9|Retirar só tira o destaque; o sentido é o mesmo.|Retirar só tira o destaque; o sentido é o mesmo.||Sem elas a lista fica errada, mas o sentido não muda.|Retirar só muda o ritmo.
+vt42-4|Aposto é nome que explica outro; “diz ela” tem verbo.|Ninguém é chamado: fala-se da bibliotecária.|Não há itens de mesma função.||O sujeito é “a multa”, fora das vírgulas.
+vg-pon-1|Falta a vírgula antes de “já cansado”.|Falta a vírgula depois de “cansado”, e “entregou, o laudo” separa verbo e objeto.||“Entregou, o laudo” separa verbo e objeto.|Falta a vírgula depois de “cansado”.
+vg-pon-2|As duas vírgulas isolam “atentos”: está certo.||As duas vírgulas isolam “segundo o edital”: está certo.|Oração de tempo antes da principal: está certo.|A vírgula separa itens da lista: está certo.
+vg-pon-3|O verbo continua concordando com “escrevente”.|O tempo do verbo não muda: trabalha.|“Que” continua sendo “o qual”: pronome relativo.|O sentido muda: de um só escrevente para um entre vários.|
+vg-pon-4|“Das testemunhas” não é oração: sobra um pedaço solto.|Separou o sujeito do verbo.|Oração de tempo antes da principal pede vírgula.|Separou o verbo do objeto.|
+vk-isso-2|As vírgulas mudam o sentido: parte ou todos.|Sem vírgulas, só parte deles mora longe.||Sem vírgulas, a oração é restritiva.|Com vírgulas, vale para todos.
+vs-pon-1|Separa itens: o chefe, o diretor.||Isolam características da reunião.|Separa a circunstância de tempo.|Isolam a oração “ao saírem”.
+vs-pon-2|Separou o sujeito (o juiz) do verbo.|A vírgula está no lugar errado: separa “todos” de “se levantaram”.|Separou “quando” do resto da oração.||Separou o sujeito (todos) do verbo.
+vs-pon-3|Falta a vírgula antes de “portanto”.||Separou “será” de “refeito”, e “portanto” ficou sem vírgula.|Falta a vírgula depois de “portanto”.|Partiu “não será” e deixou “portanto” com uma vírgula só.
+vs-pon-4|As duas vírgulas isolam “ontem”: está certo.|A vírgula separa “ontem” no começo: está certo.|As duas vírgulas isolam “com pressa”: está certo.||A vírgula separa “ontem” no fim: o verbo e o objeto seguem juntos.
+vs-pon-5|Isolam “irritado”, estado do chefe.|Separa o vocativo: chama João.|Separa a circunstância de tempo.||Isolam o aposto: o nome do diretor.
+vs-pon-7||Os dois isolam uma característica da porta.|Destaca o que faltava, no lugar de dois-pontos.|Liga os dois extremos do percurso.|Os dois isolam uma característica do velho.
+vs-pon-8|Vem uma frase só, não uma lista.|A segunda parte confirma a primeira.||Ressalva abriria exceção; aqui ninguém escapa.|Ninguém fala: é o texto da regra.
+vs-pon-9||A vírgula depois do “mas” só cabe com termo intercalado.|Separou “saiu” de “cedo” e “chegou” de “atrasado”, sem vírgula antes do “mas”.|Separou “saiu” de “cedo” e terminou com vírgula.|A vírgula vem antes do “mas”, não depois.
+vs-pon-10|Obrigatória: antes do “mas”.|Obrigatória: oração antes da principal.||Obrigatória: separa itens da lista.|Obrigatória: vocativo.
+vs-pon-11||A narração não é marcada por aspas.|“Feedback” não é nome de obra.|Não há lei citada na frase.|A palavra está escrita certo, em inglês.
+vs-pon-12|Falta a vírgula antes de “que fica no Vale”.|A vírgula separou “a cidade” de “onde nasci”, e não fechou a explicação.|A vírgula partiu “que fica”.|Falta a vírgula depois de “Vale”.|
+vs-pon-13|Pergunta pede ponto de interrogação.|O “mas” mostra que faltou alguma coisa.||Citação viria com dois-pontos e aspas.|Não há ordem: a pessoa fala de si.
+vs-pon-14|Em II, pede-se que NÃO espere.|Em I, o “não” responde a outra coisa; depois vem o pedido: espere.|As duas são pedidos, sem interrogação.||A vírgula inverte o sentido.
+vt60-5|“Mal” mostra como ele cabe, não o estado do carro.|Quem está mal é o espaço, não quem fala.||Aqui “mal” é advérbio: com dificuldade.|O poema não fala da idade do carro.
+vz-intercal-2||Separam ações em sequência.|Separam itens de uma lista.|Isolam um aposto: quem é o réu.|Isolam um vocativo: meu caro.
+vz-intercal-3|Separou o verbo do objeto: entregaram os relatórios.|Falta a segunda vírgula, depois de “atraso”.|Falta a primeira vírgula, antes de “com atraso”.||Separou o sujeito do verbo.
+vt63-5||“Dizem” é verbo, não explicação de um nome.|Não há itens de mesma função.|Ninguém é chamado: “dizem” aponta os autores.|O sujeito é “o cansaço”, fora das vírgulas.
+vt64-6|É fala do avô, não trecho de livro.|Quem fala é o mesmo; depois vem o narrador.||Depois dele vem um verbo de dizer, não uma lista.|Hesitação seria marcada por reticências.
+vt69-7|Cada lado tem o seu verbo: separava, sabia.||Não há objetos em lista.|Não há fala nem aspas.|Ninguém é chamado: fala-se da maioria.
+vt75-6||A segunda opinião não explica a primeira.|“Pois” daria explicação, e as opiniões se opõem.|A segunda opinião não conclui a primeira.|Não há condição entre as duas.
+vt76-5|Quem fala é o próprio texto.|Ninguém é chamado.|Não existe vírgula entre sujeito e verbo, nem quando o sujeito é longo.||“O primeiro” e “em 4%” não são adjetivos.
+vt78-5|O sujeito continua lá: o projeto.|A norma aceita as duas formas: muda o sentido.|“Que” continua retomando “projeto”.||Não são facultativas: com elas explica, sem elas restringe.
+vt90-6||Não falta verbo de ligação: ele está escrito, “é que”.|O sujeito está antes de “é”, longe dessa vírgula.|Ninguém é chamado.|“E não que” nega uma ideia; não explica “coisas”.
+vt96-6|Todas as palavras são portuguesas.||Não há gíria na frase.|O coordenador não corrige nada: resume o resultado.|O jornalista só registra o que foi dito.
+wj-pon-1|Falta a vírgula antes de “depois de lidos”.|Falta a vírgula depois de “lidos”, e “ao cartório” não se separa do verbo.|Separou o verbo de “ao cartório”.|Separou o sujeito do verbo.|
+wj-pon-2|A frase fala de quem chegou cedo, não do horário do atendimento.|Esse é o sentido SEM as vírgulas.||“Foram atendidos” não muda.|As vírgulas não negam a frase.
+wj-pon-4|Isolam “porém”, conjunção deslocada.|Isolam o aposto: quem é a juíza.|Separa a circunstância de tempo.||Separa a oração de tempo que vem antes.
+wj-pon-5|Não há expressão de tempo ou lugar deslocada.|Ninguém é chamado: fala-se do promotor.|“O réu” não explica o promotor: é outra pessoa.|Ela tem função: marca o verbo que não se repetiu.|
+# verbos (fim)
+wc-vb-1||“Vir” é de ver; de vir é “vier”.|“Quando” com ideia de futuro pede subjuntivo: vier.|“Veio” é passado; o aviso ainda vai ocorrer.|“Vim” é “eu vim”, passado.
+wc-vb-3|O imperfeito segue vir: vinha, intervinha.|O perfeito segue vir: veio, interveio.|Essa forma não existe: interveio.||“Intervém” é presente; com “de ontem”, interveio.
+wc-vb-4|O som é de Z, mas se escreve com S: propuser.|“Propôr” não tem acento, e com “se” a forma é “propuser”.|“Propor” é o infinitivo; com “se”, “propuser”.|“Propusesse” pede “aceitaria” ou “eu aceitaria”.|
+wc-vb-8|“Manteve” e “houvesse” não combinam: se mantivesse, haveria.|“Mantêm”, com circunflexo, é plural: eles mantêm.|Segue ter: tivesse, mantivesse.|“Manter” é o infinitivo; com “se”, “mantiver”.|
+wd-aux-5|Probabilidade: provavelmente há festa.|Probabilidade: provavelmente é meio-dia.||Probabilidade: provavelmente está com fome.|Probabilidade: provavelmente dormiu.
+wd-imp-1||“Lê” e “teus” são de tu; “separe” é de você.|“Separa” e “teus” são de tu; a ordem de tu é “lê”.|“Leia” e “separe” são de você; “teus” é de tu.|“Lê” e “separa” são de tu; “seus” é de você.
+wd-imp-2|“Teu” continua em tu: o seu crachá.|“Vinde” e “trazei” são de vós.|“Vem” continua em tu: venha.||“Traz” continua em tu: traga.
+wd-imp-4|“Percas” e “tua” são de tu; “faça” é de você.|“Tua” é de tu: a sua inscrição.|“Faz” é de tu: faça.||“Percas” e “faz” são de tu; “sua” é de você.
+vt103-3|O texto não conta uma história: manda fazer.|Não há hábito contado: há instrução a quem lê.|Não há “se” nem condição.|Não há dúvida: as frases mandam.|
+vt105-7|No momento lembrado, a próxima vez ainda não tinha chegado.|Ninguém manda em ninguém: a frase diz como seria depois.||Não fala do presente, e sim do que viria depois.|Repetição no passado seria “era”.
+wj-vb-1|O perfeito segue ter: teve, manteve.||“Manter” é o infinitivo; com “quando”, “mantiver”.|Segue ter: tivesse, mantivesse.|“Manter” é o infinitivo; com “se”, “mantiver”.
+wj-vb-3|Segue vir: se ele vier, se intervier.|“Intervém” é presente; com “de ontem”, interveio.|Segue vir: veio, interveio.|“Intervir” não leva pronome: intervieram.|
+wj-vb-5||O auxiliar fica no singular: vai haver.|Haver (existir) fica no singular: havia.|O auxiliar fica no singular: deve haver.|Haver (existir) fica no singular: houve.
+# coesão
+p24|Nada mudou: “amanhã”, “eu” e “assinarei” são da fala direta.||Juntou “amanhã” com passado: assinou.|O futuro também recua: assinará vira assinaria.|“Amanhã” vira “no dia seguinte”, e o futuro não vira imperfeito.
+m10||Inverteu: “aquele” retoma o mais distante, o delegado.|Reúne os três objetos: mochila, luvas e alicate.|Retoma “o material”: é o que a dona da casa nunca tinha visto.|É o contrário: anuncia o pedido que vem depois dos dois-pontos.
+m159||Inverteu: “este” é o último citado, o delegado.|O laudo não diz nada nem fica contrariado: “este” e “aquele” são pessoas.|O que se lê é o laudo, não o perito; e “aquele” é o perito.|Quem recebeu e respondeu foi o delegado, não o perito.
+vt1-3||Conclusão confirmaria o elogio; aqui vem um defeito.|O defeito não é a causa de ser razoável.|Adição somaria outra qualidade; aqui vem o contrário.|Não há “se”: os dois adjetivos são afirmados.
+vt2-5|A recomendação segue a ideia anterior, não a corrige.||O texto não compara aparelhos.|Não se fala em repetir o estudo.|As interrupções já foram explicadas; agora vem o que fazer.
+vt3-5|“Caso” transforma em hipótese o que já aconteceu.|Diz que a adaptação não veio; no texto, veio.||“Há um ano” conta do fato até hoje, não quanto demorou.|O texto diz um ano inteiro, não menos.
+vt10-5|É conformidade: conforme a previsão.|É substituição: uma coisa no lugar da outra.|É causa: a chuva cancelou.||É finalidade ou previsão: por causa da chuva que viria.
+vt13-4|Isso o texto diz antes: ela só é notada quando falta.|O texto diz o contrário: só se nota quando deixa de ser feita.||O texto diz que nenhum contrato a prevê.|O texto fala das instituições em geral, e isso não está na frase retomada.
+vt14-2|Não fecha o raciocínio: volta atrás no que disse.|“Perde-se sem saber” é crítica, não vantagem.|A causa vem depois, com “porque”.||Não ilustra a frase: troca por outra mais exata.
+vt15-3|“Logo” daria resultado; aqui há um obstáculo que não impediu.||“Já que” faria dos buracos a causa de menos reclamações.|Os buracos aumentaram mesmo: não é hipótese.|Ninguém aumentou buracos com um objetivo.
+vt19-2|Não há “se”: é fato ocorrido.||Não contraria: dá razão ao que foi dito.|Não há dois termos comparados.|Não limita a afirmação: reforça.
+vt27-4|A ofensa não é o que torna essa desculpa rara.|O fecho clássico é da desculpa falsa.|“Venho por meio desta” também é da desculpa falsa.|Isso descreve a desculpa falsa, no parágrafo anterior.|
+vt28-4||A causa está em “por ser desagradável”.|Não fala de tempo: fala de outro método.|“Revela imediatamente” mudaria o sentido.|Não há “se”.
+vp-coe-3|“Foi aprovado” e “ficou na espera” são dois resultados diferentes.|“Este” e “aquele” dizem exatamente quem foi.|Inverteu: “este” é o último citado, Paulo.|Um deles ficou na lista de espera.|
+vp-coe-4|“Material” não aparece na primeira frase.|Não há “este”, “isso” nem “aquele”.||“O material custou caro” não conclui: continua.|“Material” abrange tudo, não só as canetas.
+vp-coe-6|Antes do verbo: porque hoje não há sistema.|Antes do verbo: porque o prazo acabou.||Antes do verbo: porque não sabia.|Antes do verbo: porque o prazo está acabando.
+vp-coe-7|“Por isso” faz do prazo curto a causa da entrega.|“Se” transforma o fato em hipótese.||“Como” faz do prazo curto a causa da entrega.|“Tão… que” faz da entrega um efeito do prazo.
+vt35-4|“Porém” opõe, não conclui.||Não se compara com o narrador: opõe-se aos fregueses.|A queda explica o defeito do motor, não a insistência.|A insistência não servia à ferramenta.
+vt36-4||Os números não são corrigidos: “não há mentira” neles.|Ninguém perguntou nada ao autor.|O autor critica a manchete.|É o contrário: dá certeza.
+vt38-5|Dormir melhor é de quem se desculpou; o texto já passou a falar de quem ouve.|O aperto de mão não explica a pressa de responder.|A caixa só aparece depois.|A resposta é o que “por isso” explica, e vem depois.|
+vt44-4|O ritual está no começo do texto, longe do pronome.|Essa pergunta vem depois do pronome.|O susto é exemplo do primeiro parágrafo.|É a conclusão que o autor nega, logo depois do “isso”.|
+vt50-3||O autor nega: a culpa não é da máquina.|Não há data nem ordem de fatos, e sim hipótese.|Concessão teria “embora”; aqui há “se”.|Ninguém deseja que a culpa seja da máquina.
+vk-hiper-1|Caminho inverso: do geral (ave) para o específico (sabiá).|Repetiu a mesma palavra.||“Bando” é coletivo, e o segundo é o específico.|“Asa” é parte do sabiá, não a classe dele.
+vk-hiper-2||O artigo “a” mostra que já se falou dela.|É o contrário: “doença” inclui muitas outras além da dengue.|“Cem famílias” são as atingidas, não a doença.|Bairro e doença não têm o mesmo sentido.
+vq-coe-1|“Conforme” mudaria para modo ou proporção.|“Portanto” inverte: a chuva viraria o resultado.|“Embora” faz da chuva um obstáculo vencido, e o jogo foi adiado por ela.|“Mas” opõe as duas ideias.|
+vq-coe-4|Com indicativo (nasceu): tempo.|Com indicativo (voltou): tempo.||Com indicativo (chegou): tempo.|Com indicativo (se mudou): tempo.
+vq-coe-5|“Como” faz da doença o motivo de ir trabalhar.||“Tão… que” faz do trabalho um efeito da doença.|“Se” transforma em hipótese, e os tempos não combinam.|“Por isso” faz da doença o motivo de ir trabalhar.
+vq-coe-8|“Onde” só retoma lugar.|Depois de “cuja” não vai artigo.|Falta a ideia de posse: a obra DO autor.|“O qual” não indica posse.|
+vq-coe-9|Ir A algum lugar: aonde vou.|Momento não é lugar: em que ele chegou.||Argumento não é lugar: em que ele se apoia.|Reunião não é lugar: em que discutimos.
+vt66-3|O texto não fala em objetivo.|Não há exceção: fala-se do que acontece.|A leitura acaba junto com a escola: não há obstáculo vencido.||“Conforme” daria ideia de aos poucos; a escola já acabou.
+vt73-4|A causa não vem na frase: vem uma ideia contrária.|Não confirma a crítica: responde a ela.|Não há “se”.|O que se protege não ilustra a crítica.|
+vt75-5||“A casa” é o sujeito de “não estava pronta”.|Dá para identificar: é quem guardava as visitas.|O narrador conta o que ela dizia.|“A semana” está dentro de uma expressão de tempo.
+vt86-4|“Contrato” não é algo que se faz sem perceber, no trecho.|“O” retoma a ação dessa pessoa, não a pessoa.|O corpo não é a ação de ninguém.|A mensagem é só um exemplo de risco.|
+vt87-3|Não compara as baterias: usa a falta dela como motivo.|Não conta ordem de fatos.||A causa do fim da bateria não é dita.|O pai não discorda: aproveita.
+vt88-5|“Embora” daria um obstáculo, e a complexidade nem foi olhada.||Finalidade inverteria: a conta não serve para considerar.|Inverte: a complexidade NÃO é considerada.|Proporção inverte: nada está sendo considerado aos poucos.
+vt89-4|O tempo está em “meses depois” e “toda semana”.|“Fila” não é definida ali.|A causa da confusão era a fila, antes.|A frase seguinte repete: acabou.|
+vt91-6|A história do comerciante já ficou para trás.|Não há fala: é o próprio autor.|Não desfaz a defesa do comerciante: impede que ela seja mal lida.||O exemplo de grafia são as placas.
+vt93-3|Não cabe “o qual rosto”: troque a oração por “isso”.|A frase afirma um receio; não pergunta.||“Recear” não pede preposição, e “que” liga orações.|Intensidade seria “que susto!”.
+wd-hip-1|É o contrário: “árvore” abrange mais do que “ipê”.|Nem toda árvore é ipê.|As duas palavras não se opõem.||Homônimos têm a mesma forma; estas são diferentes.
+wd-hip-2|Foi do específico (gato) ao geral (animal).|Foi do específico (rosa) ao geral (flor).||São sinônimos.|Foi do específico (caneta) ao geral (objeto).
+vt98-5|O adulto do exemplo não lê: não há elogio.|A solução vem depois, com a biblioteca.|O “perigo” é da fala da infância, não do ônibus.|O hábito descrito é do adulto.|
+vt100-5|O verbo foi omitido: a vírgula fica no lugar dele.|Ninguém é chamado.||Não há fala de ninguém.|“O aprendizado” é o que ele protege, não quem ele é.
+vt101-3|Não há “se”: a retirada já aconteceu.|A consequência é a praça vazia.||O momento não é informado.|O autor discorda desse argumento.
+vt103-5||Não há “se”: há ordem dos passos.|As ações se somam; não se contrariam.|“Compare todos” é um dos passos, não o papel dessas palavras.|As causas não são numeradas: são passos.
+vt104-6|“Isso” retoma uma ideia inteira, não uma palavra solta.||O carimbo vem depois e não é retomado: é o que se descarta.|Os defeitos do balcão aparecem só depois do “isso”.|A promessa está longe; antes do “isso” vêm as críticas.
+vt106-5|“Remédios” serviu de comparação de custo, e já ficou para trás.|Não soma gasto: muda de assunto, do custo para a atitude.|“Isso sim” dá certeza.|O autor defende as medidas.|
+we-pas-2|“Eram conferidas” viria de “conferia”.|Trocou os papéis: as listas não conferem ninguém.||“Foram conferidas” viria de “conferiu”.|“Tinham sido” viria de “tinha conferido”.
+we-pas-3|Dá: o acordo foi redigido.||Dá: o acordo foi assinado.|Dá: o acordo foi criticado.|Dá: o acordo tinha sido lido.
+# classes de palavras
+vp-cls-1||Determinou ISSO: conjunção integrante.|Depois de “tanto”, indica consequência.|Percebeu ISSO: conjunção integrante.|ISSO é provável: conjunção integrante.
+vp-cls-2||Cabe “a qual”: a sala a qual o diretor reformou.|Cabe “as quais”: as mesas as quais chegaram.|Cabe “do qual”: o diretor do qual você falou.|Cabe “o qual”: o diretor o qual reformou.
+vp-cls-3|O primeiro completa “explicou”: explicou isso.|Inverteu: o primeiro completa o verbo e o segundo retoma “documento”.|Não há “tão” nem “tanto” antes do primeiro.||O segundo retoma “documento”: cabe “o qual”.
+vp-cls-4|Não diz por que o ofício não foi: nem se sabe se foi.|Ninguém age sobre si mesmo na frase.|“Não sei” tem sujeito: eu.||“Caso” não cabe: não sei caso o ofício foi enviado.
+vp-cls-5|Passiva: o prazo foi prorrogado.|Os dois “se” são outros: passiva e dúvida.|Recíproco: uma parte cumprimentou a outra.||Perguntou ISSO: integrante, com dúvida.
+vp-cls-8|Com artigo, é substantivo: um recurso.||Metade de um quilo: numeral.|Metade: numeral, e varia.|Metade de uma hora: numeral, e varia.
+vp-cls-9|Acompanha o adjetivo “cansativo”: advérbio.|Acompanha o advérbio “cedo”: advérbio.|Acompanha o advérbio “bem”: advérbio.||Acompanha o verbo “trabalha”: advérbio.
+vp-cls-11|O primeiro é pronome (entregue ELA); o segundo, preposição.||O primeiro é pronome (AQUELA que saiu); o segundo, artigo.|O primeiro é artigo; o segundo, pronome (repetiram ELA).|Os dois são preposição: a pé, a São Paulo.
+vp-cls-12|Lugar seria “em que” ou “onde”.||A frase afirma de quem é o recurso.|Tempo seria “quando” ou “em que”.|Causa seria “porque”.
+vp-cls-13||Destino do ônibus.|Tempo: nova data.|Ponto de vista: na opinião do perito.|Destino da viagem.
+vp-cls-14|“Pobre” não cabe em nenhuma das duas posições.|Depois do nome é “sem afetação”, não “fácil”.|Inverteu a ordem: “mero” vem quando o adjetivo está antes.||A frase não fala em ingenuidade nem em desatenção.
+vg-cls-2||Com indicativo (foi): tempo.|Com indicativo (voltou): tempo.|Com indicativo (perdeu): tempo.|Com indicativo (se mudou): tempo.
+vg-cls-3|Lei não é lugar físico: em que se prevê.||Ideia não é lugar: em que me baseei.|Reunião não é lugar: em que ele falou.|Momento não é lugar: em que tudo mudou.
+vg-cls-4|No meio da frase e com sentido de “pois”: porque.|No fim da pergunta: por quê.||Com sentido de “pois”: porque.|Com artigo, é substantivo: o porquê.
+vg-cls-6|Não substitui o nome: discordo dele.||Não substitui o nome: indeferiu-a.|Não substitui o nome: arquivei-o.|Não substitui o nome: se ele está parado.
+vk-convers-1|“Nascimento” recebeu o sufixo -mento.|“Nascem” continua verbo.|“Nasceu” continua verbo.|“Renasceu” recebeu o prefixo re-.|
+vk-odem-1|Artigo: acompanha “laudo”.||Artigo: acompanha “laudo”.|O primeiro é artigo; o segundo retoma “laudo”: pessoal.|Retoma alguém: pronome pessoal.
+vk-odem-2|“Aceito” não pede “o”; a frase tem “o recurso de Marina”.|“O qual” não cabe: não há oração depois dele.|Entre “o” e “Marina” há o “de”: o nome que ele acompanhava sumiu.|“Ele de Marina” não faz sentido; “aquele de Marina”, sim.|
+vk-advcau-2|Causa: porque teve medo.||Inclusão: além de outra coisa.|Modo: como fechou.|Modo: de que jeito fechou.
+vo-doisitens-1|A segunda parte está certa; a primeira não: “que” retoma “livro”.||A primeira parte está certa; “mas” não indica causa.|“Que” retoma “livro”, o nome que vem antes.|As duas partes erram: “que” é relativo e “mas” opõe.
+vo-doisitens-2|As duas partes erram: “se” é condição e “logo” é tempo.|“Se” não é tempo: caso chova.|“Logo” só conclui quando liga orações; aqui é “em seguida”.|“Se” não é pronome: caso chova.|
+vz-indicpres-1|Passado e voz passiva.|São dois verbos: locução.|Presente do subjuntivo: depois de “espero que”.|Pretérito imperfeito.|
+vt64-4|Ordem seria “primeira”, “segunda”.||Não modifica verbo: está no lugar de um nome.|“Peso” é masculino e está longe: “algumas” retoma cartas.|Não dá qualidade a “peso”: indica cartas sem dizer quais.
+ye-cls-2|Companhia: junto dos pais.|Instrumento: usando a tesoura.||Companhia: junto dos colegas.|Modo: calmamente.
+ye-cls-3|Companhia: junto do diretor.|Companhia: junto da irmã.|Instrumento: usando um estilete.|Causa: por causa do barulho.|
+ye-cls-6|Assunto: livro sobre História.|Conteúdo: o que há no copo.|Causa: por causa do susto.||Origem: de onde veio.
+ye-cls-8|Tempo: bem cedo.|Tempo: em breve.||Tempo: sem demora.|Tempo: imediatamente depois.
+ye-cls-9|Adição: uma ação depois da outra.|Adição: soma dois itens.||Adição: uma ação depois da outra.|Adição: uma ação depois da outra.
+ye-cls-17|Sem artigo: qualquer cidadão.|Sem artigo: qualquer recurso.||Sem artigo: cada dia.|Sem artigo: cada processo.
+ye-cls-19||“Esse” retoma: faltou tempo.|“Essa” aponta a ideia que o outro já deu.|“Aquele” aponta um tempo distante.|“Isso” retoma o que a pessoa já disse.
+ye-cls-21|Falta a ideia de posse: os livros DA autora.|“Onde” só retoma lugar.|“Cujo” concorda com “livros”: cujos.|Depois de “cujos” não vai artigo.|
+ye-cls-22|Imperfeito do subjuntivo e futuro do pretérito.|Dois pretéritos perfeitos.|“Terá terminado” é futuro do presente composto.|Presente e pretérito perfeito.|
+ye-cls-23|“Estudava” é passado, e “acabou” também.|Inverteu a ordem: primeiro a que estava em andamento.|“Estudava” não estava concluída: foi interrompida.||“Estudava” é fato, não hipótese.
+ye-cls-24|Futuro próximo: no próximo mês.|Futuro próximo: amanhã.|Presente histórico: fato de 1922.|Ação do momento: agora.|
+vt78-6|“Mensal” está ligado a “avaliação”, não a “fórum”.|Diz quando, não quanto custa.||É informação, sem julgamento.|Qualifica a avaliação, não os animais.
+vt87-5|Relativo ligaria orações (que, o qual); aqui cada frase é uma só.|Pessoais seriam “eu” e “você”.||Demonstrativo seria “este” ou “esse”.|O aparelho é bem definido: o seu, o meu.
+vt89-6|O adjetivo está ligado a “cada um”, não à máquina.|“Número” vem depois e não fica calado.|O processo não aparece nesse trecho.|O chefe comemorou, não se calou.|
+# sintaxe
+vk-que-1|Retoma “processo”: o processo o qual estava na mesa.||Retoma “sala”: a sala na qual ocorrerá.|Retoma “petição”: a petição a qual chegou.|Retoma “prazos”: os prazos os quais venceram.
+vk-que-2|Ficou decidido ISSO: integrante.|Certeza DISSO: integrante, mesmo com “de” antes.|ISSO é provável: integrante.||Espero ISSO: integrante.
+vk-que-3|O segundo retoma “advogados”: os quais tinham prazo.|O “de” é que é preposição; o primeiro “que” liga a oração: notícia disso.||Inverteu: o primeiro não retoma “notícia”, completa.|O primeiro não cabe como “a qual”: notícia disso.
+vk-paral-1|“A resumir” é verbo; “leitura” e “argumentação” são nomes.|Dois verbos e um nome no fim.|Três formas: oração com “que”, verbo e nome.|Três formas: infinitivo, nome e gerúndio.|
+vk-paral-2|“Compete” impõe tarefa; não pede favor.|São deveres, não suposições.|O infinitivo, aqui, não marca tempo.||Ações feitas iriam para o passado: distribuiu, controlou.
+vk-separt-1|Passiva: relógios são consertados.||Passiva: os documentos foram analisados.|Passiva: o edital foi publicado.|Passiva: casas são vendidas.
+vl-separt-1||Na passiva, o sujeito sofre a ação: “foi divertido” não cabe.|“Caso” não cabe: não há condição.||
+vq-sin-3|“Ao escrivão” completa “entregou”; não indica lugar nem tempo.|O sujeito é “o advogado”.|Predicativo daria uma qualidade; o recurso é a coisa entregue.|Inverteu: sem preposição é o direto; com “a”, o indireto.|
+vq-sin-6|Diz de quem é a sessão: adjunto adnominal.|É o sujeito de “abriram”.||Lugar: adjunto adverbial.|Explica “a sessão”: aposto.
+wa-paral-1|Um nome (a saída) e uma oração (que fechassem).||Um verbo com “para” e um nome (o fechamento).|Uma oração com “que” e outra com “para”.|Uma oração com “que” e um gerúndio.
+wc-sx-1|Predicativo viria com verbo de ligação: a defesa foi boa.|Ela pratica: a advogada defendeu. Quem recebe seria o réu: a defesa do réu.|Aposto explica outro nome; aqui o “de” liga as duas palavras.|Objeto completa verbo; aqui completa o nome “defesa”.|
+wc-sx-2|O diretor discursou: pratica a ação, adjunto.|O juiz leu: pratica a ação, adjunto.|A testemunha respondeu: pratica a ação, adjunto.||Posse: o carro é dele, adjunto.
+wc-sx-3|Começa pelo verbo.||Começa pelo tempo.|Começa pelo lugar.|Começa pelo tempo e pelo lugar.
+wc-sx-8|Perguntou ISSO: conjunção integrante.|O réu feriu a si mesmo: reflexivo.|Caso chova: conjunção condicional.|Duas testemunhas foram ouvidas: passiva.|
+wc-sx-11|Dúvida viria depois de verbo como “não sei se”.|“Caso” não cabe.||O sujeito está escrito: eles.|Na passiva alguém de fora agiria; aqui agem os dois.
+wc-sx-12|Alternativa seria “ou… ou”.|Adversativa seria “mas”; a consulta explica a saída.|Concessiva seria “embora”.|Final seria “para que”.|
+wc-sx-14|Sem vírgulas: restringe, qual dos juízes.|Diz quando: adverbial de tempo.|Diz com que objetivo: adverbial final.||Disse ISSO: integrante, objeto de “disse”.
+wc-sx-16||Assistir (ver) pede “a”: objeto indireto.|A intimação foi lida: sujeito da passiva.|Quem chegou? A intimação: sujeito.|Obedecer pede “a”: objeto indireto.
+we-que-1|Integrante viraria ISSO; aqui cabe “o qual chegou”.|Sem ele a frase quebra: “o laudo chegou ontem está”.|Não há pergunta.|Não há “tão” nem “tanto” antes.|
+we-que-2|“O qual” não cabe: percebeu o qual o laudo?|Entre “perito” e “que” há o verbo: ele completa “percebeu”.||“Quão” pediria adjetivo logo depois.|A oração diz O QUE ele percebeu, não por quê.
+we-que-3|Avisei ISSO: integrante.|ISSO é certo: integrante.|Depois de “tanto”: consequência.|Certeza DISSO: integrante.|
+we-que-4|Retoma “juiz”: ao qual me referi.|Retoma “juiz”: o qual é novo.|Retoma “testemunha”: a qual se sentou.|Retoma “pergunta”: a qual todos temiam.|
+# sentido no contexto
+vt10-3|As décadas falam da frase repetida, não da palavra “cômodo”.|O autor diz o contrário: a frase não explica nada.|Pode ser a opinião do autor, mas não é o que “cômodo” quer dizer.|O conforto aqui não é do corpo: é não ter de agir.|
+vt14-4|A voz é do aplicativo; a humildade era de antes dele.|O carro não entra na conversa.|Ceder a passagem não aparece no texto.|As leis de trânsito não aparecem no texto.|
+vt15-4|Ao contrário: os técnicos também se surpreenderam.|Não há prazo na frase.||Não há lugar na frase.|“Muito os técnicos” não faz sentido.
+vt16-2||Todas continuam em uso.|São todas adjetivos.|Não podem: mudam o julgamento, de ruim para bom.|Nomeiam a mesma coisa: a cadeira é a mesma.
+vt21-4|Ocorrer = acontecer.|Ocorrer = acontecer.||Ocorrer = acontecer.|Ocorrer = acontecer, ser realizada.
+vt22-3|Nenhum cliente pediu silêncio.||Lida sozinha, parece elogio; o parágrafo lamenta a conversa perdida.|Ele foi porque a barbearia fechou.|O texto não fala em respeito, e sim em falta de conversa.
+vt25-2|A idade do elevador não é assunto.||Ninguém cria associação no texto.|Quem passou a existir foi a vizinhança do próprio prédio.|A escada foi o meio, não a descoberta.
+vt29-5||Véspera é um dia só, não uma semana.|O primeiro horário já é o próprio dia.|O dia seguinte é o contrário de véspera.|O fim da tarde ainda é o próprio dia.
+vt38-3|É o contrário: encerra a conversa.|O autor a chama de educada.|O autor nega: “foi, sim, alguma coisa”.|É uma fuga do assunto, não perdão.|
+vi-sin-23|Aguardar é do segundo, com X; e ninguém desiste.|O primeiro está certo; o segundo aguarda, não comenta.||Inverteu: com S assiste; com X aguarda.|O primeiro assiste, não participa; o segundo aguarda.
+vt48-4|Leu ao pé da letra: não se trata de companhia.|Leu ao pé da letra: não é o volume da voz.||Leu ao pé da letra: não é um cômodo.|O dicionário informa; a frase fala de escolher o uso.
+vt50-5|Ele apresenta a ideia, não a recusa.|“Suponho” tira a certeza.|A opinião é dele: eu suponho.|Não há pergunta.|
+vk-isso-3|“Só” liga-se a “o escrivão”: estava sozinho.|“Só” liga-se a “o escrivão”: ninguém mais leu.||“Só” liga-se a “o escrivão”: ninguém mais leu.|“Só” liga-se a “o escrivão”: ninguém mais leu.
+vk-denota-1|“Trinta dos” indica parte de um grupo, com número certo.|“Exatamente” dá o número preciso.||“Apenas” limita, mas o número é certo.|“Trinta” é número certo.
+vk-denota-2|“Até” inclui quem não se esperava.||“Não” nega o fato; não separa o advogado dos outros.|“Menos” indica quantidade.|“Também” inclui.
+vk-gracas-1|Interditar a estrada é ruim: por causa do acidente.|Ficar sem emprego é ruim: devido à crise.||Perder a casa é ruim: por causa do incêndio.|Faltar à prova é ruim: por causa da doença.
+vk-gracas-2|O medo é emoção: persuasão.|A música age pela emoção: persuasão.||O sorriso age pela emoção: persuasão.|As lágrimas agem pela emoção: persuasão.
+vq-sig-6|Ato de cumprir é com U: cumprimento das metas.||Tráfico é comércio ilegal; caminhão é tráfego.|Período do eleito é com T: mandato.|Ordem do juiz é com D: mandado de busca.
+vq-sig-8|Escritor ilustre é “eminente”.|“Imanente” é próprio de, inseparável; e o anúncio era “iminente”.|O anúncio, prestes a sair, é “iminente”.||Trocou os dois: ilustre é com E; prestes a acontecer, com I.
+vt51-4||Não se fala em venda: virou caixa eletrônico.|Não há outro negócio no texto.|Leu ao pé da letra: não é o fim do expediente.|Inverteu: a oficina acabou primeiro.
+vt54-5|Leu ao pé da letra: não se trata de foto.|Fotógrafos não aparecem no texto.|O autor a defende: sem ela não há criatividade.||É o contrário: raramente se fala dela.
+vt55-4|O “horário” é a floração, não a poda.|Ela elogia as árvores.||Os ônibus, diz ela, atrasam.|O pedido de sombra não aparece nesse trecho.
+vt56-3|Elogiar sem ler é crítica.||Sem artigo, vale para todos, e o modelo é o próprio pai.|É o que ocorreu: o pai elogiou sem olhar.|O verbo descreve; não manda.
+vt64-3|Ele lidava com cartas, não com apertos de mão.|O texto nega: nunca abriu uma carta.|Não há cargo de governo no texto.|O trabalho era com cartas, não com volumes pesados.|
+vt67-3||Ele atende: explica o que falta.|São doze vias, não um papel.|Não há pedido de desculpas.|O preço não é citado.
+vt75-3|Ninguém morreu: o sentido não é próprio.|Comparação teria “como”.|É o contrário: aumenta, não suaviza.|O sentido não é próprio, e não há ironia.|
+vt82-3||Urgência não aparece: “só” diminui a importância.|Sozinho seria “ele estava só”.|O rodapé confirma: ele dirigia.|A resposta nem chegou a ser enviada.
+vt94-3||O texto não acusa o síndico de desonesto.|Os moradores é que fizeram os desenhos: não agradou.|Nenhum síndico antigo é lembrado.|O texto toma partido, com humor.
+vt97-3||“Ligar”, aqui, não é telefonar.|Não fala de esforço, e sim de importância.|Ele entendeu: guardou a lista na carteira.|Ele leu: o nome estava sublinhado.
+vt98-2|O conforto é de quem diz a frase, não de quem não lê.|Não se fala de onde foi dita.||Não é elogio: a frase dispensa pensar.|Especialistas não são citados.
+vt106-6|O trecho sugere o contrário: eles é que são levados a sério.||O texto não diz que estão limpos.|Quem trata do assunto são as cidades, não os moradores.|É o contrário: já recebem cuidado.
+# sentido figurado e figuras de linguagem
+vt4-4|Sentido próprio: conta pessoas.||“Alcança” e “margem” estão no sentido próprio: a ponte chega ao outro lado.|Sentido próprio: a via leva a um lugar.|Sentido próprio: calçadas de verdade.
+vt5-4|O menino corrigia o avô: a frase mostra pretensão, não respeito.|“Alto” não é altura do corpo.|Não há desejo de crescer: ele já se achava grande.||Leu ao pé da letra: não há lugar elevado.
+vt6-2|O teste é do estudo, não dessas pessoas.||É o contrário: orgulham-se.|A medalha é comparação, não prêmio recebido.|É o contrário: anunciam.
+vt8-5|Sentido próprio: gesto da mão.|Sentido próprio: escrever no papel.|Sentido próprio: escolher e encurtar.|Sentido próprio: escrever no teclado.|
+vt9-3|Ele sai com o documento na mão.|Ele quer voltar, não trabalhar lá.||Ela resolve o caso; não pede nada.|O quadro é do próprio cartório.
+vt11-3|O “molha” é o incômodo do erro, não a quantidade de chuva.||É o contrário: são muitos, e ninguém nota.|O silêncio é do acerto, não dos meteorologistas.|Acerto não faz silêncio nem erro molha: é figurado.
+vt18-4|Ele não anota: lembra.|O prego some, e aí é que vem o erro.|Leu ao pé da letra: não é o gancho do casaco.|Trocar de mesa não atrapalha o garçom.|
+vt24-5|Exagero (hipérbole) seria “lembra mil anos”.|Repetição (pleonasmo) não há.|Ninguém dá fala ao arquivo.||Sentido contrário seria ironia.
+vt26-4|“Algumas parcelas” são da conta, não das escolas.||Páginas não entram nessa conta.|Os alunos não são parte do custo.|Leu ao pé da letra: não se fala em prestação.
+vt36-3|Pode: basta pôr o termômetro no lugar certo.|O problema não é a atenção, é quem foi perguntado.||O assunto está certo; o modo de perguntar, não.|Exagera: “o aparelho funciona”.
+vt38-2|É o contrário: aceitar depressa deixa a mágoa lá.|Leu ao pé da letra: não são presentes.|“Qualquer” exagera; o texto fala só do que ficou guardado.||Leu ao pé da letra: não são objetos.
+vt41-3|Repetir a ideia seria “falar com a fala”.|Não há notícia triste suavizada.||“Pessoas” e “aparelhos” não são contrários.|O volume alto é fato, não exagero.
+vi-figv-1|Pastas se empilham de verdade.|Pilha é o nome do objeto.|Herança de bens: sentido próprio.||Caixas se empilham de verdade.
+vi-figv-2|Cidade não engole: cresceu sobre os sítios.|Choro não se engole: segurou-o.||Derrota não se engole: aceitou-a.|Críticas não se engolem: aceitou-as.
+vi-figv-4|O vento sopra de verdade.|Comparação: “como chumbo”.||O carteiro é gente: não há personificação.|O vento derruba árvore de verdade.
+vi-figv-7|Ponte de verdade: recebe pintura.|Ponte de verdade: atravessa-se a pé.||Ponte de verdade: fica sobre o rio.|É o nome técnico da peça do dentista.
+vi-figv-8|“Ganhar o pão” não é ficar famoso.||Ninguém trabalha a vida toda por um pãozinho.|Salário não é o sentido próprio de “pão”.|“Ganhar o pão” é trabalhar, não descansar.
+vt44-3|Leu ao pé da letra: não é pintura.|O texto não diz que é de propósito.||As notas não mudam a cor de nada.|Leu ao pé da letra: não há fotos.
+vt45-4|As anotações são curtas; os relatórios é que têm cem páginas.|Não há dúvida sobre o que ele anotou.|O autor leu os relatórios.||Não ter feito curso, ali, é motivo de elogio.
+vt46-3||O custo das placas não entra na comparação.|“Dureza” é da ferramenta, não do nome.|Operários não aparecem no texto.|O brilho é da ferramenta nova, e não convence.
+vt46-6|Comparação teria “como”.||O tamanho da ponte não é exagerado.|O nome é que guarda a ponte; não se suaviza morte.|Córrego e avenida não são opostos no trecho.
+vt48-3|Não há medo: o tom é leve.||O preço não é citado.|“Ofender-se” não é termo técnico.|O tom é de brincadeira, não de tristeza.
+vt49-4|A sirene não age como gente nesse trecho.|Os professores não estão no trecho.|O esporte serve de comparação, não de alvo.|É o contrário: realça a correria.|
+vq-fig-1|Fato: mudou de dia.|Fato: ele sentiu frio.|Fato: ele bebeu água.|Fato: duração da audiência.|
+vq-fig-2||Não há autor nem obra na frase.|Não há notícia ruim suavizada.|Falta o “como”: sem ele é metáfora.|Não há ideias contrárias.
+vq-fig-3|Exagero: hipérbole.|Semelhança sem “como”: metáfora.|Com “como”: comparação.||Suaviza a morte: eufemismo.
+vq-fig-4|Ação humana em coisa: personificação.|Com “como”: comparação.|Sentido próprio: qualidade do prato.||Suaviza a morte: eufemismo.
+vq-fig-7|Parte do móvel que lembra um braço: uso por semelhança.|Parte do rio que lembra um braço: uso por semelhança.|A lei alcança longe: figurado.|Ajudante principal: figurado.|
+vt51-3||Não há “novo” na frase.|O lugar é pequeno, e isso não é exagerado.|Nenhuma palavra se repete.|Nenhum objeto fala.
+vt52-3|Borda não é instrumento.|Não se fala em papel.|A borda separa, não enfeita.|Não há ironia nem excesso.|
+vt55-3|A casa é exemplo, não a dela.|O texto critica a prefeitura.|Não é fato: é uma situação usada para comparar.|Não há ordem: “ninguém derruba” afirma.|
+vt57-4|A gaveta serve para falar da memória, não de repartição.|O texto dá razão aos cientistas.||Não há arquivo no texto: é imagem.|O conselho é tentar lembrar, não guardar papel.
+vt60-4|Ele não fala do corpo.|A casa não cresceu: cabe menos.|Crime não aparece em nenhum verso.|O quintal é o mesmo: ele não se mudou.|
+vt67-2||Não há notícia triste.|Não há jogo de sons.|Os papéis não agem como gente.|Só há um funcionário.
+vt71-6||Não há instrumento: é modo de avaliar.|Nada é medido em tamanho.|Rigor não está na imagem: está a igualdade do critério.|Preço não entra na frase.
+vt83-4||É o contrário: guardar tudo de cabeça cansa.|Salário não é assunto.|O porteiro é atento, não descuidado.|Não há prazer: há vigilância.
+vt85-3|Ele vai voltar: gosta da fila.|Leu ao pé da letra: não há processo dele.|Ele esperou a vez como os outros.||Não há requerimento: ele foi só ser chamado.
+vt88-4|O autor do Texto 1 defende os números.|Não há jogo de sons.|Falta o “como”.|A ordem é direta: sujeito, verbo, complemento.|
+vt89-3||“Cuspir” tem tom ruim: não elogia.|Máquina não cospe: o sentido não é próprio.|As senhas eram lidas: cada um tinha o seu número.|Não há defeito: ela funcionava.
+vt91-2||Errar ou acertar não é o ponto: é o uso que se faz da norma.|O comércio está no começo, sem ligação com essas imagens.|Não há linha do tempo nas duas palavras.|Ponte não é riso, nem muro é silêncio.
+vt93-6|Ele nunca entrou lá: só ouve.||Os ruídos mostram a rotina dela, não a insônia dele.|Mora uma pessoa só.|As paredes finas não são criticadas.
+vt98-4||O tamanho do conjunto não é dado.|O ônibus é outro exemplo.|As pessoas eram as mesmas.|Não são os móveis: é ter os livros por perto.
+vt99-3|O relógio marca certo; a pressa é dela.||Não há nada suavizado.|Ponteiro não deve nada: é figurado.|A dívida é do ponteiro, na imagem, não do padeiro.
+vt100-6|Não há esporte: “percorrida” é imagem do aprendizado.||A escola é citada, mas a distância não é em metros.|O autor não nega: diz que ela é só o começo.|Não há corrida: é imagem do esforço.
+vt102-3|Leu ao pé da letra: não se vendem livros ali.|É o contrário: cada escolha perde alguma coisa.|O texto elogia o tradutor.|Preço não é assunto: o que se negocia é o sentido.|
+vt107-5|Não há ideias contrárias no trecho.|É o contrário: a imagem reforça a pressão.||Não há “como” no trecho.|Relógio não perdoa nem deixa de perdoar: é figurado.
+vt108-5|O cachorro é só a imagem; ninguém passeia.|A memória não é citada: fala-se do cérebro em geral.||É brincadeira, não dado de pesquisa.|Ele não suaviza: zomba da frase feita.
+# gramática e texto, sem assunto marcado
+e2|Informa quando: não julga.|Liga as frases por oposição: não julga.||Liga as frases por explicação: não julga.|Indica quantidade: não julga.
+e3|Centrada em quem ouve: apelativa.|Testa o canal: fática.|A língua fala dela mesma: metalinguística.||Centrada na informação: referencial.
+e8||“Andava” está flexionado: verbo.|“Andando” é gerúndio: verbo.|“Andou” está flexionado: verbo.|“Anda” está flexionado: verbo.
+l3|Nada acontece: a luz cai e o relógio está parado.||Nenhum conceito é definido.|Nenhuma opinião é defendida.|Nenhuma ordem é dada.
+m44|Diz de quem é a guarda: do município.|Diz de que tipo é o motor.|Diz quando é o patrulhamento.|Diz de onde vem a verba: da União.|
+m84||Uma leitura só: a perita entregou, o escrivão recebeu.|Uma leitura só: as que moram no prédio.|Uma leitura só: quem folgava era o agente.|Uma leitura só: os moradores pediram, o prefeito recebeu.
+m147||Ações em sequência: entrou, pendurou, ligou.|Ações em sequência: correram, ficaram.|Ações em sequência: leu, riscou, assinou.|Ações em sequência: tocou, atendeu, desligou.
+m148|O passado não basta: “ficava” e “tinha” descrevem.|No terceiro período há ações: chegou, sentou-se, esperou.|Não há conceito explicado nem tese defendida.||Inverteu: primeiro o lugar, depois as ações.
+m151|“Dois” vem sem marca de aproximação.|“Três” vem sem marca de aproximação.|“Duas” vem sem marca de aproximação.|“Doze” vem sem marca de aproximação.|
+m182|Seria “todo dia”, sem artigo.||Seria “certo dia”.|Seria “quase todo dia”.|Seria “todos os dias daquela semana”.
+m184||Caixa pequena: tamanho.|Filho querido: afeto.|Tom de desprezo.|Livro pequeno: tamanho.
+m185|Caracteriza “muro”: adjetivo.|Com artigo, nomeia um lugar: substantivo.|Caracteriza “preço”: adjetivo.|Caracteriza “o suspeito”: adjetivo.|
+lpv-1-q2|Esse é o sentido SEM as vírgulas.||Nenhuma das formas nega que tenham estudado.|O sentido muda: de parte para todos.|Não há ideia de obstáculo: estudar ajudou.
+lpv-2-q1|“Vossa Excelência” não aceita artigo: a Vossa Excelência.|Antes de verbo: a partir das 14 horas.||“Um” já é artigo: a um perito.|“Respeito” é masculino: a respeito do.
+lpv-4-q1|Fazer (tempo) fica no singular: faz cinco anos.|Haver (existir) fica no singular: houve muitas reclamações.||Com “de”, o sujeito é indeterminado: precisa-se de servidores.|O auxiliar de haver (existir) fica no singular: devia haver.
+lpv-4-q2|“Anexo” concorda com “certidões”: seguem anexas.|“Meio” (um pouco) não varia: meio preocupada.|“Menos” não varia: menos pessoas.||Acompanha substantivo e concorda: bastantes dúvidas.
+# correções do que o comentário antigo dizia em pedaços
+m7|É uma data: dá para conferir, sem opinião.|São dois tempos medidos: dá para conferir, sem opinião.|É uma proporção: dá para conferir, sem opinião.|Informa a consequência de uma restrição do sistema. “Por isso” liga ideias, não opina.|
+m8|A frequência anterior não é informada; mensal é decisão para o futuro.|Contradiz “voltou a”: quem volta a fazer não faz pela primeira vez.|É, no máximo, suposição do leitor, sem marca no texto.||O texto só diz onde será a próxima reunião.
+m16||“Ver” é infinitivo; com “se”, vir. E “intervir” e “reaver” também deviam estar no futuro do subjuntivo.|“Intervir” é infinitivo; com “ninguém” depois do “se”, intervier. E o “se… vir” pede concluirá.|“Ver” é infinitivo; com “se”, a forma é vir.|“Concluiria” pede “se visse”. E “reaver” é infinitivo; com “quando”, reouver.
+m21|Só inverteu a ordem: é a recíproca, que não equivale.|Só negou as duas: é a inversa, que não equivale.|É a negação da sentença, não uma equivalente.|Negou a parte errada do “ou”: seria “não está de plantão ou o telefone está ligado”.|
+m23|A sentença não garante que quem estuda passa: só que quem não estuda não passa.|Não negou a primeira parte: devia ser “se João não estuda”.|Trocou a ordem e não negou o que devia: equivale a “João passa ou estuda”.||Inverteu: ele pode estudar e, ainda assim, não passar.
+m32|O empregador e o provedor continuam podendo observar a atividade.|O arquivo baixado fica no computador.|O favorito fica; e o “nada permanece” é absoluto demais.||Os sites continuam podendo observar a atividade durante a sessão.
+m56|Inverteu os pesos: (10 × 12 + 30 × 20) ÷ 40.|Passou da metade entre 12 e 20, mas Alfa, com 12, tem mais ocorrências.|É a média simples, (12 + 20) ÷ 2: só valeria com o mesmo número de ocorrências.|A conta dá 560 ÷ 40, e não 600 ÷ 40.|
+m64||Reproduz o provérbio sem trocar nada: é citação.|Lembra a ideia de “água mole em pedra dura”, mas não a estrutura da frase.|Frase comum: nenhum provérbio aparece por trás dela.|Frase comum: nenhum provérbio aparece por trás dela.
+m74|Divide 30 por 0,40, a parte da manhã; falta 0,25.|O trajeto é 4 vezes o que falta, não 3.|Trata o 0,35 como 0,3; falta 0,25.||O trajeto é 4 vezes o que falta, não 5.
+m160|Não negou a primeira parte: devia ser “se o perito não entrega”.|É a negação da sentença, não uma equivalente.||Com o laudo entregue e a audiência adiada, a original é verdadeira e esta é falsa.|Trocou “ou” por “e”: agora exige as duas coisas.
+m166|Os três são do grupo Fonte.||“Tachado” é do grupo Fonte.|“Limpar toda a formatação” é do grupo Fonte.|“Cor da fonte” é do grupo Fonte.
+m183|Verbo e possessivo vão para a 3ª pessoa: recebeu o seu ofício.|Verbo e possessivo vão para a 3ª pessoa: deve assinar em sua sala.|Fala do governador a outros: Sua Excelência.|Fala com o coordenador: Vossa Senhoria.|
+m187||O máximo é o menor conjunto, 25: não há 28 aprovados em defesa pessoal.|Fez 28 − 25; o mínimo é 28 + 25 − 40.|O mínimo é 28 + 25 − 40 = 13, e não 12.|O mínimo é 13, e o máximo é o menor conjunto, 25.
+m200|Duas coisas que se sabe: um fator só.|Duas coisas que se é: um fator só.|Duas coisas que se tem: um fator só.||Duas coisas que se sabe: um fator só.
+m237|O prazo conta do dia em que ele soube quem era o autor, não do crime.|O marco é o oferecimento da denúncia, não a sentença.|O marco é o oferecimento da denúncia, não o recebimento.||O Ministério Público não pode desistir da ação penal (art. 42).
+e5|Acompanha “delegado”: artigo.|Retoma alguém: pronome oblíquo.||Acompanha “inquérito”: artigo.|O primeiro é artigo; o segundo retoma “escrivão”: pronome oblíquo.
+m37||Quebra de página não cria seção: só começa a página seguinte.|O Word define orientação e cabeçalho por seção, não página a página.|Estilo de título serve de base ao sumário; não divide o layout.|Controlar Alterações registra edições para aceitar ou rejeitar.
+m165|O E engana: Ctrl+E centraliza; à esquerda é Ctrl+Q.|Ctrl+J justifica; à direita é Ctrl+G.|Errou os dois: Ctrl+E centraliza e Ctrl+J justifica.|Negrito é Ctrl+N; Ctrl+E centraliza.|
+m167||O arquivo não trava: várias pessoas editam juntas.|O próprio serviço guarda as versões anteriores.|Quem só comenta não edita o texto.|Quem só comenta não muda o compartilhamento.
+m168|É o contrário: GPT e Secure Boot são do UEFI.|O TPM guarda as chaves; quem cifra o disco é o BitLocker.||TPM não é antivírus: gera e protege chaves.|É o contrário: a MBR vai só até 2 TB; acima disso, GPT.
+m169|Win+D mostra a área de trabalho, sem bloquear; e Win+V é o histórico da área de transferência.|Win+I abre as Configurações; o Explorador é Win+E.|Win+V abre o histórico da área de transferência; o recorte é Win+Shift+S.|Win+D mostra a área de trabalho, sem bloquear.|
+m170|Só Delete manda para a Lixeira; com Shift, exclui direto.||A Visão de Tarefas é Win+Tab.|Com Shift não passa pela Lixeira; e as Configurações são Win+I.|Bloquear é Win+L.
+m171|O POP3 baixa as mensagens para um aparelho e não mantém as pastas iguais nos três.|Inverteu: o SMTP envia e o IMAP recebe.|A saída está certa só com SMTP; o POP3 também é de entrada.||Os dois são de entrada, e o POP3 não sincroniza.
+m172||Ctrl+Shift+N abre janela anônima.|Ctrl+H abre o histórico; os downloads são Ctrl+J.|Ctrl+T abre aba nova, vazia; Ctrl+D salva nos favoritos.|Ctrl+Shift+P é a janela privativa do Firefox.
+m173|Trocou I com II: propaganda é adware; vigiar é spyware.|Trocou II com III: vigiar é spyware; porta de retorno é backdoor.|Trocou I com III: propaganda é adware; porta de retorno é backdoor.|Ransomware cifra os dados e pede resgate; porta de retorno é backdoor.|
+m174|Certificado em token é A3; o A1 é um arquivo no computador.||Inverteu: entrar com senha é autenticação; limitar a consulta é controle de acesso.|Token é A3, e as duas etapas estão invertidas.|Não repúdio impede negar o que se fez; não limita consulta.
+m186|É a parte de quem tem 4 anos: 3 × 200.|É a parte de quem tem 3 anos: 4 × 200.|É a divisão em três partes iguais.|É a divisão diretamente proporcional: 4/9 do prêmio a quem tem 4 anos.|
+m188|Dobraria se só uma das medidas dobrasse.|× 4 é o que acontece com a área.|Somou 2 + 2 + 2; o certo é multiplicar 2 × 2 × 2.||× 16 seria 2⁴; são três medidas: 2³.
+m190|É a diferença em 2 meses.|É a diferença sem os juros sobre os juros do último mês.||São os juros de um mês.|É o total dos juros compostos, não a diferença.
+m193|O registro de acesso (II) também só com ordem judicial.||O dado cadastral (I) pode ser pedido direto pela autoridade competente.|O conteúdo das mensagens (III) também só com ordem judicial.|Trocou I com II: registro de acesso exige juiz; dado cadastral, não.
+m197|A lei não usa o local da conta de destino.|A lei não usa o domicílio do réu.||Com mais de uma vítima, o critério é a prevenção, não o prejuízo.|A lei não usa o local de onde saíram as mensagens.
+m201|O mandado só autoriza a entrada durante o dia.|Testemunhas não suprem a hora: à noite, o mandado não basta.|Não importa quem expediu: por determinação judicial, só de dia.|Exagera: há flagrante, desastre, socorro e, de dia, o mandado.|
+m203|Aviso não é pedido de autorização.||Falta o prévio aviso, que a Constituição exige.|Não precisa de autorização, nem do juiz.|Não pode frustrar reunião já convocada para o mesmo local.
+m210|A identificação é exigida; a finalidade, não.||Qualquer interessado pode pedir, sem mostrar interesse pessoal.|A identificação é exigida; o que não se exige é o motivo.|A vedação vale para qualquer meio de pedido.
+lpv-6-q2|Proposital é o contrário: feito de propósito.|Recorrente é o que se repete.||Oportuno é o que vem no momento certo.|Grave fala do tamanho da falha, não da causa.
+rlmv-3-q2|Somou e subtraiu: +25 −20. As porcentagens são sobre valores diferentes.|Inverteu a conta de somar e subtrair; 1,25 × 0,8 = 1.||Os 20% caem sobre o preço já aumentado: 125 − 25 = 100.|Somou as duas porcentagens.
+# interpretação de texto: o defeito da alternativa vem primeiro (Contradiz, Extrapola, Exagera, Troca)
+vt1-1|Contradiz: em duas semanas ela já pagava pelo celular.|Contradiz: aprendeu a ponto de ser mais rápida do que o filho.|Contradiz: ela continuou pagando pelo celular.|Contradiz: ela pagava com rapidez; o incômodo era outro.|
+vt1-2|Contradiz: o autor admite que se ganham vinte minutos.||Exagera: o autor faz ressalva, logo não é indiscutível.|Troca: os idosos são quem mais perde, não o que o critério mede.|Extrapola: ninguém diz que o tempo perdeu valor.
+vt1-4|Contradiz: “ganhamos vinte minutos”.|Troca: o que ele questiona é o uso do tempo, não a conta da fila.|Extrapola: não se fala em compensar ninguém.||Troca: os vinte minutos são os que se pouparam.
+vt2-1|Extrapola: deixar em outro cômodo é recomendação, e ninguém a recusou.|Contradiz: as consultas “pareciam inofensivas” a eles.||Contradiz: levavam vários minutos; menos de um era a consulta.|Troca: dez era o que calculavam; chegavam a quarenta.
+vt2-2|Exagera: pedem medidas simples, não proibição.|Contradiz: eles não confiam na promessa de olhar menos.|Extrapola: o texto não propõe uma tarefa por dia.||Extrapola: não se comparam consultas curtas e longas.
+vt2-3|Necessário é o que faz falta; o trecho fala de dano.|Agradável não é o contrário de prejudicial.||Ser difícil de evitar não diz se faz mal.|Eram notadas: a pessoa consultava e achava que não fazia mal.
+vt2-4|Calcular é fazer a conta, sem errar para menos nem para mais.|Desprezar tem sentido parecido, não contrário.|Diminuir vai no mesmo sentido de subestimar.|Ignorar tem sentido parecido, não contrário.|
+vt3-1||Contradiz: antes todos descontavam os sete minutos; perderam depois do conserto.|Contradiz: “Todos sabiam”.|Contradiz: “Nunca vi ninguém reclamar”.|Contradiz: padeiro e escola seguiam o relógio da torre.
+vt3-2|Contradiz: no primeiro mês, meia cidade perdeu o trem.||Exagera: o texto diz que um erro conhecido pode ser mais útil.|Extrapola: a cidade se acostumou em um ano.|Extrapola: o texto não diz que o defeito voltou.
+vt3-3|Teimoso insiste no erro; ele quis resolver um.|Vaidade não aparece: ele cuidou da cidade.|O texto não fala em pressa.||Ciúme é outro sentido de “zelo”, e não cabe aqui.
+vt3-4||Contradiz: o sinal seguia o relógio; não parou.|Troca: o trem sempre obedeceu à hora certa.|Extrapola: o padeiro não recusou nada.|Contradiz: ele mandou consertar porque sabia.
+vt4-1|Troca: é a soma que o autor critica.|Extrapola: divulgação não é citada como causa.|Extrapola: não se fala em proibir carros.|Troca: calçada larga é citada, mas não há medida para ciclovia.|
+vt4-2|Contradiz: ele critica quem exibe a quilometragem.|Troca: a ponte só serve de comparação.|Exagera: dá para avaliar, pela função.|Extrapola: ninguém propõe construir pontes.|
+vt4-3||“Já que” dá causa; aqui há um fato que não muda o resultado.|“Desde que” dá condição.|“Assim que” dá tempo.|“À medida que” dá proporção.
+vt5-1|Troca: o menino só disse que prego novo era barato.|Contradiz: “nem falta do que fazer”.||Extrapola: ele não ensinava; ficava por perto.|Contradiz: “Não era avareza”.
+vt5-2|Extrapola: falava pouco, não era surdo.|Extrapola: mudança não é citada.|Extrapola: o narrador é que pensa nos pregos.||Troca: ele já não respondia antes; aqui não há mais a quem perguntar.
+vt5-3|“Presente” lembra a forma da palavra, não o sentido.|Ninguém avisava nada com os pregos.||Prejuízo não cabe: os pregos ajudavam.|Era um hábito, mas a palavra mostra o motivo escondido.
+vt5-5|Contradiz: está guardando.|Contradiz: “só fui entender muito depois”.|Contradiz: ainda não endireitou nenhum.|Contradiz: “sou eu que tenho uma lata”.|
+vt6-1||Exagera: bastam vários dias de pouco sono.|Contradiz: cometem mais erros.|Extrapola: gostar do trabalho não é assunto.|Contradiz: a pessoa não percebe que caiu.
+vt6-3|A frase confirma o que veio antes; não contraria.|Não marca ordem de fatos.||Não compara dois termos.|É o resultado do que foi dito, não o motivo.
+vt6-4||Dado do estudo: quanto tempo durou.|Dado do estudo: o resultado dos testes.|Informa quantas horas, sem julgar.|Dado do estudo: quem foi observado.
+vt6-5|Contradiz: quem não percebe o problema não procura ajuda.||Troca: a vaidade é de quem dorme pouco.|Contradiz: o texto mostra os efeitos.|Extrapola: médicos não são citados.
+vt7-1|Troca a ordem: escadas e barracas vieram depois.|Contradiz: a ideia foi ruim para os fabricantes.|Extrapola: a pergunta foi feita aos próprios frequentadores.||Extrapola: o texto não fala em queda.
+vt7-2|Os números não explicam: provam o contrário.|É o oposto: quase nada se perdeu.|Aumentar o pessimismo seria dar razão a ele.|Nada foi escondido: os números mostraram.|
+vt7-3|Extrapola: o texto não mede vendas.|Contradiz: a procura pelos empréstimos foi grande.|Extrapola: a qualidade não é citada.||Extrapola: os fabricantes não agem no texto.
+vt7-4|Extrapola: fiscalização não é citada.|Extrapola: multa não é citada.||Contradiz: a máquina de costura era muito disputada.|Contradiz: foram quase mil empréstimos.
+vt8-1||Troca: “mecânico” é palavra dos que querem a mudança.|Contradiz: “é um argumento a considerar”.|Contradiz: ele não apoia, nem com condição.|Contradiz: no fim ele defende não jogar fora o lápis.
+vt8-2|Contradiz: fala da lentidão da escrita à mão.||Extrapola: duração das notas não é citada.|Extrapola: esforço do lápis não é citado.|Contradiz: no papel não se consegue copiar tudo.
+vt8-3|Finalidade seria “para conseguir”.|Concessão seria “apesar de não conseguir”.||Tempo seria “ao tentar copiar”.|Condição seria “se não conseguirem”.
+vt8-4||Resultado vem no fim do raciocínio; premissa, no começo.|Ninguém aconselha: afirma-se uma base.|O som é parecido, mas ninguém promete.|Ninguém exige: parte-se de uma ideia.
+vt9-1|Extrapola: o lugar do quadro não é citado.||Contradiz: foi posto “com a melhor das intenções”.|Extrapola: cobrança não é citada.|Contradiz: a atendente resolveu o caso.
+vt9-2|Troca: cinco minutos foi pouco, e elogio.|Troca: faltava um papel, mas a surpresa foi ela resolver.|Extrapola: o quadro continua lá.||Troca: documento vencido é exemplo do primeiro parágrafo.
+vt9-4|“Porquanto” é porque: daria causa.|“Portanto” daria conclusão.|“Inclusive” somaria.|“Conforme” daria conformidade.|
+vt10-1|Troca: ele diz que a ideia é curta.||Troca: falta de livraria é falta de acesso, não de gosto.|Troca: foi repetida por décadas, não comprovada.|Contradiz: essa ideia dispensa o poder público de agir.
+vt10-2||Contradiz: “gosto não nasce pronto”.|Contradiz: forma-se com oferta, tempo e exemplo.|Exagera: a livraria é só um dos meios.|Contradiz: falta biblioteca aberta no horário livre, não interesse.
+vt10-4|Contradiz: livrarias e bibliotecas faltam.|Contradiz: é a ideia que ele combate.||Troca: esse exemplo é justamente o que falta.|Troca: “tudo” resume os obstáculos, não as perguntas.
+vt11-1||Contradiz: hoje a de cinco dias acerta bastante.|Extrapola: não se compara chuva com sol.|Contradiz: a previsão melhorou.|Extrapola: o texto não diz que eles escondem.
+vt11-2|Troca: fala de chance, não de duração.||Troca: não é taxa de erro da previsão.|Troca: fala de chance, não de área.|Contradiz: é esse o mal-entendido apontado.
+vt11-4||Comparação seria “tanto quanto”.|Proporção seria “à medida que”.|Finalidade seria “para que”.|A causa é a melhora; o que vem depois do “que” é o efeito.
+vt11-5|É o contrário: nada mudou.|“De pé” aqui não é elogio.|O texto mostra que a fama é injusta.|Ninguém discute a fama: ela só dura.|
+vt12-1|Troca: o elevador é do próprio prédio.|Extrapola: desconfiança do síndico não é citada.||Exagera: só um morador ligou a cor ao assalto.|Extrapola: não se separam moradores por tempo de casa.
+vt12-2|Extrapola: ele não toma partido na cor.|Contradiz: o argumento foi ouvido e mudou votos.|Contradiz: ele zomba do argumento.||Contradiz: ninguém soube dizer a relação.
+vt12-3|Contradiz: a obra cara foi aprovada.|Extrapola: o síndico não mostrou conhecimento técnico.|Contradiz: foram duas horas de debate.||Contradiz: assinaram em trinta segundos.
+vt12-4||Por um voto é maioria apertada.|Ampla maioria ainda deixa votos contra.|O síndico só anunciou.|Houve votação: “aprovou-se”.
+vt13-1|Contradiz: de plantas, o contrato não fala nada.||Troca a ordem: ela já regava antes da pergunta.|Extrapola: ela responde com naturalidade, sem queixa.|Contradiz: essa parte do serviço “não rende elogio”.
+vt13-2|Extrapola: ele não fala em regar.|Contradiz: ela rega para que não morram.||Contradiz: ele dá razão a ela.|Contradiz: ele valoriza o trabalho.
+vt13-3||Ela não se queixa.|Ela já estava no emprego.|Ela chega cedo.|Cansaço não aparece.
+vt14-1|Contradiz: a voz avisa a curva e se chega ao destino.||Contradiz: “não proponho a volta do mapa de papel”.|Contradiz: com eles não se conhece o caminho.|Extrapola: ele mora há três anos no bairro e usa.
+vt14-3|Extrapola: placas não são citadas.|Troca: o mapa rasgava e não fechava; precisão não é o ponto.|Contradiz: mora lá há três anos.|Contradiz: ele continua seguindo a voz.|
+vt15-1|Troca: a chuva aumentou os buracos.|Contradiz: o número de buracos até subiu.|Contradiz: passaram a confiar mais.||Extrapola: a oposição achou que era piada.
+vt15-2||Extrapola: a demora das obras não é o assunto da frase.|Extrapola: verba não é citada.|Leu ao pé da letra: não é distância.|Extrapola: renda não é citada.
+vt16-1|Contradiz: a coisa em si não melhorou.||Contradiz: a mesma coisa muda de palavra.|Contradiz: o bairro não melhorou; mudou o nome.|Extrapola: gasto não é o assunto.
+vt16-3|Isso define “velho”, lá atrás.|“O fenômeno” vem depois do pronome.|O texto não é citado.|“O adjetivo” é quem muda com ele, não o que ele retoma.|
+vt16-4|Extrapola: o objetivo da cafeteria não é dito.|Contradiz: “em nenhum dos casos a coisa em si melhorou”.|Contradiz: foi aí que passou a ser chamado de histórico.||Extrapola: mudança de moradores não é citada.
+vt17-1|Contradiz: essa é a explicação que ele recusa.|Extrapola: mensalidade não é citada.||Troca: dos hábitos pequenos é que ninguém se gaba.|Troca: pequenos são os hábitos que duram.
+vt17-2|Não há dois termos comparados.|Não marca quando.|A causa é começar pequeno.||Ninguém começa pequeno com o objetivo de parecer ridículo.
+vt17-3|Eles não sobrevivem para um fim.||Condição teria “se”.|Não exigir heroísmo ajuda, não atrapalha.|Conformidade teria “conforme”.
+vt17-4|Sentido próprio: página de livro.|Sentido próprio: tempo de caminhada.||Sentido próprio: o movimento volta ao de antes.|Sentido próprio: muita gente.
+vt18-1|Contradiz: ele “não decora: imagina”.|Contradiz: ele não anota.|Extrapola: ele não sugere pratos.|Contradiz: se trocam de lugar, ele acerta do mesmo modo.|
+vt18-2||Extrapola: o texto não aconselha; explica.|Extrapola: ninguém o engana.|Extrapola: o texto não compara com antes.|Contradiz: troca de lugar não o atrapalha; troca de casaco, sim.
+vt18-3|Ele já está diante do espaguete.|Não há arrependimento.||Satisfeito é opinião; a expressão mostra que ele lida com o prato.|“Voltas” aqui não é virar as costas.
+vt19-1||Extrapola: o texto não fala em desprezo pelo consumidor.|Contradiz: são os maiores especialistas.|Troca: os desenhos são do primeiro parágrafo.|Extrapola: falta de tempo não é citada.
+vt19-3|O parafuso só aparece depois.|O consumidor só aparece depois.|O idioma só aparece depois.||Quem reduziu foram os fabricantes; “o” é o que foi reduzido.
+vt19-4||Desprezada vai no mesmo sentido de subestimada.|Diminuída vai no mesmo sentido de subestimada.|Esquecida vai no mesmo sentido, não no contrário.|Desconhecida fala de saber, não de valor.
+vt20-1|O barulho também se confirmou.||O barulho houve; o que não veio foi a dispersão.|A dispersão não veio.|Choveu e houve barulho.
+vt20-2|Contradiz: ela evita conclusões apressadas.|Extrapola: nenhum pedido dos professores é citado.|Contradiz: ela muda a sala para favorecer a participação.||Extrapola: ela não critica a reforma.
+vt20-3|“Em vista disso” concluiria; aqui a ação contraria a cautela.|“Além disso” somaria.|“Enquanto isso” daria tempo.|“Por isso” faria da cautela a causa da mudança.|
+vt20-4|“Logo que” serve em “mal chegou, saiu”.|Não há maldade em ficar calado.||Eles não falavam errado: quase não falavam.|O texto não diz que era má vontade.
+vt21-1|Extrapola: a chefia não é exceção.||Troca: “etc.” encurta.|Troca: autoritária foi como o autor viu a regra.|Extrapola: ele não diz que é erro.
+vt21-2|Contradiz: ele passou a aplicá-la.|Contradiz: ele a achou autoritária e depois a adotou.|Contradiz: começou com crítica e terminou com adesão.|Troca a ordem: a rejeição veio primeiro.|
+vt21-3||Contradiz: “ninguém soube dizer” o que faltou.|Troca: não eram muitas; eram incompletas.|Troca: os relatórios eram do trabalho.|Extrapola: o chefe não cobra as promessas dele.
+vt22-1|Exagera: ele sente falta da espera e das conversas.|Contradiz: “o corte é melhor” e não há demora.|Contradiz: “nunca fui atendido com tanta pontualidade”.||Contradiz: aceita o preço “com menos boa vontade”.
+vt22-2|Troca: ele gosta da espera.|Leu ao pé da letra: ninguém resolvia política no banco.|Contradiz: assunto é o que não faltava.|Troca: o elogio é à conversa, não ao resultado.|
+vt23-1|Extrapola: o almoço não é citado.|Contradiz: “ninguém descumpriu norma alguma”.|Extrapola: o horário não muda.||Extrapola: o painel registra tudo; o truque é outro.
+vt23-2|Contradiz: “ninguém mentiu”.|Troca: o documento a mais era desculpa dos colegas.||Contradiz: as normas foram cumpridas.|Troca: no começo ele achou boa a ideia do painel.
+vt23-3|“Portanto” concluiria; a fila contraria os números excelentes.||“Porquanto” é porque.|“Inclusive” somaria.|“Conforme” daria conformidade.
+vt23-4|Defeito seria falha do painel.|Não há mágica: há esperteza.|Segredo é parecido, mas o ponto é o jeito de burlar.||Ninguém se enganou: fizeram de propósito.
+vt23-5|Contradiz: no começo ele achou boa a ideia.|Não há aspas nem outro falante.|A resposta já está na pergunta: ninguém.|É o contrário: sugere que todos têm pressa.|
+vt24-1||Extrapola: a quantidade não é citada.|Contradiz: “ela não inventa”.|Contradiz: “do arquivo, a folha sai igual”.|Troca: as emoções entram na lembrança; não a impedem.
+vt24-2|Contradiz: a segurança diz pouco sobre os fatos.|Extrapola: o texto não diz que a convicção cai.||Contradiz: ela pode estar errada e ser sincera.|Extrapola: fato recente não é citado.
+vt24-3|O arquivo ficou no começo; o que se reconta é o episódio.|“Detalhes” vem depois e está no plural.||“A memória” é feminino: seria “a recontamos”.|“O problema” vem só no segundo parágrafo.
+vt24-4|Condição teria “se”.|Estar errada não é a causa de ser sincera.|Não há dois termos comparados.|Ninguém erra para ser sincero.|
+vt25-1||Contradiz: ele entra no elevador na segunda seguinte.|Troca: as conversas vieram com o elevador quebrado.|Extrapola: ela não se muda.|Contradiz: o síndico recebeu os parabéns de todos.
+vt25-3|O tom é contido, sem alegria.|Ele repara na cena; não é indiferente.|Não há raiva.||Não há medo: é só o visor dos andares.
+vt25-5|Há conectivo: “como”.|Ninguém dá ação humana a objeto.||Não há ideias opostas.|Não se suaviza nada.
+vt26-1||Troca: o vídeo é exemplo, não meta.|Troca: guardar livros é o argumento dos outros.|Extrapola: conserto não é tarefa do aluno.|Extrapola: consulta aos alunos não é citada.
+vt26-2|Contradiz: ele questiona a conta do preço.|Contradiz: “não se trata de recusar a tecnologia”.|Contradiz: ele toma posição.|Contradiz: a conta “deixa de fora algumas parcelas”.|
+vt26-3|“Desde que” daria condição.|“Uma vez que” daria causa.||“Já que” daria causa.|“Visto que” daria causa.
+vt27-1||Contradiz: quem a escreve “não admite ter ofendido”.|Contradiz: é o “fecho clássico” do gênero.|Extrapola: a frase não promete nada.|Contradiz: a frase não diz o que foi feito.
+vt27-2|Contradiz: “não traz a palavra ‘se’”.|Contradiz: costuma ser mais curta.|Extrapola: o lugar não é exigido.|Extrapola: o perdão não é citado.|
+vt27-3||Valiosa combina com rara; não se opõe.|Escassa tem o mesmo sentido.|Recente fala de tempo.|Discreta fala de jeito, não de quantidade.
+vt28-1|Troca os grupos: esse foi o segundo.|Extrapola: o tempo de estudo não é comparado.||Contradiz: estavam confiantes e foram pior.|Extrapola: ninguém desistiu.
+vt28-2|Exagera: o grupo que lembrava tinha lido.|Extrapola: a qualidade do texto não é citada.|Contradiz: foi o método que deu melhor resultado.||Troca: a confiança maior é que enganou o outro grupo.
+vt28-3|Tomar = beber é outro sentido.|Nada é tirado de lugar nenhum.||Ninguém assume o controle.|Ninguém conquista nada.
+vt28-5|Condição teria “se”.|Finalidade teria “para”.|O efeito é revelar o que não se sabe.|Proporção teria “quanto mais”.|
+vt29-1|Contradiz: os apressados nunca voltavam.||Troca: na véspera eles vinham buscar.|Extrapola: pagamento não é citado.|Extrapola: o número de relógios não é citado.
+vt29-2|Contradiz: “todos funcionando”.|Contradiz: “todos com hora diferente”.|Contradiz: o tio quis esperar.||Contradiz: a mãe quis vender, mas não vendeu.
+vt29-3|Reclamar, aqui, não é avaliar.|É o sentido mais comum da palavra, mas ninguém se queixou.|Estão com o narrador até hoje.|Foram examinados e consertados.|
+vt30-1|Extrapola: custo não é citado.|Contradiz: eles queriam ser os primeiros.|Extrapola: número de moradores não é citado.||Extrapola: as do centro ainda iam ser trocadas.
+vt30-2|Exagera: a luz ajuda a explicar, não resolve tudo.||Contradiz: quem reclamou ficou para depois.|Extrapola: o centro foi atendido quatro meses depois.|Troca: a cidade média é só o caso contado.
+vt30-3|Dividir é separar.||Corrigir é o que a solução igual não faz.|Agravar é piorar; aqui ela só permanece.|Esconder não é manter.
+vt30-4|Os bairros são onde os pontos estavam.|Moradores não ficam “no centro” nessa frase.||Os meses de espera só aparecem no fim.|Os comerciantes estão em outra frase.
+vt30-5||Extrapola: o resultado nos bairros não é dado.|Contradiz: a luz chegou lá também.|Contradiz: a frase tira a razão deles.|Contradiz: a espera não causou dano.
+vt31-1|Extrapola: orientação antes da feira não é citada.|Contradiz: ele quase nunca escreve.|Contradiz: aplica duas ou três por mês.||Extrapola: as faltas são corrigidas, não ignoradas.
+vt31-2|Extrapola: ele continua na feira.||Extrapola: a cor da capa é só descrição.|Contradiz: poucas multas mostram que funciona.|Contradiz: é esse critério que o texto critica.
+vt31-3|Extrapola: a freguesia não é citada.|Extrapola: chuva não é citada.||Contradiz: quase não há multas.|Contradiz: “basta abri-lo”, sem dizer nada.
+vt31-4||A bandeja é da moça dos queijos, e vem depois.|A barraca é para onde a caixa vai.|A passagem é onde a caixa estava.|A feira inteira não é puxada.
+vt31-5|Concessão teria “embora”.|Não há dois termos comparados.|Finalidade teria “para que”.|Causa teria “porque”.|
+vt32-1|Extrapola: ele não diz qual é pior.||Contradiz: hora marcada não é intervalo.|Contradiz: o incômodo é de quem chega antes, não do anfitrião.|Contradiz: “É verdade”, diz ele.
+vt32-2|Contradiz: ele concorda que é respeito.|Troca: as desculpas do atrasado são citadas de passagem.||Extrapola: a origem da frase não é citada.|Extrapola: o texto fala de qualquer hora marcada.
+vt32-3||Troca: o adiantado ninguém repreende.|Inverteu os dois.|Contradiz: o adiantado também incomoda o anfitrião.|Extrapola: frequência não é comparada.
+vt32-4|“Portanto” concluiria.|“Ou seja” explicaria de novo.|“Inclusive” somaria.|“Porquanto” é porque.|
+vt32-5|É o contrário: é o lado que ajuda.|Obrigar é impor.|Concordar é outro sentido de convir, e pede “com”.||Pertencer é ser dono.
+vt33-1|Extrapola: ninguém se mudou.||Extrapola: multa não é citada.|Troca: deixaram de comprar, não de anotar.|Contradiz: “ninguém tinha sido orientado”.
+vt33-2|Contradiz: não chegou ao nível inicial.|Contradiz: voltou a subir.|Contradiz: voltou a subir.|Contradiz: ficou abaixo do inicial.|
+vt33-3||Condição teria “se”.|Consequência teria “tanto que”.|Causa teria “porque”.|Tempo teria “quando”.
+vt33-4|A segunda semana fala do volume, não do que se deixou de comprar.|Os moradores é que anotavam.|Os pesquisadores pediram as anotações.||Os registros são as próprias anotações.
+vt33-5|15% é menos que um quinto.|25% é um quarto.||5% é um vigésimo.|50% é a metade.
+vt34-1|Extrapola: o efeito na planta não é citado.|Contradiz: foi a primeira impressão, depois abandonada.|Extrapola: ela nem sabe que é observada.|Extrapola: o filho é só um dos assuntos.|
+vt34-2|Extrapola: ele só deixou de estranhar.|Contradiz: a avenca é para ele.||Contradiz: ele faz o mesmo que ela.|Contradiz: ele comprou a sua planta.
+vt34-3|Ela entrou sozinha.|O caminho não muda.|Sapato não é citado.||Mancar não combina com ombros endireitados.
+vt34-4|“A semana seguinte” é tempo; não se fala com ela.||A samambaia é da vizinha.|O filho é assunto da conversa dela.|O último parágrafo fala da planta que ele comprou.
+vt34-5||Medo não aparece.|As palavras são simples.|Ele diz o nome: avenca.|Não há mentira: há brincadeira.
+vt35-1||Extrapola: preço não é citado.|Contradiz: a pergunta vinha antes do conserto.|Contradiz: a resposta encurtava o serviço.|Contradiz: “antes de abrir o aparelho”.
+vt35-2|Extrapola: não se comparam épocas.|Extrapola: ele não manda consertar sozinho.|Extrapola: não se proíbe pedir ajuda.||Troca: a conversa serve ao trabalho.
+vt35-3|Não marca quando.|Não dá o motivo.|Não fecha um raciocínio.||Não há “se”.
+vt35-5|“Tem emudecido” é repetição até hoje.|“Emudeceria” é futuro do pretérito.|“Teria emudecido” é hipótese ou notícia não confirmada.||“Emudecia” é hábito no passado.
+vt36-1||Troca: faltou dizer quem respondeu, não o número.|Contradiz: a média foi alta, e a manchete é animada.|Contradiz: “não há mentira nos números”.|Extrapola: o interesse do assunto não é citado.
+vt36-2|É outro sentido de salto; aqui há crítica.|Pausa é parada; aqui se passa por cima de um vazio.||Queda é o contrário de ir adiante.|O avanço é indevido, não rápido.
+vt36-5|Causa teria “porque quiseram”.||Dúvida viria depois de verbo: “não sei se”.|Recíproco é pronome: um ao outro.|Tempo teria “quando”.
+vt37-1|Extrapola: comida não é citada.|Extrapola: proibição não é citada.|Troca: aplaudiram a inauguração; o problema foi sentar.||Extrapola: barulho não é citado.
+vt37-2|Extrapola: a academia não é criticada.|Contradiz: a praça “continua limpa”.||Contradiz: está “quase sempre vazia”.|Extrapola: custo não é citado.
+vt37-3|As peças não são descritas.|Contradiz: a alegria acabou ao tentar sentar.|Extrapola: só perceberam ali.|Leu ao pé da letra: eles viam bem.|
+vt37-5|Saudade seria do coreto, não da limpeza.|A limpeza é real, sem exagero.|Não há ameaça.|O autor afirma; não duvida.|
+vt38-1|Extrapola: amizade não é citada.|Troca: quem dorme leve é quem se desculpou.|Extrapola: o lugar não é citado.||Extrapola: o ofendido não pede perdão.
+vt38-4|“Acredita” e “guarda” existem sem o “se”.|Não há condição: decidir ISSO.||Ninguém age sobre si mesmo.|Não há passiva: o sujeito decide.
+vt39-1|Contradiz: “ninguém precisou mentir”.|Contradiz: não havia estrada.|Contradiz: nunca houve casa nem morador.|Contradiz: ele escreveu para reclamar.|
+vt39-2|Contradiz: o viajante tinha razão.||Contradiz: o povoado não existia.|Extrapola: não se comparam mapas.|Contradiz: “ninguém foi até lá”.
+vt39-3||Exagera: “sempre”; o caso é de um povoado.|Extrapola: não se compara quem conhece mais.|Contradiz: a repetição dá só “um ar de respeito”.|Extrapola: a carta é só o exemplo.
+vt39-4||O outro desenhista vem depois do pronome.|O viajante só aparece na frase seguinte.|O interior já estava no mapa; o engano foi outro.|O estado não foi anotado por engano.
+vt39-5|Custar caro não tem relação com constar.||A resposta estava correta: constava mesmo.|“Constar de” pode ser “compor-se de”, mas o sujeito seria a edição.|É o contrário: aparecia em todas.
+vt40-1|Extrapola: “não digo que toda pressa seja boa” não condena tudo.|Troca: multa e porta fechada são a má fama.|Contradiz: sem ele, pouca coisa existiria.||Contradiz: o copo serve mesmo “às vezes pequeno”.
+vt40-2|Multa e juros são a má fama do prazo.|São exemplos de prazo, não da comparação.||A pressa não está na comparação.|Inverteu: o copo é o prazo.
+vt40-3|“Além disso” somaria.|“Enquanto isso” daria tempo.||“Por causa disso” faria da má fama o motivo.|“Para isso” daria finalidade.
+vt40-4|Os convidados são o motivo, não o objetivo.|Condição teria “se”.|Concessão teria “embora”.||O efeito é o bolo sair; o motivo vem depois do “porque”.
+vt41-1||Inverteu: a recepcionista falou “com jeito”.|Extrapola: o tamanho da sala não é citado.|Extrapola: idade não entra na contradição.|Extrapola: demora não é citada.
+vt41-2|Troca: a placa existe, e não resolveu.|Contradiz: ela falou “com jeito”.|Extrapola: preço não é citado.||Troca: o gol é só um dos sons.
+vt41-4|Meio seria o instrumento: com o telefone.|Companhia seria com alguém.|Causa seria o motivo do pedido.|Lugar seria onde.|
+vt42-1|Extrapola: o uso do dinheiro não é citado.||Troca: dez reais já bastavam para afastar.|Troca: os bilhetes vieram dos leitores.|Contradiz: “não trazia o livro de volta”.
+vt42-2|Contradiz: previam desastre, e as devoluções subiram.|Nada do previsto aconteceu.||Foi medido: o número aumentou.|Apareceu em seis meses; anos é o tempo de alguns livros.
+vt42-3|Não corrige nada.|Não conclui: acrescenta.|É o contrário: põe para dentro.||Afirma com certeza.
+vt42-5||“Para que” daria objetivo.|“Ou então” daria escolha.|“Embora” daria obstáculo vencido.|“Porque” daria causa.
+vt43-1|Exagera: “sempre”; ele admite que trocava as margens.|Extrapola: não compara barqueiro e professor.|Contradiz: “não culpo a professora”.||Exagera: “em qualquer situação”.
+vt43-2|Exagera: ele entende os limites dela.|Contradiz: “não culpo”.||Ele fala dela com atenção.|Não há zombaria.
+vt43-3|Extrapola: falta não é citada.||Contradiz: a cidade tinha rio, só que menor.|Troca: sabia os nomes; embaralhava as margens.|Contradiz: a professora usava um mapa.
+vt43-4||O barqueiro não fala porque passam: fala conforme passam.|Condição teria “se”.|Finalidade teria “para que”.|Consequência teria “de modo que”.
+vt43-6|O fim do ano não é citado.|Assinatura não é citada.||O que ele mais lembra é o que NÃO cabe.|Leu ao pé da letra: não é espaço.
+vt44-1|Contradiz: “o cliente comum está ausente”.|Contradiz: servem para conhecer problemas.|Exagera: não diz que são falsas.||Extrapola: pagamento não é citado.
+vt44-2|Contradiz: para essa pergunta elas “já não” servem.|Contradiz: a maioria não avalia.|Extrapola: preço não é citado.||Troca: o autor nota que quase ninguém pergunta isso.
+vt44-5|Uma não explica a outra.|Não há ordem crescente: são os dois extremos.|Os sentidos são contrários, não iguais.||Não há escolha entre uma e outra.
+vt44-6|Funcionou: não era ruim.|“Com facilidade” mudaria o sentido: o foco é ser comum.||Não fala de frequência.|Não fala de modo de usar.
+vt45-1|Contradiz: ele estava à espera e não entrou por causa do livro.|Extrapola: escadas não são citadas.||Extrapola: o passeio não é citado.|Contradiz: o porteiro não aparece na cena.
+vt45-2||Contradiz: ele conta o que viu e deixa o leitor sentir.|Contradiz: relatórios de cem páginas “diziam menos”.|Contradiz: as frases são curtíssimas.|Contradiz: nunca fez curso de redação.
+vt45-3|Extrapola: ele só perguntou se estava bem.||Extrapola: o síndico não é citado.|Extrapola: não há reclamação.|Contradiz: ofereceu café.
+vt45-6|“Ao qual” pediria verbo com “a”.|Falta a preposição “em”.|“Cujo” indica posse.|“Do qual” pediria verbo com “de”.|
+vt46-1||Extrapola: nenhuma lei é citada.|Contradiz: o cartório sabe o nome novo.|Troca: o nome é da ponte, não de quem a construiu.|Troca: o que vale é funcionar, não a beleza.
+vt46-2|O problema não é escrever, é saber quem foi.|Contradiz: há placa azul.|Extrapola: a ida dele não é citada.||Extrapola: a lei não é discutida.
+vt46-4|Extrapola: documentos não são citados.|Contradiz: “nome de rua não é medalha”.|Exagera: “talvez merecesse” não é entusiasmo.||Contradiz: ele comenta o mérito.
+vt46-5||“O povo” está longe e não canalizou nada.|“O córrego” é o objeto: foi canalizado.|“A ponte” é o sujeito de “foi demolida”.|Alguém canalizou: só não se diz quem.
+vt47-1|Extrapola: produtividade não é citada.|Contradiz: nele se deixava de ser funcionário.|Contradiz: era “tão detestado”.||Extrapola: custo não é citado.
+vt47-2||Extrapola: médicos não são citados.|Troca: os vizinhos só estranham.|Extrapola: ninguém exigiu.|Extrapola: ela adapta, não protesta.
+vt47-3|Extrapola: ninguém pediu isso.|Extrapola: o motivo não é discutido.||Troca: a ideia se repetia “com palavras diferentes”.|Contradiz: “a maioria continuava satisfeita”.
+vt47-4|“Trajeto” é o sujeito de “exercia”.|“Ninguém” vem depois do “que”.||“Volta” está presa a “trajeto”.|“Planilha” está em outra frase.
+vt47-5|Tem o mesmo sentido.|Conhecer não é gostar.|Necessário não fala de gosto.|Demorado fala de tempo.|
+vt47-6|O salto é um problema, não uma festa.|Leu ao pé da letra: ninguém pula.||Rendimento não é citado.|Carreira não é citada.
+vt48-1|Contradiz: registrar não é recomendar.|Contradiz: ela só fica registrada.|Contradiz: o dicionário registra “bonito ou feio”.||Contradiz: na fala ela já existe.
+vt48-2|Nenhum dos dois engana.|Inverteu: o guarda escolhe; o fotógrafo registra.||Ninguém cria nem copia palavras.|Extrapola: amor e desprezo não são citados.
+vt48-5|“Por conseguinte” concluiria.|“Inclusive” somaria.|“Portanto” concluiria.||“Conforme” daria conformidade.
+vt48-6|Depois de “pode-se” vem infinitivo.|O infinitivo é “fechar”, com -r, que cai.|Não há futuro na forma.||“Lhes” é “a eles”; quem fecha, fecha algo.
+vt49-1|Contradiz: era um agradecimento.||Extrapola: não pede nada.|Contradiz: fala do próprio casamento; a diretora esperava os vizinhos.|Extrapola: o volume não é citado.
+vt49-2|Extrapola: só ouvem o sinal.|Troca: a mudança é na saída.|Extrapola: a chegada não é citada.||Contradiz: uma turma escolhe a cada semana.
+vt49-3||Contradiz: “não vou concluir que a música educa”.|Contradiz: também não conclui que a sirene embrutece.|Contradiz: conta a mudança com simpatia.|Extrapola: o futuro não é citado.
+vt49-5|Lápis e caderno são somados.|Os professores não estão na frase.||O refrão não está na frase.|A sirene não está na frase.
+vt49-6|Concessão teria “embora”.||Tempo teria “quando”.|Comparação teria “como”.|Causa teria “porque”.
+vt50-1||Contradiz: pai e avó já eram impacientes.|Extrapola: idade não é critério.|Contradiz: a impaciência é a mesma.|Contradiz: desligar “não é o fim da conversa”.
+vt50-2||Contradiz: eram impacientes.|Contradiz: a avó nunca viu um computador.|Troca: sem celular, o pai já buzinava.|Extrapola: educação não é citada.
+vt50-4|“Conforme” daria conformidade.|“Assim que” daria tempo.|“Embora” daria obstáculo.|“Tal qual” daria comparação.|
+vt51-1|Extrapola: defeito não é citado.|Extrapola: preço não entra na frase.|Extrapola: quem ia usar não é dito.||Troca: fala de chuva, não de sol.
+vt51-2|Troca: o preço só mostra que era frágil.|Troca: isso já tinha acontecido antes.|Contradiz: ele descobre que não era brincadeira.|Extrapola: a mãe não é lembrada.|
+vt51-5|“Varetas” vem depois: é o que ele varria.||O avô é citado antes, em outra frase.|O menino riu; quem varria era outro.|“Brincadeira” vem no fim.
+vt52-1|Exagera: vale também para a conversa.|Extrapola: não se compara importância.|Contradiz: o texto o valoriza.||Troca: essa é a ideia comum, que ele corrige.
+vt52-2|Extrapola: a televisão ligada não mostra gosto por música.|Troca: a luz só mostra a pressa de ligar o rádio.||Extrapola: o que passa não importa, só o som.|Extrapola: não se trata de escolha entre as duas.
+vt52-4|“Distração” vem depois: é o motivo.|A melodia só aparece na frase seguinte.|“Duração” é uma das marcas da pausa.|A partitura é onde a pausa está escrita.|
+vt52-5||“Talvez” tira a certeza.|A comparação é dele.|Ele propõe a comparação.|Não há ordem.
+vt52-6|Vem uma ideia só, não uma lista.||Não há fala nem aspas.|Não há interrogação.|Não há texto de outra pessoa.
+vt53-1|Extrapola: o corpo dela não é citado.||Contradiz: foi lá para isso.|Contradiz: “trouxera um bolo”.|Extrapola: ela conferia a senha o tempo todo.
+vt53-2|Contradiz: eles resolveram tudo sozinhos.|Contradiz: a fila “andava devagar”.||Extrapola: dinheiro não é citado.|Extrapola: o posto não a maltrata.
+vt53-3|Não há exagero de quantidade.|Não há duas ideias opostas.||Nada foi suavizado.|Nada foi repetido.
+vt53-4||“Tenha mudado” é hipótese, não fato.|“Terá mudado” aponta para o futuro.|“Mudaria” depende de condição.|“Mudava” é hábito, não fato anterior.
+vt53-5||Quem ganhou prêmio não tem raiva.|Ela confere com atenção.|Contradiz: “não tenho pressa”.|Contradiz: respondeu “com um orgulho”.
+vt53-6|“Teria” viria de futuro: “não terei”.|“Tivesse” viria de ordem ou hipótese.||“Teve” já seria passado na fala.|A fala está no presente simples.
+vt54-1|Contradiz: só foge da regra com proveito “quem a conhece”.||Extrapola: dom não é citado; treino, sim.|Contradiz: repetir é parte do caminho.|Contradiz: disso “raramente se fala nas palestras”.
+vt54-2|Contradiz: ele leu centenas “sem brecha alguma”.|Extrapola: mudar de profissão não é citado.|Contradiz: repetir os outros foi o treino.||Contradiz: “em ambos os casos” acontece o mesmo.
+vt54-3|Erro não é salto: salto é o acerto que impressiona.|Leu ao pé da letra.|Nenhuma das duas é queda.||Os dois falam do mesmo caminho.
+vt54-4|“Porque” daria causa.||“Portanto” concluiria.|“Ainda que” pediria verbo no subjuntivo.|“Além disso” só somaria.
+vt54-6|O advérbio não pede preposição.|“Tem” está na outra oração.|“Parte” é o que “a qual” retoma.||“Palestras” já vem com “em”.
+vt55-1|É só um argumento a favor das árvores.|Extrapola: emprego não é citado.||Contradiz: ela discorda da reportagem.|Extrapola: o ponto só aparece na sombra.
+vt55-2|Contradiz: ela confirma esse dado.|Contradiz: continua a defendê-las.|Contradiz: a culpa é das raízes.|Contradiz: “conserta-se a calçada”.|
+vt55-5|“Tratar com” é lidar com alguém.|“Tratar a” não serve para assunto.|Falta a preposição “de”.||“Tratar em” indicaria lugar.
+vt55-6|Não há gíria no trecho.||Não é título.|As palavras são portuguesas.|Quem diz é a reportagem.
+vt56-1||Contradiz: a lista do que aprendeu não é da escola.|Extrapola: o tamanho não é citado.|Contradiz: o caderno estava em branco.|Contradiz: ele não larga o celular.
+vt56-2|O elogio saiu sem ver nada.|Não viu que estava em branco.|Não leu para discordar.||Extrapola: isso não aparece.
+vt56-4||Consequência teria “tanto que”.|Condição teria “se”.|Finalidade teria “para”.|Causa teria “porque”.
+vt56-5||“Coisas” pediria “sozinhas”.|O pai não aprendeu nada na frase.|“Lista” pediria “sozinha”.|O caderno não está nessa frase.
+vt57-1|Exagera: “apenas”; vontade não é citada.|Extrapola: ajuda não é citada.|Contradiz: ela se refaz, não some.|Contradiz: “é reescrever o papel”.|
+vt57-2|Extrapola: atenção não é citada.|Exagera: lembram, mas diferente.||Contradiz: “sem que nenhuma delas minta”.|Contradiz: essa é a ideia antiga.
+vt57-3|Contradiz: vale “mesmo quando a resposta demora”.|Contradiz: reler dá só “sensação”.||Extrapola: perda de memória não é citada.|Contradiz: um dá sensação, o outro dá domínio.
+vt57-5|“Ainda assim” é oposição.|“Porquanto” quer dizer “porque”.|“Entretanto” é oposição.|“Conquanto” quer dizer “embora”.|
+vt57-6|Histórias não mentem: são contadas.|“Visita” está no começo da frase, no singular.|As pesquisas estão no outro parágrafo.|Lembrança está no singular.|
+vt58-1|Contradiz: ele agradece cada vez menos.|O aplicativo já funcionava.|Contradiz: o uso foi demais.||Contradiz: teve de pedir silêncio.
+vt58-2||Extrapola: o síndico só pediu calma.|O cheiro é de trinta anos.|O motivo é não se olharem, não o aparelho.|Extrapola: regras não são citadas.
+vt58-3|Extrapola: ninguém saiu.|Contradiz: ele desceu para provar.|Extrapola: venda não é citada.|Contradiz: a assembleia tratou do aplicativo.|
+vt58-4|“Ter” nesse sentido é coloquial e não flexiona.|Se concordasse, seria “haviam”.||O sujeito dela é o de “morava”.|Aqui “havia” é “fazia”, tempo.
+vt58-6|Contradiz: ele contou as brigas que houve.|Leu ao pé da letra: não há perigo.|Não há aposta.||Contradiz: ela o chama de “meu filho”.
+vt59-1|Contradiz: “são números necessários”.||Troca: o viaduto é só um exemplo.|Contradiz: critica medir tudo pela velocidade.|Contradiz: ajusta o tempo deles.
+vt59-2|Troca: ingênuo seria quem pensasse isso.|Contradiz: diminuíram os atropelamentos.|Contradiz: “mas ela inverte uma pergunta”.||Troca: a medida é dos municípios.
+vt59-3|Contradiz: na primeira semana “irrita”.|Contradiz: as calçadas “continuam onde estavam”.|Contradiz: os ônibus seguem escassos.|Contradiz: o tempo aumenta um pouco.|
+vt59-5||Finalidade teria “para que”.|Tempo teria “quando”.|Condição teria “se”.|Causa teria “porque”.
+vt59-6|Lento fala de velocidade.||Raros é sinônimo.|Insuficientes é sinônimo.|Modernos fala de idade.
+vt60-1|Extrapola: os pais não são citados.|Troca: os dois só mostram o espaço.|Extrapola: dinheiro não é citado.|Extrapola: o campo não é citado.|
+vt60-2|Contradiz: “não encolheu o quintal”.|O carro só mostra o aperto.|A cidade não é citada.|O limoeiro só aparece na infância.|
+vt60-3||Ele não diz o contrário do que pensa.|Não há “como”.|Não há som imitado.|Nada foi suavizado.
+vt61-1|Contradiz: o balcão “será mantido”.|Extrapola: o passado não é contado.||Extrapola: vagas não são citadas.|Extrapola: doação não é citada.
+vt61-2|O cartão é necessário sempre.|Onde foi retirado não importa.|Contradiz: pode ser pela internet.|Contradiz: vale “até a véspera”.|
+vt61-3|Contradiz: “uma única vez”.|Contradiz: só consulta no local.|Contradiz: ficam no salão o mês todo.||Contradiz: “permanece de quinze dias”.
+vt61-4|Consequência teria “de modo que”.|Causa teria “porque”.||Concessão teria “embora”.|Tempo seria “desde que” + fato passado.
+vt61-5|“Existir” varia: “existam reservas”.|“Haver” (existir) não vai ao plural.|Plural errado, e o tempo mudou.||“Existir” não leva “se”.
+vt62-1|Contradiz: “talvez apenas a tenham escondido”.|Contradiz: chega antes, passa antes.||Contradiz: isso é o que outros veem.|Contradiz: “ninguém precisou decretar”.
+vt62-2||Extrapola: pressa não justifica nada no texto.|Contradiz: rouba “dos outros”.|Troca: a regra é um acordo silencioso.|Extrapola: isso não é dito.
+vt62-3|Contradiz: “continuamos esperando”.|Extrapola: rejeição não é citada.||Contradiz: “cada um diante da própria tela”.|Contradiz: não se sabe “quem passou primeiro”.
+vt62-4|“Pessoa” não está por perto.||“Confiança” está no outro parágrafo.|“Regra” está no outro parágrafo.|“Tela” só vem depois.
+vt62-5||“Talvez” tira a certeza.|Certeza usaria “esconderam”.|Não há ordem a ninguém.|Hábito usaria “escondem”.
+vt63-1|É verdade, mas não é o dado “mais curioso”.|Extrapola: horas de trabalho não são citadas.||Extrapola: o café só aparece na recomendação.|Contradiz: avaliaram, e bem demais.
+vt63-2|Contradiz: atribuem ao sono.||Exagera: pedem rever, não proibir.|Exagera: menos erros não é nenhum.|Contradiz: compararam com quem dormia bem.
+vt63-3|Adição teria “além disso”.||Causa teria “porque”.|Conclusão teria “portanto”.|Condição teria “se”.
+vt63-4|O estudo não é percebido nem perdido.|“Desempenho” está em outra frase.|“Resultado” está em outra frase.|“Sono” aparece em outra frase.|
+vt64-1|Contradiz: era um carimbo “sem uso”.||Extrapola: ordem não é citada.|Extrapola: o neto o achou numa gaveta.|Extrapola: valor não é citado.
+vt64-2|Leu ao pé da letra: peso não é tamanho.|Contradiz: leve era a carta feliz; aqui o peso é nenhum.||Extrapola: o conteúdo não é citado.|Extrapola: ele só diz que as recebe.
+vt65-1|Troca: a limpeza é das caixas-d’água.|Extrapola: assembleia não é citada.|Extrapola: nenhum telefone aparece.||Troca: vazamento é o que se quer evitar.
+vt65-2|A consequência é a interrupção.|Finalidade teria “para”.|O tempo é “no próximo sábado”.|Concessão teria “apesar de”.|
+vt65-3|“Apesar de” é concessão.|“Em vez de” é troca.|“Afim” junto é adjetivo: semelhante.|“Por” daria causa.|
+vt65-5||“Dúvidas” é feminino e está antes.|Eles avisam; não são avisados.|“Unidades” é feminino.|É feminino singular.
+vt66-1|Contradiz: “não se trata de abolir”.|Contradiz: usa os números como prova.||Contradiz: quem mais lê são os estudantes.|Contradiz: essa explicação é “insuficiente”.
+vt66-2|Extrapola: ajuda não é citada.|Troca: “cômoda” critica quem explica assim.||Contradiz: “insuficiente”.|Exagera: falta algo, não está tudo errado.
+vt66-4|“Leitura” só aparece depois.||“Faixa” vem depois do pronome.|“Escola” está no fim do parágrafo.|“Explicação” está no outro parágrafo.
+vt66-5|Não há preposição.|Com o “se” passivo, ele vira sujeito.|Não indica tempo nem modo.||Não há verbo de ligação.
+vt66-6|O autor não está na frase.|Prazer não recebe nada.|As telas são plural e de outra frase.||O leitor adulto só vem depois, na comparação.
+vt67-1|Contradiz: o que sobra é papel.|Extrapola: ela nem usa tecnologia.|Extrapola: pressa não é citada.|Contradiz: ele é “sorridente”.|
+vt67-4|“Cujo” indica posse.||“Caso” daria condição.|“Embora” daria concessão.|“Se bem que” daria ressalva.
+vt67-5|“A gente” inclui quem fala.|“Nós” pede “digitalizamos”.|“A gente” pede verbo no singular.||“Vós” é com quem se fala.
+vt68-1|Extrapola: o inventor não é citado.|Extrapola: os erros não são contados.|Contradiz: “o negócio não se perdeu”.||Extrapola: o uso não é comparado.
+vt68-2|Contradiz: “talvez esteja certa”.|Contradiz: ele separa os dois casos.|Contradiz: “continuo desconfiando”.|Contradiz: nos documentos, não.|
+vt68-3||Atencioso é sinônimo.|Cuidadoso é próximo.|Diligente é sinônimo.|Prestativo é sinônimo.
+vt68-4|A ironia é a frase toda.||A invenção está na frase de antes.|A mensagem aparece depois.|A máquina é quem exige.
+vt68-5|O sujeito é “o aparelho”.||O objeto direto é a oração com “que”.|Não há verbo de ligação.|Não indica tempo nem modo.
+vt69-1|Extrapola: multa não é citada.|Contradiz: “sem contratar caminhões”.|Extrapola: campanha não é citada.||Contradiz: “nem construir usinas”.
+vt69-2|Contradiz: a maioria separava o lixo.|Contradiz: a coleta foi a solução.|Contradiz: ninguém sabia o horário.||Contradiz: a consulta “mostrou outra coisa”.
+vt69-3|Contradiz: a frase compara e pende para um lado.|Contradiz: eles citam o caso.||Extrapola: punição não é citada.|Exagera: “nunca”; o texto diz “às vezes”.
+vt69-4||“Ademais” somaria.|“Porquanto” quer dizer “porque”.|“Portanto” concluiria.|“Conforme” daria conformidade.
+vt69-6||“Gestores” vem no outro parágrafo.|Os cães são quem rasga.|“Recicláveis” está no parágrafo de cima.|“Moradores” está em outra frase.
+vt70-1|Extrapola: não diz que parou de perguntar.|Contradiz: ele responde que vai dar certo sem saber.|Contradiz: viu o erro deles com carinho.||Contradiz: “não me decepcionou”.
+vt70-2|Contradiz: olha só a janela, “como quem lê o tempo”.||Contradiz: o pai errava a chuva.|Contradiz: responde com carinho.|Contradiz: a mãe e o pai também não sabiam.
+vt70-3|Irmãos não são citados.||O filho só aparece na frase seguinte.|Os leitores não são citados.|“Deles”, na mesma frase, são os pais.
+vt70-4|Infinitivo pessoal seria “saberem”.|Gerúndio seria “sabendo”.|Indicativo seria “sabiam”.||Imperativo daria ordem.
+vt70-5|Fala da frequência do erro, não da chuva.|Errar metade das vezes não é quase nunca.|Fim de semana não é citado.||Seria “todo dia”.
+vt70-6|Condição teria “se”.|Consequência teria “tanto que”.||Conformidade seria “como disse o médico”.|Causa seria “como choveu, fiquei”.
+vt71-1|Contradiz: com a mesma régua condena-se o posto.|Contradiz: prazos e metas “fazem bem”.||Troca: fechar filial é direito da loja.|Contradiz: “precisa ser cobrada”.
+vt71-2|Troca: loja e posto são opostos no exemplo.||Extrapola: o atendimento de lá não é citado.|Exagera: “sempre”; é um exemplo só.|Extrapola: não se compara a qualidade.
+vt71-3|O exemplo da loja já ficou para trás.||Quem fala é o autor, não o outro lado.|Exagera: só impede um mau uso.|Contradiz: critica fila e carimbo inútil.
+vt71-4|Tempo seria “desde que” + fato passado.||Finalidade teria “para que”.|Concessão teria “embora”.|Causa teria “porque”.
+vt71-5|Bairro e filial são detalhes do exemplo.|Impostos só aparecem depois.|Prazos e metas estão no parágrafo de cima.||Eles são escolhidos, não medidos.
+vt71-8|Completaria um nome, não um verbo.|O “se” é passivo: o que se defende é sujeito.||Não acompanha substantivo.|Não há preposição antes do “que”.
+vt72-1|Contradiz: “salvo os que dependam de assinatura”.|Contradiz: o papel segue, das 10h às 16h.|Extrapola: prioridade é de quem indicou servidor.||Troca: sexta é o prazo da indicação.
+vt72-2|Extrapola: o Protocolo não indica ninguém.|Contradiz: “recebidos normalmente”.|Extrapola: nova mensagem não é citada.|Extrapola: o formato não muda.|
+vt72-3|Quem recebe é o Protocolo.|O horário é de outro parágrafo.|Assinar é caso de outro parágrafo.||Agradecer vem só depois.
+vt72-4|Seria “fazerem”.|Seria “fizeram”.|Seria “façam”.|Seria “farão”.|
+vt73-1|Contradiz: o segundo prefere o “bom dia” decorado.|Contradiz: o primeiro critica os manuais.|Extrapola: o cliente não é criticado.||Inverteu: o primeiro critica.
+vt73-2|Exagera: reclamação não é citada.|Extrapola: custo não é citado.|Extrapola: pressa não é citada.||Contradiz: prefere o decorado ao espontâneo.
+vt73-3|Troca: quem aprende é o atendente.|Contradiz: essa é a ideia do Texto 2.|Extrapola: o cliente não pede nada.||Leu ao pé da letra: não viu o manual.
+vt73-5|Não há ordem.|Hábito seria “depende”.|Passado seria “dependeu”.||Futuro certo seria “dependerá”.
+vt74-1|Troca: bonito é o painel.|Extrapola: localizar não é citado.|Contradiz: só mostrava o monte crescer.|Extrapola: proteção não é citada.|
+vt74-2|Contradiz: ela dava “um aviso silencioso”.|Extrapola: isso não é citado.|Exagera: funciona, “desde que alguém olhe”.||Contradiz: “poucos sentem falta dela”.
+vt74-3|Os processos estão na tela; nada lhes foi tirado.|Os tribunais exibem os painéis.|Prazos é o que o painel mostra.||O painel é o que devolve.
+vt74-4|“A fim de que” daria finalidade.|“Porquanto” quer dizer “porque”.|“Assim como” compara.||“Por conseguinte” conclui.
+vt74-5||Com “poucos” seria “foram-se”.|“Monte” vem na frase seguinte.|“Alguma coisa” vem na frase seguinte.|“A pilha” está em “junto com”.
+vt74-6|Pronome não recebe artigo assim.||Advérbio não leva “o”.|Adjetivo acompanharia um nome.|O verbo ali é “crescer”.
+vt75-1|Troca: o dia das visitas é só o começo.||Contradiz: ele já quebrou duas, sem culpa.|Extrapola: preço não é citado.|Leu ao pé da letra: são toalhas guardadas.
+vt75-2|Contradiz: a tia já morreu.||Extrapola: isso não é citado.|Contradiz: agora ele usa sem medo.|Troca: a mulher só reclama, depois.
+vt75-4|Não responde “onde”.|Não nega nada.|Não responde “quando”.|Não há incerteza.|
+vt76-1|Contradiz: era aviso, não proibição.|Extrapola: ameaça não é citada.|Troca: isso era o primeiro aviso.|Contradiz: um mês para os dois.|
+vt76-2|Extrapola: o depois não foi medido.|Extrapola: outros lugares não são citados.|Contradiz: escada “faz bem à saúde”.|Contradiz: 21% contra 4%.|
+vt76-3||Extrapola: o gosto não foi medido.|Contradiz: reduziu em 4%.|Contradiz: o resultado é “depois de um mês”.|Contradiz: reduziu em 4%.
+vt76-4|Fato anterior seria “pesara”.|Não há ordem.|Não há desejo.|Hábito antigo seria “pesava”.|
+vt76-6|Intensidade seria “muito”.|Modo seria “assim”.|Dúvida seria “talvez”.|Lugar seria “ali”.|
+vt77-1|Contradiz: “se o telefone tocar, atenda”.|Contradiz: pode ser só engano.||Troca: é quem liga que procura alguém.|Contradiz: pede que converse.
+vt77-2|Não há pena de ter saído.|A louça é de quem escreve.||O recado não elogia ninguém.|Ele só avisa; não pede.
+vt77-3||“Tão” daria intensidade.|“Qual” compara ou pergunta.|“Embora” daria o contrário.|“Para que” daria finalidade.
+vt77-4|Seriam “atender” e “conversar”.|Ele pede, não duvida.|Seriam “atendendo” e “conversando”.||Seriam “atende” e “conversa”.
+vt77-5|Comparação teria “como”.|O telefone ainda nem tocou.||Consequência é conversar.|Causa teria “porque”.
+vt77-6|No presente seria “é”.|“Ir” não cabe: é engano, não vai.|“Ir” seria “se for a algum lugar”.|O infinitivo é “ser”.|
+vt78-1||Exagera: são “outras duas comarcas”.|Contradiz: a equipe de psicologia continua lá.|Contradiz: “não tem custo”.|Troca: quem espera são as crianças; os cães ajudam.
+vt78-2|Extrapola: a duração do treino não é citada.|Troca: é antes de falar.||Troca: a avaliação só diz a frequência.|Extrapola: essa espera não é citada.
+vt78-3|Contradiz: só entram “se a família autorizar”.|Troca: mensal é a avaliação veterinária.|Contradiz: “não tem custo”.|Troca: a associação só mantém o projeto.|
+vt78-4|Concluído seria “foi estendida”.|Proibição teria “não”.|Hábito seria “era estendida”.|Aponta para o próximo semestre.|
+vt79-1|Extrapola: vaidade não é citada.|Contradiz: “não preciso deles para ler”.||Contradiz: “aprendi uma coisa útil”.|Extrapola: isso não é citado.
+vt79-2||Extrapola: educação não é o motivo.|Contradiz: não é esquecer, é nunca fazer.|Contradiz: ele não resolvia.|Extrapola: escrita não é citada.
+vt79-3|Contradiz: depois ele perguntava qual era o problema.|Contradiz: ele escutou os gritos.|Leu ao pé da letra.||Contradiz: ele o convidava a falar.
+vt79-4|“A gente” está dentro da fala.||“Calma” só vem depois.|“Tudo” não é feminino.|“Uma coisa útil” está no parágrafo seguinte.
+vt79-5|A causa é a calma.|Condição teria “se”.||Comparação seria “tanta quanto”.|Finalidade teria “para que”.
+vt80-1|Extrapola: rejeição não é citada.||Contradiz: temperatura e conta de luz caem.|Extrapola: preço maior não é citado.|Contradiz: o asfalto também exige, e ninguém corta.
+vt80-2||Contradiz: ele “também exige manutenção”.|Contradiz: o asfalto dura “bem menos”.|Extrapola: não há outras árvores.|Extrapola: ninguém pede isso.
+vt80-3|Contradiz: “são conhecidos”.|Inverteu: há alfinetada, não elogio.|Contradiz: ele mesmo os usa.|Contradiz: ele os apresenta como fatos.|
+vt80-4||“Já que” daria causa.|“No entanto” não abre a oração com “custe”.|“Apesar de” pediria “custar”.|“Visto que” daria causa.
+vt80-5|“Já será outro” não deixa dúvida.|Ele constata, não deseja.||Não há ordem.|Seria “terá sido”.
+vt80-6||O verbo pede “a”: faltar A alguém.|Completa o verbo, não um nome.|O sujeito é “o que sobra”.|Não é lugar: é a quem falta.
+vt81-1|Dicionário não marca erro assim.|Termo técnico tem outra marca.|Plural é “pl.”.|“Fig.” não é desenho.|
+vt81-2|Ali seria “sinto saudade de”.|Ninguém manda uma falta.|Só um sentido cabe.||É o sentido 3, no plural.
+vt81-3|É o sentido 3, cumprimento.|É o sentido 1: já existiu.|É o sentido 1: pessoa distante.||É o sentido 1: coisa perdida.
+vt81-4|O “s.” é de substantivo.|Não há sinônimo indicado.||Figurado é “fig.”, no sentido 2.|O “f.” é de feminino.
+vt81-5||“Família” está no exemplo.|Ninguém vê uma lembrança.|“Falta” está no outro sentido.|O desejo é ver a pessoa, não a saudade.
+vt81-6|A palavra anterior é verbo: não tem gênero.|Aí seria “na”: veem-na.|Os dois estão no infinitivo.||Não há negação.
+vt82-1|Contradiz: a frase fala de morte no trânsito.|Contradiz: a cadeira é de quem falta.||Exagera para menos: “a vida não espera”.|Extrapola: falta de tempo não é citada.
+vt82-2|O sinal é só parte da frase de efeito.|Contradiz: é contra o uso ao volante.||A família só ilustra.|Extrapola: nenhum número aparece.
+vt82-4|Não há som imitado.||Não há “como”.|Nada é suavizado: assusta.|Nada é repetido.
+vt82-5||Hábito seria “respondia”.|Contradiz: ele não chegou a terminar.|Futuro seria “vai responder”.|Não há ordem.
+vt82-6||Não há coletivo.|Está escrito: celular e direção.|Vem antes.|O sujeito é conhecido.
+vt83-1|Contradiz: “não serve para lembrar”.||Extrapola: isso não é dito.|Contradiz: “risquemos os itens sem culpa”.|Contradiz: “ainda assim, defendo a lista”.
+vt83-2|Não há dado nenhum.|Extrapola: ele não fala de si.|Contradiz: “não discordo inteiramente”.|Extrapola: não ensina a montar.|
+vt83-3|“Por isso” concluiria.|“Desse modo” concluiria.|“Além disso” somaria.|“Enquanto isso” daria tempo.|
+vt83-5|“Memória” está em outro parágrafo.|“Culpa” vem depois.|“Cabeça” está em outro parágrafo.|“Tarefa” está em outro parágrafo.|
+vt83-6|Futuro seria “riscaremos”.|Hábito seria “riscamos”.|O “-mos” inclui quem fala.|Passado seria “riscamos”.|
+vt83-7|Condição teria “se”.||Causa teria “porque”.|Oposição teria “porém”.|Acréscimo teria “além disso”.
+vt84-1||Troca: a reforma explica parte dos cadastros.|Contradiz: a multa acabou.|Exagera: a prefeitura ainda “estuda”.|Contradiz: a doação é escolha de quem atrasa.
+vt84-2|Extrapola: quem pagou não é dito.|Troca: o que pode ir aos bairros é o modelo.|Contradiz: os livros voltaram pelo fim da multa.||Contradiz: multa acabou em março; reforma, em abril.
+vt84-3|Extrapola: renda não é citada.|Contradiz: a multa afastava.|Contradiz: havia livro sumido há cinco anos.|Extrapola: valor não é citado.|
+vt84-5|Finalidade teria “para que”.|Proporção teria “à medida que”.|Conclusão teria “portanto”.||Causa teria “porque”.
+vt85-1|Contradiz: a senha era dele.|Contradiz: “não tinha processo algum”.||Contradiz: sabia, e não se levantava.|Extrapola: fiscalizar não é citado.
+vt85-2|Contradiz: chamar duas vezes foge da regra.|Contradiz: trata-o com carinho.|Exagera: perguntou uma vez, depois de semanas.||Contradiz: gasta mais tempo com ele.
+vt85-4|O narrador viu acontecer.|Concluída seria “sentou-se”.||Futura seria “sentaria”.|Anterior seria “sentara”.
+vt85-5|Causa teria “porque”.||Finalidade teria “para”.|Proporção teria “à medida que”.|Consequência teria “de modo que”.
+vt85-6|Pressa não está na palavra.||O volume não é citado.|A quantidade não é citada.|Ele respondeu de boa vontade.
+vt85-7|Há um verbo só.|Ninguém é chamado.||O sujeito é “eu”, oculto.|Não explica nome nenhum.
+vt86-1|Contradiz: chás e travesseiros tratam só “o sintoma”.|Contradiz: o esforço não compensa, como o grito.|Contradiz: “não derruba apenas o motorista”.|Contradiz: “não se trata de culpar o indivíduo”.|
+vt86-2||Contradiz: o time está perdendo.|Troca: o grito é do próprio cansado.|Leu ao pé da letra.|Contradiz: ele age “sem perceber que o faz”.
+vt86-3|Extrapola: liberdade não é citada.||Contradiz: ele critica a receita caseira.|Extrapola: remédio não é citado.|Contradiz: é “tratar o sintoma”.
+vt86-5||Conclusão teria “portanto”.|Comparação teria “como”.|Concessão teria “embora”.|Causa teria “porque”; finalidade, “para”.
+vt86-6|Não são contrários.|Não são contrários.|Não são contrários.||Não são contrários.
+vt86-7||Artigo não pede preposição.|“Mensagem” vem depois da preposição.|“Difícil” só qualifica a mensagem.|Ali só há um verbo e seu complemento.
+vt87-1|Contradiz: ele responde à fala do filho.||Contradiz: ele o esconde.|Extrapola: carregador não é citado.|Contradiz: ele sabe que tem noventa.
+vt87-2|Contradiz: ele o esconde atrás das costas.||Contradiz: não entrega o aparelho.|Extrapola: conta de luz não é citada.|Extrapola: noventa é a carga, não a idade.
+vt87-4||Não indica tempo, lugar nem modo.|O sujeito é “meu celular”.|Não explica outro nome.|Não completa verbo.
+vt88-1|Contradiz: o segundo diz “medir é necessário”.|Contradiz: o segundo também reconhece.|Inverteu: o Texto 1 defende.||Contradiz: o Texto 1 a acha justa.
+vt88-2|Contradiz: o segundo pergunta se valem o mesmo.|Contradiz: o segundo quer a complexidade.||Só o primeiro fala em preferência, e é do número.|Contradiz: o segundo critica isso.
+vt88-3|Ele já sabe a resposta.||Contradiz: é o centro do argumento dele.|Troca: a petição só serve de comparação.|Contradiz: derruba a opinião do primeiro.
+vt89-1|Extrapola: confiança não é citada.|Contradiz: “sem pressa nenhuma”.|Extrapola: ninguém exigiu.|Contradiz: ela gostava da fila.|
+vt89-2|Contradiz: foi “por decreto”.|Contradiz: passaram a “esperar sentados”.|Extrapola: rapidez não é citada.|Contradiz: a confusão “acabou”.|
+vt90-1|Contradiz: “o mesmo número de horas”.|Contradiz: andam juntas.|Exagera: o estudo não fala em causa.|Contradiz: a recomendação é o silêncio.|
+vt90-2||Contradiz: foram 1.200 adultos.|Contradiz: foram dois anos.|Contradiz: dormiam o mesmo.|Extrapola: mentira não é citada.
+vt90-3|“Visto que” daria causa.|“Desde que” daria condição.|“Apesar de” pediria “dormir”.||“Uma vez que” daria causa.
+vt90-4|Preço não está em jogo.||Recomendação não tem timidez.|Humilde é qualidade de pessoa.|Pobre seria defeito; aqui é cautela.
+vt90-5|“Por acaso” é sorte.|“Por vezes” é de vez em quando.||“Por fim” é no final.|“Por hora” é a cada hora.
+vt91-1||Contradiz: “rir dele não ensina ninguém”.|Contradiz: quem passa entende.|Contradiz: isso “não significa” ser dispensável.|Extrapola: ninguém pede isso.
+vt91-4||Ele confessa, não pede perdão.|Contradiz: ele também riu.|Contradiz: “hoje me pergunto de que rimos”.|Contradiz: vai criticar esse riso.
+vt91-5|“Função” está no outro parágrafo.||Ela abre portas; não é a porta.|“Placa” está no outro parágrafo.|“Escola” está no outro parágrafo.
+vt92-1||Esses dois não são recolhidos nem recebidos ali.|Vidro vai embrulhado na coleta.|São embalagem, não itens.|Espelho não está entre os dois últimos.
+vt92-2|O telefone é para dúvidas.|Multa só se repetir.|Extrapola: isso não é citado.|Contradiz: a coleta é às terças e sextas.|
+vt92-3|Extrapola: compra não é citada.||Extrapola: o passado não é contado.|Extrapola: não há crítica, há regra.|Extrapola: não há números do ano.
+vt92-5|Comparação teria “como”.|Consequência é a multa.|Finalidade teria “para”.|Concessão teria “embora”.|
+vt92-6||Não há incerteza.|Adição teria “também”.|O lugar é “na calçada”.|Intensidade teria “muito”.
+vt93-1|Contradiz: ele sente falta do barulho.|Contradiz: o silêncio o levou ao corredor.|Extrapola: mudança não é citada.|Troca: a chaleira é só o sinal dela.|
+vt93-2|Contradiz: ele nunca soube o nome.|Contradiz: “nunca a vi”.|Extrapola: atraso não é citado.||Extrapola: os outros não são citados.
+vt93-5|Encostar-se não é bater.||Chamar é “bater à porta”.|Trancar é com chave.|Esperar não é bater.
+vt94-1|Contradiz: o pintor usou branco, e dias antes.|Contradiz: ela ajudou a desfazê-la.||Contradiz: ninguém contou nada.|Extrapola: o pingo está nela, no dia do sol.
+vt94-2|Contradiz: o síndico falou com eles.|Extrapola: luz não é citada.||Contradiz: teve resmungo, e houve o sol.|Contradiz: o sol mostra interesse.
+vt94-4|Daria causa.|Daria troca.|Daria concessão.||Daria comparação.
+vt94-5||“Vai ser” é futuro.|“Seria” é hipótese.|“É” é presente.|“Fosse” é subjuntivo.
+vt94-6|“De novo” seria repetição.|“Anteriormente” seria tempo.|“Finalmente” seria fim de espera.||“Imediatamente” seria rapidez.
+vt95-1|Contradiz: “ganha-se tempo”.|Troca: o que conta é já conhecer ou não.||Contradiz: sem pausa, a informação “entra e sai”.|Contradiz: “não proponho que se jogue fora”.
+vt95-2||Contradiz: a conta “fecha”.|Extrapola: esforço não é citado.|Leu ao pé da letra.|Contradiz: “a conta fecha no relógio”.
+vt95-3|Contradiz: “entra e sai”.|Leu ao pé da letra.|O casaco mostra que vai embora logo.|Extrapola: incômodo não é citado.|
+vt95-4|Contradiz: “razoável”.|Contradiz: “ganha-se tempo” é o motivo.|Contradiz: depois vem o “mas”.|Extrapola: venda não é citada.|
+vt95-5|“Porque” daria causa.|“Ou seja” explicaria.|“Portanto” concluiria.|“Além disso” somaria.|
+vt95-6|“Caber” é direito que assiste a alguém.|Socorrer é assistir o doente.||Ajudar é assistir o doente, sem “a”.|Morar é assistir em um lugar.
+vt96-1|Contradiz: nas 22 de papel caiu 9%.||Contradiz: 118 de 140.|Contradiz: “não é possível falar em economia”.|Troca: esse gasto não foi calculado.
+vt96-2|Extrapola: erro não é citado.|Extrapola: isso não é dito.|Contradiz: caiu 9%.||Contradiz: “explica a maior parte”.
+vt96-3|Troca: a maior parte é do digital.|Contradiz: reduziram 9%.|Exagera: caiu 61%, não acabou.|Contradiz: a economia não foi medida.|
+vt96-4|Folhas não adotam processos.|Entrevistados não são citados.||“Páginas” só vem depois.|“Processos” é masculino.
+vt96-5|Não é sorte: é ao mesmo tempo.||Os dois vão juntos.|Exagera: mesmo tempo não prova causa.|Extrapola: repetição não é citada.
+vt97-1|Contradiz: leu duas vezes e guardou a lista.|Extrapola: arrependimento não é citado.||Contradiz: abriu tantas vezes que gastou.|Contradiz: ele já tinha devolvido o jornal.
+vt97-2|O gasto é só “nas dobras”.|Contradiz: estava na carteira.||Água mancharia tudo.|Era o jornal do dia da aprovação.
+vt97-4|Contradiz: durou “anos”.|Extrapola: isso não é dito.||Contradiz: ele ficou decepcionado de verdade.|Contradiz: a lista sublinhada mostra orgulho.
+vt97-5|Nenhum dos dois é causa.||“De novo” não é força, é repetição.|“Com cuidado” é como dobrou.|“De novo” não é modo.
+vt97-6|“Às vezes” só diz quando.|“Isso” é o que ele dizia.||O jornal só aparece depois.|“Muito” está na frase de antes.
+vt98-1|Contradiz: ele chama a frase de “cômoda”.|Extrapola: distância de escola não é citada.||Contradiz: o gosto “forma-se com o uso”.|Contradiz: a fila mostra procura.
+vt98-3|Contradiz: livro trancado afasta o leitor.|O sentido é o comum.||Não há erro na expressão.|A frase é da escola, não de um romance.
+vt99-1|Contradiz: partiu um pedaço com gosto.|Exagera: foi uma vez.||Extrapola: moradia não é citada.|Contradiz: ela sorriu.
+vt99-2|Contradiz: “já tive”.|Troca: gastou a pressa, não a paciência.||Contradiz: escolhe os pães um a um.|Leu ao pé da letra.
+vt99-4|Não há deboche dela.|É o contrário: saiu sem ela querer.||O tamanho não é citado.|A duração não é citada.
+vt99-5||Não se compram segundos.|O ponteiro está só na comparação.|Não se compram minutos.|Sapatos não são citados.
+vt99-6|O padeiro só aparece na comparação.||O ponteiro só aparece na comparação.|Os pães são o que se escolhe.|O relógio é dela.
+vt100-1|Exagera: é mudar o elogio, não parar.|Extrapola: isso não é comparado.||Extrapola: a nota baixa pode vir para todos.|Extrapola: esconder não é citado.
+vt100-2|Contradiz: a tarefa é difícil para ela.||Troca: é medo, não falta de capacidade.|Extrapola: grupo não é citado.|Extrapola: a escola não é criticada.
+vt100-3|Extrapola: o cargo não é citado.|Leu ao pé da letra.|Leu ao pé da letra.||O texto não fala do próprio nome.
+vt100-4|Finalidade teria “para”.|Comparação teria “como”.|Oposição teria “porém”.||Condição teria “se”.
+vt101-1|Extrapola: controle não é citado.||Troca: “lavável” é o piso que restou.|Contradiz: quer os bancos de volta.|Contradiz: critica virar “lugar de atravessar”.
+vt101-2|Contradiz: “mas convém perguntar”.|Contradiz: não há dado nenhum.|Contradiz: ele explica o que protege a rua.|Troca: esse é o argumento dos outros.|
+vt101-4|Seria “mal chegou, saiu”.|É o contrário.|Sombra não tem maldade.|A questão é quanto, não como.|
+vt101-5|“A grade” pede “restou”.|“Os pisos” pede “restaram”.||“O piso” pede “restou”.|São vários: “restaram”.
+vt101-6|“Piso” está no outro parágrafo, no singular.|“Hábito” está no singular.|Contradiz: são pessoas; ocupam-se bancos.||“Olhos” não se ocupam.
+vt102-1||Extrapola: isso não é citado.|Extrapola: rejeição não é citada.|Leu ao pé da letra.|Contradiz: tudo “se negocia”.
+vt102-2||É uma palavra que foi traduzida.|Autor não entra na palavra.|Pressa não entra na palavra.|Ela muda, mas não perde todo o sentido.
+vt102-4|Contradiz: “sem que uma delas esteja errada”.|Contradiz: podem, com alguma perda.||Extrapola: pedido não é citado.|Contradiz: é “do mesmo livro”.
+vt102-5|Seria “em sussurro”.|Seria “em poucas palavras”.|Seria “no papel”.|Seria “às pressas”.|
+vt102-6|Extrapola: fama não é citada.|Contradiz: o leitor leu e “nem percebe”.||Extrapola: isso não é citado.|Contradiz: ele chama isso de elogio.
+vt103-1|Contradiz: no fim ninguém sabe as horas.||Contradiz: zomba até do aplicativo de controle.|Extrapola: trocar não é citado.|Contradiz: o vídeo é parte da perda de tempo.
+vt103-2|Extrapola: isso não é dito.|O elogio é falso: a culpa não resolve nada.|Contradiz: ele manda sentir culpa.||Leu ao pé da letra.
+vt103-4||Ver de novo não é ver o seguinte.|Contradiz: a meia hora passa com muitos.|“Também” repete a duração, não quem enviou.|Ele nem olha as horas.
+vt103-6|Contradiz: “dirá que não sabe”.|Extrapola: apagar não é citado.|Extrapola: relógio não é citado.||Contradiz: ele guarda o aparelho no bolso.
+vt104-1|Contradiz: ninguém deveria esperar uma geração.|Contradiz: por “quem mais sofre para usá-los”.|Contradiz: “não atingiu todos do mesmo modo”.|Contradiz: não quer “voltar ao carimbo”.|
+vt104-2|Extrapola: essa demora não é comparada.|Troca: os óculos são só o exemplo.||Extrapola: venda não é citada.|Contradiz: isso acabou para quem mora longe.
+vt104-3|Extrapola: fim não é citado.|Extrapola: idosos e jovens não são comparados assim.|Extrapola: preferência não é citada.|Contradiz: “já nascem conectadas”.|
+vt104-4|Contradiz: ele os descreve bem.|Contradiz: reforça que não quer voltar atrás.|Contradiz: quer a tela como “porta principal”.|Extrapola: a criação da tela não tem culpado.|
+vt104-5|Formulário é a “papelada”.|É o contrário: humor ruim.|Conversa não é citada.||A demora não é citada ali.
+vt104-7|Falsificar não é citado.|É o contrário do digital.||O balcão era o lugar da espera.|Juízes não são citados.
+vt105-1|Contradiz: “nunca tinha sido uma crítica”.||Contradiz: elogio era o que faltava.|Contradiz: ele fazia a pergunta a si mesmo.|Extrapola: desculpa não é citada.
+vt105-2|Contradiz: o “em casa” tira o mérito.|Extrapola: gosto não é citado.|Extrapola: proibição não é citada.||Extrapola: quem ensina são os pais.
+vt105-3|Extrapola: explicar não é citado.|Contradiz: ela esperou, e ele não elogiou.|Contradiz: “não facilitava”.||Contradiz: ele fica estudando o tabuleiro.
+vt105-4|Contradiz: “resolvi do meu jeito”.||Troca: o pai jogava com todas as peças.|Contradiz: “perde às vezes”.|Contradiz: “perde às vezes”.
+vt105-5|Contradiz: quem foi à cozinha foi a mãe.|Contradiz: o bispo foi o que ela não viu.||Troca: a alegria é pela resposta, não pela derrota.|Extrapola: desistir não é citado.
+vt105-6|A dama é peça da história antiga.||Não se pergunta a uma partida.|Amiga não é citada.|São assunto dos livros.
+vt106-1|Extrapola: frequência não é comparada.|Contradiz: o texto cita sono e pressão.|Contradiz: o efeito não depende de se incomodar.|Contradiz: cidades mapearam as ruas ruidosas.|
+vt106-2|Extrapola: a audição não é comparada.|Contradiz: as noites são “mal dormidas”.||Contradiz: “o corpo não esquece”.|Extrapola: mudança não é citada.
+vt106-3|Contradiz: “nenhuma dessas medidas é cara”.|Exagera: reduziram, não eliminaram.|Contradiz: já foram feitas.|Troca: hospitais são onde se reduziu a velocidade.|
+vt106-4|Extrapola: tamanho não é citado.|Contradiz: ouve-se “o recreio da escola”.|Contradiz: ela tem conversa e vendedor.|Contradiz: são os sons que se quer ouvir.|
+vt107-1||Troca: renda é argumento dos defensores.|Exagera: “apenas”; é um dos bons usos.|Contradiz: “na maior parte das vezes, é inútil”.|Exagera: “não se trata de condenar”.
+vt107-2|Extrapola: horário não é citado.||Contradiz: ela nasceu com eles.|Extrapola: distância não é citada.|Contradiz: só veio quando “alguém ofereceu urgência”.
+vt107-3|Contradiz: “são verdadeiras”.||Contradiz: ele responde aos dois.|Troca: são dos defensores da entrega.|Contradiz: mantém a crítica até o fim.
+vt107-4|Extrapola: lentidão não é citada.|Contradiz: o remédio é um bom uso.||Contradiz: o problema é ela virar regra.|Contradiz: a lista evita o pedido.
+vt107-6|Indiscreta é pessoa que se intromete.|Rara e valiosa seria elogio.||Não há graça: há ironia.|Isso é qualidade de gente.
+vt107-7|A consequência é caber em uma viagem.|Comparação teria “como”.|Finalidade teria “para que”.||Causa teria “porque”.
+vt108-1|Contradiz: o diploma “não serviria para nada”.||Extrapola: disputa não é citada.|Contradiz: tirava dez.|Contradiz: a escolha foi dela.
+vt108-2||Troca: a vista é por que ela sentou na frente.|Contradiz: deram três canetas a ela.|Troca: a prova vem depois.|Extrapola: medo não é citado.
+vt108-3|Extrapola: reprovação não é citada.|Troca: o pedido foi falar à turma.|Contradiz: “não para consolá-la”.||Extrapola: isso não é citado.
+vt108-4|Leu ao pé da letra.||Contradiz: ela escolheu História.|Contradiz: ela “detesta a frase”.|Contradiz: mudar é o que ela quer.
+vt108-6|O livro não fala de Dalva.|A aula trataria do episódio.|O livro não fala do telefonema.||O livro não fala da prova dela.
+vt108-7||“O português” é de Dalva; o de Bruna está escrito.|“As duas” só vem depois.|“Tiravam” é da frase seguinte.|Bruna é uma só: verbo no singular.
+m208|Para eles bastam um ano ininterrupto e idoneidade moral. Os quinze anos, sem condenação penal, são dos outros estrangeiros (art. 12, II).|O § 4º tem só duas hipóteses de perda, e adquirir outra nacionalidade não está entre elas.||O cancelamento é por sentença judicial (§ 4º, I).|A renúncia não impede readquirir a nacionalidade originária, nos termos da lei (§ 5º).
+rlmv-1-q4|Mantém o “e”: exigiria as duas negações ao mesmo tempo.||Ainda vale quando as duas coisas acontecem, e é isso que se quer negar.|Só trocou o “e” por “ou”; faltou negar as partes.|Fala de todos os processos; a frase é sobre um só.
+# ---------- Direito: cada errada diz o que a lei manda de verdade (31/12/2026) ----------
+l18|Ordem judicial só vale durante o dia (XI).|Dispensa autorização; exige só aviso prévio (XVI).|Suspender pede decisão judicial; o trânsito em julgado é só para dissolver (XIX).||O nato nunca é extraditado (LI).
+m206||Por crime comum, só se praticado antes da naturalização.|Vale só para o nato.|O crime posterior só entra se for tráfico de drogas.|Inverte: o nato é quem nunca é extraditado.
+ls-dp-29||Não prescreve nunca (XLII).|Sem graça nem anistia são os hediondos, a tortura, o tráfico e o terrorismo (XLIII).|Também é inafiançável.|Essa é a fórmula do inciso XLIII; o racismo é imprescritível.
+ls-dp-30|Hediondo também exige flagrante ou ordem do juiz.|Delegado não prende para averiguar: falta ordem do juiz.|Contravenção não está na exceção.|É causa que exclui o crime, não exceção à regra da prisão.|
+ls-dp-32|São dos Estados, não das Forças Armadas.||São militares, não civis.|Quem os comanda é o Governador.|Da União são as Forças Armadas.
+ls-dp-33||Defesa civil é dos bombeiros.|É da polícia penal (§ 5º-A).|É da Polícia Rodoviária Federal (§ 2º).|É da Polícia Civil (§ 4º).
+ls-dp-34|O comando é do Governador; o Secretário é auxiliar dele.|O Presidente comanda as Forças Armadas.||São reserva do Exército, mas não recebem ordens dele.|O Ministro é da União; a PM é estadual.
+vj-jcrenca-1|O Tema 386 admite a mudança, com razoabilidade.|Não é absoluto: cede se o ônus for desproporcional.||O pedido cabe mesmo sem previsão no edital.|O STF não exigiu lei específica.
+vj-jcrenca-2|A idade em si não importa; importa o motivo.|Tratar igual não basta: falta o motivo.||Sindicato não decide isso.|Edital sozinho não legitima.
+vj-jesquec-1|O tempo sozinho não proíbe, nem depois de vinte anos.||Vale para TV, jornal e internet.|O tipo de crime não muda a regra.|Pena cumprida não apaga fato verdadeiro.
+vj-jesquec-2|Proibir antes seria censura.|A liberdade não cobre o abuso.||O tempo não apaga a ofensa.|A forma ofensiva responde, mesmo com fato verdadeiro.
+vj-jigual-1||O STF afastou o benefício na ADPF 334.|O reconhecimento do curso não muda nada.|Ter estudado não justifica tratamento melhor.|O tipo de crime não entrou na decisão.
+vj-jcarac-1|É o contrário: a minoria também é protegida.||A maioria não pode suprimir.|Não dependem de votação.|Valem mesmo contra a maioria.
+vj-jcarac-2|Cedem quando há conflito com outro direito.|Os primeiros foram os de liberdade.||Surgiram aos poucos, por gerações.|São irrenunciáveis.
+ls-dp-31||Certa: LXIII.|Certa: LVIII.|Certa: LXIV.|Certa: LXV.
+m219|Dos 16 aos 18 pode, se quiser.|Conscrito não pode alistar-se durante o serviço.||Estrangeiro não se alista, more há quanto tempo morar.|Para as duas, o voto segue facultativo.
+m221|Falta a iniciativa popular.||A cassação é vedada; a improbidade suspende.|É condição, sim (art. 14, § 3º, V).|É exigido para todo cargo (art. 14, § 3º, IV).
+vd-cf-7|De dia, com ordem judicial, pode.|A ordem do juiz só vale durante o dia.|Polícia junto não muda o horário.||Testemunha não muda o horário.
+vd-cf-9|A Constituição pede decisão do juiz, não lei.|Cabe, com decisão transitada em julgado.|Sem trânsito em julgado, só a suspensão.||Autoridade administrativa não dissolve associação.
+vd-cf-10|Ulterior, sim, mas só se houver dano.|Prévia e em dinheiro é a da desapropriação (XXIV).|Com perigo público iminente, não pode recusar.|É só uso temporário.|
+vd-cf-12||Crime comum anterior à naturalização também autoriza.|Não precisa perder a nacionalidade.|É o contrário: tem de ser anterior.|Isso vale para o nato.
+vd-cf-15|O coletivo é de partido, sindicato e associação (LXX).|Injunção é para falta de norma (LXXI).|O autor é isento, salvo má-fé.||Habeas data busca dados da própria pessoa.
+vd-cf-16||Número de associados não importa.|Falta um ano de funcionamento.|É um ano, não dois.|Associação também tem, com um ano.
+vd-rem8-5|Precisa de um ano.|Precisa de representação no Congresso.|Não é privativo de ninguém.|O cidadão tem a ação popular.|
+vd-rem8-6||O patrimônio histórico está na lista.|Assistência não dá a cidadania que falta.|Não é qualquer pessoa: é o cidadão.|Não há custas, e o problema é não ser eleitor.
+vd-rem8-7||Mandado de segurança e injunção não estão no inciso.|Só os dois habeas.|De boa-fé, é isento.|O mandado de segurança não está no inciso.
+vd-rem8-9|Vale para qualquer autoridade pública.||Direito líquido e certo se prova com documento.|Se cabe habeas corpus, não cabe mandado de segurança.|A exclusão é de habeas corpus e habeas data.
+vd-rem8-10|Escritura não está na lista.|Nenhum dos dois está na lista.||Casamento não está na lista.|Casamento não está na lista.
+vi-cf-1|Recusar as duas tira a proteção.|Não é crime: é perda de direitos.||A exceção é esta: recusou também a alternativa.|Perde direitos, não a nacionalidade.
+vi-cf-2|O texto não exige capelão.|Faltam as militares.||Vale para qualquer religião.|Faltam as civis.
+vi-cf-3||O estrangeiro também trabalha.|A lei pode exigir qualificação.|Sindicato não é condição.|Não depende de autorização.
+vi-cf-4|Só a lei pode exigir qualificação.|Injunção é para norma que não funciona sem lei.|A falta de lei deixa livre, não proíbe.||Não depende do juiz.
+vi-cf-6|Custas não entram no contraditório.|Júri é só para crime doloso contra a vida.|Não há recurso garantido ao Supremo.||Falta a segunda metade: reagir.
+vi-cf-8||Guerra declarada só libera a pena de morte.|Vale para qualquer pena.|Nem para o naturalizado.|Votação não muda a proibição.
+vi-cf-10|Não há meio-termo: é isento.|Perder não basta: só má-fé comprovada.|É isento dos dois.|Isso não é efeito da ação popular.|
+vi-cf-11|Os dois usam outras ações.|Partido usa o mandado de segurança coletivo.|Associação usa o mandado de segurança coletivo.|Falta a cidadania: não votam.|
+vi-cf-12|Vale para qualquer idade.|OAB e delegado não estão no inciso.||Ministério Público e Defensoria não estão no inciso.|É imediatamente, e falta a família.
+vi-cf-13|Dívida de banco não prende.||Tributo não entra no inciso.|Se há desculpa aceitável, não prende.|Tem de ser voluntário.
+vi-cf-15|Não espera ninguém: é imediata.|Fiança é para prisão legal.|Quem relaxa é o juiz, na hora.|Delegado não decreta preventiva.|
+vi-cf-16|As de interesse particular também são devidas.|Taxa não é motivo de recusa.||A data do ato não importa.|A opinião do chefe não é motivo.
+vi-cf-17|Não precisa de ordem.||Pobreza é condição do registro e do óbito (LXXVI).|Não há taxa.|Vale para defesa de direitos em geral.
+vi-cf-20|Confirmar não limpa a prova.|Autorização depois não conserta.||Vale em qualquer processo.|A gravidade não muda nada.
+vi-cf-22|O parecer não é exigido.|Prefeito não dissolve associação.||Não precisa chegar ao Supremo.|Sem trânsito em julgado, só suspende.
+vi-cf-23|Conveniência não está no inciso.||Não são eles que pesam.|Repercussão não está no inciso.|Valor e dificuldade não estão no inciso.
+wa-cf1-1|Só se recusasse também a alternativa.||Não há suspensão: ele cumpriu a alternativa.|Cumpriu a alternativa: não há falta.|A troca é por prestação, não por multa.
+wa-cf2-1|Faltam as civis.|Vale para qualquer religião.|Faltam as militares.||Não depende de ordem do juiz.
+wa-cf6-1|Juiz natural é quem julga.|O problema é a defesa, não a rapidez.|Vale também no administrativo.||Presunção de inocência é outro inciso (LVII).
+wa-cf3-1|Não depende do juiz.|É o contrário: sem lei, é livre.|Só a lei pode exigir curso.|Sindicato não é condição.|
+wg-cf-16|Contribuir não é condição.||Desemprego não é o critério.|Filhos não são o critério.|Idade não é o critério.
+vd-cf8-12|O texto só admite o coletivo.|Basta convenção ou acordo coletivo.|A Justiça não precisa autorizar.|Há exceção: a negociação coletiva.|
+vd-cf8-14|Nem aprendiz trabalha à noite antes dos 18.|Aos 16 pode trabalhar, mas não à noite.|Aos 16 já pode trabalhar; o problema é a noite.|Autorização dos pais não muda a regra.|
+vd-cf-21|A garantia vale “ainda que suplente”.|Começa no registro da candidatura.||Falta grave permite a dispensa.|É um ano, e a falta grave quebra a garantia.
+vd-cf-22|O Estado não autoriza sindicato.||O mínimo é a área de um Município.|O sindicato existente não decide isso.|É livre, mas um só por categoria na mesma base.
+vd-sin3-4|Vota em tudo.||Pode também ser votado.|Pode também votar.|Aposentar não tira a filiação.
+vd-cf8-15|Dura até um ano depois do mandato.|Alcança o suplente.||Passado um ano, pode.|Pagar não legitima a dispensa.
+vd-cf8-16|Um Município é o mínimo.||Vota e pode ser votado.|É obrigatória.|Ninguém é obrigado a ficar filiado.
+vd-cf8-17|Quem decide são os trabalhadores.|Não é vedado: a lei cuida do que não pode parar.||Não depende de autorização.|O abuso é punido.
+xa-cf-1|Os empregadores também participam.|Partidos não estão no artigo.|Discutem e deliberam.||São os dois lados, não só o patronal.
+vd-cf8-18||Só com mais de duzentos.|Vem da Constituição, não do regulamento.|O número é duzentos.|O representante é eleito, sem passar pelo sindicato.
+vd-cf-2|Registro é para quem não estava a serviço do Brasil.|Basta a mãe brasileira a serviço.||Residir e optar é para quem não estava a serviço.|Quem nasce nessa condição é nato.
+vd-cf-4||Casamento não é requisito.|Exame não está no artigo.|Isso é para as outras nacionalidades.|Renúncia não é exigida.
+vd-cf-5|Outra nacionalidade não tira mais a brasileira.|O nato também pode pedir.|Sentença é para cancelar naturalização.|Ele pode readquirir depois.|
+vd-cf8-3|Casamento não é requisito.|São requisitos de outras nacionalidades, e lá são quinze anos.|Renúncia não é exigida.||Quinze anos é para outras nacionalidades.
+vd-cf8-4|Está na lista dos natos.|STF só nato; STJ, não.|Está na lista dos natos.||Está na lista dos natos.
+vd-cf8-5|Tempo de residência não resolve.|Deputado ele pode ser.||Ser deputado não basta para presidir.|Reciprocidade é regra dos portugueses.
+vd-cf8-6|Morar fora não cancela.|Só fraude na naturalização ou atentado à ordem constitucional.|Tem de ser por sentença, não por decreto.|Outra nacionalidade não cancela.|
+vd-cf8-7|Não é automática: depende de pedido.|O nato não vira naturalizado.|Suspensão não existe.|O motivo da outra nacionalidade não importa.|
+vd-cf8-8||Basta seguir a lei.|Quinze anos é de estrangeiro que se naturaliza.|Ele readquire a originária: volta a ser nato.|O § 5º garante a volta.
+vd-cf8-9|São os direitos do brasileiro, não só o voto.|Ele continua português.|Não há naturalização automática.|Há ressalvas, como os cargos de nato.|
+vz-cf-1||Deputado o naturalizado pode ser.|Senador o naturalizado pode ser.|Da Justiça, não; da Defesa, sim.|Governador o naturalizado pode ser.
+vz-cf-2||Isso é para país de língua portuguesa.|Casamento não é requisito.|Renúncia não é exigida.|Ele já passou dos quinze anos.
+vz-cf-3|Casamento não entra; a opção, sim.|Ela não é estrangeira pedindo naturalização.||O serviço conta na época do nascimento.|Isso é naturalização de país de língua portuguesa.
+vz-cf-4||Morar fora não faz perder.|Casar com estrangeiro não faz perder.|Crime comum não faz perder.|Deixou de ser motivo em 2023 (EC 131).
+vd-cf8-10||Os Municípios também podem.|Estados, DF e Municípios também podem.|O oficial é só o português.|Moeda não é; falta o selo.
+vz-cf-5|O idioma oficial é um só.|São bandeira, hino, armas e selo.|DF e Municípios também.|O hino é símbolo.|
+vd-cf-24|Nenhum dos dois depende de concurso.|Quem é só de efetivo é a função de confiança.|O cargo em comissão aceita gente de fora.|Essas são só de servidor efetivo.|
+vd-cf-26|Publicidade não é promoção pessoal.|Informar não autoriza foto e nome.||O dinheiro de quem paga não muda nada.|Vale em qualquer ano.
+vd-cf3-1|O teto vale na acumulação.|Sem horário compatível, não pode.|O ente não importa.||Professor acumula também com outro cargo de qualquer natureza.
+vd-cf3-2|A proibição alcança as autarquias (XVII).|Chefe não autoriza o que a Constituição veda.||O teto só importa quando a acumulação é permitida.|Horário compatível só ajuda nas três exceções.
+vd-cf3-4|Ela ainda pode trabalhar em outra função.|Mantém a do cargo de origem.||Recondução é voltar ao cargo anterior.|Disponibilidade é para cargo extinto.
+vd-cfk-1||O estrangeiro também, na forma da lei.|Não se limita a comissão.|Depende de lei.|O naturalizado também, e o estrangeiro.
+vd-cfk-3|O mesmo Poder não abre exceção.|Orçamento não libera.|Vale também dentro do mesmo Poder.||Atribuição igual não autoriza a vinculação.
+vd-cfk-4|Alcança as empresas públicas.|Alcança também as funções.|Empresa privada contratada não entra.||Vai além da administração direta.
+vd-cfk-5|Não há percentual permitido.|Vale para todo servidor.|Nem lei específica pode reduzir.||Há ressalvas, como o teto.
+vd-cfk-6|Precisa de lei que preveja o caso.||Tem de ser necessidade temporária.|Concurso é para cargo efetivo.|O inciso IX abre essa exceção.
+vd-cfk-7|É suspensão, não cassação; e os bens ficam indisponíveis.||Nacionalidade não se perde por isso.|Prisão administrativa não existe ali.|Disponibilidade é para cargo extinto.
+wg-cf-1|É nula, e de ofício.|Urgência autoriza contrato temporário, não cargo efetivo.||Câmara não dispensa concurso.|O nível do cargo não dispensa concurso.
+wg-cf-3|Os antigos vêm antes, sem disputa.|Já foram aprovados.||O prazo ainda corre: o direito continua.|É o contrário: eles são os primeiros.
+wg-cf-6|É anual.|É assegurada, não facultativa.|Os índices são os mesmos.||É anual, não a cada dois anos.
+wg-cf-7|Regulamento não vence a Constituição.|Não há número permitido.|Vale para todo cargo.||Irredutibilidade não obriga a somar acréscimo sobre acréscimo.
+wg-cf-8|É o Legislativo que autoriza.|Licitação é para contratar.|O Tribunal de Contas só fiscaliza.|Lei complementar define a área da fundação (XIX).|
+wg-cf-11|Vale para todo cargo eletivo.|Não há essa divisão.||Há três exceções; uma é o eletivo.|Não depende da Câmara.
+wg-cf-12|É o limite do Legislativo.|É o limite do Executivo.||Eles é que são limitados.|Não servem de limite.
+vd-cf-27|Não precisa sair do cargo.|Isso é sem horário compatível.|Recebe também a do mandato.||Optar é para quem não consegue conciliar.
+vd-cf-28||Afasta, não exonera.|Isso vale só para vereador.|Recebe uma das duas.|Pode escolher a do cargo.
+vd-cfk-8|O mandato continua.|Acumular exige horário compatível.|Afasta, não exonera.||Pode escolher a do cargo.
+vd-cfk-9|Não fica no cargo.|Isso vale só para vereador.||Optar é para prefeito e vereador.|Não perde: só se afasta.
+vd-cfk-10|A exceção é merecimento, não antiguidade.|Há uma: merecimento.||Conta para quase tudo.|Conta para quase tudo.
+vd-cf3-8|Só as temporárias e as ligadas a função.|O texto fala das temporárias, não das permanentes.|Tempo de serviço não está no parágrafo.||Lei específica e verba indenizatória não estão no parágrafo.
+vd-cf3-9|Prêmio também é vedado.|Isso é de servidor comum, não de membro de Poder.||Verba de representação também é vedada.|Recebem subsídio, não vencimentos.
+vd-cf8-22|Era a regra antiga dos décimos.||Tempo de exercício não libera mais.|Lei estadual não vence a Constituição.|Nem na aposentadoria.
+vd-cf8-23|Fica de fora: o estável não precisa dele.|Fica de fora da lista.|Fica de fora da lista.||Fica de fora da lista.
+vd-cf8-24|O próprio é de quem tem cargo efetivo.|Ninguém escolhe o regime.||A complementar é facultativa.|Três anos é prazo de estabilidade.
+vd-cf-30|Estável não é exonerado por isso.|Não se aposenta: espera novo cargo.|Há remuneração, proporcional.||É proporcional, e não há prazo.
+vd-cf-31|Não depende do juiz.|O curso não é condição.|O concurso já foi feito.|O chefe não autoriza nada.|
+vd-cf3-6|Certa: § 1º, I.||Certa: § 1º, III.|Certa: § 1º, III.|Certa: § 1º, II.
+vd-cf8-20|Está previsto na Constituição (art. 169).|Certa: § 1º, II.|Certa: § 1º, I.|Certa: § 1º, III.|
+vd-cf8-21|É proporcional.||Reintegrar é devolver quem foi demitido ilegalmente.|Estável não é exonerado por isso.|Não se aposenta: espera novo cargo.
+vz-cf-6|A avaliação é obrigatória (§ 4º).|Cargo em comissão não gera estabilidade.|Com ampla defesa, pode perder (§ 1º, II).|São três anos.|
+vz-cf-8|É proporcional.|É proporcional, e não há prazo.||A conta é pelo tempo de serviço, não metade fixa.|Cargo em comissão não entra na conta.
+vd-cf92-4|O TST também está na lista (II-A).||É do Poder Judiciário.|Entrou depois, pela EC 92/2016.|Tem inciso só para ele (II-A).
+m209|Está na lista dos natos.|Está na lista dos natos.|Está na lista dos natos.|Está na lista dos natos.|
+p22|A ação é contra o Estado (Tema 940).|É objetiva: bastam a conduta, o dano e o nexo.||Não depende de condenação criminal.|A atividade policial também gera responsabilidade.
+vi-im-1|A forma culposa não existe mais.|Voluntariedade não basta (§ 2º).|O dolo se prova, não se presume.||O tipo de cargo não muda a regra.
+vi-im-2|Saber que o ato é público não é querer o ilícito.|Erro grosseiro não é dolo nesta lei.||A própria lei diz que não basta.|Negligência é culpa, e a lei exige dolo.
+wa-im1-1|O Tribunal de Contas não precisa confirmar.||Vale ainda que não pacificada.|A lei não faz essa ressalva.|Não precisa de súmula.
+wa-im1-2|O fim ilícito tem de ser provado.||Culpa, mesmo grave, não é punida.|É o contrário do § 2º.|Nada se presume aqui.
+vd-imp-6|Exige dolo.|Não precisa de contrato.|Responde também por improbidade.||Alcança quem induz ou concorre com dolo.
+vd-imp-13|Tem a obrigação de reparar.|Só até o limite da herança.||Não precisa ter participado.|Só a reparação passa; as outras sanções, não.
+vd-imp-2||É improbidade, além da falta disciplinar.|Não depende de estrago na máquina.|Quem usa para si cai no art. 9º.|Seria, se ele deixasse um terceiro usar.
+vd-imp4-1||Basta receber a vantagem.|Seria, se ele nada recebesse.|É improbidade, não só falta disciplinar.|Quem recebe vantagem cai no art. 9º.
+vd-imp4-3|É improbidade, não mera falta.|O art. 9º não exige dano.|Recebeu vantagem: é o art. 9º.|Quem ganhou foi ele: é o art. 9º.|
+vd-i18-1|Seria, se ele deixasse outro usar.||É improbidade, além da falta disciplinar.|Quem usa para si cai no art. 9º.|Não há forma culposa.
+vd-i18-5|Recebeu vantagem: é o art. 9º.|Basta receber a vantagem.|Seria, se ele nada recebesse.||Todo ato de improbidade exige dolo.
+vd-i18-7|Não depende do resultado da decisão.|Quem ganha é ele: é o art. 9º.|Ele tem vantagem: é o art. 9º.|O horário não muda nada: ele continua no cargo.|
+vd-imp-3|Houve perda patrimonial: é o art. 10.||Não precisa receber nada.|Quem ganhou foi o terceiro.|Deixar o terceiro usar já é improbidade.
+vd-imp4-2||É improbidade, além do que couber no penal.|Houve perda patrimonial: é o art. 10.|Não precisa receber nada.|Ele nada recebeu.
+vd-imp4-5|A lei não faz essa troca.|Reincidência não entra na regra.||Sem perda efetiva, não há valor a devolver.|O dano tem de ser efetivo, não presumido.
+vd-i18-2||Exige dolo, não culpa grave.|Houve perda patrimonial: é o art. 10.|Quem ganhou foi o empresário.|Não precisa receber nada.
+vd-i18-3|A forma culposa saiu da lei em 2021.|Os princípios também exigem dolo.|Ele nada ganhou.|Sem dolo não há sanção, nem reduzida.|
+vd-imp-4|É parente por afinidade.|Nepotismo está no art. 11, não no 10.||A livre nomeação não permite nepotismo.|Nepotismo está no art. 11, não no 9º.
+vd-imp-5|Revelar segredo está no art. 11.||É improbidade também.|Independe de dano (§ 4º).|Quem ganhou foi o conhecido.
+vd-imp4-4|Fraudar concurso está no art. 11.|O benefício pode ser de terceiro.|Não depende da posse.|O agente nada recebeu.|
+vd-i18-4|Nepotismo está no art. 11, não no 9º.|Nepotismo está no art. 11, não no 10.||Afinidade também conta, até o 3º grau.|A livre nomeação não permite nepotismo.
+vd-i18-6|Fraudar concurso está no art. 11.||O mérito do amigo não apaga a fraude.|O agente nada recebeu.|É improbidade, ainda que também seja crime.
+vd-i18-8||Está no art. 11, XII.|O caso tem inciso próprio no art. 11.|O caso tem inciso próprio no art. 11.|A institucional não pode exaltar o agente.
+vd-imp-9||Essa é a do enriquecimento ilícito.|Essa é a da lesão ao erário.|Essa é a do enriquecimento ilícito.|O inciso III não traz a perda da função.
+vd-imp3-1|O inciso III não traz a perda da função.||Até 12 anos é da lesão ao erário.|Até 14 anos é do enriquecimento ilícito.|Aqui a multa é pela remuneração, não pelo dano.
+vd-i2k-2|Está prevista: até 4 anos.|Está prevista: até 4 anos.||Está prevista: até 4 anos.|Está prevista: até 24 remunerações.
+vd-imp3-5||A lei manda demitir.|Não há degraus: é demissão.|Suspensão não está no art. 13.|Essa multa é do art. 12, III.
+vd-imp4-8|É todo ano.|Não depende de representação.|É todo ano, e não só no estágio.||Falta a atualização anual.
+vd-imp4-9|Não precisa do juiz.||Não passa pelo Tribunal de Contas.|O despacho tem de ser fundamentado.|Não impede: o MP ainda pode ser procurado.
+xa-im-1|O Tribunal de Justiça não está no artigo.|Governador e Assembleia não estão no artigo.||A polícia não está no artigo.|A OAB não está no artigo.
+vd-imp4-10|São 40 salários mínimos, não 20.|Protege até 40 salários mínimos, não qualquer valor.|Vale também para poupança e aplicações.||A lei não fala em metade.
+vd-imp4-11|O estado civil não está na regra.|A regra é vedar, mesmo com lesão ao erário.||Ter ou não outros bens não importa.|Há uma exceção: fruto de vantagem indevida.
+wa-imp410-1||As contas ficam por último.|É o contrário: são as últimas.|A indisponibilidade vem antes, para garantir.|A lei fixa a ordem.
+vd-imp3-7|Revelia não gera condenação automática.||Essa presunção não vale na improbidade.|O ônus da prova não se inverte.|Ele ainda tem direito ao interrogatório.
+vd-i2k-4||O local da posse não importa.|Só se o dano for lá.|O domicílio do réu não conta aqui.|Quem representou não define o foro.
+vd-imp-14|É detenção de seis a dez meses e multa.||É crime, não improbidade.|Não pode, sabendo que ele é inocente.|É crime também.
+vd-imp-10|Receber a inicial só começa o processo.|Ainda cabe recurso.|Ainda cabe recurso.|Indisponibilidade é medida cautelar.|
+vd-imp3-3|Não há essa etapa.|Ainda cabe recurso.||Noventa dias é o afastamento cautelar (§ 2º).|Ainda cabe recurso.
+vd-imp4-12|A aprovação não impede.||Não depende do controle interno.|Não fica suspensa.|A aprovação não limita a sanção.
+xa-im-2|Sanção é do juiz, com trânsito em julgado.|Ele pede; quem decreta é o juiz.||Ele não demite: pede ao juiz a perda da função.|Multa é sanção, e depende do juiz.
+xa-im-3|Não há esse prazo de extinção.|A investigação não para.||O investigado não escolhe promotor.|Não há pagamento em dobro.
+vd-i2k-7|É suspensão, de até 180 dias.|Há limite: 180 dias corridos.|Interromper é do ajuizamento da ação.|O inquérito já suspende o prazo.|
+vy-es-1|Os Municípios têm estatuto próprio.|Não é para empregado de empresa privada.|O Legislativo também entra.||Vale para os três Poderes.
+vy-es-7|Pedido verbal não autoriza desvio.|Urgência não está na exceção.||Sindicato não autoriza desvio.|Falta o ato, e isso não está na exceção.
+xa-es-1|É num só órgão.|Os Municípios não fazem o concurso do Estado.|O Tribunal de Contas não faz concurso para todos.|É o contrário: centralizada.|
+xa-es-2||A lei orçamentária trata de despesa.|A homologação vem no fim.|Classificação não define prazo.|Vem antes, nas instruções do concurso.
+vy-es-11||A lei não fixa trinta dias.|Não há nomeação: ele só responde pelo expediente.|Não vira titular.|Continua até o provimento.
+vy-es-12|Tem de ser funcionário público.|Particular não substitui.|Não precisa ser de comissão.|O aposentado não está em exercício.|
+vy-es-13|Recebe o padrão do substituído.||Não soma: recebe o do substituído.|Recebe o valor cheio, não metade.|A diferença é em dinheiro.
+xa-es-3|Quem indica é o próprio tesoureiro.|Candidato não é funcionário ainda.|A lei não manda buscar em outra Secretaria.||Não há sorteio: ele indica.
+vy-es-14|Transferência não é pena.|Permuta é só uma das formas.|Não precisa do juiz.|Pode ser de ofício também.|
+vy-es-16|Quem volta tem direito ao próprio cargo.|Não há essa aposentadoria.|Disponibilidade é para quem volta sem ter cargo.|Não é pena, e não há indenização.|
+vy-es-17|Não se cria cargo para isso.|Volta ao serviço, não recebe indenização.||Tem de ser cargo equivalente.|Tem de ser equivalente.
+vy-es-20|Reversão dispensa concurso.|A Administração decide.||Não precisa do juiz.|A lei não exige dez anos.
+vy-es-22|Dispensa concurso: ele já é funcionário.|É obrigatório, havendo vaga.||A inspeção médica é indispensável (§ 3º).|É o contrário: superior nunca.
+vy-es-23|Perde também a disponibilidade.||Aposentar é para quem for julgado incapaz (§ 6º).|Não é pena de suspensão.|Noventa dias é o prazo de nova inspeção (§ 4º).
+vd-e18-5|O reexame é obrigatório (§ 1º).|Há prazo: 5 anos.||São 5 anos.|Só depois de 5 anos.
+vd-est-25|Não altera o vencimento.|Depende da inspeção médica, não do juiz.|Não pode reduzir.|A inspeção é sempre exigida.|
+vy-es-24|Dispensa concurso.|Não reduz.|É feita mediante transferência.|Não aumenta.|
+vd-e18-9||Muda o lugar, não o cargo.|Fica dentro da mesma Secretaria.|Pode ser de ofício, e na mesma Secretaria.|Pode ser a pedido também.
+vy-es-25|A anuência dos chefes é exigida.|Têm de pedir os dois.|Têm de pedir os dois.||Quem pede são os interessados.
+vd-e18-10||Segue até 3 meses depois.|Vale também nas municipais (par. único).|Seis meses é antes; depois são três.|Concordância da chefia não afasta a proibição.
+vy-es-28||Depende do caso, não é direito de todos.|É admitida em alguns casos.|O cargo em comissão não é o critério.|Preso não está no artigo.
+vy-es-29|É dever, não escolha.|A lei fala em responsabilidade, não em remoção.|O concurso não cai por isso.||O dever é de quem dá a posse.
+vd-est-21|Demissão é pena, e aqui não há falta.||O primeiro ainda não tem cargo para perder.|É o contrário.|O segundo é exonerado, não demitido.
+xa-es-9|Não há essa data na lei.||Essa é a regra comum, sem a incorporação.|O pedido de licença não conta.|É na saída das Forças, não na entrada.
+vy-es-33|Onde a pessoa mora não é lotação.|Isso é o provimento.|Isso é remoção.|Isso é a própria carreira.|
+xa-es-10|Não é ele: é o chefe da repartição.|O médico cuida da inspeção de saúde.|A comissão cuida do concurso.|O Governador não dá exercício a cada um.|
+vy-es-35|Excesso de serviço não está nas exceções.|Pedido ao chefe não basta.|Acordo verbal não basta.||Prefeito não autoriza servidor do Estado.
+xa-es-11|Pode ser com ou sem prejuízo.|A lei não exige dez anos.|O prazo tem de ser certo.||Pode ser com ou sem prejuízo.
+vi-es-2|Não espera a condenação.|Cessa, não suspende.||Não continua: cessa com a prisão.|Cessa, não se converte.
+vi-es-3|A denúncia não encerra o afastamento.|O inquérito não encerra o afastamento.||Precisa transitar em julgado.|Não há prazo em dias.
+wa-es1-1|Não vira férias.|Não espera a condenação.|Não continua: cessa com a prisão.|Cessa, não se prorroga.|
+xa-es-13|É afastamento, não remoção.|O artigo não traz esse prazo.|Não houve falta.|Não perde o cargo por isso.|
+xa-es-14|O mandato de Prefeito sempre afasta.|Ele escolhe entre os dois.|Escolhe um dos dois, não soma.|Só se afasta: o cargo continua dele.|
+vy-es-37|Só nos dias de sessão.|Não é por ano: é por sessão.|Não é opção: depende do horário.|É sem prejuízo, e só nos dias de sessão.|
+wa-es4-1||Representar o Estado também vale.|Precisa de autorização, e é sem prejuízo.|Vale dentro ou fora do Estado.|Quem autoriza é o Governador.
+vy-es-41|Nem para a aposentadoria.||É vedado somar.|Horário compatível não permite somar o tempo.|Não há contagem em dobro.
+vy-es-43|Não depende do Tribunal de Contas.||A lei não fixa um terço.|Não importa quem paga.|Não importa ser eventual.
+vd-est-14|Isso é para quem agiu sem boa-fé (§ 2º).|Ele não escolhe.|Com boa-fé, fica em um deles.||O critério é o tempo, não o valor.
+vy-es-44|Não é exclusivo do Tribunal de Contas.|O superior tem o dever, mas não só ele pode.|Não precisa ser funcionário.||Não é exclusivo do Ministério Público.
+vd-e2k-3|Se procede ou não, decide-se depois.|Não exige advogado.||Pessoa jurídica também pode.|É sem pagamento.
+vn-es-1|É sem pagamento.||Não é só de servidor.|Pessoa jurídica também pode.|Não exige advogado.
+vd-est-16|Não basta calar: tem de representar.||O dever é representar, não pedir confirmação.|O dever é representar, não cumprir calado.|Mudar de repartição não resolve.
+vd-e2k-4|É proibição (art. 242, VI).||É proibição (art. 242, VII).|Sem permissão, é proibição (art. 242, II).|Nas manifestamente ilegais, representa.
+vi-es-13|Não precisa esperar a apuração.||A ouvidoria já basta.|Não precisa ser anônima.|A lei permite ir direto à ouvidoria.
+vd-e2k-5|O intervalo não libera.|O valor não importa.|Vale para qualquer comércio entre colegas.|A lei não prevê autorização.|
+vi-es-7|Vale para todo funcionário.||O texto não abre exceção.|O texto não abre exceção.|A ciência do chefe não libera.
+vi-es-8|Com permissão prévia, pode.|A permissão é do próprio órgão, não do juiz.|Estabilidade não dispensa a permissão.|Ter cópia não dispensa a permissão.|
+vi-es-9|Estar em dia não libera.|Não depende de reclamação.|É proibição, não dever.|Não há uma hora livre.|
+wa-es9-1|É dever (art. 241).|É dever (art. 241).|É dever (art. 241).||É dever (art. 241).
+wa-es9-2|Devolver não afasta a proibição.||O valor não importa.|A permissão vem antes.|Não depende de dano.
+vd-est-15|Há exceção: cônjuge e parente até o 2º grau.|Só de cônjuge e parente até o 2º grau.||Alcança também o cônjuge.|A lei não põe essas condições.
+vd-e2k-6|Ser acionista é permitido.|Não precisa se afastar.|Não depende do Governador.|Gerir é que não pode.|
+vi-es-10|Vale também fora do expediente.||É privado, mas a lei proíbe.|Residir no local é outro dever.|Não precisa ser chefe.
+wa-est15-1|Só até o 2º grau; primo é 4º.||Ser gratuita não libera.|Se fosse a esposa, poderia.|O horário não importa.
+vd-e2k-7||Só em função de confiança e livre escolha.|Não é só por afinidade.|Há limite: dois auxiliares.|Há exceção: função de confiança.
+vd-e2p-1|Todo funcionário responde.|Ele responde pelo dano que causou.||Culpa também basta.|Responde também na esfera civil.
+vd-e2p-2|Nesses casos não se parcela.|Não espera a aposentadoria.||Nesses casos não se parcela.|Isso é para os outros casos (art. 248).
+wa-e2k8-1|Não há esse prazo.|Não espera condenação criminal.|Nesse caso não se parcela.|Isso é para os outros casos (art. 248).|
+vn-es-5|Avisar o colega não basta.|Vale para todo funcionário.|Fazer bem não afasta a falta.||Férias não mudam nada.

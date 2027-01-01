@@ -25,6 +25,7 @@
     const fx = fxVence().length; if (fx) L.push({k:"faixa", n:fx, t:n => n > 1 ? `${n} recursos do Word e do Excel` : "1 recurso do Word ou do Excel", m:.25, max:FX_N, f:() => faixaAbre("", true)});
     const tk = tkVence().length; if (tk) L.push({k:"teclado", n:tk, t:n => n > 1 ? `${n} atalhos` : "1 atalho", m:.2, max:TK_N, f:() => tecladoAbre("", true)});
     const ar = vence(est.ar, k => { const x = /^(.+)\|(\d+)(.*)$/.exec(k); return x && leiFicha(x[1]); }); if (ar) L.push({k:"lacuna", n:ar, t:n => n > 1 ? `${n} artigos` : "1 artigo", m:.8, max:5, f:() => lacunaAbre({venc:true})});
+    const fb = fbVence().length; if (fb) L.push({k:"branca", n:fb, t:n => n > 1 ? `${n} folhas em branco` : "1 folha em branco", m:4, max:1, f:() => brancoAbre({venc:true})});   // 31/12: mod_tela_branco.js
     const bz = bzVence().length; if (bz) L.push({k:"bizus", n:bz, t:n => n > 1 ? `${n} bizus` : "1 bizu", m:.25, max:BZ_N, f:() => bizusAbre({so:true})});
     const fc = FD ? FD.cards.filter(c => vivo(c) && cxVence(c.id)).length : 0; if (fc) L.push({k:"flash", n:fc, t:n => n > 1 ? `${n} cartões` : "1 cartão", m:.2, max:20, f:() => abrirFlash({modo:"venc", n:20})});
     return L;

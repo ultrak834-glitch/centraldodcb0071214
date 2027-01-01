@@ -512,6 +512,7 @@
     for (const x of arr(j.treinos)) if (x && x.id && !temT.has(x.id)) poe("treinos", x.id, semId(x));
     const temM = new Set((typeof entLotes !== "undefined" ? entLotes : []).map(L => L.id));   // 10/12/2026 (v229): o material trazido pela Entrada
     for (const L of arr(j.meu_banco)) if (L && L.id && !temM.has(L.id)) poe("meu_banco", L.id, semId(L));
+      else if (L && L.fonte === "nt"){ const A = ntLote(), K = new Set((A && A.cards || []).map(c => c.k)), nv = (L.cards || []).filter(c => c && !c.off && c.v && !K.has(c.k)); if (A && nv.length) poe("meu_banco", L.id, Object.assign(semId(A), {cards:A.cards.concat(nv)})); }   // anotações dos dois lados: soma as que faltam
     const porEsp = new Map([].concat(...Object.values(espDb || {})).map(m => [m.dbId, m]));
     for (const m of arr(j.espelhos)){
       if (!m || !m.id) continue;
@@ -549,7 +550,7 @@
     // 08/12/2026: histórico da Sessão (assuntos e dias) que falta; v254: + o resto do núcleo (horas, questões do QC) e o estado dos flashcards
     const bn = obj(obj(j.estado).nucleo), bf = obj(obj(j.estado).fichas);
     if (Object.keys(bn).length && typeof nuc !== "undefined" && nucLoaded){ const n = bkMesclar(nuc, bn, ["tp", "ses", "teo", "hd", "hlog"]) + (troca ? bkJuntaSessao(nuc, bn) : 0); if (n){ cont.sessao = n; nucGravar(); } }
-    if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas", "pm", "ar", "ca", "bz", "bzm", "ul", "af"]) + (troca ? bkJuntaFichas(est, bf) : 0); if (n){ cont.fichas = n; estSalvar(); } }
+    if (Object.keys(bf).length && typeof est !== "undefined" && estLoaded){ const n = bkMesclar(est, bf, ["cx", "qa", "lidas", "pm", "ar", "ca", "bz", "bzm", "ul", "af", "fav"]) + (troca ? bkJuntaFichas(est, bf) : 0); if (n){ cont.fichas = n; estSalvar(); } }
     const lo = obj(j.local); let nl = 0;
     for (const k in lo){ if (BK_LOCAL_FORA.test(k) || typeof lo[k] !== "string") continue; try { if (localStorage.getItem(k) == null){ localStorage.setItem(k, lo[k]); nl++; } } catch(_){} }
     if (nl) cont.local = nl;
