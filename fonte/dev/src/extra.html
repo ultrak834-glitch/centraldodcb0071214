@@ -22,18 +22,18 @@
   function set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
   function vis(el){ return !!el && el.offsetParent !== null; }
 
-  /* 1. Tamanho do texto das questões */
+  /* 1. Tamanho da letra, em toda a Central (o build põe --tz em todo tamanho em px) */
   try {
     var NIV = [1,1.15,1.3,1.5], iz = parseInt(get("cad-tz") || "0",10);
     if (!(iz >= 0 && iz < NIV.length)) iz = 0;
     var host = document.querySelector(".top > div");
     if (host){
       var box = document.createElement("div");
-      box.className = "tz"; box.setAttribute("role","group"); box.setAttribute("aria-label","Tamanho do texto das questões");
-      box.innerHTML = '<span>Texto das questões</span><button type="button" id="tz-menos" aria-label="Diminuir texto">A−</button><output id="tz-val" aria-live="polite"></output><button type="button" id="tz-mais" aria-label="Aumentar texto">A+</button>';
+      box.className = "tz"; box.setAttribute("role","group"); box.setAttribute("aria-label","Tamanho da letra");
+      box.innerHTML = '<span>Tamanho da letra</span><button type="button" id="tz-menos" aria-label="Diminuir texto">A−</button><output id="tz-val" aria-live="polite"></output><button type="button" id="tz-mais" aria-label="Aumentar texto">A+</button>';
       host.appendChild(box);
       var aplicar = function(){
-        document.documentElement.style.setProperty("--tz", String(NIV[iz]));
+        document.documentElement.style.setProperty("--tz", String(NIV[iz])); document.documentElement.style.setProperty("--tzc", String(Math.min(NIV[iz], 1.15)));   /* --tzc: topo e barra de abas crescem só até 115% */
         document.getElementById("tz-val").textContent = Math.round(NIV[iz]*100) + "%";
         document.getElementById("tz-menos").disabled = iz === 0;
         document.getElementById("tz-mais").disabled = iz === NIV.length-1;

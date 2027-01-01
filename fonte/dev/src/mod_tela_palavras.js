@@ -74,7 +74,7 @@
   }
   function glResp(i){ const g = glJan; if (!g || g.r || !g.ops) return; const x = g.ops[i]; g.r = !x ? "ver" : x === g.o ? "ok" : "no"; g.mk = x; glNota(g.o.id, g.r === "ok" ? "ok" : "no"); glPinta(); const b = document.querySelector("#gl-jan .row .btn:last-child"); if (b) b.focus({preventScroll:true}); }
   document.addEventListener("click", e => {
-    const t = e.target.closest ? e.target : null; if (!t) return; const g = t.closest(".gl[data-gl]"); if (g){ e.preventDefault(); e.stopPropagation(); glAbre(g.dataset.gl, g); return; }
+    const t = e.target.closest ? e.target : null; if (!t) return; const g = t.closest(".gl[data-gl]"), sl = getSelection(); if (g && !(sl && !sl.isCollapsed)){ e.preventDefault(); e.stopPropagation(); glAbre(g.dataset.gl, g); return; }
     if (!glJan) return; const j = t.closest("#gl-jan"); if (!j){ glFecha(); return; } const b = t.closest("button"); if (!b) return; e.stopPropagation(); const d = b.dataset;
     if (d.glR != null) glResp(+d.glR); else if (d.glX != null) glFecha(true); else if (d.glSei != null){ glNota(glJan.o.id, "sei"); glFecha(); toast("Palavra firme: não será mais marcada."); if (folha && folha.tipo === "pal" && folha.tela === "lista"){ folha.manter = true; folhaRender(); } }
   }, true);

@@ -40,7 +40,11 @@ pj = json.dumps(plan, ensure_ascii=False, separators=(',', ':')).replace('</', '
 v5 = ''
 if os.path.exists('src/v5.css'):
     v5 = rd('src/v5_fontes.css') + rd('src/v5.css').replace('V5L', 'html.v5[data-theme="light"]:not(#v4):not(#v5):not(#c5)').replace('V5', 'html.v5:not(#v4):not(#v5):not(#c5)')
-html = rd('src/head.html') + '<style>' + rd('src/style.css') + v5 + '</style>\n' + rd('src/markup.html') + \
+# 01/01/2027 (v721): o tamanho da letra vale na Central inteira: todo tamanho em px até 24 acompanha --tz (1 = nada muda). Número grande já se lê; quem não deve crescer redefine --tz:1 no contêiner
+def tz(c):
+    f = lambda m: m[0] if float(m[2]) > 24 else f'{m[1]}calc({m[2]}px*var(--tz,1))'
+    return re.sub(r'(font:[^;}(]*?)(\d*\.?\d+)px(?=[/ ])', f, re.sub(r'(font-size:)(\d*\.?\d+)px', f, c))
+html = rd('src/head.html') + '<style>' + tz(rd('src/style.css') + v5) + '</style>\n' + rd('src/markup.html') + \
     '<script type="application/json" id="plan">' + pj + '</script>\n<script>\n' + js + '</script>\n' + rd('src/extra.html')   # extra.html: bloco de estilo e script acrescentado em 07/10 (abas fixas, tamanho do texto, teclado, tela ligada)
 # 31/10/2026: a página publicada por arquivo precisa do próprio esqueleto (doctype + charset utf-8); sem ele o navegador
 # lê como windows-1252, o JS quebra (regex com acento) e a Central não abre. Era o que o servidor punha nas publicações antigas.
