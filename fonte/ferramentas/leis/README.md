@@ -14,3 +14,6 @@ Os scripts supõem a árvore do app em `/root/w/b` (a pasta `fonte/` mais o que 
 - `cob.py`: artigos do recorte sem questão. `lista.py LEI-CPC 144-155`: as que já existem. `art.py LEI-CPC 144,145` e `arttj.py LEI-850 2,6`: o texto.
 - `novas.py arquivo.txt [--grava]`: formato curto (`# id ficha assunto`, enunciado, `* certa`, `- errada :: motivo`, `= comentário`). Confere citação literal, tamanho da certa, repetição e distribuição do gabarito.
 - `maior.py arquivo.txt`: questões em que a certa é a alternativa mais longa.
+- `enun.py LEI-RI [larg]`: enunciado e certa das questões de uma ficha, para não repetir.
+- `faltam.py LEI-NS11 TJ-8`: artigos de uma norma do Tribunal sem questão.
+- `sub.py arquivo pares.txt`: trocas exatas num arquivo (`< velho`, `> novo`). `cit.py pares.json`: troca um trecho do comentário de uma questão (`[[id, velho, novo]]`).

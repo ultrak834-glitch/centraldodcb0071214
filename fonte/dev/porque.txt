@@ -4245,3 +4245,247 @@ zd-tj-17|As atas ficam no expediente digital.||A norma não exige essa autoriza�
 zd-tj-18||A norma não prevê essa remessa.|A norma manda redistribuir o expediente que já existe.|A redistribuição é por direcionamento.|A redistribuição ocorre sempre que houver a mudança.
 zd-tj-19|Esse é o percentual do doutorado.|Esse é o percentual da especialização.|Esse é o percentual do mestrado.|Era o percentual antes de 2026.|
 zd-tj-20|Conta-se do protocolo no Tribunal.||Conta-se do protocolo no Tribunal.|O adicional não depende dessa avaliação.|Conta-se do protocolo no Tribunal.
+ze-1111-01||Dois são os níveis da escala dos cargos em comissão.|Oito são as referências, e não os graus.|Onze a treze são as referências da área da saúde.|Quatorze são as referências dos cargos em comissão.
+ze-1111-02|As letras são os graus dos cargos efetivos.||Letra representa grau de cargo efetivo.|São as referências da área da saúde.|São as referências dos cargos efetivos.
+ze-1111-03|Vinte horas é a do médico e do cirurgião-dentista.|Quarenta horas é a dos cargos em comissão.|Essa jornada não existe na lei.||Essa jornada não existe na lei.
+ze-1111-04|É cargo efetivo; a regra é dos cargos em comissão da lista.|É cargo efetivo; a regra é dos cargos em comissão da lista.||É cargo efetivo; a regra é dos cargos em comissão da lista.|É cargo efetivo; a regra é dos cargos em comissão da lista.
+ze-1111-05|O estágio é do cargo efetivo.|O Acesso leva a cargo em comissão, sem estágio.|O estágio é do cargo efetivo.|O cargo em comissão não tem estágio probatório.|
+ze-1111-06|A lei não prevê essa autorização.|O interstício é de um ano.|Falta estar no último grau do nível.|A Promoção é do cargo efetivo; cargo em comissão é Acesso.|
+ze-1111-07|Três são as avaliações anuais exigidas para cargo de chefia.|O mínimo é de 1 ano.|Cinco anos é o período do adicional por tempo de serviço.||O mínimo é de 1 ano.
+ze-1111-08|A lei não trata do horário dos cursos.||A seleção é do Tribunal.|A seleção é do Tribunal.|Essa exigência é do Adicional de Qualificação.
+ze-1111-09|Cargo em comissão vem pelo Acesso, e não pela Promoção.|A lei não prevê contagem em dobro.||A nomeação para cargo em comissão é exceção à interrupção.|A nomeação para cargo em comissão não interrompe.
+ze-1111-10||A lei exige novo interstício no novo cargo.|É preciso cumprir novo interstício.|A lei não prevê essa autorização.|Ele pode, depois do novo interstício.
+ze-1111-11|O Comitê fixa critérios e decide recursos.|A lei não lhe dá essa tarefa.|O processamento é da Secretaria de Recursos Humanos.||A lei não lhe dá essa tarefa.
+ze-1111-12|A lei não faz essa restrição.|São vantagens diferentes; a GJ foi mantida.||A regulamentação é do Tribunal, por resolução.|Foram absorvidas outras gratificações; a GJ foi mantida.
+ze-1111-13||A lei só trata de Pesquisador e Estenotipista.|A lei só trata de Pesquisador e Estenotipista.|A lei só trata de Pesquisador e Estenotipista.|A lei só trata de Pesquisador e Estenotipista.
+ze-1111-14|O RETEJ é do trabalho externo do Oficial de Justiça.||O RETEJ é do trabalho externo do Oficial de Justiça.|O RETEJ é do trabalho externo do Oficial de Justiça.|O RETEJ é do trabalho externo do Oficial de Justiça.
+ze-1111-15|A lei fala em horário irregular, sem essa limitação.|Isso descreve o teletrabalho, da Resolução 850/2021.|O regime é de trabalho externo e de horário irregular.|A lei não trata de designação para outra comarca.|
+ze-1111-16|A lei não fixa esse prazo.|A própria lei já fixou o momento.||A lei espera o cargo vagar.|Essa regra é dos cargos que estavam vagos.
+ze-1111-17|A lei protege o valor do padrão anterior.|O grau é definido pela lei.|O grau é o igual ou o imediatamente superior.||O padrão inicial é a regra de quem ingressa, com essa ressalva.
+ze-1111-18|O § 2º do art. 41 admite a dispensa.||A lei não faz essa distinção.|A dispensa é da Presidência, em casos excepcionais.|Ela alcança Diretor, Coordenador e Supervisor de Serviço.
+ze-1111-19||A lei dá esse poder ao Presidente do Tribunal.|A lei dá esse poder ao Presidente do Tribunal.|A lei dá esse poder ao Presidente do Tribunal.|A lei dá esse poder ao Presidente do Tribunal.
+ze-1111-20|A lei não fixa prazo em anos.|A lei não prevê concurso interno.|A transformação espera a vacância.|A transformação não depende de opção.|
+ze-1111-21||O plano é dos servidores do Tribunal.|O plano é dos servidores do Tribunal.|O plano é dos servidores do Tribunal.|O plano é dos servidores do Tribunal.
+ze-850-01|A Resolução não fala em diminuir o quadro.||A lei fala em reduzir o consumo, e não em transferir custo.|Acabar com o atendimento presencial não está na lista.|O objetivo é o contrário: comprometimento com as metas.
+ze-850-02|As resoluções do CNJ só orientam a decisão.|O gestor controla o trabalho, mas não resolve o dissenso.||Ele analisa resultados e faz relatórios; não decide divergência.|Ela só é ouvida antes, nas matérias do Capítulo III.
+ze-850-03|Ela capacita gestores e servidores; não aprecia esse pedido.|O gestor justifica o pedido, mas não o decide.|Para os demais cargos, quem aprecia é a Presidência.|Para os demais cargos, quem aprecia é a Presidência.|
+ze-850-04|O atendimento é exclusivamente remoto.|O suporte funciona no horário de expediente forense.|O atendimento é exclusivamente remoto.||A Resolução não cobra pelo suporte.
+ze-850-05||Ela elabora o plano de trabalho com o gestor.|Ele analisa resultados e faz relatórios.|Ela dá o suporte técnico remoto.|A capacitação foi dada à Secretaria de Gestão de Pessoas.
+ze-850-06|O prazo é o primeiro dia útil seguinte.|A leitura é presumida, mesmo sem abrir.|A Resolução não fixa horário: vale o dia útil seguinte.||O prazo é o primeiro dia útil seguinte.
+ze-850-07|A Resolução não faz essa distinção.|O acesso é diário, em qualquer regime.|O dever vale também para quem trabalha no fórum.|O acesso é diário, em qualquer regime.|
+ze-850-08|A Resolução manda computar esse teletrabalho nos limites.||Não há prazo de espera.|Não há cômputo parcial.|O cômputo não depende do gestor.
+ze-850-09|É preciso parecer de equipe multidisciplinar.|O § 2º do art. 28 admite hipótese não prevista.||É preciso parecer de equipe multidisciplinar.|A Resolução não prevê deferimento automático.
+ze-850-10|Não está entre as modalidades da Resolução.|Não está entre as modalidades da Resolução.|A condição especial não prejudica a remuneração.||A designação fora da comarca é provisória.
+ze-850-11|A Resolução não transfere a decisão por esse motivo.|O Tribunal pode escolher comarca conforme o interesse público.||Ela pode demonstrar por que precisa ficar ali.|A Resolução diz que não implica necessariamente indeferimento.
+ze-850-12||A SGP capacita para o teletrabalho; a STI dá suporte.|O Grupo analisa resultados e faz relatórios.|A Resolução deu a tarefa às duas escolas.|São entidades de fora do Tribunal.
+ze-850-13|A Resolução não limita aos feriados.|A participação não depende da vontade do servidor.|A dispensa exige fundamentação do Tribunal.|A condição especial não exige compensação.|
+ze-850-14|A Resolução não reduz o tempo de serviço.||A Resolução não exige a volta para concorrer.|A Resolução veda discriminação na promoção.|A vedação alcança também cargo em comissão.
+ze-850-15|O art. 40 permite, conforme o interesse do serviço.|É uma possibilidade, e não um dever.||A Resolução não exige essa autorização.|A comunicação à SGP é dispensada.
+ze-850-16|A Resolução não fala em tempo de serviço.||A Resolução não exige essa concordância.|A Resolução não fala em patrimônio.|A Resolução não fala em avaliação de desempenho.
+ze-850-17|Titulares também podem optar.|O regime é facultado, e não imposto.|A Resolução só muda o mínimo de dias no fórum.||Não há essa limitação.
+ze-963-01|A governança cabe ao Comitê Gestor e aos Núcleos.|A implantação e a migração são gradativas.|O eproc é mantido em conformidade com a versão nacional.|A Resolução não prevê taxa de manutenção.|
+ze-963-02||O NGN não cuida de disciplina.|A Resolução não fala em ótica estatística.|A Resolução não fala em ótica orçamentária.|Essa é a ótica do NGT, o núcleo técnico.
+ze-963-03|O ato é do próprio Tribunal.|O ato é da Presidência com a Corregedoria.|O Comitê coordena a governança, mas não edita esse ato.|O ato é da Presidência com a Corregedoria.|
+ze-963-04|O Comitê recebe demandas externas; não regula a remessa.|O ato é só da Presidência.||O ato é da Presidência do Tribunal.|O ato é da Presidência do Tribunal.
+ze-963-05|A Resolução não prevê essa causa.|Só autoridade competente, gerente do credenciamento ou o usuário.|A parte contrária não está entre os legitimados.||O Comitê não trata de acesso de usuário.
+ze-963-06||A vedação vale para qualquer consulta.|O uso não autorizado de robôs de consulta é vedado.|A procuração não autoriza robô de consulta.|A Resolução não faz essa ressalva.
+ze-963-07|A comunicação é imediata.||O dever não depende de prejuízo.|A comunicação é imediata.|O dever é comunicar a falha, para a segurança do sistema.
+ze-963-08||O pedido passa pela análise do Tribunal.|A Resolução não obriga a trocar de sistema.|O pedido é dirigido ao Tribunal.|A integração é admitida, com análise.
+ze-963-09|Responde o usuário identificado no registro.|Ele certifica a indisponibilidade do sistema.|Responde o usuário identificado no registro.||A responsabilidade é exclusiva de quem aparece identificado.
+ze-963-10|A Resolução não exige essa autorização.|O usuário interno pode anular, com registro.|A anulação fica registrada no histórico.|A Resolução não exige concordância.|
+ze-963-11|A Resolução não exige essa concordância.||É preciso determinação judicial.|É preciso determinação judicial.|A Resolução admite o desentranhamento.
+ze-963-12|A extensão é para o Colégio Recursal.|A extensão é para o Colégio Recursal.||A extensão é para o Colégio Recursal.|O SAJ segue regulamentado pela Resolução 551/2011.
+ze-963-13|Quem avalia é a Presidência.||Basta ato próprio da Presidência.|A Presidência avalia a conveniência da cobrança.|A Resolução admite a cobrança.
+ze-963-14|A Resolução 551/2011 continua valendo.|Os processos continuam tramitando no SAJ.|O SAJ segue na Resolução 551/2011.|A Resolução 551/2011 continua valendo.|
+ze-963-15|A referência são os manuais e informativos do sistema.|A referência são os manuais e informativos do sistema.|A referência são os manuais e informativos do sistema.||A referência são os manuais e informativos do sistema.
+ze-n11-01||No processo eletrônico, os próprios autos são digitais.|A tramitação é pelo sistema, e não por e-mail.|O processo já tramita em arquivos digitais desde o início.|O conceito não depende de quem assina.
+ze-n11-02|O acesso é feito pela internet.|O acesso é por certificação digital.||O acesso é por certificação digital.|A procuração serve para processo em segredo de justiça.
+ze-n11-03|O escrivão não aplica multa ao usuário.|As Normas preveem o bloqueio do cadastro.|As Normas não preveem essa consequência.|A consequência recai sobre o usuário, e não sobre o processo.|
+ze-n11-04||O papel só cabe nos casos expressamente previstos.|As regras do fax não se aplicam ao processo eletrônico.|O envio é pelo sistema do Tribunal.|O papel só cabe nos casos expressamente previstos.
+ze-n11-05|O prazo de 45 dias é do papel digitalizado no ofício.||O termo físico fica na delegacia e pode ser solicitado.|O termo físico fica na delegacia e pode ser solicitado.|O termo físico fica na delegacia e pode ser solicitado.
+ze-n11-06|O sistema não segue o horário do fórum.|O sistema funciona também nos dias sem prazo.||Essa é a faixa da indisponibilidade severa.|Essa é a faixa da queda de mais de 60 minutos.
+ze-n11-07|O máximo é de 5 minutos.|O máximo é de 5 minutos.|O máximo é de 5 minutos.||Sessenta minutos é a falha que prorroga o prazo.
+ze-n11-08|O reconhecimento é no sítio do Tribunal.|O reconhecimento é no sítio do Tribunal.|O reconhecimento é no sítio do Tribunal.||O reconhecimento é no sítio do Tribunal.
+ze-n11-09|A publicação é diária.|A publicação é diária.|A publicação não depende de pedido.|No fim, publicam-se os termos inicial e final.|
+ze-n11-10|O envio é por e-mail institucional.|O destino é o e-mail institucional do ofício.||O envio é em arquivo eletrônico.|O formato é PDF, e o destino é o ofício.
+ze-n11-11|O próprio ofício cadastra e distribui.||O que é recebido em cartório o próprio ofício cadastra.|O Conselho Tutelar não distribui expediente judicial.|O distribuidor cuida das ações vindas do peticionamento eletrônico.
+ze-n11-12||A distribuição é automática.|A distribuição é automática.|A distribuição é automática.|A distribuição é automática.
+ze-n11-13|Basta a anotação ou a urgência reconhecida em lei.|A prioridade é na distribuição.||A urgente passa na frente.|Ela segue para distribuição, com prioridade.
+ze-n11-14|Basta o ofício padrão da autoridade policial.||Basta o ofício padrão da autoridade policial.|Basta o ofício padrão da autoridade policial.|Basta o ofício padrão da autoridade policial.
+ze-n11-15||O próprio ofício redistribui, por ato ordinatório.|Redistribui-se o mesmo expediente, com certidão.|A determinação judicial é dispensada nesse caso.|O próprio ofício redistribui, por ato ordinatório.
+ze-n11-16|O processo segue, com petições em papel.|Materializado o processo, admite-se petição em papel.|Materializado o processo, admite-se petição em papel.|As Normas não exigem essa licença.|
+ze-n11-17|Só no que for compatível.|As Normas não fazem essa limitação.|O capítulo próprio é completado pelos demais.||A aplicação subsidiária vem das próprias Normas.
+ze-n11-18||O critério é a urgência.|O critério é a urgência.|O critério é a urgência.|O critério é a urgência.
+ze-n11-19|Nessa fase, quem corrige é a autoridade policial.|Nessa fase, quem corrige é a autoridade policial.|Nessa fase, quem corrige é a autoridade policial.||Nessa fase, o ofício comunica a autoridade policial.
+ze-n11-20|A conferência é do cadastro dos advogados.||A conferência é do cadastro dos advogados.|A conferência é do cadastro dos advogados.|A conferência é do cadastro dos advogados.
+ze-n11-21|O registro fica no sistema, em alerta de pendência.|O registro fica no sistema, em alerta de pendência.||O registro fica no sistema, em alerta de pendência.|O registro fica no sistema, em alerta de pendência.
+ze-n11-22|As Normas não fazem essa distinção.|A regra é para o ofício de justiça.|As Normas impõem o uso.|A regra é para todo o ofício de justiça.|
+ze-n11-23|A autoria admitida é a do magistrado.|A autoria admitida é a do magistrado.|A autoria admitida é a do magistrado.||A autoria admitida é a do magistrado.
+ze-n11-24|O meio é o e-mail institucional, com o número do processo.||O meio é o e-mail institucional, com o número do processo.|O meio é o e-mail institucional, com o número do processo.|O meio é o e-mail institucional, com o número do processo.
+ze-n11-25|Informa-se o magistrado que vai assinar.|O nome de quem assina é informado.|Informa-se quem vai assinar.|Ele só pode abrir o sistema para o juiz assinar.|
+ze-n11-26||A liberação é dever do servidor, depois do cumprimento.|A publicidade imediata frustraria o ato.|O marco é o cumprimento, e não um prazo.|Basta o efetivo cumprimento do ato.
+ze-n11-27|A regra é o Diário da Justiça Eletrônico.|A regra é o Diário da Justiça Eletrônico.||A regra é o Diário da Justiça Eletrônico.|O mandado é para os casos em que o meio eletrônico não serve.
+ze-n11-28||O ato continua sendo do juízo.|O ato urgente não espera o sistema.|Vale o meio ordinário, como o mandado.|Vale o meio ordinário, como o mandado.
+ze-n11-29|A intimação é ato do juízo.|Enquanto não há portal, usam-se os meios ordinários.||A prerrogativa de intimação continua.|Enquanto não há portal, usam-se os meios ordinários.
+ze-n11-30|O marco é a liberação da certidão nos autos.||O marco é a liberação da certidão nos autos.|O marco é a liberação da certidão nos autos.|O marco é a liberação da certidão nos autos.
+ze-n11-31|A certidão do oficial é liberada nos autos.|Cabe ao ofício o ato ordinatório pertinente.|No mandado negativo, a digitalização é desnecessária.||Basta liberar a certidão e praticar o ato ordinatório.
+ze-n11-32|Semanal é a auditoria do sistema.|Dez dias é o prazo da triagem das petições.|A verificação é diária.|Mensal é a verificação geral das filas.|
+ze-n11-33|O controle por essa fila é vedado.|O processo espera o prazo, e não a sentença.|O processo com prazo em curso não está arquivado.||Essa é a dos mandados de levantamento.
+ze-n11-34|O documento já é eletrônico e vai direto aos autos.|O documento já é eletrônico e vai direto aos autos.|O documento já é eletrônico e vai direto aos autos.|O documento já é eletrônico e vai direto aos autos.|
+ze-n11-35||O depósito é no ofício de justiça.|As Normas preveem o depósito, e não a extinção.|As Normas não fixam esse momento.|O título executivo é caso em que se pode exigir o original.
+ze-n11-36|Ela é liberada nos autos digitais.||A resposta só diz se houve bloqueio.|O sigilo é para dados da situação econômica, como os do Infojud.|Ela é liberada nos autos digitais.
+ze-n11-37|Com levantamento a expedir, o processo não está arquivado.|O levantamento vem depois da decisão.||O levantamento tem fila de urgência.|Essa é a dos prazos de publicação.
+ze-n11-38|A anotação é imediata.|A anotação é imediata.|A anotação vem antes, para a data sair nos expedientes.||A anotação é imediata.
+ze-n11-39|A peça vem antes, pelo peticionamento.|O caminho é o peticionamento eletrônico prévio.||Papel só em audiência, a critério do juiz.|O caminho é o peticionamento eletrônico prévio.
+ze-n11-40|O juiz assina eletronicamente.|O depoente também assina.|Os advogados também assinam.|O juiz assina eletronicamente.|
+ze-n11-41||As Normas não exigem essa autorização.|É devida a taxa de reprodução de peças.|A autenticação é dispensada.|As Normas não exigem isso.
+ze-n11-42|A autenticação é dispensada.||Basta a rubrica do escrivão.|Basta a rubrica do escrivão.|A autenticação é dispensada.
+ze-n11-43|O oficial de registro recebe a senha de acesso.|O advogado não assina esses termos.||O escrivão também assina.|O magistrado também assina.
+ze-n11-44|A impressão é pela consulta na internet.|A impressão é pela consulta na internet.|A impressão é pela consulta na internet.|A impressão é pela consulta na internet.|
+ze-n11-45|As peças da instância superior são inseridas.|A tramitação é retomada na forma eletrônica.|Quem digitaliza é o ofício de justiça.||O peticionamento eletrônico volta a ser obrigatório.
+ze-n11-46|A certidão de trânsito também é juntada.||A juntada das demais peças é desnecessária.|A juntada das demais peças é desnecessária.|É preciso juntar a decisão e a certidão.
+ze-n11-47||A redistribuição passa pelo distribuidor.|A redistribuição é feita pelo próprio serviço judicial.|A redistribuição passa pelo distribuidor.|O processo segue eletrônico, pelo distribuidor.
+ze-n11-48|A digitalização é do distribuidor.|A digitalização resolve a diferença.|Em papel ele só fica se o destino for híbrido.||A digitalização resolve a diferença.
+ze-n11-49||No foro híbrido, o papel continua.|No foro híbrido, o papel continua.|No foro híbrido, o papel continua.|Isso ocorre se o destino for só eletrônico.
+ze-n11-50|A mídia é para quando o destino usa autos digitais.||O processo é impresso e vai em carga ao distribuidor.|Quem envia é o serviço judicial.|O processo vai inteiro.
+ze-n11-51|O pedido é no balcão, com o custo das cópias.|Recolhe-se o valor da cópia reprográfica.|O custo das cópias é recolhido.|O pedido é no balcão, por certidão.|
+ze-n11-52|O arquivamento já foi determinado pelo juiz.|A movimentação é lançada no arquivamento.||As peças continuam nos autos digitais.|O processo eletrônico não é impresso para arquivar.
+ze-n11-53|O critério é o motivo.|O critério é o motivo.|O critério é o motivo.|O critério é o motivo.|
+ze-n11-54|O que importa é o juízo ser diverso.|O que importa é o juízo ser diverso.||Só é exigido em juízo diverso do que formou o título.|No mesmo juízo, o traslado é dispensado.
+ze-n11-55||A concordância do devedor não é exigida.|A regra vale mesmo com autos principais físicos.|Alcança os provisórios e os definitivos.|As Normas não fazem essa limitação.
+ze-n11-56|A determinação é do juiz competente.|As Normas não fixam esse prazo.|É preciso determinação expressa do juiz.||É preciso determinação expressa do juiz.
+ze-n11-57|Passar do limite leva ao precatório.||Essa hipótese não está nas Normas.|Essa hipótese não está nas Normas.|A concordância não cria essa hipótese.
+ze-n11-58||Sem advogado, quem cadastra é a unidade judicial.|Ela recebe as comunicações do precatório.|A regra é para quem também não tem defensor.|Sem advogado, quem cadastra é a unidade judicial.
+ze-n11-59|As Normas não pedem essa certidão.||A procuração evita desarquivar os autos.|As Normas não pedem essa concordância.|As Normas não pedem esse documento.
+ze-n11-60|A mera anotação do pedido é vedada.|Quem aprecia, antes, é a Vara da Fazenda Pública.|Questão pendente impede a remessa.|O pedido precisa ser apreciado antes.|
+ze-n2-01|As Normas não admitem essa troca.|A visita às Cadeias Públicas também é mensal.||A visita às Cadeias Públicas também é mensal.|A visita aos presídios não desobriga a das Cadeias Públicas.
+ze-n2-02|Mudou o posto, muda o Juiz Corregedor competente.|O procedimento segue com o novo Juiz Corregedor.|As Normas não preveem essa suspensão.||A redistribuição é ao Juiz Corregedor respectivo.
+ze-n2-03||A redistribuição aproveita o que já foi feito.|A preservação não depende de pedido.|O número do processo é preservado.|A regra vale para os procedimentos disciplinares em geral.
+ze-n3a-01|O capítulo geral vale para todos os ofícios.|A norma específica do capítulo próprio prevalece.|O capítulo geral vale para todos os ofícios.|O capítulo geral vale para todos os ofícios.|
+ze-n3a-02|São instituições com serviços próprios.|São órgãos do Tribunal, com serviços próprios.||Os da Corregedoria Permanente também são atribuídos aos ofícios.|Com mais de uma vara, há ofício ou seção de distribuição.
+ze-n3a-03|As Normas não fazem essa ressalva.||As Normas não preveem esse prazo.|O escrivão não pode autorizar isso.|O SAJ/PG é obrigatório, e os demais são excluídos.
+ze-n3a-04|Cabe à Corregedoria Geral, com a STI.|O escrivão só comunica as mudanças do quadro funcional.|A STI participa, mas quem estabelece é a Corregedoria Geral.||Cabe à Corregedoria Geral, com a STI.
+ze-n3a-05|Quem comunica é o escrivão, prontamente.||Quem comunica é o escrivão, prontamente.|Quem comunica é o escrivão, prontamente.|Quem comunica é o escrivão, prontamente.
+ze-n3a-06|Eles fornecem os dados; o cadastro é do serviço judicial.|As Normas dão essa tarefa ao serviço judicial.|As Normas dão essa tarefa ao serviço judicial.|As Normas dão essa tarefa ao serviço judicial.|
+ze-n3a-07|Está nas duas listas.|Está nas duas listas.||Está nas duas listas.|Está nas duas listas.
+ze-n3a-08||Coação ou grave ameaça é a exceção prevista.|Quem decide é o juiz.|É preciso o deferimento do juiz.|As Normas preveem não identificar os dados.
+ze-n3a-09|O cadastro é feito diretamente pelo ofício.|É preciso esperar o trânsito em julgado.|Na improcedência total, basta o trânsito em julgado.||O marco é o trânsito em julgado, sem prazo fixo.
+ze-n3a-10|O prazo é de 1 mês.||O prazo é de 1 mês.|Um ano é o prazo para conservar cópias de ofícios.|O prazo é de 1 mês.
+ze-n3a-11|As Normas não exigem essa autorização.|Cada juízo retifica os seus feitos.||A retificação vale no juízo que a fez.|As Normas não fazem essa ressalva.
+ze-n3a-12|As Normas não tratam o plantão como causa.|Ele registra a frequência pelo sistema.|O número de servidores não importa.||O ponto biométrico não é opção do juiz.
+ze-n3a-13||O teletrabalho não muda os livros obrigatórios.|Vara única não dispensa o livro.|Com mais de um oficial, o livro pode até ser desdobrado.|A dispensa vem da Seção de Distribuição de Mandados.
+ze-n3a-14|O registro é só eletrônico.|O registro é só eletrônico.|O registro é só eletrônico.|O registro é só eletrônico.|
+ze-n3a-15|Elas vão para o Livro de Registro de Sentença.|Elas vão para o Livro de Visitas e Correições.|Eles vão para o Livro de Cargas de Mandados.||A carga tem controle próprio e implica devolução.
+ze-n3a-16|A baixa é feita assim que os autos são restituídos.||A regra vale para todas as cargas.|O interessado pode exigir a baixa na sua presença.|As Normas já garantem isso ao interessado.
+ze-n3a-17||Esse livro registra visitas e correições.|As Normas preveem classificador próprio.|As Normas preveem classificador próprio.|Ela não é passível de juntada aos autos.
+ze-n3a-18|O índice por assunto é exigido.|O classificador próprio é facultado.|Usa-se o sistema, com índice por assunto.|Usa-se o sistema, com índice por assunto.|
+ze-n3a-19|O mínimo é de 2 anos.|O mínimo é de 2 anos.||O mínimo é de 2 anos.|Um ano é o das cópias de ofícios.
+ze-n3a-20|Elas continuam e alcançam o sistema, no que couber.|Elas se aplicam, no que couber.|As Normas não fazem essa limitação.||A aplicação não depende de ordem do juiz.
+ze-n3a-21|Essa finalidade não está nas Normas.|Essa finalidade não está nas Normas.||Essa finalidade não está nas Normas.|Essa finalidade não está nas Normas.
+ze-n3b-01||As Normas mandam usar a letra “i”, de inicial.|As Normas mandam usar a letra “i”, de inicial.|As Normas mandam usar a letra “i”, de inicial.|As Normas mandam usar a letra “i”, de inicial.
+ze-n3b-02|O documento já juntado e rubricado dispensa a certidão.||A dispensa vem das próprias Normas.|O documento já juntado e rubricado dispensa a certidão.|As Normas não fazem essa distinção.
+ze-n3b-03|Alcança petições, documentos e guias.|O espaço em branco não autoriza usar o verso.|A vedação vale para todos os processos.|As Normas não preveem essa autorização.|
+ze-n3b-04|Basta o Juiz Corregedor Permanente.|Ela não cuida de descarte de papéis.||O escrivão só avalia se ainda há utilidade.|Basta o Juiz Corregedor Permanente.
+ze-n3b-05|O meio convencional é para quando o sistema cai.|O meio convencional é para quando o sistema cai.|O telefonema não é a regra da comunicação oficial.|O oficial cumpre mandados.|
+ze-n3b-06|A resposta vai à unidade do remetente.|A resposta vai à unidade, e não à pessoa.|A resposta vai à unidade do remetente.||A resposta vai à unidade do remetente.
+ze-n3b-07|No processo digital, a impressão já é em PDF.||As Normas exigem o formato PDF.|No processo digital, a impressão já é em PDF.|No processo digital, a impressão já é em PDF.
+ze-n3b-08||Cumpridas as providências, a mensagem é apagada.|Cumpridas as providências, a mensagem é apagada.|Cumpridas as providências, a mensagem é apagada.|Cumpridas as providências, a mensagem é apagada.
+ze-n3b-09|O acesso fica restrito a quem atua no processo.|Os advogados das partes também têm acesso.|Dado sigiloso não é publicado.|O sigilo é do documento, e não do processo inteiro.|
+ze-n3b-10|A carta volta ao juízo deprecante.||A carta volta ao juízo deprecante.|Sem a instrução devida, a carta é devolvida.|Passado o prazo dado, a carta é devolvida.
+ze-n3b-11||Esse é o prazo da autuação da petição inicial.|A carta precatória não é autuada.|A carta precatória não é autuada.|A carta precatória não é autuada.
+ze-n3b-12|Os modelos são da Corregedoria Geral, no sítio do Tribunal.|Os modelos são da Corregedoria Geral, no sítio do Tribunal.|Os modelos são da Corregedoria Geral, no sítio do Tribunal.||Os modelos são da Corregedoria Geral, no sítio do Tribunal.
+ze-n3b-13|A nulidade depende de efetivo prejuízo.|Omissão com efetivo prejuízo leva à nulidade.||Omissão com efetivo prejuízo leva à nulidade.|Omissão com efetivo prejuízo leva à nulidade.
+ze-n3b-14|Os valores devem aparecer, em resumo.||A publicação dos valores não depende de pedido.|Publica-se só o que basta para a ciência das partes.|Os valores devem aparecer, em resumo.
+ze-n3b-15|Isso é da publicação na imprensa, e não do termo.|O resumo é do ocorrido; despacho e sentença vão por extenso.||Ela consta do próprio termo, por extenso.|Despacho e sentença vão por extenso.
+ze-n3b-16||As Normas não pedem esse dado.|Bens não fazem parte da qualificação.|As Normas não pedem esse dado.|As Normas não pedem esse dado.
+ze-n3b-17|Elas vão também por escrito e em separado.|Elas são lançadas na própria audiência.|Elas vão em separado, com anotação no termo de audiência.|Elas são repetidas verbalmente na gravação.|
+ze-n3b-18|O termo é impresso logo após a conclusão do ato.|A parte recebe também a cópia da gravação.|A parte recebe também o termo impresso.||O próprio juízo entrega, a pedido.
+ze-n3b-19||As orientações técnicas são da STI.|As orientações técnicas são da STI.|As orientações técnicas são da STI.|As orientações técnicas são da STI.
+ze-n3b-20|Os autos ficam íntegros; consultam-se cópias.||As cópias ficam à disposição dos interessados.|O acesso aos autos não pode ser prejudicado.|A solução é tirar cópias, sem parar o feito.
+ze-n3b-21|A baixa é imediata, à vista do interessado.|O interessado tem a faculdade de obter recibo.||A cada processo corresponde um recibo.|O recibo é assinado na hora, sem certidão.
+ze-n3b-22|A baixa continua necessária.|O recibo não reconhece a regularidade interna.|O recibo não reconhece a regularidade interna.||O recibo não reconhece a regularidade interna.
+ze-n3b-23|A seção vale para os demais destinatários de carga.|A carga é registrada, como regra, no sistema.|A seção vale para os demais destinatários de carga.|A seção vale para os demais destinatários de carga.|
+ze-n3b-24|A exceção é o título de crédito.|A regra é a dispensa da certificação.|O juiz pode determinar, com motivação.||A regra é a dispensa.
+ze-n3b-25|As Normas não fazem essa limitação.||O título de crédito é exceção à dispensa.|O título de crédito é exceção à dispensa.|A certificação não depende de pedido.
+ze-n3b-26|O prazo é de até 30 dias.|Cinco dias é o prazo para retirar documentos desentranhados.|O prazo é de até 30 dias.|O prazo é de até 30 dias.|
+ze-n3b-27|Quem executou é que arquiva.|O arquivamento é só do juízo da execução.||O arquivamento é do juízo da execução.|O arquivamento é do juízo da execução.
+ze-n3b-28||O prazo para manifestação é de 30 dias.|Cinco dias é o prazo para recolher a taxa que faltou.|O prazo para manifestação é de 30 dias.|O prazo para manifestação é de 30 dias.
+ze-n3b-29|As Normas não fazem essa restrição.|As Normas não fixam esse prazo.||A solicitação vai à Coordenadoria de Gestão Documental e Arquivos.|As Normas permitem a pesquisa, em local apropriado.
+ze-n3b-30|Cada volume recebe a sua etiqueta.||Cada volume é indexado separadamente.|O uso de caixas é dispensado no arquivamento.|Cada volume é indexado separadamente.
+ze-n3b-31||A remessa segue escala de retirada.|A remessa segue escala de retirada.|A remessa segue escala de retirada.|A remessa segue escala de retirada.
+ze-n3b-32|Caixas, pacotes e malotes são dispensados.|Caixas, malotes e submalotes são dispensados.|Novos e de retorno ficam separados, sem caixas.||Novos e de retorno ficam separados.
+ze-n3b-33|A contagem é em dias úteis.|O mínimo é de 10 dias úteis.|O mínimo é de 10 dias úteis.|Trinta dias é o prazo para o interessado se manifestar.|
+ze-n3b-34|O credenciamento é na Coordenadoria de Gestão Documental e Arquivos.|As Normas não exigem procuração das partes.||O credenciamento é na Coordenadoria de Gestão Documental e Arquivos.|O credenciamento é na Coordenadoria de Gestão Documental e Arquivos.
+ze-n3b-35|A autorização é do Presidente da CPAD.||A autorização é do Presidente da CPAD.|A autorização é do Presidente da CPAD.|Ela só é comunicada da autorização.
+ze-n3b-36||O máximo é de 90 dias.|O máximo é de 90 dias.|Trinta dias é o menor prazo, e cabe renovação.|O máximo é de 90 dias, e cabe renovação.
+ze-n3b-37|As Normas não preveem redução pela metade.|Na pesquisa científica não incide a taxa.|É o contrário: não há taxa, mas há ressarcimento.|Os custos das cópias são ressarcidos.|
+ze-n3b-38|Informam-se partes e advogados.|Os nomes vão sem abreviações.|Informam-se as partes ativa e passiva.||Iniciais são para publicação em segredo de justiça.
+ze-ri-01||O Regimento não prevê recusa anual.|Só cabe recusa com impedimento ou justificativa.|Há ressalva: impedimento ou justificativa.|O artigo não pede concordância do Conselho.
+ze-ri-02|São dez dias, e para renúncia.|O prazo é para renúncia, não para voto.||São dez dias, e para renúncia.|São dez dias, e para renúncia.
+ze-ri-03|Da origem só fica o que já estava vinculado.|O Regimento não prevê essa delegação.|Eles exercem a jurisdição própria do cargo.|Só a do cargo, com as ressalvas do artigo.|
+ze-ri-04|É atribuição do Corregedor Geral.||Quem a preside é o Vice-Presidente.|Quem o preside é o Presidente do Tribunal.|É atribuição do Presidente da Seção.
+ze-ri-05|Trabalhista é matéria de outra Justiça.|Não há Seção de Direito Constitucional.|Não há Seção de Direito Tributário nem de Família.||Empresarial fica em Câmaras da Seção de Direito Privado.
+ze-ri-06|O Regimento as deixa fora das Seções.|São Câmaras, com competência própria no Regimento.|São órgãos julgadores, não da Corregedoria.|O Regimento as deixa fora das Seções.|
+ze-ri-07|A regra geral é de três.||A regra geral é de três.|Cinco só onde o Regimento diz, como na Comissão Salarial.|A regra geral é de três.
+ze-ri-08||O prazo geral das comissões é sessenta dias.|O prazo geral das comissões é sessenta dias.|O prazo geral das comissões é sessenta dias.|Trinta é só para opinar sobre mudança do Regimento.
+ze-ri-09|Quem preside a CEJAI é o Corregedor Geral.|Ele preside a Comissão de Jurisprudência.||Juiz da Infância atua como secretário.|Ele preside a Comissão de Assuntos Administrativos.
+ze-ri-10|O compromisso é perante o Presidente.|O compromisso é perante o Presidente.|O compromisso é perante o Presidente.||O compromisso é prestado no próprio Tribunal.
+ze-ri-11|Para no terceiro grau.|Vai até o terceiro grau.|Na linha colateral nem existe primeiro grau.|Para no terceiro grau.|
+ze-ri-12|O Regimento não prevê sorteio.|Idade só decide antes da posse, com nomeação na mesma data.||O Regimento não deixa a escolha aos dois.|É contra o mais moderno.
+ze-ri-13||O limite do atestado é trinta dias.|O limite do atestado é trinta dias.|Acima de trinta dias é preciso perícia.|Acima de trinta dias é preciso perícia.
+ze-ri-14|Quem delibera é o Órgão Especial.||É o Órgão Especial, com limite de noventa dias.|O limite é de noventa dias.|É o Órgão Especial, e por até noventa dias.
+ze-ri-15|São os trinta dias antes da aposentadoria.|São os trinta dias antes da aposentadoria.|São os trinta dias antes da aposentadoria.||São os trinta dias antes da aposentadoria.
+ze-ri-16|Dez dias é o recurso ao Órgão Especial.|Três dias é para o edital dos inscritos em concurso.||Do quadro de antiguidade são trinta dias.|Do quadro de antiguidade são trinta dias.
+ze-ri-17||Vitaliciamento é a confirmação no cargo.|Permuta é troca entre dois juízes, não concurso.|Reaproveitamento é de magistrado em disponibilidade.|Ingresso é a entrada na carreira.
+ze-ri-18|Cinco dias é o prazo do edital da vaga.|Trinta dias é para o quadro de antiguidade.|Do edital dos inscritos são três dias.||Do edital dos inscritos são três dias.
+ze-ri-19|A manifestação precisa ser fundamentada, e a iniciativa não é deles.||É do Conselho Superior ou de três do Órgão Especial.|O concorrente não tem essa iniciativa.|É do Conselho Superior ou de três do Órgão Especial.
+ze-ri-20|O mínimo é mais de um ano.|O mínimo é mais de um ano.|Dois anos é a exigência da lista tríplice.|O mínimo é mais de um ano.|
+ze-ri-21|Essa é a regra da aposentadoria voluntária.|É no dia imediato.|Independe de qualquer declaração.|É no dia imediato.|
+ze-ri-22|O prazo máximo é de quarenta e oito horas.|O prazo máximo é de quarenta e oito horas.|O prazo máximo é de quarenta e oito horas.||O prazo máximo é de quarenta e oito horas.
+ze-ri-23||Os autos vão de imediato ao Tribunal.|O Regimento não dá esse papel ao Governador.|Ela remete os autos; não arquiva.|O magistrado não será levado a repartição policial.
+ze-ri-24|O arquivamento de plano é do Presidente ou do Corregedor.||Não é preciso levar ao Órgão Especial.|A comissão cuida da organização judiciária.|Ninguém arquiva representação contra si.
+ze-ri-25|O pedido vai ao Órgão Especial.|Não há prazo: é a qualquer tempo.||É a qualquer tempo, ao Órgão Especial.|É a qualquer tempo, ao Órgão Especial.
+ze-ri-26|Vale o pedido inicial, não o valor.|Vale o pedido inicial, ainda que haja reconvenção.||Vale o pedido inicial, não a sentença.|O que o réu alega não muda a competência.
+ze-ri-27|O julgamento anterior gera prevenção da Câmara.|O número do recurso não leva a causa ao Grupo.|Quem primeiro conheceu da causa fica preventa.|É o contrário: a Câmara continua competente.|
+ze-ri-28|Vai a quem substituir ou assumir a cadeira.|O afastamento não rompe a prevenção.|A parte não escolhe o órgão julgador.||Ele só aprecia urgência, se a distribuição for inviável.
+ze-ri-29||Simples impulso não causa impedimento.|Antiguidade não causa impedimento.|Tempo de posse não causa impedimento.|O impedimento é por decisão no processo original.
+ze-ri-30|Para relator, estão impedidos.||O Regimento não pede autorização das partes.|É o contrário: relator eles não podem ser.|O impedimento é só para relator.
+ze-ri-31|A Ouvidoria não trata de suspeição.||Petição inconsistente é arquivada pelo Presidente.|Cabe agravo interno para o Órgão Especial.|Petição inconsistente é arquivada.
+ze-ri-32||Quem aprova é o próprio colegiado.|Quem aprova é o próprio colegiado.|Quem aprova é o próprio colegiado.|As partes não aprovam ata.
+ze-ri-33|Não é preciso publicar de novo.|O Regimento não pede concordância.|Os feitos continuam com o mesmo relator.||Vale para todos os feitos incluídos em pauta.
+ze-ri-34|O que dispensa a pauta é serem feitos remanescentes.|O que dispensa a pauta é serem feitos remanescentes.||O que dispensa a pauta é serem feitos remanescentes.|Idade dá preferência, não dispensa a pauta.
+ze-ri-35|A penalidade não aparece no extrato.|O resumo dos fatos não aparece no extrato.|Entram os números e os advogados, não as partes.|Os investigados não aparecem no extrato.|
+ze-ri-36||Sem o relator, não há julgamento.|A falta do relator não muda o órgão julgador.|Sem o relator, não há julgamento.|Nem com voto já proferido se julga sem o relator.
+ze-ri-37|Não há substituição por ter ficado vencido.||O vencido na preliminar continua votando.|Ele vota sempre sobre as demais matérias.|Votar é dever, não escolha.
+ze-ri-38|O empate mantém a decisão agravada.|O empate mantém a decisão agravada.||O empate mantém a decisão agravada.|Antiguidade não desempata agravo.
+ze-ri-39|Vale o que for mais favorável ao réu.|No crime, o empate favorece o réu.|Antiguidade não desempata nesse caso.||Vale o que for mais favorável ao réu.
+ze-ri-40|Basta ele se declarar habilitado.|Pode, se se declarar habilitado.|Basta ele se declarar habilitado.|Basta ele se declarar habilitado.|
+ze-ri-41||Na ação rescisória cabe sustentação oral.|Na apelação cabe sustentação oral.|No habeas corpus cabe sustentação oral.|No mandado de segurança cabe sustentação oral.
+ze-ri-42|Os dois dividem o tempo.||Dobro é para litisconsortes com procuradores diferentes.|O Regimento não prevê sorteio.|O tempo é um só e se divide.
+ze-ri-43|A ordem é a de antiguidade.|A ordem é a de antiguidade.|Conta a antiguidade, não a idade.|A ordem é a de antiguidade.|
+ze-ri-44|Dois terços é para alterar o Regimento.|A regra geral é maioria simples.|Maioria absoluta é a presença para instalar a sessão.||A regra geral é maioria simples.
+ze-ri-45|Conta quem primeiro expôs a tese vencedora.|Conta quem primeiro expôs a tese vencedora.||Conta quem primeiro expôs a tese vencedora.|O vencido não redige o acórdão.
+ze-ri-46||Só a do relator é obrigatória.|Parte não assina acórdão.|A assinatura facultativa é a do presidente.|A assinatura do presidente é facultativa.
+ze-ri-47|A correção é por despacho do relator.|Erro de cálculo se corrige por despacho.|Erro de cálculo se corrige por despacho.||Erro de cálculo dispensa embargos.
+ze-ri-48|São cinco dias.||São cinco dias, contados do registro.|Os cinco dias contam do registro.|São cinco dias, contados do registro.
+ze-ri-49|O prazo regimental é de trinta dias.|O prazo regimental é de trinta dias.|O prazo regimental é de trinta dias.|O prazo regimental é de trinta dias.|
+ze-ri-50|A saída exige registro de carga.|O Regimento exige registro de carga.||A saída exige registro de carga.|O Regimento exige registro de carga.
+ze-ri-51|Os urgentes têm quarenta e oito horas.||Cinco dias é para os não urgentes.|Os urgentes têm quarenta e oito horas.|Os urgentes têm quarenta e oito horas.
+ze-ri-52|O registro é no mesmo dia.|O registro não espera o preparo.|O registro vem antes da distribuição.||O registro é no mesmo dia.
+ze-ri-53|É por sorteio, em audiência pública.|É por sorteio.||A audiência é pública.|É por sorteio, em audiência pública.
+ze-ri-54||O limite é o dia quinze.|O limite é o dia quinze.|O limite é o dia quinze.|O limite é o dia quinze.
+ze-ri-55|Reclamação não serve para rever provas.|A reclamação protege competência, decisões e súmulas.|Punição é matéria disciplinar, em procedimento próprio.|A reclamação protege competência, decisões e súmulas.|
+ze-ri-56||O máximo é de noventa dias.|O máximo é de noventa dias.|O máximo é de noventa dias.|O máximo é de noventa dias.
+ze-ri-57|O Corregedor não julga conflito de atribuição.|O Pleno não julga conflitos.|A Turma Especial decide conflito entre Câmaras de sua Seção.|O Conselho não julga conflito de atribuição.|
+ze-ri-58|Dessa decisão não cabe recurso.|Dessa decisão não cabe recurso.||Dessa decisão não cabe recurso.|Dessa decisão não cabe recurso.
+ze-ri-59|O julgamento é no Órgão Especial, com dois terços.||O julgamento é no Órgão Especial, com dois terços.|Bastam dois terços.|Maioria absoluta é para declarar a inconstitucionalidade.
+ze-ri-60|O prazo é de quinze dias.|O prazo é de quinze dias.|São quinze dias, sem efeito suspensivo.||O agravo não tem efeito suspensivo.
+ze-ri-61|Antes, ele abre prazo para sanar o vício.|São cinco dias, para completar o mesmo agravo.||Antes, ele abre prazo para sanar o vício.|Antes, ele abre prazo para sanar o vício.
+ze-ri-62|Resolução trata de proposta de lei e de providência normativa.|Portaria é ato interno, como o de nomeação coletiva.|Provimento regula serviços da Justiça.||Comunicado é aviso oficial.
+ze-ri-63|Comunicado é aviso oficial.||Despacho decide ou impulsiona expediente ou processo.|Parecer tem caráter consultivo.|Assento trata das normas regimentais.
+ze-ri-64|Assento trata das normas regimentais.|Parecer só orienta a decisão.|Comunicado é aviso oficial.|Instrução disciplina o modo de execução de serviços.|
+ze-ri-65||Despacho decide ou impulsiona; não é consultivo.|Resolução tem natureza normativa.|Instrução disciplina o modo de execução de serviços.|Portaria é ato interno, não consultivo.
+ze-ri-66||A OAB não está entre os legitimados.|Qualquer desembargador pode propor.|Associação não está entre os legitimados.|O juiz de primeiro grau não está entre os legitimados.
+ze-ri-67|O Conselho propõe; quem vota é o Órgão Especial.|São dois terços.|Maioria simples não basta: são dois terços.|Quem vota é o Órgão Especial.|
+ze-ri-68|A exigência é ser titular da entrância final.|A entrância exigida é a final.||A exigência é ser titular da entrância final.|A exigência é ser titular da entrância final.
+ze-ri-69|Quem resolve é o Órgão Especial.||É o contrário: a Comissão é ouvida, o Órgão Especial resolve.|Quem resolve é o Órgão Especial.|Quem resolve é o Órgão Especial.
