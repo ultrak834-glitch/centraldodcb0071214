@@ -13,6 +13,7 @@
     [.5, "Fazer questões em vez de reler", "A técnica com mais prova a favor: 222 estudos, 48 mil alunos.", "Yang e colegas, 2021", "https://www.pubmed.gov/33683913/", "certeiro", "10 questões"],
     [.48, "Ver o exemplo resolvido primeiro", "Em conta e lógica que você ainda não monta, a resolução em passos vem antes de fazer sozinho.", "Barbieri e colegas, 2023", "https://ifp.nyu.edu/?p=1659284", "guiado", "Lógica por passos"],
     [.42, "Misturar assuntos parecidos", "O ganho vem dos assuntos que se confundem, como concussão e corrupção. Em bloco parece mais fácil e rende menos.", "Brunmair e Richter, 2019", "https://pubmed.ncbi.nlm.nih.gov/31556629/", "circuito", "Circuito"],
+    [.41, "Ver o erro comum ao lado da regra", "Texto que mostra a ideia errada e diz por que ela caiu ensina mais do que só a regra certa. Por isso a lei de antes aparece ao lado da de hoje.", "Schroeder e Kucera, 2022", "https://link.springer.com/article/10.1007/s10648-021-09656-z", "mudou", "O que mudou"],
     [.25, "Escrever à mão", "Ganho pequeno sobre digitar. Vale para o que é literal: prazo, regra e gatilho.", "Flanigan e colegas, 2024", "https://scholars.georgiasouthern.edu/en/publications/typed-versus-handwritten-lecture-notes-and-college-student-achiev/", "copia", "Cópia à mão"]];
   const MET_N = [["Acertar uma vez não basta", "O que segura é acertar de novo em outros dias. Um erro só recebe alta depois de passar pelo ciclo inteiro.", "Rawson e Dunlosky, 2022", "https://journals.sagepub.com/doi/full/10.1177/09637214221100484"],
     ["Repetir logo em seguida engana", "Repetindo na hora, 23% ficaram; com quatro itens no meio, 68%. Por isso a regra errada volta no mesmo lote só oito questões depois.", "Maddox e Balota, 2015", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4480221"],
@@ -37,6 +38,7 @@
     ["Avisar questão com erro", "Estratégia, em “Reportar erro na questão”", "Um toque tira a questão do seu treino na hora e a põe na fila de correção", 1, "", ""],
     ["Revisão espaçada", "Gran, na Revisão Inteligente", "Por erro, por artigo, por regra e por frase, em 1, 3, 7 e 15 dias", 0, "revisao", "Abrir"],
     ["Edital verticalizado", "QConcursos e Estudei", "Cada assunto com o seu acerto e quanto rende na prova. Nas leis, artigo por artigo: o que já foi certo, o que tem erro e o que falta responder", 0, "edital", "Abrir"],
+    ["Lei que mudou", "Vade Mecum Direito Brasil, com o texto trocado e um resumo por semana", "Tudo o que mudou no seu edital desde 2023: antes, hoje e a pegadinha, em treino. Dentro do artigo, aviso do que o STF derrubou", 1, "mudou", "Abrir"],
     ["Lei comentada", "Gran e JurisHand", "Mapa da lei artigo por artigo, lacunas, quadro de prazos e regras de 1 linha", 0, "mapalei", "Abrir"],
     ["Simulado", "Todas", "20 questões, prova inteira no tempo do edital ou impressa em A4", 0, "sim", "Abrir"],
     ["Redação corrigida por IA", "Gran", "Pelos critérios da VUNESP, com foto da folha manuscrita", 0, "redacao", "Abrir"]].map(x => x).concat(n ? [["Questões sob medida", "", `${n.toLocaleString("pt-BR")} só do seu edital, mais as que você erra no QConcursos`, 0, "", ""]] : []); };

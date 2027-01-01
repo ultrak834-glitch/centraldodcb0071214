@@ -21,7 +21,7 @@
       f.arts.forEach(([rot, ls], i) => { const k = rotKey(rot), meu = tit, ult = ls.length ? ls[ls.length - 1][0] : "";
         tit = ult && ls.length > 1 && ult.length < 90 && !/[.;:]$/.test(ult) && !/^(?:§|Art|Pena|[IVXL]+ |[a-z]\))/.test(ult) ? ult : "";   // no Planalto, o nome do crime vem na última linha do artigo anterior
         if (!k) return; const x = fs.find(([fx]) => !fx || fx.some(([a, b]) => k.n >= a.n && k.n <= b.n)); if (!x) return;
-        const tx = (tit ? ls.slice(0, -1) : ls).map(y => y[0]).join(" "); out.push({id, sg, art:keyArt(k), n:k.n, rot:artRot(rot), tit:meu, tx, d:x[1], nt:normTxt(`${sg} ${meu}`), nc:normTxt(tx)}); }); }));
+        const tx = (tit ? ls.slice(0, -1) : ls).filter(y => y[3] !== 1).map(y => y[0]).join(" "); if (tx) out.push({id, sg, art:keyArt(k), n:k.n, rot:artRot(rot), tit:meu, tx, d:x[1], nt:normTxt(`${sg} ${meu}`), nc:normTxt(tx)}); }); }));
     return out;
   }
   const buPronto = () => { const c = alvo(); if (buLeis && buLeisConc === c) return true; if (!buCarga || buLeisConc !== c){ buLeisConc = c; buLeis = null; buFalhou = false; buCarga = buCarrega(c).then(l => { if (buLeisConc === c) buLeis = l; }, () => { buFalhou = true; buLeis = []; }); } return false; };

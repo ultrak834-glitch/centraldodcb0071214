@@ -120,6 +120,7 @@
     if (folha.tipo === "dia"){ dgRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_diagrama.js
     if (folha.tipo === "copia"){ const b = $("sheet-body"); cpmRender($("sheet-t"), b); if (!folha.manter) b.scrollTop = 0; folha.manter = false; return; }   // 31/12: mod_copia.js
     if (folha.tipo === "faz"){ qfRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Quem faz?
+    if (folha.tipo === "mudou"){ muRender($("sheet-t"), $("sheet-body")); return; }   // 01/01/2027: O que mudou na lei
     if (folha.tipo === "circ"){ ciRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_circuito.js
     if (folha.tipo === "rev"){ rzRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Revise o texto
     if (folha.tipo === "notas"){ ntRender($("sheet-t"), $("sheet-body")); return; }   // 31/12: mod_notas.js
@@ -169,7 +170,7 @@
     const arts = b.querySelector(".arts"); if (!arts) return;
     arts.classList.add("mem");
     const w = document.createTreeWalker(arts, NodeFilter.SHOW_TEXT), nos = [];
-    while (w.nextNode()) if (!w.currentNode.parentElement.closest("h4, .nota, b.k, button, .bz-na-lei")) nos.push(w.currentNode);
+    while (w.nextNode()) if (!w.currentNode.parentElement.closest("h4, .nota, b.k, button, .bz-na-lei, .av-lei, [data-fora]")) nos.push(w.currentNode);
     nos.forEach(n => {
       const t = n.nodeValue; RE_CLOZE.lastIndex = 0; if (!RE_CLOZE.test(t)) return;
       RE_CLOZE.lastIndex = 0; const frag = document.createDocumentFragment(); let i = 0, m;
@@ -186,7 +187,7 @@
   function fichaRender(t, b){
     const id = folha.id, f = fById(id), idx = fichaById(id);
     t.textContent = fichaRot(id);
-    const nav = (folha.bzVolta ? `<div class="row bz-volta"><button type="button" class="btn sm" data-bz-volta>← Voltar aos bizus</button></div>` : "") + (folha.lista ? `<div class="fnav"><button class="btn sm" type="button" data-fnav="-1" ${folha.lista.indexOf(id) <= 0 ? "disabled" : ""}>← anterior</button><span class="hint">${folha.lista.indexOf(id) + 1} de ${folha.lista.length}${folha.lista.length <= 8 ? " · " + folha.lista.map(x => `<button type="button" class="lnk${x === id ? " cur" : ""}" data-fir="${esc(x)}">${esc(x)}</button>`).join(" ") : ""}</span><button class="btn sm" type="button" data-fnav="1" ${folha.lista.indexOf(id) >= folha.lista.length - 1 ? "disabled" : ""}>próxima →</button></div>` : "");
+    const nav = (folha.bzVolta ? `<div class="row bz-volta"><button type="button" class="btn sm" data-bz-volta>← Voltar aos bizus</button></div>` : folha.muVolta ? `<div class="row bz-volta"><button type="button" class="btn sm" data-mudou="volta">← Voltar ao que mudou</button></div>` : "") + (folha.lista ? `<div class="fnav"><button class="btn sm" type="button" data-fnav="-1" ${folha.lista.indexOf(id) <= 0 ? "disabled" : ""}>← anterior</button><span class="hint">${folha.lista.indexOf(id) + 1} de ${folha.lista.length}${folha.lista.length <= 8 ? " · " + folha.lista.map(x => `<button type="button" class="lnk${x === id ? " cur" : ""}" data-fir="${esc(x)}">${esc(x)}</button>`).join(" ") : ""}</span><button class="btn sm" type="button" data-fnav="1" ${folha.lista.indexOf(id) >= folha.lista.length - 1 ? "disabled" : ""}>próxima →</button></div>` : "");
     if (!f){
       b.innerHTML = nav + (idx ? `<h3 class="ftit">${esc(idx[1])}</h3><p class="ftxt">${esc(idx[2] || "")}</p><p class="notice">Não deu para abrir a ficha completa agora (sem internet ou o arquivo não carregou). Este é o resumo curto.</p>` : `<p class="notice">Ficha ${esc(id)} não encontrada.</p>`)
         + (FD ? "" : `<div class="row"><button type="button" class="btn" data-fd-retry>↻ Tentar de novo</button></div>`);
@@ -202,7 +203,7 @@
         + (nc || nq ? `<div class="row facts">${nc ? `<button class="btn primary" type="button" data-fflash="${esc(id)}">Flashcards desta lei (${nc})</button>` : ""}${nq ? `<button class="btn" type="button" data-fteste="${esc(id)}">Teste rápido (${nq} quest${nq > 1 ? "ões" : "ão"})</button>` : ""}</div>` : "");
       return;
     }
-    if (f.lei) corpo = (f.arts.length > 12 ? `<div class="lsrch"><input type="search" id="lei-busca" placeholder="Procurar: art. 9, deserção, 30 dias…" autocomplete="off" aria-label="Procurar nesta lei seca"><span class="hint" id="lei-res" aria-live="polite"></span></div>` : "") + `<div class="arts">${f.arts.map(([lab, ls]) => `<section class="art"><h4>${esc(lab)}</h4>${typeof bzNaLei === "function" ? bzNaLei(id, lab) : ""}${ls.map(([tx, n]) => `<p>${esc(tx)}${n ? ` <span class="nota">(${esc(n)})</span>` : ""}</p>`).join("")}</section>`).join("")}</div><p class="hint">Texto literal. ${esc(f.fonte || "")}${f.url ? ` · <a class="lnk" href="${esc(f.url)}" target="_blank" rel="noopener">abrir a fonte ↗</a>` : ""}</p>`;
+    if (f.lei) corpo = (f.arts.length > 12 ? `<div class="lsrch"><input type="search" id="lei-busca" placeholder="Procurar: art. 9, deserção, 30 dias…" autocomplete="off" aria-label="Procurar nesta lei seca"><span class="hint" id="lei-res" aria-live="polite"></span></div>` : "") + `<div class="arts">${f.arts.map(([lab, ls]) => `<section class="art"><h4>${esc(lab)}</h4>${typeof bzNaLei === "function" ? bzNaLei(id, lab) : ""}${ls.map(([tx, n, av, fora]) => `<p${avFora(fora)}>${esc(tx)}${n ? ` <span class="nota">(${esc(n)})</span>` : ""}</p>${avHtml(av)}`).join("")}</section>`).join("")}</div><p class="hint">Texto literal. ${esc(f.fonte || "")}${f.url ? ` · <a class="lnk" href="${esc(f.url)}" target="_blank" rel="noopener">abrir a fonte ↗</a>` : ""}</p>`;
     else corpo = `<ul class="flist${memo ? " mem" : ""}">${(f.l || []).map(l => `<li>${kBold(l)}</li>`).join("")}</ul>${f.inc && !(/VUNESP/i.test(BANCA[alvo()] || "") && /\b(FGV|AOCP)\b/.test(f.inc)) ? `<p class="hint">${esc(f.inc)}</p>` : ""}`;
     // 09/12/2026 (Ficha 2.0): barra de leitura no alto, ações grudadas embaixo (antes só no fim do texto; na lei seca, a 260 mil px).
     // Veio do passo "ler só o erro" da Sessão (folha.ses): o botão principal marca a leitura e volta ao painel do dia.
@@ -258,7 +259,7 @@
     const s = [...b.querySelectorAll(".arts .art")].find(x => re.test(((x.querySelector("h4") || {}).textContent || "").replace(/º/g, "")));
     if (s) s.scrollIntoView({block:"start"});
   }
-  function fichaTexto(f){ return f.lei ? `${f.id} — ${f.t}\n\n` + f.arts.map(([lab, ls]) => ls.map(([tx, n]) => tx + (n ? ` (${n})` : "")).join("\n")).join("\n\n") : `${f.id} — ${f.t}\n` + (f.l || []).map(l => "• " + kPlain(l)).join("\n"); }
+  function fichaTexto(f){ return f.lei ? `${f.id} — ${f.t}\n\n` + f.arts.map(([lab, ls]) => ls.map(([tx, n, av]) => tx + (n ? ` (${n})` : "") + (av ? `\n[${av.replace("|", ": ")}]` : "")).join("\n")).join("\n\n") : `${f.id} — ${f.t}\n` + (f.l || []).map(l => "• " + kPlain(l)).join("\n"); }
 
   // ---------- flashcards: sessão montada sozinha, com caixas (Leitner) ----------
   function montarDeck(o){
@@ -351,7 +352,7 @@
     if (!f.qs.length){ b.innerHTML = `<div class="empty"><strong>Nada neste recorte</strong>Você já respondeu todas as questões daqui.</div>`; return; }
     if (f.pos >= f.qs.length){
       const ok = f.qs.filter(x => x.resp === x.q.gab).length, miss = f.qs.filter(x => tqVai(x) && !x.saved).length, nch = f.qs.filter(x => x.resp === x.q.gab && x.conf === "x").length;
-      b.innerHTML = `<div class="result"><div><div class="score">${ok}/${f.qs.length}</div><div class="hint">acertos</div></div>${miss ? `<p class="hint" style="margin:0">${miss} erro${miss > 1 ? "s" : ""}${nch ? ` (${nch} acerto${nch > 1 ? "s" : ""} no chute)` : ""} fora do caderno.</p>` : ""}<div class="row">${miss ? `<button class="btn primary" type="button" data-tq="salvartodos">Mandar ${miss > 1 ? "os " + miss + " erros" : "o erro"} para o caderno</button>` : ""}<button class="btn ${miss ? "" : "primary"}" type="button" data-tq="fechar">Fechar</button>${f.cfg.ficha ? `<button class="btn ghost" type="button" data-fir="${esc(f.cfg.ficha)}">Voltar à ficha</button>` : f.cfg.volta && f.cfg.volta.rgerro ? `<button class="btn ghost" type="button" data-rgerro>Voltar às regras</button>` : f.cfg.volta && f.cfg.volta.prazos ? `<button class="btn ghost" type="button" data-prazos>Voltar aos prazos</button>` : f.cfg.volta ? `<button class="btn ghost" type="button" data-mapalei="${esc(`${f.cfg.volta.id}#${f.cfg.volta.art || ""}#${f.cfg.volta.modo || ""}`)}"${f.cfg.volta.asK ? ` data-ml-volta="${esc(f.cfg.volta.asK)}"` : ""}>${f.cfg.volta.modo ? "Voltar às regras" : "Voltar ao mapa"}</button>` : ""}</div></div>`;
+      b.innerHTML = `<div class="result"><div><div class="score">${ok}/${f.qs.length}</div><div class="hint">acertos</div></div>${miss ? `<p class="hint" style="margin:0">${miss} erro${miss > 1 ? "s" : ""}${nch ? ` (${nch} acerto${nch > 1 ? "s" : ""} no chute)` : ""} fora do caderno.</p>` : ""}<div class="row">${miss ? `<button class="btn primary" type="button" data-tq="salvartodos">Mandar ${miss > 1 ? "os " + miss + " erros" : "o erro"} para o caderno</button>` : ""}<button class="btn ${miss ? "" : "primary"}" type="button" data-tq="fechar">Fechar</button>${f.cfg.ficha ? `<button class="btn ghost" type="button" data-fir="${esc(f.cfg.ficha)}">Voltar à ficha</button>` : f.cfg.volta && f.cfg.volta.rgerro ? `<button class="btn ghost" type="button" data-rgerro>Voltar às regras</button>` : f.cfg.volta && f.cfg.volta.mudou ? `<button class="btn ghost" type="button" data-mudou="${esc(f.cfg.volta.mudou)}">Voltar ao que mudou</button>` : f.cfg.volta && f.cfg.volta.prazos ? `<button class="btn ghost" type="button" data-prazos>Voltar aos prazos</button>` : f.cfg.volta ? `<button class="btn ghost" type="button" data-mapalei="${esc(`${f.cfg.volta.id}#${f.cfg.volta.art || ""}#${f.cfg.volta.modo || ""}`)}"${f.cfg.volta.asK ? ` data-ml-volta="${esc(f.cfg.volta.asK)}"` : ""}>${f.cfg.volta.modo ? "Voltar às regras" : "Voltar ao mapa"}</button>` : ""}</div></div>`;
       return;
     }
     const it = f.qs[f.pos], q = it.q, r = it.resp, pre = !r && it.pre;

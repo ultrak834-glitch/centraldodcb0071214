@@ -288,11 +288,11 @@ bz('imp-tipos', 'Direito Administrativo', 'Lei 8.429/1992 (Improbidade) — atos
    [('LEI-8429', '9', 'importando em enriquecimento ilícito auferir, mediante a prática de ato doloso'), ('LEI-8429', '10', 'que causa lesão ao erário qualquer ação ou omissão dolosa'),
     ('LEI-8429', '11', 'que atenta contra os princípios da administração pública a ação ou omissão dolosa que viole os deveres de honestidade, de imparcialidade e de legalidade')],
    ['improbidade'])
-bz('imp-prescr', 'Direito Administrativo', 'Lei 8.429/1992 (Improbidade) — sanções, processo e prescrição', 'Prescrição da improbidade', '8 · METADE · 180 · 365',
-   [['8', '8 anos do fato (ou do fim da permanência)'], ['4', 'Interrompeu: recomeça pela METADE (4 anos)'], ['180', 'Inquérito civil ou processo administrativo suspende por até 180 dias'], ['365', 'Inquérito civil: 365 dias, prorrogável uma vez']],
-   'Ação de improbidade prescreve em 8 anos; interrompida, volta a correr com 4.',
-   'Contagem é do FATO, não da ciência do fato.', 'Lei 8.429, art. 23',
-   [('LEI-8429', '23', 'prescreve em 8 (oito) anos, contados a partir da ocorrência do fato'), ('LEI-8429', '23', 'pela metade do prazo previsto no caput'),
+bz('imp-prescr', 'Direito Administrativo', 'Lei 8.429/1992 (Improbidade) — sanções, processo e prescrição', 'Prescrição da improbidade', '8 · RECOMEÇA INTEIRO · TETO 20 · 180 · 365',
+   [['8', '8 anos do fato (ou do fim da permanência)'], ['INT', 'Interrompeu: recomeça por inteiro, 8 anos (o STF derrubou a metade em 2026)'], ['20', 'Teto: 20 anos, somadas as interrupções'], ['180', 'Inquérito civil ou processo administrativo suspende por até 180 dias'], ['365', 'Inquérito civil: 365 dias, prorrogável uma vez']],
+   'Ação de improbidade prescreve em 8 anos; interrompida, recomeça por inteiro, com teto de 20 anos.',
+   '“Recomeça pela metade” = ERRADO desde 2026. E a contagem é do FATO, não da ciência dele.', 'Lei 8.429, art. 23, e STF, ADIs 7.156 e 7.236',
+   [('LEI-8429', '23', 'prescreve em 8 (oito) anos, contados a partir da ocorrência do fato'), ('LEI-8429', '23', 'Interrompida a prescrição, o prazo recomeça a correr do dia da interrupção'),
     ('LEI-8429', '23', 'suspende o curso do prazo prescricional por, no máximo, 180 (cento e oitenta) dias corridos'), ('LEI-8429', '23', 'concluído no prazo de 365 (trezentos e sessenta e cinco) dias corridos, prorrogável uma única vez')],
    ['prescri', 'improbidade'])
 bz('sp-penas', 'Direito Administrativo', 'Lei 10.261/1968, arts. 171 a 175 e 239 a 323', 'Penas da Lei 10.261', 'RE-SU-MU · DE-DE-CA',
@@ -2517,8 +2517,8 @@ bz('sp-reparticao', 'Direito Administrativo', _E2, 'Proibido na repartição: co
    [(_S, '242', 'retirar, sem prévia permissão da autoridade competente, qualquer documento ou objeto existente na repartição'), (_S, '242', 'promover manifestações de apreço ou desapreço dentro da repartição')])
 bz('imp-indisp', 'Direito Administrativo', 'Lei 8.429/1992 (Improbidade) — sanções, processo e prescrição', 'Bloqueio de bens na improbidade', '40 SALÁRIOS E CASA: PROTEGIDOS · CONTA É A ÚLTIMA',
    [['40', 'Até 40 salários mínimos em poupança, aplicação ou conta: não bloqueia'], ['CASA', 'Bem de família: não, salvo se fruto de vantagem indevida'], ['FIM', 'Conta bancária só na falta de outros bens'], ['AI', 'Da decisão cabe agravo de instrumento']],
-   'Veículos, imóveis e outros bens primeiro; conta bancária por último; a multa civil fica fora do bloqueio.', '“A urgência é presumida” = ERRADO: o perigo tem de ser demonstrado.', 'Lei 8.429, art. 16',
-   [('LEI-8429', '16', 'apenas na inexistência desses, o bloqueio de contas bancárias'), ('LEI-8429', '16', 'não podendo a urgência ser presumida'), ('LEI-8429', '16', 'caberá agravo de instrumento')])
+   'Veículos, imóveis e outros bens primeiro; conta bancária por último. O bloqueio pode alcançar também a multa civil (STF, 2026).', '“A urgência nunca se presume” = ERRADO desde 2026: o STF admite em caso excepcional, com fundamento.', 'Lei 8.429, art. 16, e STF, ADIs 7.156 e 7.236',
+   [('LEI-8429', '16', 'apenas na inexistência desses, o bloqueio de contas bancárias'), ('LEI-8429', '16', 'poderá ser decretada sem a oitiva prévia do réu'), ('LEI-8429', '16', 'caberá agravo de instrumento')])
 bz('cf-escusa', 'Direito Constitucional', _C5, 'Escusa de consciência', 'DUAS RECUSAS = PERDE',
    [['1ª', 'Recusou a obrigação legal a todos imposta'], ['2ª', 'Recusou também a prestação alternativa, fixada em lei']],
    'Só perde direitos quem recusa a obrigação e também a prestação alternativa.', 'Uma recusa só = não perde. Vale para crença religiosa e convicção filosófica ou política.', 'CF, art. 5º, VIII',
@@ -3401,18 +3401,17 @@ bz('imp-11-rol', 'Direito Administrativo', IMPA, 'Art. 11: rol fechado e as cond
    [['ROL', '“Caracterizada por uma das seguintes condutas”: só os incisos que restaram'], ['SEG', 'Revelar segredo que favorece alguém ou põe em risco a segurança'],
     ['CON', 'Frustrar o caráter concorrencial de concurso, chamamento ou licitação'], ['CTS', 'Deixar de prestar contas, podendo, para ocultar irregularidades'],
     ['NEP', 'Nepotismo: nomear cônjuge ou parente até o 3º grau, inclusive o cruzado'], ['PUB', 'Publicidade com dinheiro público para enaltecer o agente']],
-   'Pelo texto de 2021, o art. 11 só se caracteriza por uma das condutas listadas, sempre com dolo.',
-   '“Qualquer violação a princípio é improbidade do art. 11” = ERRADO pelo texto: só as condutas listadas.', 'Lei 8.429/1992, art. 11',
+   'O art. 11 só se caracteriza por uma das condutas listadas, sempre com dolo. Em 2026, o STF confirmou a lista fechada.',
+   '“Qualquer violação a princípio é improbidade do art. 11” = ERRADO: só as condutas listadas.', 'Lei 8.429/1992, art. 11',
    [('LEI-8429', '11', 'caracterizada por uma das seguintes condutas'), ('LEI-8429', '11', 'frustrar, em ofensa à imparcialidade, o caráter concorrencial de concurso público'),
     ('LEI-8429', '11', 'deixar de prestar contas quando esteja obrigado a fazê-lo, desde que disponha das condições para isso, com vistas a ocultar irregularidades'),
     ('LEI-8429', '11', 'compreendido o ajuste mediante designações recíprocas'), ('LEI-8429', '11', 'de forma a promover inequívoco enaltecimento do agente público')])
-bz('imp-vinculo', 'Direito Administrativo', IMPS, 'Perda da função e multa dobrada', 'PERDE SÓ O VÍNCULO DA ÉPOCA · ESTENDER: SÓ NO ART. 9º, EXCEPCIONAL · MULTA ATÉ O DOBRO',
-   [['VIN', 'A perda da função atinge só o vínculo de mesma natureza que tinha na época do fato'], ['EXT', 'Estender aos outros vínculos: só no enriquecimento ilícito (art. 9º), em caráter excepcional'],
+bz('imp-vinculo', 'Direito Administrativo', IMPS, 'Perda da função e multa dobrada', 'PERDE TAMBÉM OS OUTROS VÍNCULOS · DEIXAR DE ESTENDER É A EXCEÇÃO · MULTA ATÉ O DOBRO',
+   [['VIN', 'A perda da função alcança, como regra, também os outros vínculos com o poder público (STF, 2026)'], ['EXC', 'O juiz só deixa de estender em caráter excepcional, com fundamento'],
     ['DOB', 'Multa pode ir ao dobro se ineficaz pela situação econômica do réu'], ['ISO', 'Sanções isoladas ou cumuladas, pela gravidade do fato']],
-   'Quem mudou de cargo perde só o vínculo da época, salvo extensão excepcional no art. 9º.',
-   '“A perda da função alcança sempre todos os vínculos atuais” = ERRADO.', 'Lei 8.429/1992, art. 12, §§ 1º e 2º',
-   [('LEI-8429', '12', 'atinge apenas o vínculo de mesma qualidade e natureza que o agente público ou político detinha com o poder público na época do cometimento da infração'),
-    ('LEI-8429', '12', 'na hipótese do inciso I do caput deste artigo, e em caráter excepcional, estendê-la aos demais vínculos'),
+   'Quem mudou de cargo perde também o cargo atual: a perda da função vale, como regra, para todos os vínculos.',
+   '“Atinge apenas o vínculo da época do fato” = ERRADO desde 2026: o STF derrubou o “apenas”.', 'Lei 8.429/1992, art. 12, §§ 1º e 2º, e STF, ADIs 7.156 e 7.236',
+   [('LEI-8429', '12', 'estendê-la aos demais vínculos, consideradas as circunstâncias do caso e a gravidade da infração'),
     ('LEI-8429', '12', 'A multa pode ser aumentada até o dobro'), ('LEI-8429', '12', 'que podem ser aplicadas isolada ou cumulativamente, de acordo com a gravidade do fato')])
 bz('imp-declara', 'Direito Administrativo', IMPS, 'Declaração de bens e representação', 'POSSE SÓ COM DECLARAÇÃO DO IR · RECUSOU = DEMISSÃO · QUALQUER PESSOA REPRESENTA',
    [['DEC', 'Posse e exercício dependem da declaração de imposto de renda, atualizada todo ano e na saída'], ['DEM', 'Recusar a declaração: pena de demissão'],
@@ -3432,15 +3431,15 @@ bz('imp-9x10', 'Direito Administrativo', IMPA, 'Preço fora do mercado: art. 9º
    [('LEI-8429', '9', 'perceber vantagem econômica, direta ou indireta, para facilitar a aquisição, permuta ou locação de bem móvel ou imóvel'),
     ('LEI-8429', '10', 'permitir ou facilitar a aquisição, permuta ou locação de bem ou serviço por preço superior ao de mercado'),
     ('LEI-8429', '9', 'utilizar, em obra ou serviço particular, qualquer bem móvel'), ('LEI-8429', '10', 'que enseje, efetiva e comprovadamente, perda patrimonial')])
-bz('imp-quem', 'Direito Administrativo', IMPA, 'Quem responde por improbidade', 'AGENTE (ATÉ SEM PAGA) · PARTICULAR QUE INDUZ OU CONCORRE COM DOLO · SÓCIO SÓ SE PARTICIPOU E LUCROU',
+bz('imp-quem', 'Direito Administrativo', IMPA, 'Quem responde por improbidade', 'AGENTE (ATÉ SEM PAGA) · PARTICULAR QUE INDUZ OU CONCORRE COM DOLO · SÓCIO SÓ SE PARTICIPOU',
    [['AGE', 'Agente público: inclusive transitório, sem remuneração, eleito, nomeado ou contratado'], ['CON', 'Particular que celebra convênio, contrato de repasse ou parceria com dinheiro público'],
-    ['IND', 'Quem não é agente, mas induz ou concorre dolosamente'], ['SOC', 'Sócios e diretores: só com participação e benefício direto, nos limites da participação'],
+    ['IND', 'Quem não é agente, mas induz ou concorre dolosamente'], ['SOC', 'Sócios e diretores: só com participação comprovada, nos limites dela (o STF tirou a exigência de lucro em 2026)'],
     ['ANT', 'A pessoa jurídica não leva a sanção da improbidade se o ato já for punido pela Lei Anticorrupção']],
-   'Particular responde se induz ou concorre com dolo; sócio só pelo que participou e lucrou.',
-   '“O sócio responde sempre pelo ato imputado à empresa” = ERRADO.', 'Lei 8.429/1992, arts. 2º e 3º',
+   'Particular responde se induz ou concorre com dolo; sócio responde só pelo que participou.',
+   '“O sócio responde sempre” = ERRADO: só se participou. “Só se teve benefício direto” = ERRADO desde 2026.', 'Lei 8.429/1992, arts. 2º e 3º, e STF, ADIs 7.156 e 7.236',
    [('LEI-8429', '2', 'ainda que transitoriamente ou sem remuneração, por eleição, nomeação, designação, contratação'),
     ('LEI-8429', '3', 'mesmo não sendo agente público, induza ou concorra dolosamente para a prática do ato de improbidade'),
-    ('LEI-8429', '3', 'salvo se, comprovadamente, houver participação e benefícios diretos'), ('LEI-8429', '3', 'As sanções desta Lei não se aplicarão à pessoa jurídica'),
+    ('LEI-8429', '3', 'salvo se, comprovadamente, houver participação'), ('LEI-8429', '3', 'As sanções desta Lei não se aplicarão à pessoa jurídica'),
     ('LEI-8429', '2', 'convênio, contrato de repasse, contrato de gestão, termo de parceria')])
 
 # ---------------- 77ª leva (25/12/2026, rodada 30 de 100): Lei 10.261, arts. 252 a 264 ----------------
@@ -3798,13 +3797,13 @@ bz('cf-acum-alcance', 'Direito Constitucional', C37, 'Até onde vai a proibiçã
 
 # ---------------- 90ª leva (25/12/2026, rodada 43 de 100): CF, art. 7º, mais direitos do trabalhador ----------------
 C6 = 'CF, arts. 6º a 11 — direitos sociais'
-bz('cf-trab-mais', 'Direito Constitucional', C6, 'Mais direitos do art. 7º', 'DOMINGO É PREFERÊNCIA · AVISO PRÉVIO MÍNIMO 30 DIAS · CRECHE ATÉ 5 ANOS · SEGURO ACIDENTE NÃO EXCLUI INDENIZAÇÃO · AVULSO = PERMANENTE',
-   [['DOM', 'Repouso semanal remunerado, preferencialmente aos domingos'], ['AVI', 'Aviso prévio proporcional ao tempo de serviço, no mínimo 30 dias'],
+bz('cf-trab-mais', 'Direito Constitucional', C6, 'Mais direitos do art. 7º', 'DESCANSO DE 2 DIAS, UM DE PREFERÊNCIA NO DOMINGO · AVISO PRÉVIO MÍNIMO 30 DIAS · CRECHE ATÉ 5 ANOS · SEGURO ACIDENTE NÃO EXCLUI INDENIZAÇÃO · AVULSO = PERMANENTE',
+   [['DOM', 'Repouso semanal remunerado de 2 dias, um deles preferencialmente aos domingos (desde 16/12/2026)'], ['AVI', 'Aviso prévio proporcional ao tempo de serviço, no mínimo 30 dias'],
     ['CRE', 'Assistência gratuita aos filhos até 5 anos em creches e pré-escolas'], ['SEG', 'Seguro contra acidente, a cargo do empregador, sem excluir indenização por dolo ou culpa'],
     ['AVU', 'Igualdade entre trabalhador com vínculo permanente e avulso']],
-   'Repouso “obrigatoriamente aos domingos” é a troca clássica: o texto diz preferencialmente.',
-   '“O seguro contra acidentes afasta a indenização do empregador culpado” = ERRADO.', 'CF, art. 7º, XV, XXI, XXV, XXVIII e XXXIV',
-   [('LEI-CF', '7', 'repouso semanal remunerado, preferencialmente aos domingos'), ('LEI-CF', '7', 'aviso prévio proporcional ao tempo de serviço, sendo no mínimo de trinta dias'),
+   'Descanso semanal: 2 dias, um deles preferencialmente no domingo. “Obrigatoriamente” é a troca clássica.',
+   '“O seguro contra acidentes afasta a indenização do empregador culpado” = ERRADO.', 'CF, art. 7º, XV (EC 141/2026), XXI, XXV, XXVIII e XXXIV',
+   [('LEI-CF', '7', 'repouso semanal remunerado de 2 (dois) dias, um dos quais preferencialmente aos domingos'), ('LEI-CF', '7', 'aviso prévio proporcional ao tempo de serviço, sendo no mínimo de trinta dias'),
     ('LEI-CF', '7', 'desde o nascimento até 5 (cinco) anos de idade em creches e pré-escolas'),
     ('LEI-CF', '7', 'a cargo do empregador, sem excluir a indenização a que este está obrigado, quando incorrer em dolo ou culpa'),
     ('LEI-CF', '7', 'igualdade de direitos entre o trabalhador com vínculo empregatício permanente e o trabalhador avulso')])
@@ -4488,12 +4487,12 @@ bz('imp-unifica', 'Direito Administrativo', IMS, 'Unificar sanções e liquidar 
     ('LEI-8429', '18-A', 'observarão o limite máximo de 20 (vinte) anos'), ('LEI-8429', '18-A', 'A requerimento do réu, na fase de cumprimento da sentença'),
     ('LEI-8429', '18', 'no prazo de 6 (seis) meses, contado do trânsito em julgado da sentença de procedência da ação, caberá ao Ministério Público')],
    ['unificacao das sancoes', 'unificara', 'continuidade de ilicito', 'limite maximo de 20', 'liquidacao do dano'])
-bz('imp-natureza', 'Direito Administrativo', IMS, 'O que a ação de improbidade é e não é', 'REPRESSIVA E SANCIONATÓRIA · NÃO É AÇÃO CIVIL · NÃO SERVE PARA CONTROLAR POLÍTICA PÚBLICA · SENTENÇA NÃO PRESUME O ATO',
-   [['REP', 'Ação repressiva, de caráter sancionatório, para sanções pessoais'], ['NAO', 'Não constitui ação civil; vedada para controle de legalidade de políticas públicas e interesses difusos'],
+bz('imp-natureza', 'Direito Administrativo', IMS, 'O que a ação de improbidade é e não é', 'REPRESSIVA E SANCIONATÓRIA · NÃO SUBSTITUI A AÇÃO CIVIL PÚBLICA · SENTENÇA NÃO PRESUME O ATO',
+   [['REP', 'Ação repressiva, de caráter sancionatório, para sanções pessoais'], ['NAO', 'Não pode ser usada no lugar da ação civil pública: política pública, meio ambiente, consumidor (sentido fixado pelo STF em 2026)'],
     ['SEN', 'A sentença indica com precisão os elementos dos arts. 9º, 10 e 11, que não podem ser presumidos'],
     ['DEF', 'Na apuração, o investigado pode se manifestar por escrito e juntar documentos']],
    'Para meio ambiente, consumidor e política pública, o caminho é outro (ação civil pública), não a de improbidade.',
-   '“A ação de improbidade é ação civil para proteger interesses difusos” = ERRADO pelo texto de 2021.', 'Lei 8.429/1992, arts. 17-C, 17-D e 22',
+   '“A ação de improbidade pode substituir a ação civil pública” = ERRADO.', 'Lei 8.429/1992, arts. 17-C, 17-D e 22, e STF, ADIs 7.156 e 7.236',
    [('LEI-8429', '17-D', 'A ação por improbidade administrativa é repressiva, de caráter sancionatório'), ('LEI-8429', '17-D', 'e não constitui ação civil'),
     ('LEI-8429', '17-D', 'vedado seu ajuizamento para o controle de legalidade de políticas públicas'),
     ('LEI-8429', '17-C', 'que não podem ser presumidos'), ('LEI-8429', '22', 'oportunidade de manifestação por escrito e de juntada de documentos')],
@@ -5161,7 +5160,7 @@ bz('ns-precatoria', 'Legislação Interna do TJSP', N3B, 'Carta precatória no c
    [('LEI-NS3B', '122', 'será confeccionada em 3 (três) vias, servindo, uma delas, de contrafé'),
     ('LEI-NS3B', '122', 'deverá ser demonstrado até o momento da distribuição'),
     ('LEI-NS3B', '123', 'deverá o juízo deprecado encaminhá-la ao juízo competente, comunicando tal fato ao juízo deprecante'),
-    ('LEI-NS3B', '123', 'quando não devidamente instruída e não houver regularização no prazo determinado'),
+    ('LEI-NS3B', '124', 'quando não devidamente instruída e não houver regularização no prazo determinado'),
     ('LEI-NS3B', '125', 'As cartas precatórias não serão autuadas'), ('LEI-NS3B', '126', 'servirão como mandado'),
     ('LEI-NS3B', '129', 'apenas as peças essenciais'), ('LEI-NS3B', '132', 'É vedado ao servidor dos ofícios de justiça prestar informações por telefone')],
    ['carta precatoria', 'juizo deprecado', 'contrafe', 'tres vias', 'informacoes por telefone'])
@@ -5590,13 +5589,12 @@ bz('imp-processo', 'Direito Administrativo', 'Lei 8.429/1992 (Improbidade) — s
     ['FOR', 'Proposta no foro do local do dano ou da pessoa jurídica prejudicada'],
     ['30', 'Petição em forma: citação para contestar em 30 dias, prazo comum'],
     ['90', 'Possível solução consensual: as partes podem pedir interrupção do prazo da contestação por até 90 dias'],
-    ['TIP', 'O juiz indica a tipificação do ato e não pode modificar o fato principal nem a capitulação do autor'],
+    ['TIP', 'O juiz não fica preso ao enquadramento feito pelo autor: o STF derrubou essa trava em 2026'],
     ['NAO', 'Não se aplicam: presunção de verdade na revelia, ônus da prova ao réu, 2ª ação pelo mesmo fato, reexame obrigatório da improcedência']],
    'A improbidade tem garantias de processo sancionador: revelia não condena e o réu não precisa provar a inocência.',
-   '“Na ação de improbidade, a revelia faz presumir verdadeiros os fatos alegados” = ERRADO: o § 19 afasta essa presunção.', 'Lei 8.429/1992, art. 17, caput, §§ 4º-A, 7º, 10-A, 10-C e 19',
+   '“Na ação de improbidade, a revelia faz presumir verdadeiros os fatos alegados” = ERRADO: o § 19 afasta essa presunção.', 'Lei 8.429/1992, art. 17, caput, §§ 4º-A, 7º, 10-A e 19, e STF, ADIs 7.156 e 7.236',
    [('LEI-8429', '17', 'seguirá o procedimento comum previsto na Lei nº 13.105'), ('LEI-8429', '17', 'perante o foro do local onde ocorrer o dano ou da pessoa jurídica prejudicada'),
     ('LEI-8429', '17', 'no prazo comum de 30 (trinta) dias'), ('LEI-8429', '17', 'por prazo não superior a 90 (noventa) dias'),
-    ('LEI-8429', '17', 'sendo-lhe vedado modificar o fato principal e a capitulação legal apresentada pelo autor'),
     ('LEI-8429', '17', 'a presunção de veracidade dos fatos alegados pelo autor em caso de revelia'),
     ('LEI-8429', '17', 'o reexame obrigatório da sentença de improcedência ou de extinção sem resolução de mérito')],
    ['acao de improbidade', 'procedimento comum', 'reexame obrigatorio', 'presuncao de veracidade', 'foro do local do dano', 'capitulacao legal'])
@@ -5612,6 +5610,76 @@ bz('pt-retomada', 'Língua Portuguesa', 'Relações entre ideias e recursos de c
    'Na questão “a expressão X retoma”, volte ao parágrafo anterior e teste cada candidato no lugar dela.',
    '“A elipse prejudica a coesão porque o termo não aparece” = ERRADO: a elipse é um recurso de coesão.', 'Língua Portuguesa (coesão referencial)', [],
    ['retoma', 'retomada', 'elipse', 'coesao referencial', 'coesao lexical', 'termo retomado'])
+
+# ---------------- 198ª leva (01/01/2027, v712): o que mudou na lei e os artigos que só ganharam questão agora ----------------
+bz('cf-jornada', 'Direito Constitucional', 'CF, arts. 6º a 11 — direitos sociais', 'Jornada e descanso no texto novo', '8 POR DIA · 40 POR SEMANA · 2 DE DESCANSO',
+   [['8', 'Horas por dia, no máximo, na jornada normal'], ['40', 'Horas por semana, no máximo'], ['2', 'Dias de repouso semanal remunerado, um deles preferencialmente aos domingos'],
+    ['6', 'Horas no turno ininterrupto de revezamento, salvo negociação coletiva'], ['COL', 'Compensar horário ou reduzir jornada: acordo ou convenção coletiva']],
+   'Jornada normal: até 8 horas por dia e 40 por semana, com 2 dias de repouso remunerado.',
+   '“44 horas semanais” é o texto antigo. “Obrigatoriamente aos domingos” = ERRADO: é preferencialmente, e vale para um dos dias.', 'CF, art. 7º, XIII, XIV e XV',
+   [('LEI-CF', '7', 'duração do trabalho normal não superior a 8 (oito) horas diárias e 40 (quarenta) horas semanais'), ('LEI-CF', '7', 'repouso semanal remunerado de 2 (dois) dias, um dos quais preferencialmente aos domingos'),
+    ('LEI-CF', '7', 'jornada de seis horas para o trabalho realizado em turnos ininterruptos de revezamento, salvo negociação coletiva'), ('LEI-CF', '7', 'mediante acordo ou convenção coletiva de trabalho')],
+   ['horas semanais', 'repouso semanal', 'turnos ininterruptos', 'duracao do trabalho', 'art. 7, xiii', 'art. 7, xv'])
+bz('cf-vitima', 'Direito Constitucional', 'CF, art. 5º — direitos e deveres individuais e coletivos', 'Vítima de crime: as garantias da Constituição', 'PRO · IN · ASSIS · ACES · PAR',
+   [['PRO', 'Proteção'], ['IN', 'Informação'], ['ASSIS', 'Assistência'], ['ACES', 'Acesso à justiça'], ['PAR', 'Participação no processo penal'], ['PENA', 'Justiça à vítima, reparação do dano e proteção da sociedade']],
+   'A vítima de crime tem proteção, informação, assistência, acesso à justiça e participação no processo penal.',
+   '“Somente às mulheres” = ERRADO: vale para toda vítima, especialmente as mulheres, na forma da lei.', 'CF, art. 5º, LXXX e LXXXI',
+   [('LEI-CF', '5', 'compreendendo direitos à proteção, à informação, à assistência, ao acesso à justiça e à participação no processo penal, especialmente às mulheres'),
+    ('LEI-CF', '5', 'a prestação de justiça à vítima, a reparação do dano causado e a proteção da sociedade')],
+   ['vitimas de infracao penal', 'direitos da vitima', 'tutela judicial efetiva', 'lxxx', 'lxxxi'])
+bz('cf-portal', 'Direito Constitucional', 'CF, arts. 37 e 38 — administração pública', 'O salário do agente público no portal', 'TODO VALOR · POR PESSOA · 2 PORTAIS',
+   [['TODO', 'Todo e qualquer valor, seja qual for a natureza ou o nome da parcela'], ['PESSOA', 'De forma individualizada e discriminada'], ['ENTE', 'No portal da transparência do próprio ente'], ['UNIÃO', 'E no portal nacional de remunerações, gerido pela União']],
+   'Todo valor pago a agente público é divulgado por pessoa, no portal do ente e no portal nacional gerido pela União.',
+   '“Só as parcelas remuneratórias” = ERRADO. “Portal nacional gerido pelos Estados” = ERRADO.', 'CF, art. 37, X-A',
+   [('LEI-CF', '37', 'deverá ser divulgado, de forma individualizada e discriminada, em portal da transparência do respectivo ente federativo e em portal nacional de remunerações, a ser gerido pela União')],
+   ['portal da transparencia', 'portal nacional de remuneracoes', 'divulgacao da remuneracao', 'art. 37, x-a'])
+bz('pp-hc-oral', 'Direito Processual Penal', 'CPP, arts. 647 a 667 — habeas corpus', 'HC: aviso da data e sustentação oral', 'PEDIU NA IMPETRAÇÃO = INTIMA + FALA',
+   [['PEDE', 'O pedido vem na própria impetração'], ['INTIMA', 'Quem impetrou é intimado da data do julgamento'], ['FALA', 'A sustentação oral é assegurada'], ['AGRAVO', 'Também cabe no agravo interno contra a decisão do relator que extinguiu o HC ou negou seguimento']],
+   'Pediu na impetração: é intimado da data do julgamento e pode sustentar oralmente.',
+   '“Não cabe sustentação oral no agravo interno em HC” = ERRADO desde 2026.', 'CPP, art. 664, §§ 1º e 2º',
+   [('LEI-CPP', '664', 'Se o impetrante o requerer na impetração, será intimado da data do julgamento do habeas corpus, no qual ser-lhe-á assegurada a sustentação oral'),
+    ('LEI-CPP', '664', 'Caberá sustentação oral no agravo interno interposto contra decisão monocrática que extinguir o habeas corpus ou lhe negar seguimento')],
+   ['sustentacao oral', 'agravo interno', 'data do julgamento do habeas corpus', 'art. 664'])
+bz('pp-hc-oficio', 'Direito Processual Penal', 'CPP, arts. 647 a 667 — habeas corpus', 'HC de ofício: quem pode e quando', 'QUALQUER JUIZ · QUALQUER PROCESSO · MESMO SEM CONHECER',
+   [['QUEM', 'Qualquer autoridade judicial, no âmbito de sua competência'], ['ONDE', 'No curso de qualquer processo judicial, até no cível'], ['TIPO', 'Individual ou coletivo'], ['MESMO', 'Ainda que não conhecidos a ação ou o recurso']],
+   'Qualquer autoridade judicial concede HC de ofício, individual ou coletivo, em qualquer processo de sua competência.',
+   '“Recurso não conhecido impede a ordem de ofício” = ERRADO. “Só em processo penal” = ERRADO.', 'CPP, art. 647-A',
+   [('LEI-CPP', '647-A', 'qualquer autoridade judicial poderá expedir de ofício ordem de habeas corpus, individual ou coletivo'), ('LEI-CPP', '647-A', 'no curso de qualquer processo judicial'), ('LEI-CPP', '647-A', 'ainda que não conhecidos a ação ou o recurso')],
+   ['habeas corpus de oficio', 'ordem de oficio', '647-a', 'habeas corpus coletivo'])
+bz('pc-fazenda', 'Direito Processual Civil', 'CPC, arts. 509 a 538 — liquidação e cumprimento de sentença', 'Cobrar da Fazenda: os prazos', '30 DIAS IMPUGNA · 2 MESES PAGA O PEQUENO · O RESTO É PRECATÓRIO',
+   [['30', 'Dias para a Fazenda impugnar, nos próprios autos'], ['2', 'Meses para pagar o pequeno valor, contados da entrega da requisição'], ['PRE', 'Precatório, pelo presidente do tribunal, para o valor maior'], ['PAR', 'Impugnou só parte? O resto é cumprido desde logo'], ['VAL', 'Alegou excesso sem dizer o valor certo? Não se conhece da alegação']],
+   'A Fazenda impugna em 30 dias; o pequeno valor é pago em 2 meses; o maior vai a precatório.',
+   '“15 dias” é o prazo do devedor particular. “Depósito só em banco oficial” = ERRADO para o STF.', 'CPC, art. 535',
+   [('LEI-CPC', '535', 'no prazo de 30 (trinta) dias e nos próprios autos'), ('LEI-CPC', '535', 'no prazo de 2 (dois) meses contado da entrega da requisição'), ('LEI-CPC', '535', 'por intermédio do presidente do tribunal competente, precatório em favor do exequente'),
+    ('LEI-CPC', '535', 'a parte não questionada pela executada será, desde logo, objeto de cumprimento'), ('LEI-CPC', '535', 'declarar de imediato o valor que entende correto, sob pena de não conhecimento da arguição')],
+   ['fazenda publica sera intimada', 'obrigacao de pequeno valor', 'precatorio', 'art. 535', 'impugnar a execucao'])
+bz('sp-autocomp', 'Direito Administrativo', 'Lei 10.261/1968, arts. 171 a 175 e 239 a 323', 'Mediação e conciliação no processo disciplinar', 'VOLUNTÁRIO · SIGILOSO · SEM CULPA',
+   [['VOL', 'A participação é voluntária, e a recusa não prejudica'], ['SIG', 'O conteúdo é sigiloso e não serve de prova'], ['FATO', 'As partes reconhecem os fatos essenciais, sem admitir culpa'], ['FASE', 'Em qualquer fase, no lugar da sindicância ou junto com ela'],
+    ['FIM', 'Cumpriu: extingue a punibilidade, se não há prejuízo ao Erário e a pena seria repreensão, suspensão ou multa']],
+   'Autocomposição é voluntária e sigilosa; cumprido o acordo, o Chefe de Gabinete declara extinta a punibilidade.',
+   '“A recusa do funcionário agrava a pena” = ERRADO. “Vale como confissão” = ERRADO.', 'Lei 10.261/1968, arts. 267-B, 267-C e 267-D',
+   [('LEI-SP10261', '267-B', 'a participação do funcionário será voluntária e a eventual recusa não poderá ser considerada em seu desfavor'), ('LEI-SP10261', '267-B', 'é sigiloso, não podendo ser utilizado como prova em processo administrativo ou judicial'),
+    ('LEI-SP10261', '267-B', 'reconheçam os fatos essenciais, sem que isso implique admissão de culpa'), ('LEI-SP10261', '267-C', 'de forma alternativa ou concorrente à sindicância ou ao processo administrativo'),
+    ('LEI-SP10261', '267-D', 'forem cabíveis, em tese, as penas de repreensão, suspensão e multa'), ('LEI-SP10261', '267-D', 'será declarada pelo Chefe de Gabinete, que poderá delegar esta atribuição')],
+   ['praticas autocompositivas', 'autocomposicao', 'justica restaurativa', 'acordo restaurativo', 'processos circulares'])
+bz('sp-sind-susp', 'Direito Administrativo', 'Lei 10.261/1968, arts. 171 a 175 e 239 a 323', 'Suspensão condicional da sindicância', '1 A 2 ANOS · MAIS DE 5 · LIMPO HÁ 5 · RELATÓRIO DE 3 EM 3 MESES',
+   [['1-2', 'Anos de suspensão, proposta por quem preside, depois da portaria'], ['5+', 'Mais de 5 anos de exercício no cargo ou função'], ['5', 'Nenhuma punição disciplinar nos últimos 5 anos'], ['3', 'Relatórios trimestrais e frequência sem falta injustificada'],
+    ['DOBRO', 'Novo benefício só depois do dobro do prazo anterior'], ['NÃO', 'Não corre prescrição, e não pode cargo em comissão nem função de confiança']],
+   'Suspende-se a sindicância por 1 a 2 anos para quem tem mais de 5 anos de exercício e nenhuma punição nos últimos 5.',
+   '“Durante a suspensão, pode ocupar cargo em comissão” = ERRADO. Outra falta = suspensão revogada.', 'Lei 10.261/1968, art. 267-N',
+   [('LEI-SP10261', '267-N', 'propor sua suspensão pelo prazo de 1 (um) a 2 (dois) anos, desde que o servidor tenha mais de 5 (cinco) anos de exercício no cargo ou função e não registre punição de natureza disciplinar nos últimos 5 (cinco) anos'),
+    ('LEI-SP10261', '267-N', 'relatórios trimestrais de atividades e a frequência regular sem faltas injustificadas'), ('LEI-SP10261', '267-N', 'durante o dobro do prazo da anterior suspensão'),
+    ('LEI-SP10261', '267-N', 'ficando vedado ao beneficiário ocupar cargo em comissão ou exercer função de confiança')],
+   ['suspensao da sindicancia', 'suspensao condicional da sindicancia', 'relatorios trimestrais', '267-n'])
+bz('ri-turma-esp', LI, 'Regimento Interno do TJSP', 'Turma Especial e Órgão Especial: quem faz o quê', 'SÚMULA = ÓRGÃO ESPECIAL · ENUNCIADO = TURMA ESPECIAL',
+   [['QUEM', 'Turma Especial de Direito Público e Criminal: o mais antigo de cada Câmara ordinária e um suplente'], ['PRIV', 'Em Direito Privado, a conta é por Grupo de Câmaras'], ['SÚM', 'Súmula: só o Órgão Especial'], ['ENU', 'Enunciado: também as Turmas Especiais'],
+    ['CONF', 'Conflito entre Seções: Órgão Especial; dentro da mesma Seção: Turma Especial']],
+   'Súmula e conflito entre Seções vão ao Órgão Especial; conflito dentro da Seção vai à Turma Especial.',
+   '“Os dois desembargadores mais antigos de cada Câmara” é o texto velho. Hoje é um, mais um suplente.', 'Regimento Interno do TJSP, arts. 31, 190 e 200',
+   [('LEI-RI', '31', 'serão compostas pelo desembargador mais antigo de cada Câmara ordinária da respectiva Seção e um suplente'), ('LEI-RI', '31', 'correspondente a cada Grupo de Câmaras de competência geral'),
+    ('LEI-RI', '190', 'As súmulas serão aprovadas e editadas com exclusividade pelo Órgão Especial'), ('LEI-RI', '190', 'Os enunciados serão aprovados pelas Turmas Especiais'),
+    ('LEI-RI', '200', 'O conflito de competência será dirimido pelo Órgão Especial, se envolver órgãos vinculados a mais de uma Seção')],
+   ['turma especial', 'turmas especiais', 'sumulas do tribunal', 'conflito de competencia entre camaras', 'enunciado'])
 
 # 22/12/2026 (v367): trava de edital. Cada bizu fica num assunto do edital do TJ-SP (INCID_TJ em src/app.js). O que está fora do
 # recorte do TJ-SP leva fora="TJ-SP Escrevente": não entra no treino, na lista nem no bizu do dia dessa prova, mas continua ligado
@@ -5642,6 +5710,8 @@ for b in B:
 _MAIS = {'imp-dolo': ['mero exercicio da funcao', 'ato doloso com fim ilicito'], 'sp-mandato': ['preso em flagrante', 'pronunciado'], 'mt-pct': ['aumento de x', 'aumento percentual'], 'rl-neg-se': ['negar se p entao q'], 'pt-pois': ['pois depois do verbo', 'pois antes do verbo'], 'pt-concessiva': ['concessao embora', 'embora se bem que'], 'pt-figurado': ['sentido proprio'], 'if-busca': ['operador de intervalo', 'sinal de menos', 'exige aspas'],
  'sp-deveres': ['dever residir', 'e dever residir'], 'pt-contexto': ['vocabulario contextual', 'adjetivo que resume'], 'pt-paronimos': ['fortuito']}
 M.update(_M2)
+for b in B:
+    if b['id'] not in M and b['m']: M[b['id']] = b['m']   # v712: bizu novo já traz os gatilhos no próprio bz()
 for k, v in _MAIS.items(): M[k] = M.get(k, []) + v
 for b in B: b['m'] = M.get(b['id'], b['m'])
 falta = [b['id'] for b in B if b['id'] not in M]

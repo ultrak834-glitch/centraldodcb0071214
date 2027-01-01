@@ -1,0 +1,80 @@
+cf-portal: zd-cf-07
+cf-servicos: zd-cf-08
+cf-vitima: zd-cf-04
+cf-pena: zd-cf-05
+cf-faccao: zd-cf-06
+cf-pensao: zd-cf-13
+cf-descanso: zd-cf-01
+cf-jornada: zd-cf-02
+cf-compensa: zd-cf-03
+cf-acs: zd-cf-12
+cf-professor: zd-cf-09 vd-cf3-1
+cf-teto: zd-cf-10
+cf-rju: zd-cf-11
+cf-nacionalidade: zd-cf-14 m208 vd-cf-5 vd-cf8-7 vz-cf-4
+cf-naturalizacao: vd-cf8-6 vz-cf-4
+cf-readquirir: zd-cf-15 vd-cf8-8
+cpp-hc-oral: zd-pp-08
+cpp-hc-agravo: zd-pp-09
+cpp-rese: zd-pp-05
+cpp-prioridade: zc-cp-30
+cpp-custas: zd-pp-02 zc-cp-31
+cpp-juri-prisao: zd-pp-04
+cpp-vitima-audiencia: zd-pp-03 zd-pp-27
+cpp-empate: vd-cppm-54 zc-cp-111 vd-hc3-4
+cpp-hc-oficio: zd-pp-06 zd-pp-07
+cpp-abandono: vd-def3-6 zd-pp-01
+cpp-novo-defensor: zd-pp-01 vd-def3-6
+cpp-honra: zd-pp-10
+cpc-inexigivel: zd-pc-01 zd-pc-02
+cpc-feriado: zd-pc-03 zd-pc-04
+cpc-perdas: zd-pc-05
+cpc-cliente: zd-pc-06
+cpc-rpv: zd-pc-08
+cp-prevaricacao: zd-pn-01 zd-pn-02
+im-rol: zd-im-02
+im-divergencia: zd-im-01 wa-im1-1
+im-socio: zb-imp-1
+im-perda: zd-im-03
+im-contratar: zd-im-04
+im-detracao: zd-im-05
+im-bloqueio-perigo: zd-im-06
+im-bloqueio-urgencia: zd-im-06
+im-bloqueio-multa: zd-im-07
+im-capitulacao: zd-im-08
+im-tribunal-contas: zd-im-10 zd-im-09
+im-solidariedade: zd-im-15
+im-natureza: zd-im-16
+im-absolvicao: zd-im-19
+im-prescricao: zd-im-20
+im-partido: zd-im-24
+es-paternidade: zd-es-08
+es-adocao: zd-es-08
+es-preside: zd-es-37
+es-sindicancia: vy-es-46 zc-ou-17
+es-processo: zc-ou-17
+es-aplica: zd-es-11
+es-ouvidoria: vi-es-13
+es-tac: zd-es-24 zd-es-26
+es-suspensao: zd-es-29 zd-es-30
+es-autocomposicao: zd-es-12 zd-es-17
+es-condicoes: zd-es-36
+es-imprensa: vn-es-17
+es-revisao: vd-e2p-15
+ri-substituto: zd-tj-10
+ri-camara-especial: zd-tj-04
+ri-turma: vn-ri-30
+ri-sumula: zd-tj-03
+ri-conflito: zd-tj-01 zd-tj-02
+li-qualificacao: zd-tj-19 vd-tj1111-2
+ns-triagem: xb-8-19 tj-8-q6
+ri-ouvidor: zd-tj-08 vn-ri-26
+ri-vitalicio: zd-tj-05 zd-tj-06
+ns-iniciais: zd-tj-14
+ns-audiencia: zd-tj-15
+ns-certidao: zd-tj-13
+ns-visitas: zd-tj-17 xb-5-11
+ns-sigilo: zd-tj-11
+ns-contadoria: zd-tj-16
+ns-fisicos: zd-tj-12 xb-8-29
+pcd-girassol: zc-pd-04 zc-pd-05

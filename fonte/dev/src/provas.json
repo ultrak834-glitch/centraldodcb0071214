@@ -825,7 +825,7 @@
   "cargo": "Escrevente Técnico Judiciário (2ª a 10ª RAJ, cadastro de reserva)",
   "banca": "VUNESP",
   "principal": true,
-  "edital_ref": "Edital de Abertura nº 02/2026 — Escrevente Técnico Judiciário, Circunscrições da 2ª à 10ª RAJ (DJE de 19/10/2026)",
+  "edital_ref": "Edital de Abertura nº 02/2026 — Escrevente Técnico Judiciário, Circunscrições da 2ª à 10ª RAJ (DJE de 19/10/2026), com a retificação de 25/11/2026",
   "data": "2027-03-14",
   "hora": "à tarde, 5 h para a objetiva e a redação",
   "status": "ativa",
@@ -840,7 +840,7 @@
     ["conv", "Local e horário", "Saem no edital de convocação, no DEJESP e na Área do Candidato da VUNESP. SMS e e-mail são só aviso. Quem chega atrasado está fora."],
     ["cad", "Cadastro na VUNESP", "Confira nome, documento, nascimento e endereço. Para o desempate, vale o que estiver certo até o 2º dia útil depois da prova."],
     ["doc", "Documento original com foto", "RG, CIN, CNH, passaporte, carteira de trabalho ou de conselho. No celular, só dentro do aplicativo oficial: RG, CIN, CNH ou e-Título com foto."],
-    ["can", "Canetas esferográficas pretas", "Leve mais de uma. Outra cor pode não ser lida na folha de respostas."],
+    ["can", "Canetas esferográficas pretas ou azul-escuras", "Leve mais de uma. A azul-escura passou a valer na retificação de 25/11/2026. Outra cor pode não ser lida na folha de respostas."],
     ["lis", "Lista do que fica em casa", "O que não pode ir à sala está logo abaixo. O que for junto é lacrado na embalagem da VUNESP."]
    ],
    "nao": ["Relógio de qualquer tipo", "Calculadora", "Anotações, livros e papel de rascunho", "Corretivo e marca-texto, que zeram a redação", "Boné, gorro ou chapéu", "Óculos de sol", "Protetor auricular", "Cópia, protocolo ou boletim de ocorrência no lugar do documento"],
@@ -848,7 +848,7 @@
     ["Caderno", "Confira o seu nome, o documento e se falta página. Começar antes do aviso elimina."],
     ["Celular", "Desligado, sem alarme, na embalagem lacrada embaixo da carteira, até sair do prédio."],
     ["Folha de respostas", "Em branco, rasurada ou com duas marcas, a questão não conta. O edital não desconta erro: não deixe nenhuma vazia."],
-    ["Redação", "O texto vale só no espaço definitivo, a caneta preta, sem nome nem sinal seu. Mire mais de 20 linhas: com 20 ou menos, língua e coesão não chegam à nota máxima."],
+    ["Redação", "O texto vale só no espaço definitivo, a caneta preta ou azul-escura, sem nome nem sinal seu. Mire mais de 20 linhas: com 20 ou menos, língua e coesão não chegam à nota máxima."],
     ["Banheiro", "Só com fiscal, sem bolsa, carteira nem celular. O tempo perdido não volta."],
     ["Saída", "Só depois de 2 horas. Devolva o caderno e a folha. Os três últimos saem juntos."]
    ],
@@ -1169,6 +1169,10 @@
    [
     "Edital 02/2026 (cópia do DJE de 19/10/2026, págs. 125 a 156)",
     "https://dhg1h5j42swfq.cloudfront.net/2026/10/19055019/download_caderno_10-125-156-1.pdf"
+   ],
+   [
+    "Retificação do edital (DJE de 25/11/2026): caneta azul-escura também vale",
+    "https://blog-preparatorio-static.infra.grancursosonline.com.br/wp-content/uploads/2026/11/25120255/concurso-tj-sp-escrevente-retificacao-de-edital.pdf"
    ],
    [
     "Prova Vunesp TJ-SP Escrevente 2025 (QConcursos, PDF)",

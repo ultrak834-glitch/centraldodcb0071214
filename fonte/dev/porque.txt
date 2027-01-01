@@ -1063,7 +1063,7 @@ m209|Está na lista dos natos.|Está na lista dos natos.|Está na lista dos nato
 p22|A ação é contra o Estado (Tema 940).|É objetiva: bastam a conduta, o dano e o nexo.||Não depende de condenação criminal.|A atividade policial também gera responsabilidade.
 vi-im-1|A forma culposa não existe mais.|Voluntariedade não basta (§ 2º).|O dolo se prova, não se presume.||O tipo de cargo não muda a regra.
 vi-im-2|Saber que o ato é público não é querer o ilícito.|Erro grosseiro não é dolo nesta lei.||A própria lei diz que não basta.|Negligência é culpa, e a lei exige dolo.
-wa-im1-1|O Tribunal de Contas não precisa confirmar.||Vale ainda que não pacificada.|A lei não faz essa ressalva.|Não precisa de súmula.
+wa-im1-1|O dano não muda a regra da divergência.||O STF deixou fora dolo, fraude e erro grosseiro.|O Tribunal de Contas não precisa confirmar.|Vale ainda que a tese não prevaleça depois.
 wa-im1-2|O fim ilícito tem de ser provado.||Culpa, mesmo grave, não é punida.|É o contrário do § 2º.|Nada se presume aqui.
 vd-imp-6|Exige dolo.|Não precisa de contrato.|Responde também por improbidade.||Alcança quem induz ou concorre com dolo.
 vd-imp-13|Tem a obrigação de reparar.|Só até o limite da herança.||Não precisa ter participado.|Só a reparação passa; as outras sanções, não.
@@ -1488,7 +1488,7 @@ vd-cppm-58|Qualquer pessoa pode.|Não precisa de procuração.||Não precisa de 
 xd-p-9|É em pessoa, e na hora.||Não depende do MP.|Primeiro o juiz examina.|É o próprio preso que vai.
 xa-pp-57|Não está nas exceções.|Não está nas exceções.|Não está nas exceções.|Desobedecer gera prisão do detentor.|
 vd-cppm-59|O pedido não é negado: perdeu a razão de ser.|A ação penal segue.|Já não há coação.||Não volta à polícia.
-vd-hc3-4|O presidente vota uma vez só.|O empate já resolve.||O empate favorece o paciente.|Não se convoca ninguém.
+vd-hc3-4|O desempate pelo presidente foi revogado em 28/12/2026.|O resultado é proclamado na hora.||O empate favorece o paciente.|Não se convoca ninguém: o empate já decide.
 e40|Os 90 dias são só da preventiva.||Exige crime punido com reclusão.|Só o juiz autoriza.|Atraso não solta sozinho.
 e41|Antes, verifica se procede.|Denúncia anônima não basta.||Serve para começar a verificação.|Busca na casa exige ordem do juiz.
 vd-jef-1|Competência absoluta não muda por acordo.||Onde há Juizado, a causa é dele.|O autor não escolhe.|Quarenta é no Juizado comum; aqui são sessenta.
@@ -1849,7 +1849,7 @@ vn-ri-22|O voto é secreto.||O voto é secreto, não por aclamação.|O meio ele
 vn-ri-25|Suspender liminar não é do Corregedor.|O Conselho não suspende liminar.||O pedido é do Presidente, não do Órgão.|É do Presidente, não do Vice.
 xc-ri-7|Ela é independente.|Não auxilia: é autônoma.|É do próprio Tribunal, e autônoma.||Não é temporária nem vinculada.
 xc-ri-8|É urgente, não em 60 dias.|O que a norma pede é rapidez.|Não espera o juiz responder.||É dever, não opção.
-vn-ri-30|São dois de cada Câmara.||São os mais antigos.|Vem gente de todas as Câmaras.|O critério é antiguidade, não presidência.
+vn-ri-30|O critério é por Câmara: um de cada.||É o mais antigo.|Era a regra antiga; desde o Assento 597/2026 é um, com suplente.|O critério é antiguidade, não presidência.
 vn-ri-9|Juiz de primeiro grau: Câmara Especial.|O Conselho julga a de foro íntimo.|Corregedor não julga suspeição.||O Órgão Especial julga a de desembargador.
 vn-ri-11|O Conselho não julga esses recursos.|Infância vai para a Câmara Especial.|Infância vai para a Câmara Especial.||Infância não é matéria criminal.
 xc-ri-12|Isso não é do Presidente da Seção.|Disciplina não é com ele.|Precatório é com o Presidente do Tribunal.|Quem convoca é o Presidente do Tribunal.|
@@ -3783,7 +3783,7 @@ zb-serq-1|São onze horas.||Três dias é pouco.|Hoje é primeiro de março.|Dez
 zb-serq-2||Inverte as três.|Quinze dias é muito: fica no singular.|São duas horas.|São dez quilômetros.
 zb-serq-3|Certa: meia-noite é singular.|Certa: concorda com duas.|Certa: é muito fica no singular.||Certa: a distância segue o número.
 zb-cf-1|Ministério Público e Defensoria não estão no inciso.|Falta o juiz competente.|O delegado não está no inciso.||Falta o juiz competente.
-zb-imp-1|A regra é não responder.|Há exceção: participação e benefícios diretos.||Sem participação, não responde.|A lei não pede que o sócio seja agente público.
+zb-imp-1|A regra é não responder.|O STF derrubou a exigência de benefício direto.||Sem participação, não responde.|A lei não pede que o sócio seja agente público.
 zb-cpp-1|Na linha colateral, vai só até o terceiro grau.|Impedimento não depende das partes, e primo não entra.|Primo é quarto grau, e o caso seria de impedimento, não de suspeição.|A lei não pede concordância.|
 zb-cpp-2|A lei inclui o parente afim.||O cunhado já funcionou no processo.|Parentesco com quem atuou é impedimento, não suspeição.|Impedimento não depende das partes.
 zb-cf40-1|O § 5º reduz 5 anos.|O § 5º reduz 5 anos.||O § 5º reduz 5 anos.|O § 5º reduz 5 anos.
@@ -4088,3 +4088,160 @@ zc-ou-33|A metade é para quem paga depois da sentença irrecorrível.|A prisão
 zc-ou-34||Exige interesse ou sentimento do próprio funcionário.|Ele não patrocinou interesse perante a administração.|O beneficiado não é subordinado dele.|Ele não exigiu nada.
 zc-ou-35|A omissão por indulgência é crime.|Quando o motivo é indulgência com subordinado, o crime é outro.||Ninguém pediu nem influenciou.|Ele não patrocinou interesse privado.
 zc-ou-36|Ela não é funcionária.||Esse crime é de funcionário público.|Nesse crime, a influência é sobre juiz, jurado, MP, funcionário de justiça, perito ou testemunha.|Ela não ofereceu vantagem ao funcionário.
+zd-cf-01|São dois dias desde a Emenda 141/2026.||A preferência pelo domingo vale para um dos dias, e não é obrigatória.|A preferência é pelo domingo.|O repouso é remunerado.
+zd-cf-02|Quarenta e quatro era o limite do texto antigo.|Depende de acordo ou convenção coletiva, e não do empregador sozinho.||Seis horas é a jornada dos turnos ininterruptos de revezamento.|A compensação é facultada, por acordo ou convenção coletiva.
+zd-cf-03|Cada semana de trabalho precisa ter pelo menos um dia de descanso.|O caminho é a convenção ou o acordo coletivo.|A média é dentro do mês, e nenhuma semana pode ficar sem descanso.||A Constituição admite a média, em caráter excepcional.
+zd-cf-04|A vítima participa do processo, mas não escolhe a pena.|O inciso não fala em indenização pelo Estado e depende de lei.|Isso não está entre os direitos do inciso LXXX.|O inciso não prevê sigilo absoluto.|
+zd-cf-05||Faltam a justiça à vítima e a proteção da sociedade.|O inciso não fala em punição exemplar nem em perda de bens.|Nenhuma das três está no inciso LXXXI.|O banimento é pena proibida pela Constituição.
+zd-cf-06|O texto alcança integrantes e líderes.|Pena de morte só em caso de guerra declarada.||O inciso manda criar regime legal especial.|As sanções são proporcionais à posição na hierarquia.
+zd-cf-07|O portal nacional de remunerações é gerido pela União.||Vale para qualquer parcela, seja qual for a natureza dela.|A divulgação é individualizada e discriminada.|A periodicidade do pagamento não importa.
+zd-cf-08|Valem para todos os entes, na administração direta e na indireta, na forma da lei.|Servem para atividade administrativa e de apoio operacional.|A cooperação entre Poderes também é admitida.|É faculdade, na forma da lei, e a cooperação é admitida.|
+zd-cf-09|A Constituição não exige autorização, e sim horários compatíveis.|Era a regra até a Emenda 138/2025.|A compatibilidade de horários é sempre exigida.||Há também a hipótese de outro cargo, de qualquer natureza.
+zd-cf-10||Resolução não basta: é preciso lei ordinária.|A lei tem de ser ordinária, do Congresso e de caráter nacional.|O que fica fora é a parcela indenizatória.|A lei é ordinária e vem do Congresso Nacional.
+zd-cf-11|A decisão do STF não muda o regime de quem já era servidor.|O concurso continua exigido para cargo e emprego público.|A Constituição não impõe um regime único.||A obrigação de regime único deixou de existir.
+zd-cf-12|O mínimo na atividade é de 25 anos.||Essa é a idade geral dos servidores da União.|A idade da mulher é 57, e o tempo é de 25 anos.|A mulher se aposenta aos 57.
+zd-cf-13|É faculdade, e a exigência de agressão saiu do texto.|O texto autoriza o tratamento mais favorável.|A lei é do próprio ente, e não há essa equiparação.|Vale também para a morte em razão da função.|
+zd-cf-14|Sentença é exigida no cancelamento da naturalização.|O nato perde, se pedir expressamente e tiver outra nacionalidade.||O texto ressalva as situações que causam apatridia.|A ressalva da apatridia não faz essa distinção.
+zd-cf-15||Ele readquire a nacionalidade originária, e não uma nova.|O § 5º do art. 12 diz o contrário.|Quinze anos é requisito de naturalização, e não de reaquisição.|A Constituição remete à lei, sem exigir essa decisão.
+zd-pp-01|A intimação para escolher novo defensor vem primeiro.|Nenhum acusado é processado ou julgado sem defensor.|Não ser localizado leva à nomeação de defensor, e não à prisão.||A multa saiu do texto, e o acusado nunca respondeu por ela.
+zd-pp-02|A lei não exige prova de pobreza.||A má-fé afasta a isenção da vítima; o acusado nunca a tem.|A isenção tem destinatário certo: a vítima.|A isenção é dos processos de violência contra a mulher.
+zd-pp-03||A lei não prevê destituição do advogado.|O juiz garante o respeito à vítima mesmo sem pedido.|O dever de impedir é do juiz, com ou sem objeção.|A lei veda elementos alheios aos fatos apurados.
+zd-pp-04|Com o veredicto do júri, não é preciso provar esses requisitos.|O júri decide por maioria, e o STF não exigiu unanimidade.||Essa é a regra geral, mas o STF abriu exceção para o júri.|O STF afastou o limite de 15 anos.
+zd-pp-05|O pedido é dirigido ao tribunal, a qualquer tempo.|O Código traz vários casos de efeito suspensivo.|Relevância, plausibilidade e risco de dano têm de ser demonstrados.|Nessa hipótese, o efeito depende de pedido e de demonstração.|
+zd-pp-06|O texto fala em qualquer processo judicial.|A autoridade judicial age por conta própria.|Qualquer autoridade judicial pode, na sua competência.|De ofício quer dizer sem pedido.|
+zd-pp-07||A ordem é dada de ofício, sem conversão nem concordância.|O próprio tribunal concede, na sua competência.|A lei não condiciona a ordem a essa oitiva.|O parágrafo único do art. 647-A diz o contrário.
+zd-pp-08|Não há essa exigência.|A sustentação oral é assegurada.|A lei não distingue entre preso e solto.||Com o pedido na impetração, a intimação é obrigatória.
+zd-pp-09|A lei de 2026 passou a prever a sustentação nesse agravo.|Se ele reconsiderar, o agravo perde o objeto.||A lei não faz essa distinção.|A lei não limita a sustentação a um dos lados.
+zd-pp-10|A proibição vale para todo o processo.||O STF decidiu que a plenitude de defesa não protege essa tese.|A proibição alcança também o juiz.|Não há aviso que torne a tese válida.
+zd-pp-11|O prazo do art. 591 é de cinco dias.|Trinta dias é prazo para subir a apelação com traslado.||Dois dias é o prazo para o juiz reformar ou sustentar o despacho.|O prazo do art. 591 é de cinco dias.
+zd-pp-12|A lei não condiciona o efeito à fiança.|A regra do art. 597 é o efeito suspensivo.|O efeito vem da lei, e não de decisão do juiz.||O art. 596 manda pôr o réu absolvido em liberdade.
+zd-pp-13|O instrumento é do recurso em sentido estrito.||É o inverso: na sede de tribunal o traslado é dispensado.|O art. 603 não trata de carta de sentença.|Sobem os autos originais.
+zd-pp-14|A vista é do procurador-geral.|Dez dias e revisor são da pena de reclusão.|Na detenção não há revisor.|A vista ao procurador-geral vem antes.|
+zd-pp-15||O procurador-geral continua a ter vista.|Os prazos aumentam, e não diminuem.|Dez minutos é o tempo na detenção; aqui é um quarto de hora.|O julgamento continua a ser do colegiado.
+zd-pp-16|Cinco são os dias de vista e de exame, e não o tempo de fala.|Um quarto de hora é o tempo no crime punido com reclusão.|O prazo do art. 610 é de dez minutos.||O prazo do art. 610 é de dez minutos.
+zd-pp-17|O art. 614 não prevê multa.||A demora não gera esse efeito.|Basta declarar os motivos nos autos.|O Código não prevê essa troca.
+zd-pp-18|Decreto não regula julgamento de tribunal.|A OAB não tem essa competência.|O Ministério Público não regula julgamento de tribunal.|Quem completa as regras é o regimento do tribunal.|
+zd-pp-19||Revisão criminal é ação de competência de tribunal.|O CNJ não julga processos criminais.|O STF só julga a revisão das condenações que ele mesmo proferiu.|Ele aplica a lei mais benéfica, mas não julga revisão.
+zd-pp-20|O juiz cumpre o acórdão, e não profere outra sentença.|O cumprimento não depende de aceitação.||Quem cumpre é o juiz da causa.|O cumprimento é imediato, sem nova oitiva.
+zd-pp-21|O recibo é obrigatório.|A carta é extraída pelo escrivão, sem decisão do juiz.|Sessenta dias é o prazo no recurso extraordinário.|Quarenta e oito horas é o prazo para a parte requerer a carta.|
+zd-pp-22|Quem conhece da carta é o próprio órgão competente.|A conferência é feita antes de a carta subir.|Isso só ocorre se a carta não estiver suficientemente instruída.||O Código manda processar o recurso ou julgar o mérito.
+zd-pp-23||O Conselho de Sentença tem sete jurados.|Quinze é o mínimo de presentes para instalar a sessão.|Vinte e cinco são os sorteados para a reunião periódica.|Doze é número de outros países, e não do Código.
+zd-pp-24|As regras valem desde a convocação.|A equiparação de responsabilidade penal também se aplica.||O jurado não é remunerado pela função.|O suplente convocado tem as mesmas obrigações.
+zd-pp-25|O art. 459 estende a proteção às testemunhas do júri.||A lei não distingue quem arrolou a testemunha.|A proteção vale para qualquer trabalhador.|Nenhum desconto pode ser feito.
+zd-pp-26|Ele é um dos que devem respeitar a regra.|Os jurados decidem os quesitos, e não dirigem a sessão.||O promotor também está sujeito à regra, mas não a fiscaliza.|Ele cumpre as ordens do juiz presidente.
+zd-pp-27||A leitura de peças é admitida, dentro dos limites da lei.|As perguntas diretas são permitidas em plenário.|Discutir a prova não ofende a dignidade da vítima.|O Código autoriza esses pedidos.
+zd-pp-28|A conferência delas também consta do termo.||Quem registra é o escrivão.|Assinar a cédula quebraria o sigilo do voto.|O voto do jurado é sigiloso.
+zd-pp-29|Quem recebe a petição é o secretário.|O relator vem por distribuição, e não por escolha.|Na competência originária, a petição vai direto ao tribunal.|O envio é imediato, sem parecer prévio.|
+zd-pc-01|A rescisória é outro caminho; a impugnação também serve.|O STF derrubou essa exigência do art. 525, § 14.|O entendimento vale para os arts. 525 e 535, ou seja, para os dois.||O próprio Código admite a alegação de inexigibilidade do título.
+zd-pc-02|Essa é a contagem comum; aqui o marco é a decisão do STF.|A rejeição da impugnação não abre esse prazo.||O marco é a decisão do STF.|O marco é a decisão do STF.
+zd-pc-03||Desde 2024, a falta da prova não leva direto à rejeição.|A prova cabe ao recorrente, e aqui a informação já está no processo.|O Código não prevê multa nesse caso.|A lei manda corrigir o vício, e não reabrir o prazo do recurso.
+zd-pc-04|Quem examina o ponto é o próprio tribunal.|O Código não prevê essa suspensão.|O Código passou a exigir que se dê a chance de corrigir.|O recorrente continua obrigado a comprovar o feriado.|
+zd-pc-05|A lei não exige a concordância do devedor.||Admite, mas a chance de cumprir vem primeiro.|A conversão também cabe a requerimento do autor.|Nesse caso de responsabilidade contratual, há uma etapa antes.
+zd-pc-06|O impedimento não se afasta por acordo das partes.|Essa regra do inciso VIII foi declarada inconstitucional.|O Código não faz essa distinção.||Gera, quando o parente ou o escritório dele atua no processo.
+zd-pc-07||O Código fixa prazo próprio para a Fazenda, de trinta dias.|O prazo é de trinta dias.|Quinze dias é o prazo do devedor particular.|A impugnação é feita nos próprios autos.
+zd-pc-08|Pequeno valor não segue por precatório.||O prazo é de dois meses.|O marco é a entrega da requisição.|Trinta dias é o prazo para impugnar.
+zd-pc-09|Só a parte impugnada espera o julgamento.|O cumprimento é imediato.|O Código não prevê redução.||O cumprimento continua no mesmo processo.
+zd-pc-10|A alegação sem valor não é conhecida.|O Código não prevê essa redução.||Sem o valor correto, a alegação nem é examinada.|Quem aponta o valor é a própria Fazenda.
+zd-pc-11|O escrivão não tem essa competência.|O juiz dirige o ofício, mas não define as atribuições por esse artigo.|A OAB não organiza os ofícios de justiça.|O Código remete às normas de organização judiciária.|
+zd-pc-12||O artigo trata dos sistemas, e não de custas.|Essa não é uma garantia dos sistemas.|A publicidade dos atos tem de ser respeitada.|As partes e os procuradores também têm acesso e participam.
+zd-pc-13|O tribunal não atua nessa fase.|O Código não prevê esse arquivamento.|A audiência só ocorre se houver prova a produzir.||A citação é de fase anterior.
+zd-pc-14|Conta-se da intimação do requerido.|O prazo é de cinco dias.|O prazo é de cinco dias.|Quinze dias é o prazo do terceiro que está com o documento.|
+zd-pc-15|O Código não prevê essa medida.|O autor pode provar que a declaração é falsa.||O Código não prevê prisão nesse caso.|A prova pode ser feita por qualquer meio.
+zd-pc-16|Nesse tipo de documento, não se costuma assinar.||O Código prevê a autoria mesmo sem assinatura.|Ele escreveu por ordem de outro.|O livro é documento particular, sem participação do escrivão.
+zd-pc-17|O Código não exige autorização.|O que conta é a assinatura do remetente no original.|O Código não limita quem pode enviar.||O reconhecimento possível é o da firma do remetente.
+zd-pc-18|O Código não exige testemunhas.|O Código não exige registro.|A carta prova contra o autor, e não a favor dele.|O efeito é contra quem escreveu.|
+zd-pc-19||A prova em contrário é permitida.|Os lançamentos não obrigam terceiros.|Para provar a favor, precisam estar regulares e em causa entre empresários.|O Código não exige essa conferência.
+zd-pc-20|A cópia é comparada com o original.|A certificação não depende da sentença.||O art. 423 exige a certificação do escrivão ou do chefe de secretaria.|O Código não exige perito nem assinatura.
+zd-pc-21|O escrivão não pode alterar o documento.||O Código não prevê multa nesse caso.|O valor será apreciado pelo juiz.|O borrão não torna o documento falso de forma automática.
+zd-pc-22|A veracidade ainda pode ser comprovada.|O documento particular também pode ser impugnado.|Basta a impugnação no processo.|A impugnação já faz cessar a fé, até a comprovação.|
+zd-pc-23|O abuso tira a fé do documento, e não a aumenta.||O Código protege quem assinou contra o abuso.|O Código não faz essa limitação.|O abuso está no preenchimento, com ou sem rasura.
+zd-pc-24|O Código não exige esses dados.|A arguição não depende de concordância.|A parte também indica os meios de prova.||O Código não exige esses dados.
+zd-pc-25|O Código não prevê essa medida.|O valor é apreciado, e as partes têm acesso ao teor.||O Código admite o documento eletrônico não convertido.|O acesso às partes é assegurado.
+zd-pc-26||O artigo não trata disso.|O artigo fala dos vícios de consentimento.|Testemunha não supre o instrumento público exigido.|O artigo fala dos vícios de consentimento.
+zd-pc-27|O próprio Código manda aplicar, no que couber.||A aplicação vem da lei, sem depender do devedor.|O cumprimento provisório existe justamente com recurso pendente.|O artigo fala do cumprimento provisório da sentença.
+zd-pc-28|A sentença já fixou a obrigação.|O Código não prevê essa suspensão.||O credor escolheu o rito, em que a prisão não cabe.|A falta de pagamento leva à penhora, e não à extinção.
+zd-pn-01|Concussão é exigir vantagem indevida.|O STF afastou a ideia de que o crime não alcança o juiz.|A independência não protege quem age por interesse pessoal.||Esse crime é deixar de responsabilizar subordinado.
+zd-pn-02|Comete, se agir por interesse ou sentimento pessoal.|A prevaricação só existe na forma dolosa.|Divergência de interpretação não é crime.|Não houve pedido nem influência de ninguém.|
+zd-pn-03||Basta a omissão quanto ao acesso ao aparelho.|O artigo não pede motivo pessoal.|O aparelho tem de permitir a comunicação.|Se receber vantagem, o crime passa a ser outro.
+zd-pn-04|O artigo prevê de três meses a um ano.|O tempo está certo, mas a pena é de detenção.|Essa é a faixa de crimes como a corrupção passiva.|A lei prevê detenção.|
+zd-im-01|A proteção cai quando há dolo, fraude ou erro grosseiro.||A reparação do dano não elimina o ato.|A lei admite, no art. 1º, § 8º, mas não para quem frauda.|O ponto é a fraude do gestor, e não o cargo do amigo.
+zd-im-02|Com dano, o caso seria do art. 10, e não do art. 11.|O STF manteve o artigo e a lista fechada.||A lista era de exemplos só até 2021.|A gravidade não cria conduta fora da lista.
+zd-im-03||A lei não dá essa escolha.|A acumulação não suspende a sanção.|Essa limitação do texto de 2021 foi derrubada.|Não existe esse critério.
+zd-im-04|Não existe esse limite.|O pagamento da multa não muda o alcance da proibição.|O STF derrubou a limitação ao ente lesado.||A proibição é de contratar, em qualquer forma.
+zd-im-05|Não existe esse desconto.|O desconto caiu para todos os casos.|O STF derrubou o § 10, que mandava descontar.||O STF não criou essa exceção.
+zd-im-06|A lei prevê a indisponibilidade de bens.||O bloqueio não é automático e exige decisão fundamentada.|O STF admite presumir, em caso excepcional e com fundamentação.|O pedido pode ser feito antes ou no curso da ação.
+zd-im-07|Há limites, como o valor indicado na petição inicial.|Quem decide é o juiz da ação.||Quarenta salários mínimos são o valor protegido do bloqueio.|O STF derrubou essa limitação do § 10.
+zd-im-08||O enquadramento não depende do réu.|Os dispositivos que prendiam o juiz foram derrubados.|Um só fato não gera soma automática de sanções.|O erro no artigo não extingue o processo.
+zd-im-09|A lei não exige confissão nem delação.|Esses são efeitos da condenação, e não requisitos do acordo.|O ressarcimento tem de ser integral.|A lei não traz essa exigência.|
+zd-im-10||Quem homologa é o juiz.|O ente lesado é ouvido, mas não homologa o acordo.|Cabe na investigação, na ação e na execução da sentença.|A homologação vale para antes e depois do ajuizamento.
+zd-im-11|Cabe até na execução da sentença.|Cabe também na investigação e na ação.|A lei não fixa esse limite.|A lei admite o acordo também depois.|
+zd-im-12|Oito anos é o prazo de prescrição.||Conta-se do conhecimento do descumprimento.|O prazo é de cinco anos, e quem conhece é o Ministério Público.|O prazo é de cinco anos.
+zd-im-13|Sem remessa necessária, não há essa condição.|O Tribunal de Contas não revê sentença.|A lei não prevê essa revisão.||A lei diz que não há remessa necessária.
+zd-im-14|A forma culposa deixou de existir em 2021.|Mesmo a lesão ao erário exige dolo.||Sem dolo não há improbidade.|A regra vale para todos os agentes.
+zd-im-15|Não existe essa regra.|O STF derrubou a proibição de solidariedade no ressarcimento.|É o inverso: multa é sanção, e sanção é individual.|As sanções são individuais.|
+zd-im-16|A lei proíbe usar a ação de improbidade para proteger o meio ambiente.||A lei veda o uso da ação até para esse controle.|Ela é repressiva e aplica sanções pessoais.|Ela alcança todos os agentes e também o particular que concorre.
+zd-im-17||O aumento é de um terço, e vale o mais benéfico.|A soma é a regra para novos atos, sem continuidade.|Parte-se da maior sanção.|A lei não usa média.
+zd-im-18|Oito anos é o prazo de prescrição da ação.|Quatorze anos é o teto de uma condenação por enriquecimento ilícito.|O limite na unificação é de vinte anos.||Doze anos é o teto de uma condenação por lesão ao erário.
+zd-im-19|Deixar o cargo não influi nesse ponto.|Não existe essa suspensão.||O STF limitou esse efeito a alguns fundamentos.|Produz, se negar o fato ou a autoria ou reconhecer excludente de ilicitude.
+zd-im-20||O prazo recomeça do dia da interrupção.|Isso ocorre na suspensão, e não na interrupção.|O prazo da lei é de oito anos.|A contagem pela metade foi derrubada.
+zd-im-21|A lei afasta qualquer adiantamento.|Na procedência, as despesas são pagas ao final.|Ninguém adianta essas despesas.||Ninguém adianta essas despesas.
+zd-im-22|O critério é a má-fé.||Na improcedência, só há honorários com má-fé comprovada.|O critério é a má-fé.|Ocorre, se a má-fé for comprovada.
+zd-im-23|A lei não traz essa condição.|A lei fala em dever, e do poder público.|A lei atribui o dever ao poder público.|O dever é do poder público.|
+zd-im-24|A candidatura não é condição.|A lei alcança também quem não é servidor.||O STF decidiu que uma lei não exclui a outra.|O recurso desviado é público.
+zd-es-01||A lei não prevê esse tempo.|A extensão depende de lei.|A lei pode estabelecer a forma e as condições.|O dirigente não pode estender; é preciso lei.
+zd-es-02|A recondução é vedada.|A lei não traz essa hipótese.|A lei não prevê ocupação em comissão nesse caso.|Sem concurso, a ocupação é pela legislação trabalhista.|
+zd-es-03|O Tribunal de Contas não regula os concursos do Estado.|A lei não prevê acordo para isso.|A lei remete ao regulamento.||As instruções especiais regem cada concurso, e não trazem as normas gerais.
+zd-es-04|A lei fala em instruções especiais do órgão competente.||A realização dos concursos é centralizada em um só órgão.|As instruções são expedidas pelo órgão competente.|A lei não exige uma lei para cada concurso.
+zd-es-05|A lei não lhes dá essa finalidade.|As provas de habilitação não têm critério competitivo.||Cargo em comissão é de livre escolha.|O cargo efetivo depende de concurso.
+zd-es-06||Quem autoriza é o Governador.|É preciso autorização expressa.|O art. 68-A prevê o afastamento.|Nesse afastamento, os vencimentos deixam de ser pagos.
+zd-es-07|A lei dá essa autorização ao Governador.||Quem autoriza é o Estado, pelo Governador.|O Tribunal de Contas não tem essa competência.|A Assembleia não autoriza esse afastamento.
+zd-es-08|A lei não considera a pena de suspensão como exercício.|A lei não prevê esse afastamento.|Ela não está na lista do art. 78.|A falta injustificada não conta como exercício.|
+zd-es-09|A lei não exige que o trabalho seja gratuito.|A lei abriu exceção para o professor orientador.||Nesses processos ele deve deixar de atuar.|A lei não faz essa distinção.
+zd-es-10|A lei permite a atuação como orientador.|A lei manda não atuar.|O dever é com a Administração, e não com a instituição.||O interesse da instituição de ensino impede a atuação.
+zd-es-11|Ele aplica suspensão de até 30 dias.|Ele aplica até a pena de suspensão.||Ele aplica suspensão de até 60 dias.|A lei não o inclui entre as autoridades que aplicam pena.
+zd-es-12|A lei não reserva a proposta ao Governador.||A lei autoriza as próprias autoridades a propor.|A lei não dá essa iniciativa ao sindicato.|A lei não trata de comissão de ética.
+zd-es-13|A recusa não precisa de justificativa.|A lei não prevê esse efeito.|A participação é voluntária.||A recusa não gera punição.
+zd-es-14||A lei não trata essas medidas como autocomposição.|Essas são penas disciplinares.|Esses são meios de apurar a irregularidade.|Esses são meios de contestar a decisão.
+zd-es-15|A lei exige que as partes reconheçam os fatos essenciais.|Reconhecer os fatos não é admitir culpa.|O reconhecimento é condição para a prática.|A lei não faz essa distinção.|
+zd-es-16|O conteúdo é sigiloso.|A lei proíbe o uso nos dois tipos de processo.|O conteúdo não pode servir de prova.||A lei não prevê essa remessa.
+zd-es-17|A lei exige despacho fundamentado.||Não é preciso esperar a pena.|Ele pode correr junto com a sindicância.|A lei admite o encaminhamento em qualquer fase.
+zd-es-18|A lei não prevê redução.|O despacho suspende o prazo nesse caso.|A lei fala em suspensão, e não em interrupção.|A lei não prevê essa contagem.|
+zd-es-19||A lei limita o benefício às penas mais leves.|É a pena mais grave, fora do benefício.|É pena grave, fora do benefício.|A demissão fica fora do benefício.
+zd-es-20|A lei não prevê esse efeito.|A lei não prevê a anulação.||A pena é aplicada, com a redução cabível.|A lei manda levar o acordo em conta.
+zd-es-21|A extinção é declarada na própria Administração.|O mediador conduz a sessão, mas não declara a extinção.|A lei atribui a declaração ao Chefe de Gabinete.||A lei permite delegar.
+zd-es-22||Ele é um meio de contestar a decisão.|Ele nasce da sessão autocompositiva.|Nela, a sindicância fica parada sob condições.|Ela serve para levantar os fatos.
+zd-es-23|A lei não exige recuperar o bem.|O ressarcimento tem de ser integral.|A lei admite, se não houve conduta dolosa.|O ressarcimento integral é obrigatório.|
+zd-es-24|A lei não reserva a homologação ao Governador.|O sindicato não homologa o termo.||Essa era a regra até 2024.|A homologação é da própria Administração.
+zd-es-25|O termo é proposto na fase de apuração.||O pedido pode ser indeferido, se a medida não couber.|O interessado também pode pedir.|A lei não exige essa concordância.
+zd-es-26|A lei não prevê essa troca.||O efeito é a extinção da punibilidade.|O cumprimento encerra o caso.|A lei não prevê esse prêmio.
+zd-es-27|O caso segue na própria Administração.|A homologação não protege quem descumpre.||A lei não prevê pena automática.|A nova falta não leva à prorrogação.
+zd-es-28|A lei diz que não corre.|A lei não prevê essa contagem.|A lei diz que não corre durante todo o prazo.|A lei diz que não corre.|
+zd-es-29||Até 2024 era o Procurador que presidia a sindicância.|A lei atribui a proposta a quem preside.|A lei não lhe dá essa função.|A sindicância corre na Administração.
+zd-es-30|A lei exige mais de cinco anos de exercício.|Não pode haver punição nos últimos cinco anos.|É preciso ter mais de cinco anos de exercício.||Não pode haver punição nos últimos cinco anos.
+zd-es-31||A lei fala em relatórios trimestrais.|A lei fala em relatórios trimestrais.|A lei fala em relatórios trimestrais.|A lei fala em relatórios trimestrais.
+zd-es-32|Conta-se da declaração de extinção da punibilidade.|O prazo é o dobro da suspensão anterior.|O prazo é o dobro da suspensão anterior.||O prazo é o dobro da suspensão anterior.
+zd-es-33|A vedação não depende do pagamento.|As duas coisas são vedadas.||A lei não prevê autorização.|A vedação vale durante todo o período.
+zd-es-34|O procedimento prossegue; a pena não é automática.||A lei não prevê essa conversão.|A lei manda revogar, e não prorrogar.|O novo processo já leva à revogação.
+zd-es-35|Três anos é o intervalo entre um Termo de Ajustamento de Conduta e outro.|O limite da lei é de dois anos.|Cinco anos é o tempo mínimo de exercício para a suspensão condicional.|O limite da lei é de dois anos.|
+zd-es-36|Ela não disciplina a suspensão da sindicância.|Ela é órgão do Ministério Público.|O sindicato não tem essa competência.|Ele fiscaliza contas, e não regula a sindicância.|
+zd-es-37|Essa era a regra até 2024.||É preciso já estar confirmado na carreira.|O procedimento corre na Administração, sem juiz.|O cargo tem de ser efetivo.
+zd-tj-01||Ela julga conflito entre juízes de primeiro grau.|O Regimento não lhe dá essa competência.|O Regimento não lhe dá essa competência.|A Turma Especial resolve conflito dentro da própria Seção.
+zd-tj-02|A decisão é de órgão colegiado.|Ela julga conflito entre juízes de primeiro grau.||O Regimento não lhe dá essa competência.|Ele decide quando há órgãos de mais de uma Seção.
+zd-tj-03|Eles aprovam enunciados, nos casos previstos.|As Turmas Especiais aprovam enunciados, e não súmulas.|O Regimento não lhe dá essa competência.||O Presidente organiza e divulga, mas não edita.
+zd-tj-04|O Regimento dá esse recurso à Câmara Especial.|O Regimento dá esse recurso à Câmara Especial.||Ele é de primeiro grau e não revê decisão do Corregedor-Geral.|O recurso vai a um órgão colegiado.
+zd-tj-05||Ela colabora, mas não conduz.|O Regimento não lhe dá essa função.|O Regimento atribui a condução à Corregedoria.|Ele decide no final, mas não conduz o processo.
+zd-tj-06|Dois anos é o tempo de exercício exigido.|O prazo é de 90 dias.|Conta-se do fim dos dois anos de exercício.||O prazo é de 90 dias, contado de outro marco.
+zd-tj-07|O Regimento fixa quinze dias.||Noventa dias é o prazo para concluir o procedimento.|O Regimento fixa quinze dias.|O Regimento fixa quinze dias.
+zd-tj-08|O Regimento não prevê sorteio.|O Presidente só indica se não houver interessados.|O critério é a antiguidade no cargo, e não a idade.|Esse é o segundo critério, se o empate continuar.|
+zd-tj-09||O CNJ não indica o Ouvidor do Tribunal.|O Regimento dá a indicação ao Presidente.|A OAB não indica o Ouvidor.|O Regimento dá a indicação ao Presidente.
+zd-tj-10|O Regimento passou a admitir distribuição própria.|A designação é feita dentro do próprio Tribunal.|Ele atua nos órgãos julgadores do Tribunal.||Ele pode atuar em substituição ou em auxílio.
+zd-tj-11|A norma manda juntar aos autos.|A informação financeira é sigilosa.||Só o documento fica sigiloso.|A norma manda juntar aos autos.
+zd-tj-12|A norma manda arquivar.|A norma manda arquivar.|O arquivamento agora é definitivo.|A norma não prevê essa entrega.|
+zd-tj-13|A certidão é possível.||Essa exigência vale para quem não é parte nem procurador habilitado.|A norma não exige essa autorização.|Expedir certidão compete ao ofício de justiça.
+zd-tj-14|As iniciais valem nos dois.|A norma manda usar as iniciais.|É vedado mencionar o nome completo.||A norma manda usar as iniciais.
+zd-tj-15|Essa era a regra antiga.|A gravação é feita no sistema oficial.||A gravação vai direto para o sistema oficial.|A gravação é feita no sistema oficial.
+zd-tj-16|A fiscalização cabe à Corregedoria.|A contadoria saiu do texto em 2023.|O cumprimento de mandados não está nesse parágrafo.|O parágrafo não trata de audiência.|
+zd-tj-17|As atas ficam no expediente digital.||A norma não exige essa autorização.|Digitalizar os livros antigos é faculdade.|O livro agora é eletrônico.
+zd-tj-18||A norma não prevê essa remessa.|A norma manda redistribuir o expediente que já existe.|A redistribuição é por direcionamento.|A redistribuição ocorre sempre que houver a mudança.
+zd-tj-19|Esse é o percentual do doutorado.|Esse é o percentual da especialização.|Esse é o percentual do mestrado.|Era o percentual antes de 2026.|
+zd-tj-20|Conta-se do protocolo no Tribunal.||Conta-se do protocolo no Tribunal.|O adicional não depende dessa avaliação.|Conta-se do protocolo no Tribunal.

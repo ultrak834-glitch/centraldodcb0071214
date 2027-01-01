@@ -62,7 +62,7 @@
   // o artigo citado na regra, inteiro quando curto; quando longo, o caput e as partes com as palavras da questão
   async function dvLei(q){
     try { await fdLoad(); const c = artCitado({regra:q.regra, assunto:q.assunto, disciplina:q.disc, concurso:q.conc, fonte:q.fonte}); if (!c) return ""; const f = await leiDados(c.lei); if (!f) return "";
-      const a = f.arts.find(([rot]) => { const k = rotKey(rot); return k && !k.p && k.n === c.k.n && (k.s || "") === (c.k.s || ""); }); if (!a) return ""; const L = a[1].map((x, i) => ({t:x[0], i})), pal = new Set(toks(`${q.regra} ${q.e}`.slice(0, 900)));
+      const a = f.arts.find(([rot]) => { const k = rotKey(rot); return k && !k.p && k.n === c.k.n && (k.s || "") === (c.k.s || ""); }); if (!a) return ""; const L = a[1].map((x, i) => ({t:x[0] + (x[2] ? ` [aviso conferido: ${x[2].replace("|", ": ")}]` : ""), i})), pal = new Set(toks(`${q.regra} ${q.e}`.slice(0, 900)));
       let n = 0; const ok = L.slice().sort((x, y) => (y.i === 0) - (x.i === 0) || toks(y.t).filter(w => pal.has(w)).length - toks(x.t).filter(w => pal.has(w)).length).filter(x => (n += x.t.length) < 2600).map(x => x.i);
       return `${leiSigla(f)}, ${artRot(a[0])}:\n${L.filter(x => ok.includes(x.i)).map(x => x.t).join("\n")}`; } catch(_){ return ""; }
   }
