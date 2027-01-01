@@ -27,7 +27,7 @@
   function izItens(a){
     const l = [{k:"caput", i:0, f:0}]; let par = false;
     a[1].forEach((x, i) => { if (!i) return; const t = x[0], p = IZ_RP.exec(t), u = IZ_RU.test(t), r = IZ_RI.exec(t); let k = ""; if (p){ par = true; k = "§ " + p[1] + (p[2] || ""); } else if (u){ par = true; k = "§ ú"; } else if (r && !par) k = r[1];
-      if (!k){ l[l.length - 1].f = i; return; } l.push({k, i, f:i, fora:x[3] === 1 || /^(?:§\s*\d+\S*|[IVXLC]+(?:-[A-Z])?|Par[áa]grafo [úu]nico)\s*[-–—.]*\s*\(?(?:revogad|vetad|suprimid)/i.test(t)}); });
+      if (!k){ l[l.length - 1].f = i; return; } l.push({k, i, f:i, fora:x[3] === 1 || /^(?:§\s*\d+\S*|[IVXLC]+(?:-[A-Z])?|Par[áa]grafo [úu]nico)\s*[-–—.]*\s*(?:$|\(?(?:revogad|vetad|suprimid))/i.test(t)}); });
     return l.filter(x => !x.fora);
   }
   const izNome = k => k === "§ ú" ? "p. único" : k.startsWith("§") ? k.replace(/(\d+)(.*)$/, (_, n, s) => n + (+n < 10 ? "º" : "") + s) : k;

@@ -4682,3 +4682,224 @@ zf-c40-29||Para critério DIFERENCIADO, o texto exige lei COMPLEMENTAR.|O texto 
 zf-c40-30|Cada ENTE tem a sua lei.||O instrumento é a LEI do respectivo ente.|Os valores serão devidamente ATUALIZADOS (§ 17).|O instrumento é a LEI do ente.
 zf-c92-05|Os TRFs não têm sede na Capital por essa regra.|Os Tribunais de Justiça ficam nos ESTADOS.|O CNJ também tem SEDE na Capital Federal.||Os TRTs não estão na lista.
 zf-c92-06|Os TRFs não têm jurisdição nacional.|O CNJ tem SEDE na Capital, mas não aparece na regra da JURISDIÇÃO nacional.|O CNJ não está nessa regra, e os TJs atuam no seu ESTADO.|Os TRIBUNAIS SUPERIORES também.|
+zg-es-01|O juiz só acumula com um cargo de PROFESSOR.|São DOIS cargos de professor.|Cada hipótese do art. 171 soma DOIS cargos.|Técnico ou científico só acumula com um cargo de PROFESSOR.|
+zg-es-02|A acumulação permitida é REMUNERADA.|A lei exige as DUAS condições.|O texto não exige autorização; exige CORRELAÇÃO de matérias.||Falta a COMPATIBILIDADE de horários.
+zg-es-03||A proibição vai ALÉM da administração direta.|As EMPRESAS PÚBLICAS também estão incluídas.|Elas estão expressas no texto.|São CARGOS, FUNÇÕES ou EMPREGOS.
+zg-es-04|A exceção é o contrato para serviços TÉCNICOS ou especializados.||Não está entre as exceções.|A proibição se ESTENDE a esses empregos (§ 2º).|A exceção é para cargo em COMISSÃO.
+zg-es-05|É PROIBIÇÃO (art. 242, VI).|É PROIBIÇÃO (art. 242, VII).||É PROIBIÇÃO sem autorização do Presidente da República (art. 243, V).|Retirar documento sem permissão é PROIBIÇÃO (art. 242, II).
+zg-es-06|Está invertido: o SIGILO é dever.||URBANIDADE é dever.|Ser ASSÍDUO e PONTUAL é dever.|Interesse PARTICULAR na repartição é proibição.
+zg-es-07||A preferência é sobre QUALQUER outro serviço.|Há PREFERÊNCIA sobre qualquer outro serviço.|Vem das autoridades JUDICIÁRIAS ou ADMINISTRATIVAS.|O texto diz PRONTAMENTE, sem prazo em dias.
+zg-es-08|O dever é de TODO funcionário.|O texto não traz essa condição.|O dever não se limita ao EXPEDIENTE.||A vida PRIVADA também está no texto.
+zg-es-09|O inciso fala em declaração de FAMÍLIA.|O inciso fala em declaração de FAMÍLIA.||A frequência não é declarada por ele; o inciso fala em FAMÍLIA.|O inciso fala em declaração de FAMÍLIA.
+zg-es-10|Está invertido: COOPERAR é dever.|COOPERAR com os companheiros é dever.|As duas estão previstas: arts. 241, XII, e 242, VI.|Solidarizar-se com manifestação de DESAPREÇO é proibido.|
+zg-es-11|O dever é do próprio FUNCIONÁRIO.||O dever se limita às normas das SUAS FUNÇÕES.|A lei trata como DEVER.|O dever é de TODO funcionário.
+zg-es-12|O UNIFORME pode ser determinado.|O uniforme é só QUANDO FOR O CASO.||O texto não traz essa condição.|A lei exige traje CONVENIENTE.
+zg-es-13|O texto não exige repetição.|A lei PROÍBE a falta sem causa.|A demissão por INASSIDUIDADE exige mais de 15 dias seguidos ou mais de 20 intercalados.||O texto não exige prejuízo.
+zg-es-14||Os favores são proibidos; só a INVENÇÃO PRÓPRIA escapa.|A exceção é só para invenção PRÓPRIA.|A invenção PRÓPRIA é a exceção.|A lei não exige exoneração.
+zg-es-15|A autorização é do PRESIDENTE da República.|A autorização é do PRESIDENTE da República.|A autorização é do PRESIDENTE da República.|A autorização é do PRESIDENTE da República.|
+zg-es-16|Vale no PAÍS ou no ESTRANGEIRO.|A declaração não afasta a proibição.|O texto não exige esse resultado.|A proibição vale MESMO em missão.|
+zg-es-17|Proveito DIRETO ou INDIRETO: os dois são proibidos.|O texto não exige dano.|O texto não limita ao expediente.||Vale para QUALQUER proveito.
+zg-es-18|A lei fala em EMPREGO ou FUNÇÃO.||A proibição vale MESMO fora do horário.|A proibição depende da RELAÇÃO com o Governo na matéria da repartição.|O valor não importa.
+zg-es-19||O texto não exige afastamento.|As DUAS são permitidas.|COOPERATIVA e ASSOCIAÇÃO DE CLASSE estão fora da proibição.|As DUAS são permitidas.
+zg-es-20|A proibição é com o GOVERNO.|As DUAS formas são proibidas.||O texto não traz valor.|As DUAS formas são proibidas.
+zg-es-21|A primeira pena é a REPREENSÃO.||Sem má-fé, começa pela REPREENSÃO.|Sem MÁ-FÉ, o caso não é de demissão.|Na reincidência, é SUSPENSÃO.
+zg-es-22|O artigo trata de PREJUÍZO à Fazenda.|Não está entre os casos do art. 245.|Não há prejuízo algum.||Não está entre os casos do art. 245.
+zg-es-23||A repreensão é POR ESCRITO.|A lei não prevê ADVERTÊNCIA; a mais leve é a REPREENSÃO.|A lei não prevê ADVERTÊNCIA; a mais leve é a REPREENSÃO.|A multa é mais grave e depende de previsão EXPRESSA.
+zg-es-24|Quem permanece em serviço é quem teve a suspensão convertida em MULTA.|O suspenso PERDE as vantagens do exercício.||Os 50% são da MULTA, quando há conversão.|A perda é de TODAS as vantagens e direitos do exercício.
+zg-es-25|A lei não exige suspensão anterior.|A lei não exige prejuízo financeiro.|A condição é a IMPOSSIBILIDADE de readaptação.|A lei não exige concordância.|
+zg-es-26|Insubordinação GRAVE está na lista do art. 257.|Insubordinação GRAVE leva à demissão A BEM do serviço público.|Está invertido: INSUBORDINAÇÃO grave é a bem do serviço público.||Inassiduidade leva à DEMISSÃO.
+zg-es-27|É demissão A BEM do serviço público (art. 257, IX).|LESAR os cofres é demissão A BEM do serviço público (art. 257, VI).||PROPINA é demissão A BEM do serviço público (art. 257, VII).|É demissão A BEM do serviço público (art. 257, IV).
+zg-es-28||A MULTA depende de previsão expressa.|O procedimento irregular GRAVE está na demissão SIMPLES.|REPREENSÃO é para indisciplina ou descumprimento de dever.|SUSPENSÃO é para falta grave ou reincidência (art. 254).
+zg-es-29|O texto manda computar os dias, sem redução.|Na falta CONSECUTIVA, eles SÃO computados.|Contam os SUBSEQUENTES à primeira falta.|Valem para todos; no PLANTÃO somam-se ainda as folgas.|
+zg-es-30|Contam sábados, domingos, feriados e FOLGAS.||As FOLGAS seguintes ao plantão faltado também contam.|Contam as folgas SUBSEQUENTES.|O texto fala em FOLGA, e não em férias.
+zg-es-31|A única ressalva do inciso é a LEGÍTIMA DEFESA.||O texto não mede a gravidade do ferimento.|Xingamento não está ressalvado; só a LEGÍTIMA DEFESA.|O inciso fala em ofensa EM SERVIÇO; a ressalva é a legítima defesa.
+zg-es-32|A lei não prevê essa multa.|O caso está na lista do art. 257.||O pedido de EMPRÉSTIMO está na demissão A BEM do serviço público.|A devolução não muda a pena prevista.
+zg-es-33||A lei exige prejuízo, e não VANTAGEM.|A lei exige DOLO.|O texto não traz essa condição.|A lei exige também PREJUÍZO.
+zg-es-34|A pena é a demissão A BEM do serviço público.|A devolução não muda a pena prevista.|O caso está na lista do art. 257.|A pena é SEM PREJUÍZO das outras responsabilidades.|
+zg-es-35|APLICAÇÃO INDEVIDA de dinheiros leva à demissão simples.|DESCUMPRIR DEVER leva à repreensão.|INEFICIÊNCIA leva à demissão simples.||INASSIDUIDADE leva à demissão simples.
+zg-es-36|CASSAÇÃO é para o INATIVO (art. 259).|A conduta PÚBLICA e escandalosa está na lista do art. 257.|O caso está na lista do art. 257.|Está entre os casos de demissão A BEM do serviço público.|
+zg-es-37|O INATIVO pode ter a aposentadoria cassada.|O caso está na lista da CASSAÇÃO.||A lei não prevê suspensão de proventos como pena.|DEMISSÃO é para quem está em atividade.
+zg-es-38||Para o INATIVO, a pena é a CASSAÇÃO.|O caso está na lista da CASSAÇÃO.|O caso não é de multa.|O INATIVO tem a disponibilidade CASSADA.
+zg-es-39|Prevalece a mais GRAVE.||O critério é a GRAVIDADE da pena.|O critério é a pena mais GRAVE, e não o Governador.|A lei concentra a competência em UMA autoridade.
+zg-es-40|Ele só vai ATÉ A SUSPENSÃO.|O limite dele é a SUSPENSÃO.|Ele vai até a SUSPENSÃO.||Os 60 dias são o limite do COORDENADOR.
+zg-es-41||Os prazos não se somam.|Vale o prazo PENAL quando ele é superior a cinco anos.|DOIS anos é para repreensão, suspensão ou multa.|Vale o prazo da pena CRIMINAL, que aqui é de doze.
+zg-es-42|O prazo corre desde a FALTA.|A lei conta da FALTA, e não do conhecimento.|A portaria INTERROMPE a prescrição; não é o início.|Na falta PERMANENTE, conta-se do fim.|
+zg-es-43|A APURAÇÃO PRELIMINAR não está no texto.|O inquérito não está no texto.||As DUAS portarias interrompem.|As DUAS portarias interrompem.
+zg-es-44|O sobrestamento não extingue nada.|INTERROMPER é efeito das portarias (§ 2º); aqui ela não corre.|Durante o SOBRESTAMENTO ela NÃO corre.||A lei diz que ela NÃO corre.
+zg-es-45|A pena EM TESE vale na mitigação ou atenuação.||Vale a pena efetivamente APLICADA.|O prazo penal é para falta que também é CRIME.|Na DESCLASSIFICAÇÃO, vale a pena aplicada.
+zg-es-46|A lei manda REGISTRAR o fato.|Extinta a punibilidade, não há PENA.||A lei não traz essa regra para todos os casos.|O fato fica REGISTRADO.
+zg-es-47|O parágrafo único inclui os INATIVOS.|Os DOIS grupos estão incluídos.|Os DOIS grupos estão incluídos.||Basta descumprir, SEM JUSTA CAUSA, a exigência com prazo certo.
+zg-es-48|Sem autoria, a fase é a PRELIMINAR.|O fim do prazo não leva ao ARQUIVAMENTO automático.|A apuração é só INVESTIGATIVA; não aplica pena.|O relatório vai ao CHEFE DE GABINETE.|
+zg-es-49|A apuração é só INVESTIGATIVA; não leva direto à pena.||Não há julgamento nessa fase.|A lei fala em ARQUIVAMENTO, SINDICÂNCIA ou PROCESSO.|O ARQUIVAMENTO é possível.
+zg-es-50||A providência é ADMINISTRATIVA.|O presidente só pode REPRESENTAR ao Chefe de Gabinete.|A competência é do CHEFE DE GABINETE, com despacho fundamentado.|Valem DURANTE o procedimento.
+zg-es-51|O despacho tem de ser FUNDAMENTADO.|Pode mudar a QUALQUER MOMENTO.|Basta DESPACHO fundamentado do próprio Chefe de Gabinete.|Pode CESSAR ou ALTERAR.|
+zg-es-52||É proibido fornecer notas à IMPRENSA, salvo interesse da Administração (art. 306).|A comunicação é ao órgão setorial de PESSOAL.|A lei manda comunicar o órgão de PESSOAL.|O AFASTAMENTO depende de despacho do Chefe de Gabinete (art. 266).
+zg-es-53|No processo administrativo são até CINCO.||Está invertido no número de TESTEMUNHAS.|TRINTA dias é a apuração PRELIMINAR.|Está invertido no PRAZO.
+zg-es-54|A lei não prevê esse parecer.|O acusado arrola depois, em 3 dias do interrogatório.|A portaria indica a pena EM TESE; a decisão vem no fim.||É a mais ELEVADA.
+zg-es-55|A lei manda apresentar RELATÓRIO ao superior.|A lei não prevê essa consequência.||A comunicação é ao SUPERIOR HIERÁRQUICO.|O fim do prazo não extingue o processo.
+zg-es-56|Por EDITAL são DEZ dias.|Por EDITAL são DEZ dias.||DOIS dias é a citação PESSOAL.|Por EDITAL são DEZ dias.
+zg-es-57|O limite é o INTERROGATÓRIO.|Constituir advogado não extingue o processo.|A confissão não extingue o processo.|O que extingue é o pedido de EXONERAÇÃO.|
+zg-es-58|O denunciante fala entre a CITAÇÃO e o interrogatório.||Ele não ASSISTE à oitiva, mas pode ter CIÊNCIA das declarações.|O acusado NÃO assiste à oitiva.|A ciência pode vir ANTES do interrogatório.
+zg-es-59|A intimação é pelo DIÁRIO OFICIAL.|A intimação é pelo DIÁRIO OFICIAL.|A intimação é pelo DIÁRIO OFICIAL.||A intimação é pelo DIÁRIO OFICIAL.
+zg-es-60||A lei diz A QUALQUER TEMPO.|O advogado PROSSEGUE na defesa; os atos não recomeçam.|A lei diz A QUALQUER TEMPO.|A lei não exige concordância do dativo.
+zg-es-61|É EXCLUSIVAMENTE por documentos.|O limite são as ALEGAÇÕES FINAIS.|A prova é por DOCUMENTOS.||É por DOCUMENTOS, até as ALEGAÇÕES FINAIS.
+zg-es-62||Essa é a regra do parente do ACUSADO.|A lei não traz essa condição.|O parente do DENUNCIANTE fica proibido.|A lei diz que ele fica PROIBIDO de depor.
+zg-es-63|A providência é a do art. 262: SUSPENSÃO do pagamento.|A testemunha NÃO pode eximir-se, salvo os parentes do acusado.||A providência é a do art. 262: SUSPENSÃO do pagamento.|O presidente apenas COMUNICA o fato à autoridade.
+zg-es-64|Tem direito aos DOIS.||A lei fala em TRANSPORTE e DIÁRIAS.|Ele depõe; pode haver PRECATÓRIA.|Tem direito aos DOIS.
+zg-es-65|A ordem do presidente não afasta o segredo.|A lei não traz essa condição.|Mesmo desobrigado, depõe só se QUISER.|Essa ressalva é dos PARENTES, no caput.|
+zg-es-66|O procedimento PROSSEGUE.||Ela é juntada A TODO TEMPO, depois de devolvida.|A precatória NÃO suspende a instrução.|O procedimento segue até a DECISÃO.
+zg-es-67||A SUBSTITUIÇÃO é permitida.|É na MESMA data e SEM notificação.|A lei não exige concordância.|A lei permite a SUBSTITUIÇÃO.
+zg-es-68|A lei dispensa a VINCULAÇÃO hierárquica.|Quem solicita é o PRESIDENTE.|A solicitação é DIRETA.||É por OFÍCIO, com CÓPIA nos autos.
+zg-es-69|O direito de retirar é do ADVOGADO.|No prazo COMUM não pode.||O ADVOGADO pode retirá-los, mediante recibo.|Exige RECIBO e tem RESSALVAS.
+zg-es-70|A lei fala em PUBLICAÇÃO e autos disponíveis.|O prazo depende da PUBLICAÇÃO e da disponibilidade.|Basta que estejam DISPONÍVEIS, com a publicação feita.|É preciso que os autos estejam DISPONÍVEIS.|
+zg-es-71||REVELIA é a falta ao interrogatório.|A lei garante a defesa com DATIVO.|As alegações são necessárias: nomeia-se DATIVO.|A lei não prevê essa multa.
+zg-es-72|É SEPARADAMENTE, com PROPOSTA.|Traz irregularidades, provas, defesa e PROPOSTA.||Cada um é tratado SEPARADAMENTE.|O relatório INDICA a pena cabível.
+zg-es-73|Isso vale para crime na esfera ADMINISTRATIVA, com inquérito simultâneo.||A lei atribui a comunicação à autoridade POLICIAL.|A lei atribui a comunicação à autoridade POLICIAL.|A lei fala em autoridade POLICIAL e ADMINISTRATIVA.
+zg-es-74|VINTE dias é o prazo do JULGAMENTO.|QUINZE dias é o prazo da DILIGÊNCIA.|OITO dias é o prazo de PUBLICAÇÃO da decisão.||TRINTA dias é o prazo para RECORRER.
+zg-es-75|O reexame é do SUPERIOR HIERÁRQUICO.|O passo seguinte é o REEXAME.|Mantida, vai a REEXAME do superior.|O encaminhamento é IMEDIATO; o recurso cabe uma ÚNICA vez.|
+zg-es-76|O erro de NOME não impede o exame.|Nenhum dos DOIS erros impede.|O recurso já não tem efeito SUSPENSIVO (art. 314).|A lei manda APRECIAR, sem devolução.|
+zg-es-77||A revisão cabe a QUALQUER TEMPO, mas a injustiça sozinha não basta.|O tipo de pena não muda a regra.|É preciso fato NOVO ou vício insanável.|O ônus da prova é do REQUERENTE.
+zg-es-78|O parente pode pedir se ele for falecido ou incapaz.||A lei não fixa intervalo.|Com fundamento DIFERENTE, pode pedir de novo.|A lei não exige autorização.
+zg-es-79|Na REVISÃO, quem prova é quem pede.|O presidente conduz; quem prova é o REQUERENTE.||Quem prova é o REQUERENTE.|Quem prova é o REQUERENTE.
+zg-es-80|A lei PRORROGA, e não antecipa.|Vai só até o primeiro dia ÚTIL seguinte.|A prorrogação vem da própria LEI.||Os dias são CORRIDOS, mas o vencimento em domingo PRORROGA.
+zg-es-81|READMISSÃO só provê.|NOMEAÇÃO só provê; EXONERAÇÃO só gera vacância.|DEMISSÃO só gera vacância; REINTEGRAÇÃO só provê.|REVERSÃO só provê: o aposentado volta.|
+zg-es-82|REMOÇÃO muda o local de trabalho; não provê cargo.|LOTAÇÃO é o número de funcionários da repartição.|EXONERAÇÃO gera vacância.||SUBSTITUIÇÃO não está no art. 11.
+zg-es-83|A lei prevê só três: VITALÍCIO, EM COMISSÃO e EFETIVO.||VITALÍCIO só nos casos expressos na Constituição.|EFETIVO é para cargo de provimento dessa natureza.|ACESSO é outra forma de provimento, e não caráter da nomeação.
+zg-es-84||O que varia conforme a natureza do cargo vai nas INSTRUÇÕES ESPECIAIS.|A lei atribui a matéria às INSTRUÇÕES ESPECIAIS.|As regras são fixadas ANTES, nas instruções.|A lei atribui a matéria às INSTRUÇÕES ESPECIAIS.
+zg-es-85|O fim vem com a volta do OCUPANTE.|A lei não fixa prazo: vale o IMPEDIMENTO.||A lei não fixa prazo: vale o IMPEDIMENTO.|A substituição dura o IMPEDIMENTO do ocupante.
+zg-es-86|A lei não prevê metade.|Não há soma: ele recebe um OU outro.|Não há devolução; há OPÇÃO.||Ele pode OPTAR pelos do próprio cargo.
+zg-es-87|Vai ao CHEFE da repartição ou do serviço.|Vai ao CHEFE da repartição ou do serviço.||A indicação é POR ESCRITO.|A indicação é POR ESCRITO, ao chefe.
+zg-es-88||A lei não fixa idade para o acesso.|O ACESSO é elevação interna, por mérito.|O critério é a EXPERIÊNCIA PRÉVIA, com aferição de mérito.|O critério é a EXPERIÊNCIA PRÉVIA.
+zg-es-89|O limite é de 58 anos na reversão A PEDIDO.||O limite da lei é de CINQUENTA E OITO anos.|A reversão pode ser A PEDIDO ou EX-OFFICIO.|A reversão não depende de concurso.
+zg-es-90|Se as razões são INSUBSISTENTES, ele volta.|A INSPEÇÃO médica é sempre exigida.|O limite de 58 anos não vale para a EX-OFFICIO.|EX-OFFICIO não depende de pedido nem de concordância.|
+zg-es-91|CENTO E VINTE é a suspensão do prazo da POSSE.|São NOVENTA dias, no mínimo.||São NOVENTA dias, no mínimo.|São NOVENTA dias, no mínimo.
+zg-es-92|A consequência é a CASSAÇÃO da aposentadoria.|A lei não prevê suspensão nesse caso.|A consequência é a CASSAÇÃO.||A consequência é a CASSAÇÃO.
+zg-es-93|O padrão é IGUAL, respeitada a habilitação.||A lei exige IGUAL padrão e habilitação profissional.|O padrão é IGUAL.|O padrão é IGUAL.
+zg-es-94|A lei garante a DIFERENÇA, sem novo aproveitamento.|É a DIFERENÇA simples.|A lei garante a DIFERENÇA.|Quem não toma posse perde a DISPONIBILIDADE.|
+zg-es-95||O incapaz é APOSENTADO.|READAPTAÇÃO é para quem tem capacidade para outro cargo.|O incapaz é APOSENTADO.|NOVENTA dias é para nova inspeção, com laudo desfavorável.
+zg-es-96|A lei não exige novo concurso.|A lei não fixa esse prazo.||A efetividade é ASSEGURADA.|A lei assegura a EFETIVIDADE, e não a vitaliciedade.
+zg-es-97|O que se exige é o REEXAME do processo.|Ressarcimento é da REINTEGRAÇÃO.|O que se exige é o REEXAME do processo.||O que se exige é o REEXAME do processo.
+zg-es-98||A remoção pode ser A PEDIDO ou EX-OFFICIO.|Falta estar na MESMA Secretaria.|Nem de ofício: o limite é a MESMA Secretaria.|Nem a pedido: o limite é a MESMA Secretaria.
+zg-es-99|Vale para eleições ISOLADAS ou simultâneas.||As FEDERAIS e as ESTADUAIS também contam.|As FEDERAIS e as MUNICIPAIS também contam.|As MUNICIPAIS também contam.
+zg-es-100|É requisito do inciso III.|É requisito do inciso IV.|É requisito do inciso V.|É requisito do inciso VII.|
+zg-es-101||Se não impede o DESEMPENHO, não é obstáculo.|O critério é o DESEMPENHO normal das funções.|A lei não prevê essa espera.|A lei não faz essa limitação.
+zg-es-102|Conta da VOLTA ao serviço.|Conta da VOLTA ao serviço.||Conta da VOLTA ao serviço.|Essa é a regra GERAL; em FÉRIAS ou licença, conta da volta.
+zg-es-103|O prazo volta a correr; a nomeação cai se ele se ESGOTAR.|CENTO E VINTE dias é o máximo da suspensão.|Sem motivo justificado, a suspensão ACABA.||TRINTA dias é a suspensão pelo RECURSO.
+zg-es-104|No INTERIOR, é a autoridade imediata.|No INTERIOR, é a autoridade imediata.|A competência é da autoridade a que ele se subordina.|No INTERIOR, é a autoridade imediata.|
+zg-es-105|Fica a JUÍZO da autoridade.||Depende de REQUERIMENTO do interessado.|São TRINTA dias.|São TRINTA dias.
+zg-es-106|O fundamento é o INTERESSE do serviço.|O fundamento é o INTERESSE do serviço.|O pedido serve para PRORROGAR, e não para reduzir.||O fundamento é o INTERESSE do serviço.
+zg-es-107|A lei fala em FECHADO ou SEMIABERTO.|Continua SEM remuneração.||A perda do cargo depende de constar da DECISÃO.|Com a CONDENAÇÃO, o afastamento continua.
+zg-es-108|A apuração é em DIAS.||A apuração é em DIAS.|A apuração é em DIAS.|O ano é de TREZENTOS E SESSENTA E CINCO dias.
+zg-es-109||O marco é de CENTO E OITENTA E DOIS dias.|Só não se computam os dias ATÉ 182.|A lei ARREDONDA para um ano.|A lei prevê ARREDONDAMENTO.
+zg-es-110|A pena foi de REPREENSÃO.|INOCENTE, REPREENSÃO ou MULTA: nos três casos contam.|Contam por INTEIRO.|Com REPREENSÃO ou MULTA, contam.|
+zg-es-111||A conta é 60 menos 40.|QUARENTA é a pena; conta o EXCEDENTE.|O que passa do total da pena CONTA.|Os 40 da pena NÃO contam.
+zg-es-112|O limite é de OITO dias.|O limite é de OITO dias.|DOIS dias é o falecimento de avós, netos e sogros.|O limite é de OITO dias.|
+zg-es-113|Está no art. 78, IX.|Está no art. 78, VI.|Está no art. 78, XVIII.||Está no art. 78, VII.
+zg-es-114|AVÔ: até dois dias.|NETO: até dois dias.||MADRASTA: até dois dias.|SOGRO: até dois dias.
+zg-es-115|O dia CONTA para todos os efeitos.||A lei não exige compensação.|O dia CONTA para todos os efeitos.|O dia da DOAÇÃO é de efetivo exercício.
+zg-es-116||A lei não prevê metade.|O mandato municipal CONTA como efetivo exercício.|Sem a OPÇÃO, não há vencimento na vereança remunerada.|É o contrário: contam como TEMPO, não como vencimento.
+zg-es-117|Conta para TODOS os efeitos, menos vencimento.||Conta para TODOS os efeitos, menos vencimento.|Isso vale se ele REPRESENTA o Brasil ou o Estado.|Essa é a licença para TRATAMENTO DE SAÚDE.
+zg-es-118|No AFASTAMENTO, contam também adicional e sexta-parte.|A lista traz adicional, sexta-parte, aposentadoria e disponibilidade.|A lei inclui os MUNICÍPIOS.||A lista inclui APOSENTADORIA e não traz licença-prêmio.
+zg-es-119|O horário permite ACUMULAR, e não aproveitar o tempo.|Em regime de acumulação é VEDADO.||A vedação alcança DIREITO ou vantagens.|Em regime de acumulação é VEDADO.
+zg-es-120|Sem POSSE, o ato de provimento fica SEM EFEITO.|Falta grave leva à DEMISSÃO.|A critério do Governo, só no cargo EM COMISSÃO.|INASSIDUIDADE leva à demissão.|
+zg-es-121|Só a exoneração pode ser A PEDIDO.||Está invertido: penalidade é a DEMISSÃO.|A EXONERAÇÃO não é pena.|As DUAS geram vacância.
+zg-im-01||A lei fala em direito ADMINISTRATIVO sancionador.|A lei fala em direito ADMINISTRATIVO sancionador.|A lei fala em direito ADMINISTRATIVO sancionador.|A lei fala em direito ADMINISTRATIVO sancionador.
+zg-im-02|A administração INDIRETA também está incluída.|A lei cita União, Estados, MUNICÍPIOS e Distrito Federal.|Os TRÊS Poderes estão incluídos.||A lei cita Executivo, Legislativo e JUDICIÁRIO.
+zg-im-03|A lei não fixa metade: vale a parte PÚBLICA.|O limite é a contribuição dos COFRES PÚBLICOS.|O limite é a contribuição dos COFRES PÚBLICOS.|O limite é a contribuição dos COFRES PÚBLICOS.|
+zg-im-04|A lei AFASTA a dupla punição da empresa.|A lei AFASTA a dupla punição da empresa.||A regra protege a PESSOA JURÍDICA, e não o agente público.|Nenhuma sanção desta lei se aplica à empresa, nesse caso.
+zg-im-05||LESÃO exige perda do patrimônio público.|O enriquecimento ilícito não depende de DANO.|Quem RECEBE vantagem enriquece ilicitamente.|A lei cita PRESENTE de quem tem interesse.
+zg-im-06|Ele não recebeu vantagem: PERMITIU que outro usasse.|PERMITIR o uso de bem sem formalidade está no art. 10.|Basta o ato doloso com PERDA patrimonial comprovada.||O art. 10 não exige vantagem do AGENTE.
+zg-im-07|O enriquecimento exige VANTAGEM do agente (art. 9º).|A conduta está no art. 10, XIV.|A conduta está no art. 10, XIV.|GESTÃO ASSOCIADA sem formalidade está no art. 10.|
+zg-im-08|Quem ficou com a verba foi OUTRO; o agente FACILITOU.||A verba é PÚBLICA, transferida por parceria.|A lei fala em entidades PRIVADAS.|A lei inclui as PARCERIAS com entidades privadas.
+zg-im-09|PERMITIR que outro UTILIZE verba está no art. 10.|A verba transferida por PARCERIA continua protegida.||O AGENTE que permite também responde.|O agente não recebeu vantagem: PERMITIU o uso por outro.
+zg-im-10|A conduta está no art. 10, XVIII.|O enriquecimento exige VANTAGEM do agente.|A conduta está no art. 10, XVIII.|No art. 11 está DESCUMPRIR as normas de celebração, fiscalização e contas.|
+zg-im-11|As sanções independem da REJEIÇÃO das contas (art. 21).|O enriquecimento exige VANTAGEM do agente.||AGIR PARA O ILÍCITO em parceria está no art. 10.|A lei não traz essa condição.
+zg-im-12||O enriquecimento exige VANTAGEM do agente.|A conduta passou para o art. 10, XXII.|Desde 2021 são só TRÊS categorias, e este ato está no art. 10.|O benefício irregular do ISS está no art. 10.
+zg-im-13|Improbidade exige DOLO.|NEGAR PUBLICIDADE está no art. 11.|O art. 11 INDEPENDE de dano ao erário.||NEGAR PUBLICIDADE está no art. 11.
+zg-im-14|O que se evita é punir DUAS vezes o mesmo fato.||O que se evita é punir DUAS vezes o mesmo fato.|O que se evita é punir DUAS vezes o mesmo fato.|O que se evita é punir DUAS vezes o mesmo fato.
+zg-im-15|Com os requisitos, a apuração é IMEDIATA.|Com os requisitos, a apuração é IMEDIATA.|Primeiro se APURA; a perda depende de sentença.|Quem determina a APURAÇÃO é a própria autoridade.|
+zg-im-16||O acompanhamento é PERMITIDO.|É FACULTATIVO, e o representante só acompanha.|Ele ACOMPANHA; quem conduz é a comissão processante.|A lei fala em designar REPRESENTANTE para acompanhar.
+zg-im-17|Quem pede é o AUTOR da ação.|A representação do art. 7º NÃO é condição.||É medida ANTECEDENTE ou INCIDENTE.|A lei não traz essa condição.
+zg-im-18|A lei remete aos TRATADOS, e não a essa autorização.||A lei cita CONTAS e aplicações financeiras.|O pedido é feito na própria AÇÃO.|A lei INCLUI os bens mantidos no exterior.
+zg-im-19|A lei não divide o dano: limita a SOMA ao total indicado.|O limite é a SOMA, e não o valor por réu.|O limite é o valor indicado na INICIAL.||O limite é o montante indicado na INICIAL.
+zg-im-20||A garantia é CAUÇÃO, fiança bancária ou seguro.|A garantia é CAUÇÃO, fiança bancária ou seguro.|Valem também FIANÇA BANCÁRIA e seguro-garantia.|A substituição é PERMITIDA, a requerimento do réu.
+zg-im-21|A lei exige o INCIDENTE, e não condenação.|A lei exige o INCIDENTE de desconsideração.|É preciso o INCIDENTE de desconsideração.|A lei exige o INCIDENTE de desconsideração.|
+zg-im-22|A lei fala em tutela provisória de URGÊNCIA.|A lei fala em tutela de URGÊNCIA.|A lei fala em tutela provisória de URGÊNCIA.||A lei fala em tutela provisória de URGÊNCIA.
+zg-im-23|A lei não traz essa condição.|O juiz deve observar os EFEITOS PRÁTICOS da decisão.||Contas podem ser bloqueadas, por ÚLTIMO, na falta de outros bens.|NOVENTA dias é o afastamento do agente, e não o bloqueio.
+zg-im-24|A propositura PREVINE a competência.||A prevenção nasce da PROPOSITURA.|A PRIMEIRA ação é que previne a competência.|Basta a mesma CAUSA DE PEDIR ou o mesmo OBJETO.
+zg-im-25|A lei não exige essa decisão.|Exigem-se INDIVIDUALIZAÇÃO e provas mínimas.||É preciso INDIVIDUALIZAR a conduta.|Bastam elementos probatórios MÍNIMOS.
+zg-im-26||Sem os requisitos do § 6º, a inicial é REJEITADA.|Sem os requisitos do § 6º, a inicial é REJEITADA.|A conversão prevista é em ação civil PÚBLICA, e por outro motivo.|O caso é de REJEIÇÃO da inicial.
+zg-im-27|As decisões interlocutórias são AGRAVÁVEIS nessa ação.||AGRAVO INTERNO é da decisão do relator.|APELAÇÃO é da sentença.|A lei prevê AGRAVO DE INSTRUMENTO.
+zg-im-28|O limite é de NOVENTA dias.|TRINTA dias é o prazo da própria CONTESTAÇÃO.|CENTO E OITENTA dias é a suspensão da PRESCRIÇÃO.||SESSENTA dias é a aprovação do acordo pelo órgão do MP.
+zg-im-29|A lei permite DESMEMBRAR o litisconsórcio.|A lei permite DESMEMBRAR, e não excluir réus.|Cada réu tem direito à sua DEFESA.|A lei PERMITE, para otimizar a instrução.|
+zg-im-30|O julgamento é de IMPROCEDÊNCIA, com mérito.|A lei diz EM QUALQUER MOMENTO.||O próprio JUIZ julga improcedente.|O julgamento é de IMPROCEDÊNCIA.
+zg-im-31|A intervenção é facultativa: CASO QUEIRA.|A intimação ocorre junto com a CITAÇÃO dos réus.|Ele é o PREJUDICADO, e não réu.|A lei manda INTIMAR a pessoa jurídica interessada.|
+zg-im-32|O CIDADÃO representa, mas não propõe essa ação.||O STF restabeleceu a legitimidade da pessoa jurídica INTERESSADA.|A legitimidade é DISJUNTIVA: um não depende do outro.|O MINISTÉRIO PÚBLICO também pode.
+zg-im-33||O STF estendeu a legitimidade à pessoa jurídica INTERESSADA.|O acordo cabe na investigação, na ação ou na EXECUÇÃO.|A HOMOLOGAÇÃO judicial continua obrigatória.|Os DOIS podem.
+zg-im-34|O STF afastou a OBRIGATORIEDADE.|O parecer não transfere a RESPONSABILIDADE.|Era o texto do art. 17, § 20; o STF afastou a OBRIGATORIEDADE.||A Advocacia Pública pode AUTORIZAR a defesa, nos termos de lei específica.
+zg-im-35|A conversão é em ação civil PÚBLICA.|A lei permite CONVERTER a ação.||Sem os REQUISITOS, não há sanção.|A conversão é em ação civil PÚBLICA.
+zg-im-36|É proibido impor o ÔNUS da prova ao réu.|O AUTOR continua com o dever de provar.|RECUSA ou silêncio NÃO são confissão.|O interrogatório é DIREITO do réu.|
+zg-im-37|A lei cita as vantagens para o INTERESSE PÚBLICO.||A lei cita a REPERCUSSÃO SOCIAL do ato, e não a imprensa.|A lei cita a PERSONALIDADE do agente.|A lei cita a natureza, a GRAVIDADE e a repercussão.
+zg-im-38|O JUIZ homologa; não participa da negociação.|A lei exige o DEFENSOR.|A lei exige o DEFENSOR.||De um lado, quem propõe o acordo; do outro, o investigado e o DEFENSOR.
+zg-im-39||A lei fala em INCENTIVO à denúncia.|A lei fala em INTEGRIDADE, auditoria e códigos de ética.|O acordo é CIVIL e não alcança a esfera penal.|O ressarcimento INTEGRAL é obrigatório no acordo.
+zg-im-40|A REJEIÇÃO das contas não presume improbidade.||A REVELIA não gera presunção nessa ação.|O SILÊNCIO não é confissão.|NUNCA se presumem.
+zg-im-41|A lei fala em CONSEQUÊNCIAS PRÁTICAS.|A lei fala em CONSEQUÊNCIAS PRÁTICAS.|A lei fala em CONSEQUÊNCIAS PRÁTICAS.|A lei manda olhar também as CONSEQUÊNCIAS.|
+zg-im-42||A lei manda CONSIDERAR as dificuldades reais.|A lei manda CONSIDERAR as dificuldades, e só isso.|A lei não prevê essa redução.|O juiz CONSIDERA; não há absolvição automática.
+zg-im-43|A lei cita a natureza, a GRAVIDADE e o impacto da infração.|A lei não cita idade nem RELIGIÃO.||A lista é maior: DANO, proveito, gravidade, agravantes e atenuantes.|A lei não cita PARTIDO político.
+zg-im-44|A lei manda CONSIDERAR, e não anular.|As esferas são independentes, com COMPENSAÇÃO.|MESMO FATO não é reincidência.||A lei manda CONSIDERAR a dosimetria anterior.
+zg-im-45|O terceiro também se sujeita às SANÇÕES.||Não há responsabilização por atos para os quais ele não CONCORREU.|O terceiro responde se concorrer DOLOSAMENTE.|Cada um responde pela sua ATUAÇÃO ESPECÍFICA.
+zg-im-46|A sanção não depende do Tribunal de CONTAS.|A lei exige critérios OBJETIVOS.||A ofensa a princípios INDEPENDE de enriquecimento.|A ofensa a princípios INDEPENDE de dano.
+zg-im-47|Cabe à pessoa jurídica PREJUDICADA.|O MINISTÉRIO PÚBLICO age depois de SEIS meses de inércia.|Cabe à pessoa jurídica PREJUDICADA.|Cabe à pessoa jurídica PREJUDICADA.|
+zg-im-48||São SEIS meses.|Conta do TRÂNSITO EM JULGADO.|São SEIS meses, do TRÂNSITO EM JULGADO.|São SEIS meses.
+zg-im-49|O certo é DESCONTAR, e não somar.|A lei manda DESCONTAR o que foi prestado.|A lei não traz essa condição.||A lei manda apenas DESCONTAR.
+zg-im-50|Em atos NOVOS, as sanções se SOMAM.|Um TERÇO é na CONTINUIDADE de ilícito.|Em atos NOVOS, as sanções se SOMAM.||Em atos NOVOS, as sanções se SOMAM.
+zg-im-51|A lei prevê INDENIZAÇÃO, além da sanção penal.|A indenização é ao DENUNCIADO.||A lei prevê INDENIZAÇÃO, além da sanção penal.|Incluem-se os danos MORAIS e à imagem.
+zg-im-52|O que importa é terem FUNDAMENTADO a conduta.|O que importa é terem FUNDAMENTADO a conduta.|O que importa é terem FUNDAMENTADO a conduta.|O que importa é terem FUNDAMENTADO a conduta.|
+zg-im-53|Elas DEVEM ser consideradas.||A lei não exige concordância.|O juiz CONSIDERA, mas ainda examina o DOLO.|Elas ajudam a formar a CONVICÇÃO; não substituem a instrução.
+zg-im-54||A garantia vale já na APURAÇÃO.|A lei garante MANIFESTAÇÃO escrita e documentos.|A lei garante MANIFESTAÇÃO escrita e documentos.|A lei garante MANIFESTAÇÃO escrita e documentos.
+zg-im-55|CENTO E OITENTA dias é a suspensão da PRESCRIÇÃO.||São TRINTA dias.|São TRINTA dias.|São TRINTA dias.
+zg-im-56|A lei fala no AJUIZAMENTO da ação.|O INQUÉRITO suspende, por até 180 dias.|Só a CONDENATÓRIA interrompe.|A lista começa no AJUIZAMENTO da ação.|
+zg-im-57||O efeito alcança TODOS os que concorreram.|O efeito alcança TODOS os que concorreram.|Alcança TODOS os que concorreram, servidores ou não.|O efeito vem da própria LEI.
+zg-im-58|O juiz também pode agir DE OFÍCIO.|Cabe ao JUIZ ou ao tribunal.||O Ministério Público é ouvido ANTES.|Quem é ouvido é o MINISTÉRIO PÚBLICO.
+zg-im-59|Não há ADIANTAMENTO de custas.|O pagamento é AO FINAL.|Não há ADIANTAMENTO de custas.||Na procedência, quem perde paga, AO FINAL.
+zg-es-122|O limite de 58 anos é só da REVERSÃO a pedido.||A lei não exige essa autorização.|NOVENTA dias é o intervalo para nova inspeção.|Nenhum dos dois depende de CONCURSO.
+zg-es-123|A lei não fixa esse tempo.|A lei não exige concurso para REMOÇÃO.|Pode ser de um para outro ÓRGÃO da mesma repartição.|A LOTAÇÃO tem de ser respeitada.|
+zg-es-124|A lei cita DIRETORES GERAIS e chefes de repartição.|A lei cita DIRETORES GERAIS e chefes de repartição.|A lei cita DIRETORES GERAIS e chefes de repartição.||O órgão médico faz a INSPEÇÃO, e não a posse.
+zg-es-125||NOVENTA dias é da nova inspeção na reversão.|CINCO dias é o prazo para RECORRER.|O recurso suspende por TRINTA dias.|CENTO E VINTE é o máximo para a PERÍCIA.
+zg-es-126|O registro é no ASSENTAMENTO individual.|O termo de posse é anterior ao EXERCÍCIO.||O registro é no ASSENTAMENTO individual.|O registro é no ASSENTAMENTO individual.
+zg-es-127|A lei fala em POSSE e em PUBLICAÇÃO.|Está invertido: POSSE é do nomeado.|O REMOVIDO não toma nova posse.|Para o nomeado, conta da POSSE.|
+zg-es-128|Em FÉRIAS ou LICENÇA, conta da volta.|Na REMOÇÃO não há nova posse.|Em FÉRIAS ou LICENÇA, conta da volta.||Em FÉRIAS ou LICENÇA, conta da volta.
+zg-es-129||A condição possível é o REEMBOLSO das despesas.|Ele continua TITULAR do cargo.|A condição possível é o REEMBOLSO das despesas.|A condição possível é o REEMBOLSO das despesas.
+zg-es-130|A CONTAGEM de tempo também se aplica.|Ele fica AFASTADO, e não exonerado.||A lei ESTENDE as regras ao Prefeito nomeado.|A OPÇÃO também se aplica.
+zg-es-131|Vereança NÃO remunerada: sem prejuízo.||A lei não exige compensação.|Os dias contam como EFETIVO EXERCÍCIO (art. 79).|Não há prejuízo de nenhum dos DOIS.
+zg-es-132|A lei exige REQUISIÇÃO JUSTIFICADA.|A lei exige REQUISIÇÃO JUSTIFICADA.|A lei exige REQUISIÇÃO JUSTIFICADA.|A lei exige REQUISIÇÃO JUSTIFICADA.|
+zg-es-133|A prova vem do REGISTRO DE FREQUÊNCIA ou da folha.|A prova vem do REGISTRO DE FREQUÊNCIA ou da folha.||Esses atos não provam os dias TRABALHADOS.|A prova vem do REGISTRO DE FREQUÊNCIA ou da folha.
+zg-es-134||Serviço OBRIGATÓRIO POR LEI é efetivo exercício.|A lei não prevê essa compensação.|Contam para TODOS os efeitos legais.|Contam por INTEIRO.
+zg-es-135|A lei não traz essa condição.|A lei não prevê esse desconto.|Essa é a regra da licença para TRATAMENTO de saúde, com a aposentadoria.||O licenciamento COMPULSÓRIO conta para todos.
+zg-es-136|Conta para TODOS os efeitos legais.||A lei não fixa esse limite.|Vale no Estado, no País ou no ESTRANGEIRO.|MISSÃO ou ESTUDO contam.
+zg-es-137|Está no art. 78, XV.|Está no art. 78, XVII.|Está no art. 78, I.|Está no art. 78, VI.|
+zg-es-138|A lei diz QUALQUER PESSOA.|A lei não exige advogado.|A lei diz QUALQUER PESSOA.||A lei diz QUALQUER PESSOA.
+zg-es-139|Ele REPRESENTA; quem apura é a autoridade.|O dever nasce do CONHECIMENTO da irregularidade.||O dever é REPRESENTAR; o sigilo é sobre assuntos da repartição.|O dever é com os SUPERIORES, ou com a ouvidoria.
+zg-es-140||GERÊNCIA de empresa é proibição (art. 243).|O COMÉRCIO entre colegas é proibição (art. 242).|ENTRETER-SE em palestras é proibição (art. 242).|Usar MATERIAL do serviço é proibição (art. 242).
+zg-es-141|SOBRESTAR depende de despacho MOTIVADO.||Ela não EXIME de nenhuma das outras.|Ela não EXIME de nenhuma das outras.|As três são INDEPENDENTES.
+zg-es-142|As duas faltas levam à DEMISSÃO.|ADVOCACIA ADMINISTRATIVA é a bem do serviço público.|INEFICIÊNCIA sem readaptação é demissão.|Está invertido: INEFICIÊNCIA é demissão simples.|
+zg-es-143|CRIME contra a fé pública está no art. 257.|REPREENSÃO é para indisciplina ou falta de cumprimento dos deveres.||A MULTA substitui a suspensão.|CRIME contra a fé pública está no art. 257.
+zg-es-144|A punibilidade está EXTINTA.|A punibilidade está EXTINTA.|O fato é REGISTRADO nos assentamentos (§ 5º).||A lei não prevê essa indenização.
+zg-es-145|Está no art. 266, V.||Está no art. 266, IV.|Está no art. 266, I.|Está no art. 266, II.
+zg-es-146||Quem ORDENA é o Chefe de Gabinete.|O que se propõe é a medida CAUTELAR.|Quem ORDENA é o Chefe de Gabinete.|A medida é ADMINISTRATIVA.
+zg-es-147|O destino é a autoridade competente para DECIDIR.||O destino é a autoridade competente para DECIDIR.|O destino é a autoridade competente para DECIDIR.|A decisão é ADMINISTRATIVA.
+zg-es-148|O atraso não EXTINGUE o processo.|A ciência é à autoridade que INSTAUROU.|O DATIVO é nomeado pelo presidente, por outro motivo.|Ele apenas dá CIÊNCIA e toma providências.|
+zg-es-149||A lei exige o ADVOGADO do acusado.|A lei exige o ADVOGADO do acusado.|O ACUSADO não assiste; o ADVOGADO acompanha.|A lei exige o ADVOGADO do acusado.
+zg-es-150|É FACULDADE do acusado.|A proibição é só na oitiva do DENUNCIANTE.|A notificação NÃO é obrigatória.||É FACULDADE do acusado.
+zg-es-151|TRÊS dias é o prazo para requerer PROVAS.|O limite é a data do INTERROGATÓRIO.||O limite é a data do INTERROGATÓRIO.|O limite é a data do INTERROGATÓRIO.
+zg-es-152|A lei fala no superior IMEDIATO.|A lei fala no superior IMEDIATO.|A lei fala no superior IMEDIATO.|A lei fala no superior IMEDIATO.|
+zg-es-153|A precatória vai à AUTORIDADE do lugar, sem juiz.|Ainda não há DECISÃO.||Basta a SÍNTESE da imputação.|A lei exige síntese, esclarecimentos e ADVERTÊNCIA.
+zg-es-154|O depoimento serve para a INSTRUÇÃO.|A substituição é da DEFESA, se não for localizada.|Sendo RELEVANTE, é notificada.||A providência é a NOTIFICAÇÃO.
+zg-es-155||Valem os IMPEDIMENTOS do art. 275.|Perito OFICIAL é requisitado.|O presidente REQUISITA, sem sorteio.|O próprio presidente REQUISITA.
+zg-es-156|Fora desses prazos, só se NÃO PREJUDICAR o curso.||Vale no PROCESSO administrativo.|É obrigatória já no prazo de MANIFESTAÇÃO.|A vista vale COM ou SEM advogado.
+zg-es-157|O relatório resume as PROVAS; não transcreve tudo.|A lei não exige essa aprovação.|A lei não exige essas assinaturas.|Ainda falta a DECISÃO da autoridade.|
+zg-es-158|Basta juntar a CÓPIA.|Basta juntar a CÓPIA.|A lei exige CÓPIA nos autos.||A lei exige CÓPIA.
+zg-es-159|Conta da PUBLICAÇÃO ou da intimação pessoal.|DEZ dias é o prazo da autoridade para manter ou reformar.||São TRINTA dias, da publicação.|São TRINTA dias, da publicação.
+zg-es-160|É SEMPRE por intermédio de advogado.||Seguem-se as normas do PROCESSO administrativo.|Basta INDICAR as que pretende produzir.|Em desacordo com a lei, é INDEFERIDO.
+zg-im-60||A PERDA só vem com o trânsito em julgado.|A SUSPENSÃO só vem com o trânsito em julgado.|A lei PERMITE as tutelas provisórias.|A ação não é penal; cabem as tutelas do CPC.
+zg-im-61|A lei remete ao CPC.||A lei remete ao CPC.|A lei remete ao CPC.|A lei remete ao CPC.

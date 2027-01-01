@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 01/01/2027 (v712): O que mudou na lei, de 2023 em diante, dentro do recorte do edital TJ-SP.
+# 01/01/2027 (v712): O que mudou na lei, de 2023 em diante, dentro do recorte do edital TJ-SP (mais as ADIs 7.042 e 7.043, de 2022, desde a v716).
 # Fonte única das mudanças. Grava duas coisas:
 #   1. dev/src/mudou.json  -> a tela "O que mudou na lei" (mod_mudou.js);
 #   2. o aviso dentro do próprio artigo, em lei/*.json e nas fichas de lei de fichas.json:
@@ -312,6 +312,25 @@ im('im-partido', '23-C', 'Dinheiro de partido político', 'O desvio de dinheiro 
   'O texto mandava responsabilizar nos termos da Lei dos Partidos (Lei 9.096/1995).', 'O desvio de dinheiro público de partido responde só pela Lei dos Partidos, sem a Lei de Improbidade.',
   'Vale para partido e para a FUNDAÇÃO do partido.',
   'recursos públicos dos partidos políticos, ou de suas fundações', [('23-C', 'Art. 23-C.', 'STF|Lido assim desde 2026 (ADIs 7.156 e 7.236): aplica-se a Lei dos Partidos sem afastar a Lei de Improbidade.', 0)])
+
+# ADIs 7.042 e 7.043 (Plenário, 31/08/2022; acórdão publicado em 2023): quem propõe a ação e o acordo, e a defesa do gestor. Texto oficial: Senado, Legislação Federal.
+ADI22 = 'https://legis.senado.leg.br/norma/36329586/publicacao/36881779'
+def im2(id, a, ti, h, x, f, o, lit, av): m(id, 'stf', DA, '2022-08-31', 'STF, ADIs 7.042 e 7.043', 'LEI-8429', a, ti, h, x, f, o, lit, ADI22, av)
+im2('im-legitimidade', '17', 'Quem propõe a ação de improbidade', 'O Ministério Público e a pessoa jurídica prejudicada podem propor a ação e fazer o acordo, cada um por si.',
+  'O texto de 2021 dava a ação e o acordo só ao Ministério Público.', 'Só o Ministério Público pode propor a ação e fazer o acordo, e a pessoa jurídica prejudicada apenas acompanha.',
+  'Legitimidade CONCORRENTE (os dois podem) e DISJUNTIVA (um não depende do outro). O CIDADÃO representa, mas não propõe a ação.',
+  'A ação para a aplicação das sanções de que trata esta Lei será proposta pelo Ministério Público',
+  [('17', 'Art. 17.', 'STF|Lido assim desde 2022 (ADIs 7.042 e 7.043): a pessoa jurídica interessada também pode propor a ação, sem depender do Ministério Público.', 0),
+   ('17', '§ 6º-A', 'STF|Desde 2022 (ADIs 7.042 e 7.043), a pessoa jurídica interessada também pode pedir as tutelas provisórias.', 0),
+   ('17', '§ 14.', 'STF|Confirmado em 2022 (ADIs 7.042 e 7.043): a pessoa jurídica interessada é intimada e entra no processo se quiser.', 0),
+   ('17-B', 'Art. 17-B.', 'STF|Lido assim desde 2022 (ADIs 7.042 e 7.043): a pessoa jurídica interessada também pode celebrar o acordo.', 0),
+   ('17-B', '§ 5º', 'STF|Desde 2022 (ADIs 7.042 e 7.043), a pessoa jurídica interessada também pode negociar o acordo.', 0),
+   ('17-B', '§ 7º', 'STF|Desde 2022 (ADIs 7.042 e 7.043), a regra vale também para o acordo feito pela pessoa jurídica interessada.', 0)])
+im2('im-parecer', '17', 'Defesa do gestor pelo advogado público', 'A assessoria jurídica que deu o parecer não é obrigada a defender o gestor, mas pode ser autorizada a isso.',
+  'O § 20 obrigava a assessoria a defender o gestor até o trânsito em julgado.', 'A assessoria jurídica que deu o parecer é obrigada a defender o gestor na ação até o trânsito em julgado.',
+  'PODE, e não DEVE: a Advocacia Pública autoriza a defesa, nos termos de LEI ESPECÍFICA.',
+  'A assessoria jurídica que emitiu o parecer atestando a legalidade prévia dos atos administrativos',
+  [('17', '§ 20.', 'STF|A obrigação caiu em 2022 (ADIs 7.042 e 7.043): a assessoria jurídica pode ser autorizada a defender o gestor, mas não é obrigada.', 0)])
 
 # ---------------------------------------------------------------- Administrativo: Estatuto dos Funcionários (Lei 10.261/1968)
 def es(id, a, ti, h, x, f, o, lit, av, n='Lei Complementar 1.419/2024', dt='2024-12-27', u=LC1419): m(id, 'ant', DA, dt, n, 'LEI-SP10261', a, ti, h, x, f, o, lit, u, av)

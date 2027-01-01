@@ -48,6 +48,8 @@ im-natureza: zd-im-16
 im-absolvicao: zd-im-19
 im-prescricao: zd-im-20
 im-partido: zd-im-24
+im-legitimidade: zg-im-32 zg-im-33
+im-parecer: zg-im-34
 es-paternidade: zd-es-08
 es-adocao: zd-es-08
 es-preside: zd-es-37
