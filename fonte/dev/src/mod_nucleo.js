@@ -176,7 +176,8 @@
     }
     const ord = (a, b) => b.p - a.p || a.s.o - b.s.o;
     // 19/11/2026: regra dos 80% (a mesma do plano deslizante): assunto novo fora do foco 80% da disciplina só entra depois de todos os do foco
-    const tier = o => o.s.fo === false ? 1 : 0;
+    const tier = o => nvFirme(o.s.k) ? 2 : o.s.fo === false ? 1 : 0;   // 01/01/2027 (v719): firme no teste de nível vai para o fim da fila; fraco pesa 25% a mais
+    novos.forEach(o => { const s = nvLe(o.s.k); if (s && s[0] === 1) o.p *= 1.25; });
     return {venc:venc.sort(ord).map(o => o.s), novos:novos.sort((a, b) => tier(a) - tier(b) || ord(a, b)).map(o => o.s)};
   }
   // 19/11/2026 (revisão completa): cobertura do foco 80% garantida. A alternância pura (revisão, novo, revisão…) entrega 1 assunto novo
@@ -189,7 +190,7 @@
   function nucDiasEstudo(de, ate){ let n = 0; for (let d = de, i = 0; d < ate && i < 800; d = addDays(d, 1), i++) if (nucEhDiaDeEstudo(d)) n++; return n; }
   function nucCobertura(T, nb){
     if (rfFase(T) || T >= RF.ini) return 0;
-    const falta = NUC_S.filter(s => s.fo !== false && !nucVisto(s.k)).length; if (!falta) return 0;
+    const falta = NUC_S.filter(s => s.fo !== false && !nucVisto(s.k) && !nvFirme(s.k)).length; if (!falta) return 0;
     const dias = Math.max(1, nucDiasEstudo(T, RF.ini));
     const alterna = nb > 1 ? Math.floor(nb / 2) || 1 : 0.5;                  // novos por dia que a alternância entrega
     return falta > dias * alterna ? Math.min(nb, Math.ceil(falta / dias)) : 0;

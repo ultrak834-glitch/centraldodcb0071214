@@ -1614,7 +1614,7 @@
     at.unshift(`<button type="button" class="g-at g-circ" data-circuito><b>↻ Circuito · 10 min</b><span>Direito, Português, lógica e Informática: 5 ferramentas seguidas, escolhidas pelos seus erros</span></button>`);
     if (certeiroDist(10).length) at.unshift(`<button type="button" class="g-at g-cert" data-gat="ms"><b>🏹 Treino certeiro · 10</b><span>o que mais vale ponto e você mais erra, já misturado</span></button>`);
     { const nv = pmVence().length; if (pmLista().length) at.push(`<button type="button" class="g-at" data-pares-abre=""><b>⇄ Pares que a banca troca${nv ? ` <i class="g-vc">${nv} para rever</i>` : ""}</b><span>concussão ou corrupção? 12 decisões, 2 minutos</span></button>`); }
-    { let nv = 0; try { nv = nucLoaded ? vrLista().length : 0; } catch(_){} if (nv) at.push(`<button type="button" class="g-at" data-gat="vr"><b>🔎 Varredura do edital · ${Math.min(12, nv)}</b><span>1 questão de cada assunto que falta ver (${nv})</span></button>`); }
+    { let nv = 0; try { nv = nucLoaded ? nvLista("").length : 0; } catch(_){} at.push(`<button type="button" class="g-at" data-nivel><b>◎ Teste de nível</b><span>${nv ? `${nv} assunto${nv > 1 ? "s" : ""} do edital ainda sem medida` : "tudo medido; dá para medir de novo"}</span></button>`); }
     at.push(`<button type="button" class="g-at" data-gat="mix"><b>🔀 Misturadas · 10</b><span>só do que você já estudou</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="sim"><b>⏱ Simulado · 20</b><span>na proporção da prova, cronometrado</span></button>`);
     at.push(`<button type="button" class="g-at" data-gat="ce"><b>✅ Certo ou Errado · 10</b><span>uma alternativa por vez, todas as matérias</span></button>`);
@@ -1656,7 +1656,6 @@
       if (lsGet("g-monta") === "1") toast(k === "mix" ? "Misturadas montadas: 10 questões só dos assuntos que você já estudou." : "Simulado montado: 20 questões na proporção da prova."); return;
     }
     if (k === "pz"){ G.prazos = true; setMode("assunto"); startRun(); return; }
-    if (k === "vr"){ G.conc = alvo(); G.sel.clear(); renderPicker(); G.rel = "vr"; setMode("assunto"); startRun(); return; }   // 22/12: mod_assunto.js
     if (k === "ms"){ if (G.conc !== alvo()){ G.conc = alvo(); G.sel.clear(); renderPicker(); } G.rel = "ms"; setMode("assunto"); startRun(); return; }
     if (/^r(pt|rl|if|mt)$/.test(k)){ G.rel = k.slice(1); setMode("assunto"); startRun(); return; }   // v245   // v238: prazos da lei em lacuna, das disciplinas de Direito do concurso
     if (k === "ce"){ if (G.conc !== alvo()){ G.conc = alvo(); G.sel.clear(); renderPicker(); } setMode("ce"); $("g-ceqtd").value = "10"; renderSummary(); G.ceMix = true; startCE(); }
@@ -2022,7 +2021,7 @@
         : Object.assign(base, {mode:"assunto", disc:G.disc, n:+$("g-qtd").value});
       // 04/11/2026: veio de um bloco do plano e nada mudou no formulário: as questões prontas das fichas do bloco saem primeiro
       if (G.prazos){ G.prazos = false; cfg = Object.assign(cfg, {mode:"assunto", prazos:true, disc:"Prazos da lei seca", n:10}); }
-      if (G.rel){ cfg = Object.assign(cfg, {mode:"assunto", rel:G.rel, disc:{pt:"Português relâmpago", rl:"Lógica relâmpago", if:"Informática relâmpago", mt:"Matemática relâmpago", ms:"Treino certeiro", vr:"Varredura do edital"}[G.rel], n:G.rel === "vr" ? Math.min(12, vrLista().length) : 10}); G.rel = null; }
+      if (G.rel){ cfg = Object.assign(cfg, {mode:"assunto", rel:G.rel, disc:{pt:"Português relâmpago", rl:"Lógica relâmpago", if:"Informática relâmpago", mt:"Matemática relâmpago", ms:"Treino certeiro", nv:"Teste de nível"}[G.rel], n:10}); if (G.rel === "nv") Object.assign(cfg, {nvD:G.nvD || "", nvT:!!G.nvT, n:NV_N}); G.rel = null; }
       if (G.loc){ G.loc = false; if (cfg.mode === "assunto") cfg.loc = true; }   // 22/12 (13ª rodada): "Onde você mais erra": questão da página na hora; a IA só entra se faltar
       if (cfg.mode === "assunto" && !cfg.prazos && G.fx && G.fx.k === G.conc + "|" + G.disc + "|" + [...G.sel].join(",") && !$("g-custom").value.trim()) cfg.fx = G.fx.fx;
     }
@@ -2043,11 +2042,11 @@
     if (cfg.ens){ const mn = ensMin(cfg.conc); cfg.tempo = mn / cfg.n; plan = ensOrdem(plan, cfg.conc); }
     if (cfg.prazos){ const ds = Object.keys((CONC[cfg.conc] || {}).disc || {}).filter(d => DISC_LEGAL.test(d)).sort(() => Math.random() - 0.5);
       plan = Array.from({length:cfg.n}, (_, i) => { const d = ds[i % ds.length], a = sorteador(cfg.conc, d)(); return {disc:d, assunto:a, inc:!!a}; }); assuntos = []; }
-    if (cfg.rel === "vr"){ plan = vrPlano(cfg.n); cfg.n = plan.length; assuntos = []; }
+    let nvm = null; if (cfg.rel === "nv"){ nvm = nvMonta(cfg); plan = nvm.plan; assuntos = []; }   // v719: mod_nivel.js
     else if (cfg.rel === "ms"){ plan = certeiroPlano(cfg.n); assuntos = []; }
     else if (cfg.rel){ const rx = {pt:/Portugu/i, rl:/Racioc/i, if:/Inform/i, mt:/Matem/i}[cfg.rel], d = Object.keys((CONC[cfg.conc] || {}).disc || {}).find(x => rx.test(x)) || cfg.disc;
       plan = Array.from({length:cfg.n}, () => ({disc:d, assunto:"", inc:false})); assuntos = []; }
-    run = {cfg, assuntos, plan, qs:[], idx:0, gen:false, ctl:null, err:null, elapsed:0, finished:false, confirmEnd:false};
+    run = {cfg, assuntos, plan, qs:[], idx:0, gen:false, ctl:null, err:null, elapsed:0, finished:false, confirmEnd:false}; if (nvm) run.nv = nvm.nv;
     if (typeof altFechar === "function") altFechar();
     renderPlay();
     if ((cfg.banco || cfg.fx) && typeof fdLoad === "function") fdLoad().then(pump, pump); else pump();
@@ -2082,7 +2081,8 @@
     $("g-stop").hidden = !(r && r.gen && !r.finished && r.cfg.mode !== "sim");
     if (!r){ el.textContent = ""; return; }
     const total = r.plan.length, sim = r.cfg.mode === "sim";
-    if (r.idx >= total){ el.textContent = r.cfg.mix ? "Misturadas corrigidas" : sim ? "Simulado corrigido" : "Treino concluído"; return; }
+    if (r.idx >= total){ el.textContent = r.cfg.mix ? "Misturadas corrigidas" : sim ? "Simulado corrigido" : r.nv ? "Teste de nível" : "Treino concluído"; return; }
+    if (r.nv){ el.textContent = `Teste de nível · ${r.idx + 1} de até ${NV_N}`; return; }
     const base = r.plan.filter(s => !s.rep).length; let t = r.idx >= base ? `Repescagem ${r.idx - base + 1} de ${total - base}` : `${r.cfg.mix ? "Misturadas · " : sim ? "Simulado · " : ""}Questão ${r.idx+1} de ${base}`;
     if (r.gen && r.qs.length > r.idx) t += ` · preparando a ${r.qs.length+1}ª`;
     el.innerHTML = esc(t) + (sim && !r.finished ? ` · <span class="clock${!r.cfg.mix && r.elapsed > budget(r) ? " over" : ""}" id="g-clock">${relogio(r)}</span>` : "");
@@ -2167,6 +2167,7 @@
     const rev = sim ? r.finished : !!q.picked;
     let h = `<div class="meta"><span class="chip">${esc(r.cfg.conc)} · ${esc(r.cfg.banca)}</span><span>${esc(q.disc)}</span>${!sim || rev ? `<span>·</span><span>${esc(q.assunto)}</span>` : ""}${sim && !rev ? "" : `<span class="chip ex">${q.est ? esc(ebSelo(q)) : q.banco ? "pronta da Central" : q.atalho ? "tabela oficial de atalhos" : q.logica ? (/^(vm|or|sg|ar)/.test(q.ger || "") ? "conferida em todos os casos" : q.ger === "as" ? "solução única conferida" : q.ger === "qt" ? "conferida em todos os cenários" : "tabela-verdade") : q.excel || q.conta ? "conta refeita na página" : q.email ? "regra do e-mail (Para/Cc/Cco)" : q.ptpar ? "norma-padrão · banco fechado" : q.prazo ? "prazo da lei seca" : q.semIa ? "lei seca literal" : "gerada"}</span>${baseChip(q)}${checkChip(q)}`}</div>`;   // v710: na prova, só a disciplina (o selo de origem ocupava o lugar do Marcar)
     if ((sim || r.corr) && rev){ const es = simErros(r), pos = es.indexOf(r.idx), sv = es.filter(j => r.qs[j].saved).length; h = `<div class="sim-cor"><b>${pos >= 0 ? `Erro ${pos + 1} de ${es.length}` : anulada(q) ? `Questão ${r.idx + 1}: anulada` : `Questão ${r.idx + 1}: acertou`}</b><span>${sv} de ${es.length} no caderno</span><i style="--p:${es.length ? Math.round(sv / es.length * 100) : 100}%"></i></div>` + h; }
+    if (r.nv && !r.corr) h = nvTopo(r) + h;
     if (q.rep) h = `<div class="rep-top"><b>Repescagem</b><span>${q.novo ? "outra questão, a mesma regra que você errou" : "você errou esta há pouco; a ordem das alternativas mudou"}</span></div>` + h;
     if (q.aviso && (!sim || rev)) h += `<div class="notice">${esc(q.aviso)}</div>`;
     if (q.texto_base) h += `<div class="textbase">${pvTexto(q.texto_base, q, rev)}</div>`;
@@ -2352,6 +2353,7 @@
     const ok = valid.filter(q => q.picked===q.gabarito).length, pct = valid.length ? Math.round(ok / valid.length * 100) : 0;
     const by = {}; valid.forEach(q => { const b = by[q.assunto] ||= {n:0, ok:0}; b.n++; if (q.picked===q.gabarito) b.ok++; });
     const saved = done.filter(q => q.saved).length, nErr = simErros(r).length, pendE = simErros(r).filter(j => !r.qs[j].saved).length;
+    if (r.nv){ $("g-play").innerHTML = nvResultado(r, {valid, done, nErr, pendE, pendNote}); return; }
     const ver = !valid.length ? ["", "Nenhuma questão respondida", ""] : pct >= 80 ? ["ok", "Meta batida: 80% ou mais", "Com 80% ou mais, só marque e siga."] : pct >= 60 ? ["mid", "Abaixo de 80%", "Releia só o que errou: a ficha ou o artigo do erro, nada do assunto inteiro."] : ["no", "Bem abaixo de 80%", "Releia só o que errou antes de fazer mais questões do assunto."];
     let h = `<div class="result tr-res"><div class="sim-ver ${ver[0]}"><div class="sv-num"><span class="score">${ok}/${valid.length}</span><span class="sv-pct">${pct}%</span></div><div class="sv-txt"><b>${esc(ver[1])}</b>${ver[2] ? `<span>${esc(ver[2])}</span>` : ""}<small>${nErr} erro${nErr === 1 ? "" : "s"}${saved ? ` · ${saved} no caderno` : ""}${nul ? ` · ${nul} anulada${nul>1?"s":""} (fora da nota)` : ""}</small></div></div>`;
     h += pendNote;
@@ -2410,6 +2412,7 @@
     return Object.assign(n, {rep:true, picked:null, pre:null, conf:"", saved:false, autoSal:false, wantSave:false, erroId:"", treinoId:null, showAll:false, checking:false, time:0, draftRegra:null, draftCausa:null, dica:false, dvD:null, dvN:0, dvCorte:null, dv:null, dvId:"", rs:null, rsOk:false, p1:null, gf:null, gfOk:false, av:"", avA:""});
   }
   function repPoe(r, q){
+    if (r && r.nv){ nvDepois(r); return; }   // v719: no teste de nível, a resposta escolhe a próxima questão
     if (!r || !q || r.cfg.mode === "sim" || r.corr || q.rep || q.repQ || q.picked === q.gabarito || anulada(q) || !repOn()) return;
     if (r.plan.length - r.idx < 3 || r.plan.filter(s => s.rep).length >= REP_MAX) return;   // pelo menos 2 questões no meio: na hora, seria só memória de segundos
     try { const n = repQ(q, r.cfg.conc); if (n && n.alternativas[n.gabarito]){ q.repQ = true; r.plan.push({disc:q.disc, assunto:q.assunto, inc:false, rep:n, de:q}); } } catch(_){}
