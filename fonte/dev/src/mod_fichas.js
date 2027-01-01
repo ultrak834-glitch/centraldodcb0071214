@@ -104,6 +104,7 @@
     // 19/11/2026 (revisão completa): a Busca (Ctrl+K) e o Backup montam o próprio conteúdo. Antes, abertos antes de o fichas.json
     // carregar, o painel virava "Carregando… Abrindo o material." para sempre (e a busca dava erro de JS).
     $("sheet").classList.toggle("fb-sh", folha.tipo === "branca" && /^(mapa|falta)$/.test(folha.tela));
+    if (folha.tipo === "diaprova"){ dpRender($("sheet-t"), $("sheet-body")); return; }   // 01/01/2027: mod_diaprova.js
     if (folha.tipo === "metodo"){ metRender($("sheet-t"), $("sheet-body")); return; }   // 31/12: mod_metodo.js
     if (folha.tipo === "branca"){ fbRender($("sheet-t"), $("sheet-body")); return; }   // 31/12: mod_tela_branco.js
     if (folha.tipo === "ouvido"){ ouvRender($("sheet-t"), $("sheet-body")); return; }   // 22/12: mod_ouvido.js

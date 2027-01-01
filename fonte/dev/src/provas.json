@@ -832,6 +832,42 @@
   "alts": 5,
   "minutos": 300,
   "questoes": 70,
+  "dia": {
+   "edital": "https://dhg1h5j42swfq.cloudfront.net/2026/10/19055019/download_caderno_10-125-156-1.pdf",
+   "tempos": {"tema": 5, "red": 75, "folha": 15, "volta": 20},
+   "ini": "14:00",
+   "antes": [
+    ["conv", "Local e horário", "Saem no edital de convocação, no DEJESP e na Área do Candidato da VUNESP. SMS e e-mail são só aviso. Quem chega atrasado está fora."],
+    ["cad", "Cadastro na VUNESP", "Confira nome, documento, nascimento e endereço. Para o desempate, vale o que estiver certo até o 2º dia útil depois da prova."],
+    ["doc", "Documento original com foto", "RG, CIN, CNH, passaporte, carteira de trabalho ou de conselho. No celular, só dentro do aplicativo oficial: RG, CIN, CNH ou e-Título com foto."],
+    ["can", "Canetas esferográficas pretas", "Leve mais de uma. Outra cor pode não ser lida na folha de respostas."],
+    ["lis", "Lista do que fica em casa", "O que não pode ir à sala está logo abaixo. O que for junto é lacrado na embalagem da VUNESP."]
+   ],
+   "nao": ["Relógio de qualquer tipo", "Calculadora", "Anotações, livros e papel de rascunho", "Corretivo e marca-texto, que zeram a redação", "Boné, gorro ou chapéu", "Óculos de sol", "Protetor auricular", "Cópia, protocolo ou boletim de ocorrência no lugar do documento"],
+   "sala": [
+    ["Caderno", "Confira o seu nome, o documento e se falta página. Começar antes do aviso elimina."],
+    ["Celular", "Desligado, sem alarme, na embalagem lacrada embaixo da carteira, até sair do prédio."],
+    ["Folha de respostas", "Em branco, rasurada ou com duas marcas, a questão não conta. O edital não desconta erro: não deixe nenhuma vazia."],
+    ["Redação", "O texto vale só no espaço definitivo, a caneta preta, sem nome nem sinal seu. Mire mais de 20 linhas: com 20 ou menos, língua e coesão não chegam à nota máxima."],
+    ["Banheiro", "Só com fiscal, sem bolsa, carteira nem celular. O tempo perdido não volta."],
+    ["Saída", "Só depois de 2 horas. Devolva o caderno e a folha. Os três últimos saem juntos."]
+   ],
+   "gab": "2027-03-17",
+   "rec": 5,
+   "nota": {"min": 35, "red": 24, "red_max": 40, "corrige": 35, "onde": "Guaratinguetá"},
+   "etapas": [
+    ["2027-03-14", "Prova", "Leve o rascunho de gabarito com as suas respostas. Depois, passe para cá."],
+    ["2027-03-15", "Caderno da prova no site da VUNESP", "Na Área do Candidato, no primeiro dia útil depois da prova."],
+    ["2027-03-16", "Último dia para corrigir o cadastro", "Vale para o desempate."],
+    ["gab", "Gabarito", "Data prevista no edital."],
+    ["rec", "Recurso contra o gabarito", "Um por questão, só no site da VUNESP."],
+    ["", "Nota da objetiva", "Passa quem acerta metade de Português, metade de Direito e 35 no total. O espelho da folha de respostas fica no site só durante o prazo de recurso."],
+    ["", "Redação", "Corrigem as 35 melhores notas de Guaratinguetá e quem empatar com a última. Precisa de 24 em 40."],
+    ["", "Classificação final", "No empate: 60 anos ou mais, acertos em Português, acertos em Direito e idade."],
+    ["", "Homologação", "O concurso vale 1 ano, prorrogável por mais 1. Daí em diante, endereço e telefone se atualizam em concursos@tjsp.jus.br."],
+    ["", "Nomeação", "Só depois de encerrados os concursos do interior homologados em junho de 2025, que ainda valem."]
+   ]
+  },
   "meta": {
    "corte": {"v": 7.1, "min": 5, "max": 10, "nome": "Guaratinguetá", "ano": 2024, "url": "https://concursos.estrategia.com/portal/notas-de-corte-tj-sp-escrevente/"},
    "pct": 86,
@@ -1323,7 +1359,7 @@
    ],
    [
     "Redação",
-    "só é corrigida para os mais bem colocados de cada circunscrição: 55 na CJ de Taubaté (que inclui Pindamonhangaba)"
+    "só é corrigida para os mais bem colocados de cada circunscrição: 35 em Guaratinguetá, mais quem empatar com a última nota"
    ]
   ],
   "inscricao": {

@@ -115,6 +115,7 @@
       <div class="pv-falta">${grande}</div>
       ${insc ? inscricaoHtml(insc, "card") : ""}
       ${corpo}
+      ${p.dia && /^(ativa|aguardando)$/.test(p.status) ? `<button type="button" class="btn" data-diaprova="">Dia da prova e depois</button>` : ""}
       ${acoesDe(p)}
     </article>`;
   }

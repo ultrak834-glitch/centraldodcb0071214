@@ -2412,7 +2412,7 @@
       if (!fixo && n.regra && /\b(alternativa|letra) [A-E]\b/i.test(n.regra)) n.regra = q.regra.replace(/\b(alternativa|letra) ([A-E])\b/gi, (t, a, l) => a + " " + (L[m.indexOf(l)] || l));
       if (q.check) n.check = Object.assign({}, q.check, {gabarito:n.gabarito, justificativa:""});
     }
-    return Object.assign(n, {rep:true, picked:null, pre:null, conf:"", saved:false, autoSal:false, wantSave:false, erroId:"", treinoId:null, showAll:false, checking:false, time:0, draftRegra:null, draftCausa:null, dica:false, dvD:null, dvN:0, dvCorte:null, dv:null, dvId:""});
+    return Object.assign(n, {rep:true, picked:null, pre:null, conf:"", saved:false, autoSal:false, wantSave:false, erroId:"", treinoId:null, showAll:false, checking:false, time:0, draftRegra:null, draftCausa:null, dica:false, dvD:null, dvN:0, dvCorte:null, dv:null, dvId:"", rs:null, rsOk:false, p1:null});
   }
   function repPoe(r, q){
     if (!r || !q || r.cfg.mode === "sim" || r.corr || q.rep || q.repQ || q.picked === q.gabarito || anulada(q) || !repOn()) return;
@@ -3006,7 +3006,8 @@
     if (x.k === "fila"){ out.sub = "De cabeça antes de abrir a resposta."; out.acts = `<button type="button" class="btn big primary" data-go="caderno">▶ Abrir a revisão</button>${feito("Já fiz")}`; return out; }
     if (x.k === "fech"){ out.sub = "Cada questão errada do simulado vai para o Caderno, com a causa. No Treino, o resultado do simulado tem \"Corrigir os erros, um por um\"."; out.acts = `<button type="button" class="btn big primary" data-go="add">＋ Registrar um erro</button>${feito("Terminei a correção")}`; return out; }
     out.sub = esc(clip(x.n || "", 240)) + (qv ? ` <span class="hint">${esc(qv)}${t ? " · " + fmtT(t) : ""}</span>` : "");
-    out.acts = (x.tr ? `<button type="button" class="btn" data-tr="${esc(key)}">Treinar no gerador</button>` : "") + clock + feito(x.k === "info" ? "Feito" : "Concluir", !x.tr);
+    const pdia = x.k === "info" && day.cls === "exam" && (provaDe(conc) || {}).dia;   // 01/01/2027: mod_diaprova.js
+    out.acts = (pdia ? `<button type="button" class="btn big primary" data-diaprova="">Marcas de tempo e regras da sala</button>` : x.tr ? `<button type="button" class="btn" data-tr="${esc(key)}">Treinar no gerador</button>` : "") + clock + feito(x.k === "info" ? "Feito" : "Concluir", !x.tr && !pdia);
     return out;
   }
   // 09/12/2026 (Próximas datas e redação na Sessão): a redação semanal do calendário (domingo) não aparecia na Sessão de hoje,
