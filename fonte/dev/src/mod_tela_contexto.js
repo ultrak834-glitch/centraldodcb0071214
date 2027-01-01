@@ -1,0 +1,48 @@
+  // ---------- 01/01/2027 (v720): Palavra no contexto. Pensar no sentido antes de ver as opções; o que errou volta amanhã, em outra frase ----------
+  // Questões zv-<palavra>-1 e -2 do banco (dev/vocab/*.txt, por dev/vocab.py): a mesma palavra em duas frases, ou a palavra com o sinônimo e o contrário.
+  // As opções ficam escondidas até ele pensar na resposta (Smith e Karpicke, 2014, experimento 4: 63% contra 50% uma semana depois; nos experimentos 1 e 2 não houve ganho); a frase muda na volta porque
+  // quem só vê a palavra num assunto acerta só naquele assunto (Norman e colegas, 2022). Agenda em est.af, "ctx.<palavra>"; a resposta também vale como questão respondida (est.qa).
+  const CTX_N = 10; let ctxM = null;
+  const ctxTudo = () => { if (!FD) return new Map(); if (ctxM && ctxM.fd === FD) return ctxM.m; const m = new Map(); FD.questoes.forEach(q => { const x = /^zv-(.+)-[12]$/.exec(q.id); if (x && !q.arq) (m.get(x[1]) || m.set(x[1], []).get(x[1])).push(q); }); ctxM = {fd:FD, m}; return m; };
+  const ctxPar = k => (ctxTudo().get(k) || []).filter(vivo), ctxEst = k => (est.af || {})["ctx." + k], ctxResp = q => (est.qa || {})[q.id];
+  const ctxVence = () => { const T = today(), m = ctxTudo(); return Object.entries(est.af || {}).filter(([k, v]) => k.startsWith("ctx.") && v[0] < 9 && v[1] <= T).map(([k]) => k.slice(4)).filter(k => !m.size || ctxPar(k).length); };
+  // das duas questões da palavra, a que ele não respondeu ou a que respondeu há mais tempo
+  const ctxQ = (k, nao) => { const d = q => (ctxResp(q) || ["", ""])[1], L = shuffle(ctxPar(k).filter(q => q !== nao)); return L.sort((a, b) => d(a) < d(b) ? -1 : d(a) > d(b) ? 1 : 0)[0]; };
+  function ctxEscolhe(so){   // as de hoje; as que errou no Treino ou no simulado; depois as novas, seis de sentido para quatro de sinônimo e contrário
+    const ve = shuffle(ctxVence()); if (so) return ve.slice(0, CTX_N); const out = new Set(ve), ks = [...ctxTudo().keys()].filter(k => !out.has(k) && ctxPar(k).length), st = k => ctxEst(k), errou = k => ctxPar(k).some(q => { const r = ctxResp(q); return r && r[0] !== q.gab; });
+    shuffle(ks.filter(k => !st(k) && errou(k))).forEach(k => out.add(k)); const nova = shuffle(ks.filter(k => !st(k) && !errou(k))), A = nova.filter(k => ctxPar(k)[0].as === "sig"), B = nova.filter(k => ctxPar(k)[0].as !== "sig");
+    for (let i = 0; out.size < CTX_N && (A.length || B.length); i++){ const z = (i % 5 === 1 || i % 5 === 3 ? B : A), k = (z.length ? z : A.length ? A : B).pop(); out.add(k); }
+    if (out.size < CTX_N) ks.filter(st).sort((a, b) => st(a)[1] < st(b)[1] ? -1 : 1).forEach(k => out.add(k)); return [...out].slice(0, CTX_N);
+  }
+  // a frase com a palavra marcada: no banco ela vem em maiúsculas
+  const ctxFrase = q => { const s = (/“([^”]+)”/.exec(q.e) || ["", q.e])[1]; return esc(/[.?!]$/.test(s) ? s : s + ".").replace(/[A-ZÀ-Ú]{2,}(?:-[A-ZÀ-Ú]+)*/, (w, i, t) => { const l = w.toLowerCase(); return `<mark class="ctx-p">${i === 0 || i === 1 && t[0] === "‘" ? l[0].toUpperCase() + l.slice(1) : l}</mark>`; }); };
+  const ctxPal = q => { const m = /[A-ZÀ-Ú]{2,}(?:-[A-ZÀ-Ú]+)*/.exec((/“([^”]+)”/.exec(q.e) || ["", ""])[1]); return m ? m[0].toLowerCase() : ""; }, ctxCerta = q => q.a["ABCDE".indexOf(q.gab)].replace(/\.$/, "");
+  const ctxTipo = q => q.as === "sig" ? "sig" : /-1$/.test(q.id) ? "mesmo" : "contra", CTX_T = {sig:["Sentido na frase", "O que ela quer dizer aqui?"], mesmo:["Mesmo sentido", "Que palavra diz o mesmo?"], contra:["Sentido contrário", "Que palavra diz o contrário?"]};
+  const ctxItem = (k, q, volta) => ({k, q, volta:!!volta, viu:false, m:""});
+  function ctxAbre(so){
+    const vai = () => { const L = ctxEscolhe(so); if (!L.length){ toast("Nenhuma palavra para hoje."); return; } folhaAbrir({tipo:"ctx", fila:L.map(k => ctxItem(k, ctxQ(k))), pos:0, ok:0, tot:L.length, no:[]}); setTimeout(() => { const b = document.querySelector("#sheet-body [data-ctx-ve]"); if (b) b.focus({preventScroll:true}); }, 60); };
+    if (!estLoaded) return; if (FD) vai(); else { toast("Abrindo as questões…"); fdLoad().then(vai).catch(() => toast("Sem conexão com as questões agora.")); }
+  }
+  function ctxNota(o, c){
+    if (!estLoaded || readOnly) return; (est.qa ||= {})[o.q.id] = [o.m, today()]; const m = est.af ||= {}, k = "ctx." + o.k, s = m[k];
+    if (!c) m[k] = [0, pmDias(1)]; else if (!s) m[k] = [2, pmDias(CA_D[2])]; else if (s[1] <= today()){ const n = s[0] + 1; m[k] = n >= CA_D.length ? [9, pmDias(30)] : [n, pmDias(CA_D[n])]; } estSalvar();
+  }
+  function ctxVe(){ const o = folha.fila[folha.pos]; if (!o || o.viu) return; o.viu = true; folha.manter = true; folhaRender(); const b = document.querySelector("#sheet-body .ctx-a"); if (b) b.focus({preventScroll:true}); }   // o foco fica no grupo: um segundo Enter não escolhe a primeira
+  function ctxMarca(l){ const p = folha, o = p.fila[p.pos]; if (!o || !o.viu || o.m) return; o.m = l; const c = l === o.q.gab;
+    if (!o.volta){ if (c) p.ok++; else { p.no.push(o); const q = ctxQ(o.k, o.q); if (q) p.fila.push(ctxItem(o.k, q, true)); } ctxNota(o, c); }   // no fim da rodada, a mesma palavra na outra frase; só a primeira resposta vale para a agenda
+    p.manter = true; folhaRender(); const b = document.querySelector("#sheet-body [data-ctx-px]"); if (b) b.focus({preventScroll:true}); }
+  // a outra frase da palavra, ou o par de sinônimo e contrário
+  function ctxOutra(o){ const q = o.q, r = ctxPar(o.k).find(x => x !== q); if (q.as === "sig") return r ? `<div class="ctx-o"><p><small>Em outra frase, quer dizer</small> <b>${esc(ctxCerta(r))}</b></p><p>${ctxFrase(r)}</p></div>` : ""; const m = ctxTipo(q) === "mesmo", i = q.a.findIndex((x, j) => (q.p || {})["ABCDE"[j]] === (m ? "Diz o contrário." : "É sinônimo, e a questão pede o contrário.")), z = i < 0 ? "" : q.a[i].replace(/\.$/, ""), [s, c] = m ? [ctxCerta(q), z] : [z, ctxCerta(q)]; return z ? `<div class="ctx-o"><p><small>Mesmo sentido</small> <b>${esc(s)}</b></p><p><small>Contrário</small> <b>${esc(c)}</b></p></div>` : ""; }
+  function ctxRender(t, b){
+    const p = folha, o = p.fila[p.pos]; t.textContent = "Palavra no contexto";
+    if (!o){ const v = ctxVence().length, n = Object.keys(est.af || {}).filter(k => k.startsWith("ctx.")).length, T = ctxTudo().size; b.innerHTML = `<div class="pm pm-fim"><strong>${p.ok} de ${p.tot} de primeira</strong><p>${p.no.length ? "As que você errou voltam amanhã, em outra frase." : "Todas certas de primeira. Voltam em 7 dias, para firmar."} Você já passou por ${n} de ${T} palavras.</p>${p.no.length ? `<h4>Para amanhã</h4><ul>${p.no.map(x => `<li><b>${esc(ctxPal(x.q))}: ${ctxTipo(x.q) === "contra" ? "o contrário é " : ""}${esc(ctxCerta(x.q))}</b><span>${ctxFrase(x.q)}</span></li>`).join("")}</ul>` : ""}<div class="row"><button type="button" class="btn primary" data-contexto="${v ? "so" : ""}">${v ? `Rever ${Math.min(v, CTX_N)} de hoje` : `Mais ${CTX_N}`}</button><button type="button" class="btn ghost" data-palavras>Palavras da lei</button></div></div>`; return; }
+    const q = o.q, T = CTX_T[ctxTipo(q)], c = o.m === q.gab;
+    b.innerHTML = `<div class="pm tk ctx"><div class="pm-cab"><span>${o.volta ? "de novo · " : ""}${T[0]}</span><span>${p.pos + 1} de ${p.fila.length}</span></div><p class="ctx-f">${ctxFrase(q)}</p>${!o.viu ? `<p class="ctx-q"><b>${T[1]}</b> Pense na sua resposta antes de ver as opções.</p><button type="button" class="btn big primary" data-ctx-ve>Ver as opções</button>`
+      : `<p class="ctx-q"><b>${T[1]}</b></p><div class="pal-o ctx-a" role="group" tabindex="-1" aria-label="Opções">${q.a.map((x, i) => { const l = "ABCDE"[i]; return `<button type="button" data-ctx-r="${l}" ${o.m ? "disabled" : ""} class="${o.m ? l === q.gab ? "bom" : l === o.m ? "ruim" : "" : ""}"><span>${esc(x.replace(/\.$/, ""))}</span>${o.m && l !== q.gab && q.p && q.p[l] ? `<small>${esc(q.p[l])}</small>` : ""}</button>`; }).join("")}</div>${o.m ? `<div class="pm-pq ${c ? "" : "ruim"}" role="status"><b>${c ? "Isso." : `Aqui é “${esc(ctxCerta(q))}”.`}</b>${ctxOutra(o)}</div><button type="button" class="btn big primary" data-ctx-px>${p.pos + 1 < p.fila.length ? "Próxima" : "Ver resultado"}</button>` : ""}`}</div>`;
+  }
+  const ctxSegue = () => { folha.pos++; folha.manter = false; folhaRender(); $("sheet-body").scrollTop = 0; const b = document.querySelector("#sheet-body [data-ctx-ve]"); if (b) b.focus({preventScroll:true}); };
+  $("sheet-body").addEventListener("click", e => { const p = folha; if (!p || p.tipo !== "ctx") return; const z = e.target.closest("button"); if (!z) return; const d = z.dataset; if (d.ctxVe != null) ctxVe(); else if (d.ctxR) ctxMarca(d.ctxR); else if (d.ctxPx != null) ctxSegue(); });
+  addEventListener("keydown", e => { const p = folha; if (!p || p.tipo !== "ctx" || $("sheet").hidden || e.ctrlKey || e.altKey || e.metaKey) return; const o = p.fila[p.pos]; if (!o || !o.viu || o.m) return; const i = "12345".indexOf(e.key) >= 0 ? +e.key - 1 : "abcde".indexOf(e.key.toLowerCase()); if (e.key.length === 1 && i >= 0){ e.preventDefault(); ctxMarca("ABCDE"[i]); } });
+  const ctxLink = it => !it || !/portugu/i.test(it.disciplina || it.disc || "") || !/significa[çc]|sin[ôo]nim|ant[ôo]nim|vocabul|sem[âa]ntic|sentido (?:d[aeo]s? |no |contextual|pr[óo]prio|figurad)|figurad/i.test([it.assunto, it.regra].join(" ")) ? "" : `<button type="button" class="btn sm" data-contexto>≈ Palavra no contexto</button>`;
+  document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-contexto]"); if (x){ e.preventDefault(); ctxAbre(x.dataset.contexto === "so"); } });
+  if (window.__SEED) window.__ctx = {ctxTudo, ctxPar, ctxVence, ctxEscolhe, ctxFrase, ctxPal, ctxCerta, ctxTipo, ctxQ, ctxLink, ctxAbre, f:() => folha, est:() => est};

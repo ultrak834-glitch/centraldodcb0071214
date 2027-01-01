@@ -1,0 +1,80 @@
+# palavra de sentido único que a banca gosta de cobrar: palavra | frase | sinônimo | antônimo | erradas (x=motivo), que não servem nem de sinônimo nem de antônimo
+mitigar|O acordo *mitigou* os efeitos da greve.|atenuou|agravou|previu=Prever é calcular antes; narrou=Narrar é contar; copiou=Copiar é reproduzir
+prescindir|O projeto *prescinde* de nova licença.|dispensa|necessita|suspeita=Suspeitar é desconfiar; resulta=Resultar é ser consequência; trata=Tratar é falar do tema
+dirimir|O juiz *dirimiu* a dúvida das partes.|desfez|criou|ouviu=Ouvir é receber a dúvida; anotou=Anotar é registrar; repetiu=Repetir é dizer de novo
+exacerbar|A nota oficial *exacerbou* os ânimos.|acirrou|acalmou|descreveu=Descrever é dizer como é; ignorou=Ignorar é não dar atenção; contou=Contar é narrar ou calcular
+incipiente|A indústria local ainda é *incipiente*.|nascente|consolidada|poluente=Poluente é que suja o ambiente; barulhenta=Barulhenta tem ruído; estrangeira=Estrangeira é de fora
+inócuo|O remédio mostrou-se *inócuo* contra a doença.|ineficaz|eficiente|caro=Caro é de preço alto; recente=Recente é de pouco tempo; amargo=Amargo é gosto
+perene|O rio é *perene* e corre o ano inteiro.|permanente|passageiro|profundo=Profundo é de muita fundura; estreito=Estreito é de pouca largura; turvo=Turvo é de água escura
+efêmero|A fama da dupla foi *efêmera*.|breve|duradoura|merecida=Merecida é justa; local=Local é da região; falsa=Falsa não é verdadeira
+tácito|Havia entre os vizinhos um acordo *tácito*.|implícito|declarado|ilegal=Ilegal é contra a lei; antigo=Antigo é de muito tempo; injusto=Injusto é sem justiça
+ínfimo|O desconto foi *ínfimo*.|mínimo|enorme|tardio=Tardio é que vem tarde; justo=Justo é com justiça; secreto=Secreto é escondido
+ávido|O público estava *ávido* por novidades.|sequioso|indiferente|reunido=Reunido é junto; cansado=Cansado é sem forças; sentado=Sentado é posição
+austero|O diretor levava uma vida *austera*.|sóbria|luxuosa|solitária=Solitária é sem companhia; curta=Curta é breve; pública=Pública é à vista de todos
+taciturno|O porteiro era um homem *taciturno*.|calado|falante|honesto=Honesto é correto; alto=Alto é estatura; pontual=Pontual cumpre o horário
+prolixo|O orador foi *prolixo*.|palavroso|sucinto|brilhante=Brilhante é muito bom; nervoso=Nervoso é tenso; sincero=Sincero diz o que pensa
+conciso|O relatório é *conciso*.|enxuto|extenso|oficial=Oficial vem do governo; preciso=Preciso é exato: um texto longo também pode ser; recente=Recente é de pouco tempo
+perspicaz|A leitora *perspicaz* notou a ironia.|sagaz|ingênua|apressada=Apressada tem pressa; fiel=Fiel é leal; idosa=Idosa é de muita idade
+parcimonioso|O prefeito foi *parcimonioso* nos gastos.|econômico|esbanjador|transparente=Transparente mostra as contas; criativo=Criativo inventa; atrasado=Atrasado é fora do prazo
+condescendente|A banca foi *condescendente* com os atrasados.|tolerante|inflexível|pontual=Pontual cumpre o horário; numerosa=Numerosa tem muita gente; educada=Educada é gentil
+obstinado|O pesquisador era *obstinado*.|persistente|inconstante|tímido=Tímido é acanhado; premiado=Premiado ganhou prêmio; curioso=Curioso quer saber
+contumaz|Trata-se de um devedor *contumaz*.|habitual|ocasional|estrangeiro=Estrangeiro é de fora; rico=Rico é de muito dinheiro; arrependido=Arrependido sente culpa
+veemente|Ela fez uma defesa *veemente* do parque.|enérgica|morna|escrita=Escrita é por texto; breve=Breve é curta; técnica=Técnica é de especialista
+corroborar|Os dados *corroboram* a hipótese.|confirmam|desmentem|resumem=Resumir é encurtar; ilustram=Ilustrar é dar exemplo; antecedem=Anteceder é vir antes
+refutar|A autora *refuta* a tese do colega.|contesta|apoia|cita=Citar é só mencionar; resume=Resumir é encurtar; traduz=Traduzir é passar para outra língua
+ratificar|O conselho *ratificou* a decisão.|confirmou|anulou|divulgou=Divulgar é tornar público; s:retificou=Retificar, com E, é corrigir; a:traduziu=Traduzir é passar para outra língua; redigiu=Redigir é escrever
+retificar|O jornal *retificou* a informação.|corrigiu|manteve|s:ratificou=Ratificar, com A, é confirmar; a:resumiu=Resumir é encurtar; divulgou=Divulgar é tornar público; comprou=Comprar é adquirir
+infringir|O motorista *infringiu* a norma.|violou|cumpriu|infligiu=Infligir é aplicar castigo; leu=Ler é tomar conhecimento; explicou=Explicar é tornar claro
+iminente|O desabamento era *iminente*.|próximo|remoto|eminente=Eminente, com E, é ilustre; silencioso=Silencioso é sem ruído; parcial=Parcial é só de uma parte
+eminente|Ouviram um *eminente* professor.|ilustre|obscuro|iminente=Iminente, com I, é prestes a ocorrer; antigo=Antigo é de outro tempo; rigoroso=Rigoroso é exigente
+fortuito|O encontro dos dois foi *fortuito*.|casual|planejado|demorado=Demorado leva tempo; triste=Triste é sem alegria; público=Público é à vista de todos
+inexorável|O avanço do tempo é *inexorável*.|inevitável|contornável|silencioso=Silencioso é sem ruído; lento=Lento é devagar; misterioso=Misterioso é difícil de explicar
+ostensivo|A polícia fez um patrulhamento *ostensivo*.|visível|disfarçado|noturno=Noturno é da noite; violento=Violento usa força; breve=Breve é curto
+premente|A falta de água é um problema *premente*.|urgente|adiável|antigo=Antigo é de muito tempo; regional=Regional é de uma região; conhecido=Conhecido é que todos sabem
+exíguo|O prazo para recorrer é *exíguo*.|escasso|amplo|legal=Legal é previsto em lei; único=Único é um só; novo=Novo é recente
+ambíguo|O enunciado era *ambíguo*.|impreciso|inequívoco|comprido=Comprido é longo; inédito=Inédito é nunca visto; difícil=Difícil dá trabalho, mas pode ser claro
+furtivo|Lançou um olhar *furtivo* para a prova do colega.|disfarçado|escancarado|cansado=Cansado é sem forças; terno=Terno é carinhoso; fixo=Fixo é parado
+módico|A diária do hotel é *módica*.|barata|exorbitante|mensal=Mensal é por mês; fixa=Fixa não muda; antecipada=Antecipada é paga antes
+pífio|O desempenho do time foi *pífio*.|ruim|excelente|regular=Regular é na média; coletivo=Coletivo é do grupo; surpreendente=Surpreendente é inesperado, bom ou ruim
+recrudescer|A violência *recrudesceu* no verão.|aumentou|diminuiu|terminou=Terminar é acabar de vez; surgiu=Surgir é aparecer; mudou=Mudar é ficar diferente
+usurpar|O irmão *usurpou* o trono.|tomou à força|devolveu|mandou pintar=Pintar é dar cor; quis vender=Vender é passar adiante; viu de longe=Ver não é ter
+vislumbrar|Da janela, ela *vislumbrou* uma saída.|entreviu|perdeu de vista|desenhou=Desenhar é traçar; fechou=Fechar é impedir a passagem; usou=Usar é servir-se de
+anuir|O síndico *anuiu* ao pedido.|consentiu|opôs-se|referiu-se=Referir-se é mencionar; antecipou-se=Antecipar-se é fazer antes; acostumou-se=Acostumar-se é criar hábito
+elucidar|A perícia *elucidou* o crime.|esclareceu|encobriu|assistiu=Assistir é ver; julgou=Julgar cabe ao juiz; evitou=Evitar é impedir
+ensejar|O erro *ensejou* uma nova contagem.|motivou|impediu|acompanhou=Acompanhar é ir junto; superou=Superar é vencer; repetiu=Repetir é fazer de novo
+obsoleto|O sistema de senhas ficou *obsoleto*.|ultrapassado|moderno|caro=Caro é de preço alto; lento=Lento é devagar, mas pode ser novo; público=Público é de todos
+oneroso|O contrato é *oneroso* para o município.|dispendioso|vantajoso|provisório=Provisório é por um tempo; secreto=Secreto é escondido; inédito=Inédito é nunca visto
+notório|É *notório* o esforço da equipe.|evidente|ignorado|recente=Recente é de pouco tempo; inútil=Inútil não serve; coletivo=Coletivo é do grupo
+probo|Foi um administrador *probo*.|honesto|corrupto|experiente=Experiente tem prática; popular=Popular é querido pelo povo; severo=Severo é rigoroso
+idôneo|A empresa apresentou um fiador *idôneo*.|confiável|suspeito|idoso=Idoso é de muita idade; parente=Parente é da família; recente=Recente é de pouco tempo
+célere|A lei prevê um processo *célere*.|rápido|moroso|gratuito=Gratuito não se paga; oral=Oral é falado; público=Público é à vista de todos
+moroso|O trâmite foi *moroso*.|lento|ágil|correto=Correto é sem erro; secreto=Secreto é escondido; digital=Digital é feito no computador
+tênue|Há uma diferença *tênue* entre os dois termos.|sutil|gritante|antiga=Antiga é de muito tempo; histórica=Histórica é da história; curiosa=Curiosa desperta interesse
+profícuo|O debate foi *profícuo*.|produtivo|estéril|acalorado=Acalorado é com discussão; extenso=Extenso é longo; público=Público é à vista de todos
+nocivo|O produto é *nocivo* à saúde.|prejudicial|benéfico|indiferente=Indiferente não faz bem nem mal; obrigatório=Obrigatório é exigido; ligado=Ligado é relacionado
+salutar|A disputa entre os dois é *salutar*.|proveitosa|danosa|antiga=Antiga é de muito tempo; declarada=Declarada é assumida; discreta=Discreta é sem alarde
+hostil|O autor encontrou um público *hostil*.|agressivo|receptivo|numeroso=Numeroso é com muita gente; jovem=Jovem é de pouca idade; silencioso=Silencioso é sem ruído
+arbitrário|A punição foi *arbitrária*.|abusiva|fundamentada|leve=Leve é de pouco peso; pública=Pública é à vista de todos; rápida=Rápida é veloz
+verossímil|A história do réu é *verossímil*.|plausível|inacreditável|comovente=Comovente causa emoção; longa=Longa é extensa; inédita=Inédita é nunca contada
+concomitante|As duas audiências foram *concomitantes*.|simultâneas|sucessivas|adiadas=Adiada é deixada para depois; virtuais=Virtual é pela internet; longas=Longa é demorada
+outorgar|O pai *outorgou* poderes à filha.|concedeu|retirou|explicou=Explicar é tornar claro; pediu=Pedir é solicitar; prometeu=Prometer é dizer que dará
+revogar|O município *revogou* a norma.|anulou|preservou|publicou=Publicar é tornar público; copiou=Copiar é reproduzir; discutiu=Discutir é debater
+protelar|O réu *protelou* a entrega dos documentos.|adiou|apressou|recusou=Recusar é não entregar; filmou=Filmar é registrar a imagem; combinou=Combinar é acertar
+apaziguar|A mediadora *apaziguou* os vizinhos.|pacificou|instigou|visitou=Visitar é ir ver; ouviu=Ouvir é prestar atenção; cansou=Cansar é esgotar
+fomentar|O edital *fomenta* a produção local.|estimula|inibe|calcula=Calcular é fazer conta; descreve=Descrever é dizer como é; divide=Dividir é repartir
+coibir|A multa *coíbe* o despejo de lixo.|reprime|incentiva|registra=Registrar é anotar; transporta=Transportar é levar; compara=Comparar é pôr lado a lado
+suscitar|A frase *suscitou* protestos.|gerou|sufocou|narrou=Narrar é contar; filmou=Filmar é registrar a imagem; traduziu=Traduzir é passar para outra língua
+aludir|O discurso *aludiu* à crise.|fez menção|calou-se sobre|deu causa=Causar é provocar; pôs fim=É acabar; fez frente=É enfrentar
+desdenhar|O crítico *desdenhou* do romance.|fez pouco|fez elogio|tirou cópia=Cópia é reprodução; falou antes=É antecipar-se; tomou posse=É receber o cargo
+enaltecer|O texto *enaltece* o trabalho voluntário.|exalta|deprecia|organiza=Organizar é pôr em ordem; remunera=Remunerar é pagar; exige=Exigir é pedir com força
+arraigado|É um hábito *arraigado* na cidade.|enraizado|superficial|proibido=Proibido é vedado; recente=Recente é de pouco tempo; caro=Caro é de preço alto
+transitório|O cargo é *transitório*.|temporário|definitivo|importante=Importante tem peso; remunerado=Remunerado é pago; político=Político é ligado ao governo
+imprescindível|A presença do perito é *imprescindível*.|indispensável|desnecessária|incômoda=Incômoda perturba; habitual=Habitual é de costume; gratuita=Gratuita não se paga
+supérfluo|Cortaram os gastos *supérfluos*.|excedentes|essenciais|mensais=Mensal é por mês; previstos=Previsto é esperado; públicos=Público é de todos
+insólito|O pedido era *insólito*.|inusitado|corriqueiro|urgente=Urgente tem pressa; verbal=Verbal é falado; educado=Educado é gentil
+copioso|Houve uma chuva *copiosa* à tarde.|abundante|rala|repentina=Repentina vem sem aviso; fria=Fria é de baixa temperatura; passageira=Passageira dura pouco
+ímpar|A cantora tem um talento *ímpar*.|singular|comum|herdado=Herdado vem da família; recente=Recente é de pouco tempo; musical=Musical é ligado à música
+cético|O economista mostrou-se *cético* quanto ao plano.|descrente|confiante|ocupado=Ocupado é sem tempo; informado=Informado sabe do assunto; calado=Calado não fala
+altruísta|Foi um gesto *altruísta*.|generoso|egoísta|calculado=Calculado é pensado antes; rápido=Rápido é veloz; público=Público é à vista de todos
+leniente|O fiscal foi *leniente* com a empresa.|brando|rigoroso|pontual=Pontual cumpre o horário; educado=Educado é gentil; claro=Claro é fácil de entender
+hesitar|A candidata *hesitou* diante da pergunta.|vacilou|mostrou firmeza|sorriu=Sorrir é mostrar alegria; chorou=Chorar é verter lágrimas; sentou-se=Sentar-se é tomar assento

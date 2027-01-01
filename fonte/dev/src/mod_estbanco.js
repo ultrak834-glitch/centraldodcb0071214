@@ -18,7 +18,7 @@
   }
   // o assunto do plano pode juntar partes do edital ("arts. 312 a 327")
   const ebPartes = (d, a) => ebIdx ? partesDe(EB_TJ, d, a).map(p => ebIdx[d + "|" + p]).filter(Boolean) : [];
-  const ebFeitas = () => { const s = new Set(Object.keys(est.qa || {}).filter(k => k.startsWith("est"))); items.forEach(i => { if (/^est\d/.test(i.qid || "")) s.add(i.qid); }); return s; };
+  const ebFeitas = () => { const s = new Set(Object.keys(est.qa || {}).filter(k => k.startsWith("est"))); items.forEach(i => { if (/^est\d/.test(i.qid || "")) s.add(i.qid); }); Object.keys(est.af || {}).forEach(k => { if (/^av\.est\d/.test(k)) s.add(k.slice(3)); }); return s; };   // v710: a avisada não volta
   function ebConta(d, a){ const f = ebFeitas(), ids = ebPartes(d, a).flatMap(p => p[1]); return {n:ids.length, novas:ids.filter(x => !f.has("est" + x)).length}; }
   const ebTx = b => { const t = leitSeco(leitTexto(b)); return Array.isArray(b) && b[0] === "i" ? "[figura]" : t; };
   const ebAno = q => +((q.m || []).find(x => /^\d{4}$/.test(x)) || 0), ebBase = q => { const t = q.e.map(ebTx).find(x => x.length > 220); return t ? t.slice(0, 120) : ""; };

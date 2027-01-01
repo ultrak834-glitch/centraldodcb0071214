@@ -20,7 +20,9 @@
   // e registrar o bloco já conta como dia estudado. Se sobrar energia, ele escolhe mais tempo e a escolha vale só naquele dia
   // (nuc-min-dia); o tempo dos outros dias (nuc-min) não muda. Dia mínimo novo: acrescente a data aqui.
   const NUC_DIAS_MIN = {"2026-12-01":"inventário dos depósitos", "2026-12-02":"inventário dos depósitos"};
-  const nucMinPadrao = T => NUC_DIAS_MIN[T] ? 30 : nucMinSalvo();
+  // 31/12/2026: tempo de cada dia da semana (Minha semana, mod_semana.js); cópia no aparelho, porque aqui o banco ainda não chegou. Folga abre com 30 min
+  const nucMinSemana = T => { try { const s = JSON.parse(lsGet("nuc-sem") || "null"); return s && Array.isArray(s.m) ? (NUC_MIN.includes(+s.m[new Date(T + "T12:00:00-03:00").getUTCDay()]) ? +s.m[new Date(T + "T12:00:00-03:00").getUTCDay()] : 30) : 0; } catch(_){ return 0; } };
+  const nucMinPadrao = T => NUC_DIAS_MIN[T] ? 30 : nucMinSemana(T) || nucMinSalvo();
   let nucMin = nucMinDia() || nucMinPadrao(today());
   // 08/12/2026 (Modo Volta): 3 dias ou mais sem registro na Sessão (antes de hoje) = hoje é dia de volta: 30 min, lote curto do
   // Caderno (10) e sem a barra de energia. Vale o dia inteiro, mesmo depois de registrar; amanhã volta ao tempo dele.
@@ -174,7 +176,8 @@
     }
     const ord = (a, b) => b.p - a.p || a.s.o - b.s.o;
     // 19/11/2026: regra dos 80% (a mesma do plano deslizante): assunto novo fora do foco 80% da disciplina só entra depois de todos os do foco
-    const tier = o => o.s.fo === false ? 1 : 0;
+    const tier = o => nvFirme(o.s.k) ? 2 : o.s.fo === false ? 1 : 0;   // 01/01/2027 (v719): firme no teste de nível vai para o fim da fila; fraco pesa 25% a mais
+    novos.forEach(o => { const s = nvLe(o.s.k); if (s && s[0] === 1) o.p *= 1.25; });
     return {venc:venc.sort(ord).map(o => o.s), novos:novos.sort((a, b) => tier(a) - tier(b) || ord(a, b)).map(o => o.s)};
   }
   // 19/11/2026 (revisão completa): cobertura do foco 80% garantida. A alternância pura (revisão, novo, revisão…) entrega 1 assunto novo
@@ -187,7 +190,7 @@
   function nucDiasEstudo(de, ate){ let n = 0; for (let d = de, i = 0; d < ate && i < 800; d = addDays(d, 1), i++) if (nucEhDiaDeEstudo(d)) n++; return n; }
   function nucCobertura(T, nb){
     if (rfFase(T) || T >= RF.ini) return 0;
-    const falta = NUC_S.filter(s => s.fo !== false && !nucVisto(s.k)).length; if (!falta) return 0;
+    const falta = NUC_S.filter(s => s.fo !== false && !nucVisto(s.k) && !nvFirme(s.k)).length; if (!falta) return 0;
     const dias = Math.max(1, nucDiasEstudo(T, RF.ini));
     const alterna = nb > 1 ? Math.floor(nb / 2) || 1 : 0.5;                  // novos por dia que a alternância entrega
     return falta > dias * alterna ? Math.min(nb, Math.ceil(falta / dias)) : 0;
@@ -709,16 +712,23 @@
   // Em cima, o passo de agora com o botão que já faz a ação e, quando é bloco de assunto, o registro ali mesmo (ele se perdia
   // depois das questões); embaixo, a trilha do dia (cada passo leva ao seu bloco). Os blocos continuam abaixo.
   const NUC_CURTO = {"Língua Portuguesa":"Português", "Raciocínio Lógico":"RLM", "Direito Processual Civil":"Proc. Civil", "Direito Processual Penal":"Proc. Penal", "Legislação Interna do TJSP":"Leg. TJSP", "Direito Constitucional":"Constitucional", "Direito Administrativo":"Administrativo", "Direito Penal":"Penal"};
+  const NUC_TRI = {"Constitucional":"Const.", "Administrativo":"Adm.", "Informática":"Inform.", "Matemática":"Mat.", "Português":"Port."};   // v714: na trilha do celular o nome tem de caber inteiro
+  const nucTriNome = (n, tot) => `<span${NUC_TRI[n] && (tot > 5 || n.length > 9) ? ` data-c="${NUC_TRI[n]}"` : ""}>${esc(n)}</span>`;
   const nucCurto = d => NUC_CURTO[d] || String(d || "").replace(/^Direito /, "");
   const nucKAg = ag => { const i = ag ? ag.lastIndexOf(":") : -1; return i > 0 ? [ag.slice(0, i), ag.slice(i + 1)] : ["", ""]; };
+  // 01/01/2027 (v714): as misturadas são um passo da Sessão. Antes ficavam só na lista, e o painel ia dos blocos direto para o fecho.
+  // Feito = um simulado ou umas misturadas de hoje com 5 respostas ou mais (vale em qualquer aparelho), ou o "Já fiz".
+  const nucMixTem = (P, s) => !!P.mixQ && s.keys.length > 0 && NUC_S.filter(x => nucVisto(x.k) && !s.keys.includes(x.k)).length >= 2;
+  const nucMixOk = T => !!nucPsGet(T, "__mix")[0] || treinos.filter(t => t.criado_em === T && t.origem === "simulado" && t.marcada).length >= 5;
   function nucTrilha(T, s, P, ag, due, lt, sim, rh){
-    const ka = nucKAg(ag)[0], st = [], todos = s.keys.length && s.keys.every(k => s.done[k]), fok = !!nucPsGet(T, "__fecho")[0];
+    const ka = nucKAg(ag)[0], st = [], todos = s.keys.length && s.keys.every(k => s.done[k]), fok = !!nucPsGet(T, "__fecho")[0], mix = !sim && nucMixTem(P, s), mixOk = !mix || nucMixOk(T);
     if (due) st.push({k:"__rev", n:"Revisão", ok:!lt || !!nucPsGet(T, "__rev")[0], ag:ka === "__rev"});
     if (sim){ if (sim.passos) sim.passos.forEach(p => st.push({k:"__cal", n:p.n, ok:p.ok, ag:p.ag && ka !== "__rev"})); else st.push({k:"__cal", n:"Simulado", ok:false, ag:ka !== "__rev"}); }
     else s.keys.forEach(k => { const x = NUC_POR_K.get(k); if (x) st.push({k, n:nucCurto(x.disc), t:x.disc + ": " + x.a, ok:!!s.done[k], ag:ka === k}); });
     const redOk = !rh || rh.feito;
-    if (!sim && rh) st.push({k:"__red", n:"Redação", ok:rh.feito, ag:!ag && (todos || !s.keys.length) && !rh.feito});
-    if (!sim && P.fecho && s.keys.length) st.push({k:"__fecho", n:"Fecho", ok:fok, ag:!ag && todos && !fok && redOk});
+    if (mix) st.push({k:"__mix", n:"Mistas", t:"Questões misturadas do que você já estudou", ok:mixOk, ag:!ag && todos && !mixOk});
+    if (!sim && rh) st.push({k:"__red", n:"Redação", ok:rh.feito, ag:!ag && (todos || !s.keys.length) && mixOk && !rh.feito});
+    if (!sim && P.fecho && s.keys.length) st.push({k:"__fecho", n:"Fecho", ok:fok, ag:!ag && todos && mixOk && !fok && redOk});
     return st;
   }
   const nucRedProp = x => { const t = String(x.w || "").replace(/^Redação[^:]*:\s*/, ""); return t ? t[0].toUpperCase() + t.slice(1) : ""; };
@@ -793,6 +803,10 @@
         sub = "Quantas fez e quantas acertou. O assunto volta sozinho na data certa.";
       }
       form = `<form class="nuc-f nuc-hf" data-nuc-hf="${esc(k)}" data-nuc-d="${T}" novalidate><span class="nuc-hfl">${j === "f" ? "Registrar" : "Já fez as questões?"}</span><label>Fiz <input type="number" inputmode="numeric" min="0" max="200" name="n" aria-label="Questões feitas"${nucPre.has(k) ? ` value="${nucPre.get(k)[0]}"` : ""}></label><label>acertei <input type="number" inputmode="numeric" min="0" max="200" name="ok" aria-label="Acertos"${nucPre.has(k) ? ` value="${nucPre.get(k)[1]}"` : ""}></label><button type="submit" class="btn sm primary">Registrar</button><span class="nuc-e" role="alert"></span></form>`;
+    } else if (todos && st.some(e => e.k === "__mix" && !e.ok)){
+      tit = `${P.mixQ} questões misturadas`; meta = `${P.mixQ} questões misturadas, só de assuntos já estudados`;
+      sub = `≈ ${P.mixMin} min · só do que você já estudou, com as matérias alternadas. Treina descobrir qual regra a questão pede.`;
+      acts = `<button type="button" class="btn big primary" data-nuc-mix>▶ Começar as ${P.mixQ}</button>${feito("__mix:0", "Já fiz")}`;
     } else if (o.rh && !o.rh.feito && (todos || !s.keys.length)){
       tit = "Redação da semana"; meta = "Redação: " + (nucRedProp(o.rh.x) || "proposta da semana");
       sub = `${esc(nucRedProp(o.rh.x))}. Eliminatória: precisa de ${o.rh.min} de 40. À mão, com cronômetro${o.rh.t ? `, ≈ ${o.rh.t} min` : ""}.`;
@@ -811,7 +825,7 @@
       sub = "Nenhum assunto novo e nada para reaprender. Treine com questões misturadas do que você já viu.";
       acts = `<button type="button" class="btn big primary" data-nuc-mix>▶ Questões misturadas</button>`;
     }
-    const tri = st.length > 1 ? `<ol class="nuc-tri" aria-label="Passos de hoje">${st.map((e, i) => `<li class="${e.ok ? "ok" : e.ag ? "ag" : ""}"><button type="button" data-nuc-vai="${esc(e.k)}" title="${esc(e.t || e.n)}"><i>${e.ok ? "✓" : i + 1}</i><span>${esc(e.n)}</span></button></li>`).join("")}</ol>` : "";
+    const tri = st.length > 1 ? `<ol class="nuc-tri${st.length > 5 ? " mts" : ""}" aria-label="Passos de hoje">${st.map((e, i) => `<li class="${e.ok ? "ok" : e.ag ? "ag" : ""}"><button type="button" data-nuc-vai="${esc(e.k)}" title="${esc(e.t || e.n)}"><i>${e.ok ? "✓" : i + 1}</i>${nucTriNome(e.n, st.length)}</button></li>`).join("")}</ol>` : "";
     return `<div class="nuc-hero${fim ? " fim" : ""}${o.sh && sim && k !== "__rev" ? " sd" : ""}" aria-live="polite" data-pomo-meta="${esc(meta)}">
         <div class="nuc-hk"><span class="nuc-hr">${rot}</span>${st.length > 1 ? `<span class="nuc-hn">${nOk} de ${st.length} passos</span>` : ""}</div>
         <h2 class="nuc-ht">${tit}</h2>${sub ? `<p class="nuc-hs">${sub}</p>` : ""}
@@ -853,9 +867,10 @@
         const nm = [...new Set(hk.map(k => nucCurto(NUC_POR_K.get(k).disc)))], lista = nm.length > 1 ? nm.slice(0, -1).join(", ") + " e " + nm[nm.length - 1] : nm[0], fora = hz.ks.length - dentro.length;
         resto = `<li class="nuc-herda" role="note">↻ ${q} ficou por fazer: <b>${esc(lista)}</b>. ${hk.length > 1 ? "Abrem" : "Abre"} a Sessão de hoje, sem pular nada.${fora > 0 ? ` ${fora > 1 ? `Os outros ${fora} assuntos entram` : "O outro assunto entra"} na próxima Sessão.` : ""}</li>` + resto; } }
     if (!s.keys.length) resto += `<li class="nuc-b vazio"><p class="hint">A fila acabou por hoje: nenhum assunto novo e nada para reaprender. Faça um simulado no Treino.</p></li>`;
-    if (P.mixQ && vistos.length >= 2) resto += `<li class="nuc-b"><div class="nuc-bh"><span class="chip">Misturadas</span><span class="nuc-t">${P.mixQ} questões de assuntos já vistos</span><span class="hint">≈ ${P.mixMin} min</span></div><p class="hint">Disciplinas diferentes, só do que você já estudou: misturar treina reconhecer a regra, como na prova.</p><div class="row"><button type="button" class="btn sm" data-nuc-mix>Começar as ${P.mixQ}</button></div></li>`;
+    const fim = !s.keys.length || s.keys.every(k => s.done[k]), mix = nucMixTem(P, s), mok = nucMixOk(T), mag = mix && !(especial && !feitosHoje) && !ag && fim && !mok;
+    if (P.mixQ && vistos.length >= 2) resto += `<li class="nuc-b${mix && mok ? " done" : ""}${mag ? " cur" : ""}"${mix ? ` data-nb="__mix"` : ""}><div class="nuc-bh"><span class="chip">Misturadas</span><span class="nuc-t">${P.mixQ} questões de assuntos já vistos</span><span class="hint">≈ ${P.mixMin} min</span></div><p class="hint">Disciplinas diferentes, só do que você já estudou: misturar treina reconhecer a regra, como na prova.</p><div class="row"><button type="button" class="btn sm" data-nuc-mix>${mix && mok ? `Mais ${P.mixQ}` : `Começar as ${P.mixQ}`}</button>${mix ? `<label class="nuc-rk${mag ? " agora" : ""}"><input type="checkbox" data-nuc-ps="__mix" data-j="0"${mok ? " checked" : ""}> Misturadas feitas</label>${nucSelo(mag)}` : ""}</div></li>`;
     const rh = !especial && typeof redHoje === "function" ? redHoje(T) : null;
-    if (rh) resto += nucRedLi(rh, !ag && !rh.feito && (!s.keys.length || s.keys.every(k => s.done[k])));
+    if (rh) resto += nucRedLi(rh, !ag && !rh.feito && fim && (!mix || mok));
     if (P.fecho){ const fok = !!nucPsGet(T, "__fecho")[0];
       resto += `<li class="nuc-b${fok ? " done" : ""}" data-nb="__fecho"><div class="nuc-bh"><span class="chip">Fecho</span><span class="nuc-t">De cabeça, sem olhar</span><span class="hint">≈ ${P.fecho} min</span></div><p class="hint">Escreva as 3 regras que você errou hoje. Depois confira. É a última recuperação do dia.</p><label class="nuc-rk"><input type="checkbox" data-nuc-ps="__fecho" data-j="0"${fok ? " checked" : ""}> Fiz o fecho</label></li>`; }
     // 19/11/2026: em dia de simulado ou de prova, o dia é o do calendário; os blocos da Sessão ficam fechados, como "se sobrar tempo"
@@ -883,7 +898,7 @@
       ${NUC_DIAS_MIN[T] ? `<p class="nuc-av">Hoje é dia mínimo (${esc(NUC_DIAS_MIN[T])}): a sessão abre com 30 min, revisão curta e 1 bloco, e isso já conta como dia estudado. Se sobrar energia, escolha mais tempo acima; vale só para hoje.</p>` : ""}
       ${rf ? `<div class="nuc-rf"><b>Reta final · fase ${rf} de 3: ${RF_NOME[rf]}</b><span class="hint"> até ${br(rf === 1 ? addDays(RF.af, -1) : rf === 2 ? addDays(RF.vesp, -1) : RF.prova)}</span><p class="hint">${RF_REG[rf]}</p></div>`
         : T < RF.ini && nucDias(T, RF.ini) <= 45 ? `<p class="hint">A reta final começa em ${br(RF.ini)} (faltam ${nucDias(T, RF.ini)} dias). Veja abaixo o que muda.</p>` : ""}
-      <div class="nuc-lh"><span class="nuc-lbl">Plano de hoje</span><span class="hint">${NUC_ROT[nucMin] || ""}${s.keys.length ? ` · ${s.keys.length} bloco${s.keys.length > 1 ? "s" : ""} de assunto` : ""}</span></div>
+      <div class="nuc-lh"><span class="nuc-lbl">Plano de hoje</span><span class="hint">${ssHora(T) ? ssHr(ssHora(T)) + " · " : ""}${NUC_ROT[nucMin] || ""}${s.keys.length ? ` · ${s.keys.length} bloco${s.keys.length > 1 ? "s" : ""} de assunto` : ""}</span></div>
       <ol class="nuc-l">${li}</ol>
       ${nucAvHtml(T)}
     </div>
@@ -891,11 +906,13 @@
       ${nucMisHtml(T)}
       ${nucSemHtml(T)}
       ${nucRetHtml()}
+      ${lembraHtml()}
       ${nucInsHtml()}
       <div class="nuc-kpi">
         <div class="nuc-k nuc-pg"><span class="nuc-kl">Edital <button type="button" class="lnk" data-edital>ver todos</button></span><span class="nuc-kv"><b>${pg.vistos} de ${pg.tot}</b> assuntos</span><span class="nuc-pgb"><i style="width:${pgPct}%"></i></span>${pgMais ? `<small>${pgMais}</small>` : `<small>já passaram por você</small>`}</div>
-        ${pts ? `<div class="nuc-k"><span class="nuc-kl">Projeção</span><span class="nuc-kv"><b>${pts.est} de ${pts.tot}</b> pts</span><span class="nuc-pgb"><i style="width:${pts.pct}%"></i></span><small>${pts.pct}% com o que você já lançou</small></div>` : ""}
+        ${pts ? `<div class="nuc-k"><span class="nuc-kl">Projeção</span><span class="nuc-kv"><b>${pts.est} de ${pts.tot}</b> pts</span>${corteHtml() || `<span class="nuc-pgb"><i style="width:${pts.pct}%"></i></span><small>${pts.pct}% com o que você já lançou</small>`}</div>` : ""}
       </div>
+      ${ssCardHtml(T)}
       ${nucDatasHtml(T)}
       ${typeof teoriaPainelHtml === "function" ? teoriaPainelHtml(T) : ""}
       <details class="nuc-d nuc-mais"><summary>Ritmo, pontos em risco, mapa e reta final</summary>
@@ -904,7 +921,7 @@
         ${typeof nucRadarFechamentoHtml === "function" ? nucRadarFechamentoHtml(T) : ""}
         ${typeof nucPontosEmbutidoHtml === "function" ? nucPontosEmbutidoHtml() : ""}
         <details class="nuc-d"><summary>Mapa por disciplina</summary><p class="hint">Barra: assuntos já vistos. Percentual: acerto na última vez de cada um. A ordem é a do peso na prova (questões da Vunesp de 2025, fonte em cada bloco do calendário).</p>${nucMapaHtml()}</details>
-        <details class="nuc-d"><summary>Por que a sessão é montada assim</summary>${NUC_PQ.map(p => `<p><b>${p[0]}.</b> ${p[1]} <a href="${p[2]}" target="_blank" rel="noopener">${p[3]}</a></p>`).join("")}<p class="hint">Limite honesto: esses estudos medem retenção em aulas e laboratório, não aprovação em concurso. O que eles garantem é que o tempo sentado rende mais; o tempo sentado continua sendo com você.</p></details>
+        <details class="nuc-d"><summary>Por que a sessão é montada assim</summary>${NUC_PQ.map(p => `<p><b>${p[0]}.</b> ${p[1]} <a href="${p[2]}" target="_blank" rel="noopener">${p[3]}</a></p>`).join("")}<p class="hint">Limite honesto: esses estudos medem retenção em aulas e laboratório, não aprovação em concurso. O que eles garantem é que o tempo sentado rende mais; o tempo sentado continua sendo com você.</p><p><button type="button" class="btn sm" data-metodo="funciona">Todas as técnicas, com o estudo de cada uma</button></p></details>
         ${RF_DET()}
       </details>
       ${(() => { const {u, n, lembra} = nucBkInfo(T); return lembra ? `<p class="hint nuc-bk">${u ? `Último backup há ${n} dias.` : "Você ainda não baixou um backup neste aparelho."} <button type="button" class="lnk" data-nuc-bk>Baixar agora</button> (1 arquivo, guarda tudo).</p>` : ""; })()}
@@ -928,12 +945,14 @@
     const i = ag.lastIndexOf(":"), k = ag.slice(0, i), j = ag.slice(i + 1), x = NUC_POR_K.get(k);
     const nome = x && x.a ? (x.a.length > 24 ? x.a.slice(0, 23) + "…" : x.a) : "";
     const txt = k === "__sd" ? (j === "0" ? "simulado do dia" : "correção do simulado") : k === "__rev" ? "revisão do Caderno" : j === "f" ? "registrar o bloco" : j === "0" ? "questões" + (nome ? " de " + nome : "") : j === "1" ? "corrigir no Caderno" : "ler só o que errou";
+    // v724: o cartão “Agora” da Central 5 também conta. Com ele na tela, o flutuante repetia o mesmo botão e ficava por cima dele no celular
+    const vis = new Set(), ag5 = $("h-agora");
     nucIrObs = new IntersectionObserver(es => {
-      const e = es[es.length - 1];
-      b.hidden = e.isIntersecting || $("view-hoje").hidden;
+      es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target));
+      b.hidden = vis.size > 0 || $("view-hoje").hidden;
       b.textContent = "▶ Agora: " + txt;
     });
-    nucIrObs.observe(alvo);
+    nucIrObs.observe(alvo); if (ag5) nucIrObs.observe(ag5);
   }
   (function(){
     const el = $("h-nuc"); if (!el) return;
@@ -951,14 +970,14 @@
         const v = +b.dataset.nucFoco; if (nucFocoAdd(v, true)) toast(`+${v} min de foco. Hoje: ${nucFmtH(+(nuc.ses[today()] || {}).foco || 0)}.`); return; }
       if (b.dataset.nucMin){
         nucMin = +b.dataset.nucMin;
-        if (NUC_DIAS_MIN[today()] || nucVoltaHoje()) lsSet("nuc-min-dia", today() + "|" + nucMin);   // 08/12/2026: no dia de volta, também só hoje   // 28/11/2026: em dia mínimo, a escolha vale só hoje
+        if (NUC_DIAS_MIN[today()] || nucVoltaHoje() || nucMinSemana(today())) lsSet("nuc-min-dia", today() + "|" + nucMin);   // 08/12/2026: no dia de volta, também só hoje   // 28/11/2026: em dia mínimo, a escolha vale só hoje
         else { lsSet("nuc-min", String(nucMin)); lsSet("nuc-min-dia", ""); }
         nucCache = null; renderHoje(); return;
       }
       if (b.dataset.nucEn){
         nucEnergia = b.dataset.nucEn; nucEnergiaAuto = false; lsSet("cad-nuc-energia", nucEnergia); lsSet("cad-nuc-energia-dia", today());
         if (nucEnergia === "baixa" && nucMin > 30){ nucMin = 30; lsSet("nuc-min-dia", today() + "|30"); }
-        else if (nucEnergia !== "baixa" && nucMinDia() && !NUC_DIAS_MIN[today()]){ lsSet("nuc-min-dia", ""); nucMin = nucMinSalvo(); }
+        else if (nucEnergia !== "baixa" && nucMinDia() && !NUC_DIAS_MIN[today()]){ lsSet("nuc-min-dia", ""); nucMin = nucMinPadrao(today()); }
         nucCache = null; renderHoje(); return;
       }
       if (b.dataset.nucFeito){ const [k, j] = nucKAg(b.dataset.nucFeito); if (k){ nucPsSet(today(), k, +j, true); renderHoje(); } return; }

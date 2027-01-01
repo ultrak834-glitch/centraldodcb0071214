@@ -1,0 +1,147 @@
+# Em que lei cada grupo de palavras vale (o texto de outra lei pode usar a mesma palavra com outro sentido).
+# "@grupo leis" é o padrão do grupo; "termo leis" troca o padrão só daquele termo. "LEI:37-41" limita aos artigos. "*" = qualquer lei.
+@pc CPC 9099 12153 CPP 8429 NS3A NS3B NS11 RI 963
+@pp CPP 9099 NS3A NS3B RI
+@dp CP CPP
+@da SP10261 8429 1111 NS2 RI CF
+@dc CF RI
+@ct NS2 NS3A NS3B NS11 RI 850 963 CPC CPP 9099 12153 SP10261 8429
+@gv *
+citacao CPC 9099 12153 CPP 8429 NS3A NS3B NS11 RI 963 SP10261
+intimacao CPC 9099 12153 CPP 8429 NS3A NS3B NS11 RI 963 SP10261
+revelia CPC 9099 CPP SP10261
+preliminar CPC CPP 8429 9099
+merito CPC 8429 9099 12153 NS3B CPP
+conexao CPC 9099 8429 RI
+liquidacao CPC 8429 9099 12153
+saneamento CPC
+caucao CPC 8429 9099
+preparo CPC 9099 NS11 RI 8429
+paciente CPP
+pedido-subsidiario CPC
+pedido-alternativo CPC
+astreintes CPC
+coisa-julgada CPC CPP CF:5-5
+onus-prova CPC SP10261
+carta-precatoria CPC CPP NS3A NS3B NS11 SP10261
+segredo-justica CPC CPP NS2 NS3A NS3B NS11 SP10261 CF
+prescricao CPC CPP CP SP10261 8429 CF:5-11
+decadencia CPC CPP CP
+interrupcao-prazo CPC CP SP10261 8429
+de-oficio CPC CPP 9099 SP10261 8429 NS2 850 RI
+a-requerimento CPC CPP 9099 SP10261 8429 NS2 RI 13146
+titulo-executivo CPC 9099 CF
+penhora CPC 9099 CPP SP10261 NS11
+arresto CPC SP10261
+efeito-suspensivo CPC CPP 9099 SP10261 RI
+transito-julgado CPC CPP CP CF SP10261 8429 9099 NS3A NS3B RI
+suspeicao CPC CPP RI
+acordao CPC CPP CP RI NS3A NS3B 8429
+embargos-declaracao CPC CPP 9099 RI
+ofendido CPP CP 9099
+queixa-crime CPP CP 9099 CF
+inquerito CPP 8429 SP10261 NS11
+indicios CPP 8429
+defensor-dativo CPP SP10261 CPC NS11
+defensor-constituido CPP CPC NS11
+inquiricao CPP CPC SP10261 9099
+arrolar CPP CPC SP10261 9099
+alegacoes-finais CPP SP10261 CPC
+quesitos CPP CPC
+habeas-corpus CPP CF CPC RI 9099 12153
+autoridade-coatora CPP CF RI
+impetrante CPP CF RI
+menor-potencial 9099 CF
+punibilidade CP CPP SP10261 9099
+desclassificacao CPP
+revisao-criminal CPP CF RI
+termo-circunstanciado 9099 NS11
+dolo CP CF:37-41 SP10261 CPC 8429 CPP
+culpa CP CF:37-41 SP10261 8429 9099 CPP
+crime-comum CP
+certame CP
+equiparado CP
+paraestatal CP SP10261
+patrocinar CP
+advocacia-administrativa CP SP10261
+extravio CP SP10261 NS3B
+vantagem-indevida CP 8429
+restritiva-direitos CP CPP 9099
+provimento SP10261 1111 RI CF
+investidura SP10261 CF RI
+posse SP10261 CF RI
+exercicio-cargo SP10261 CF 1111 RI
+reversao SP10261
+remocao SP10261 1111 RI CF 850
+reintegracao SP10261 CF:37-41
+aproveitamento SP10261 CF:41-41
+disponibilidade SP10261 CF RI
+estabilidade SP10261 CF:37-41 1111
+lotacao SP10261 1111 850 NS3B
+subsidio SP10261 CF:37-41
+provento SP10261 CF:37-41
+pensao CF:37-41
+acumulacao SP10261:171-175 CF:37-38
+exoneracao SP10261 CF 1111 RI
+demissao SP10261 CF 8429 12153 RI
+cassacao SP10261 RI
+suspensao-pena SP10261 NS2
+reincidencia SP10261 CP 9099
+portaria SP10261 NS2
+indiciado SP10261
+processo-administrativo SP10261 NS2 CPC CF 1111 RI
+sindicancia SP10261 NS2 RI NS3A
+revisao-processo SP10261 NS2
+assentamento SP10261
+sobrestar SP10261 CPC RI
+cargo-comissao SP10261 CF 1111 CP 850
+funcao-confianca SP10261 CF 1111 850
+vacancia SP10261 CF 1111 850
+improbidade 8429 CF CP SP10261 12153
+ressarcimento 8429 SP10261 CF:37-41 CP 9099
+indisponibilidade 8429 CF:37-41
+erario 8429 CF:37-41 SP10261 1111
+direitos-politicos 8429 CF
+parente-afim CPC:144-155 CPP:251-258 CF RI 8429
+parente-colateral CPC CPP CF RI
+linha-reta CPC CPP CF RI
+progressao 1111
+direito-certidao CF CPC CPP 9099 963 NS2 NS3A NS3B NS11 RI SP10261 CP
+atestado CP SP10261 CF
+mandado-seguranca CF CPC 12153 RI
+habeas-data CF CPC RI
+mandado-injuncao CF CPC RI
+acao-civil-publica CF 8429
+acao-popular CF 12153
+contraditorio CF CPC CPP SP10261 8429 NS11 RI
+devido-processo CF CPC
+brasileiro-nato CF:12-12
+naturalizado CF
+referendo CF RI
+moralidade CF:37-41 8429 SP10261
+administracao-indireta CF CP 8429 SP10261 12153 CPC
+autarquia CF CP SP10261 12153 CPC RI
+empresa-publica CF CP SP10261 12153 9099 CPC
+economia-mista CF CP SP10261 CPC
+teto-remuneratorio CF:37-41
+orgao-especial RI CF CPC 963
+sumula-vinculante CPC CF
+repercussao-geral CPC CF RI
+precatorio 12153 CF NS11 RI CPC
+pequeno-valor 12153 CF NS11
+adi CF RI
+competencia-privativa CF RI CPP
+independencia-funcional CF CPP RI
+isonomia CF CPC
+inviolavel CF
+graca-anistia CF CPP CP
+extradicao CF
+autuacao NS3A NS3B NS11 RI CPC CPP SP10261 9099
+mandato CPC CPP 9099 CF RI SP10261 8429 12153
+mandatario CPC CPP 9099 NS3B NS11
+conclusao NS3A NS3B NS11 RI 850 CPC CPP
+termo-autos CPC CPP
+primeiro-grau CPC CPP 9099 12153 RI NS3A NS3B NS11 850 963 1111
+correicao NS2 NS3A NS3B RI
+provimento-norma NS2 NS3A NS3B NS11 RI
+carga NS3A NS3B NS11 CPC

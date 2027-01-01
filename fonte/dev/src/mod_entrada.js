@@ -17,9 +17,9 @@
     for (const L of entLotes){
       if (!L || !L.id || !((L.l || []).length || (L.cards || []).length || (L.qs || []).length)) continue;
       const fi = "MEU-" + String(L.id).slice(0, 6).toUpperCase(), nq = (L.qs || []).length, nc = (L.cards || []).length;
-      fd.fichas.push({id:fi, g:"MEU", d:L.d || "Meu material", t:L.t || "Material importado", l:(L.l || []).length ? L.l : [`**${nq ? nq + " questões" : ""}${nq && nc ? " e " : ""}${nc ? nc + " flashcards" : ""}** importados de ${ENT_FONTES[L.fonte] || L.fonte || "fora"}.`],
-        inc:`Importado em ${String(L.criado_em || "").split("-").reverse().join("/")} · ${ENT_FONTES[L.fonte] || ENT_FONTES_EXTRA[L.fonte] || L.fonte || ""}`});
-      (L.cards || []).forEach((c, i) => fd.cards.push({id:`mc-${L.id}-${i}`, g:"MEU", t:"imp", f:c.f, v:c.v, fi}));
+      fd.fichas.push({id:fi, g:"MEU", d:L.d || "Meu material", t:L.t || "Material importado", l:L.fonte === "nt" ? L.cards.filter(c => !c.off).map(c => `**${c.f}** ${c.v}`) : (L.l || []).length ? L.l : [`**${nq ? nq + " questões" : ""}${nq && nc ? " e " : ""}${nc ? nc + " flashcards" : ""}** importados de ${ENT_FONTES[L.fonte] || L.fonte || "fora"}.`],
+        inc:L.fonte === "nt" ? "Escritas por você nas questões" : `Importado em ${String(L.criado_em || "").split("-").reverse().join("/")} · ${ENT_FONTES[L.fonte] || ENT_FONTES_EXTRA[L.fonte] || L.fonte || ""}`});
+      (L.cards || []).forEach((c, i) => c.off || fd.cards.push({id:`mc-${L.id}-${i}`, g:"MEU", t:"imp", f:c.f, v:c.v, fi}));   // off: anotação apagada, a vaga fica para não mudar a caixa das outras (mod_notas.js)
       (L.qs || []).forEach((q, i) => fd.questoes.push({id:`mq-${L.id}-${i}`, g:"MEU", fi, e:q.e, a:q.a, gab:q.gab, c:q.c || ""}));
     }
   }
@@ -273,7 +273,7 @@
     entPend();
   }
   function entLotesHtml(){
-    const um = entLotes.filter(L => !L.grupo || L.parte === 1 || !entLotes.some(x => x.grupo === L.grupo && x.parte === 1)), ls = um.slice().sort((a, b) => String(b.criado_em || "").localeCompare(String(a.criado_em || "")) || (b.at || 0) - (a.at || 0)).slice(0, 8);
+    const um = entLotes.filter(L => L.fonte !== "nt" && (!L.grupo || L.parte === 1 || !entLotes.some(x => x.grupo === L.grupo && x.parte === 1))), ls = um.slice().sort((a, b) => String(b.criado_em || "").localeCompare(String(a.criado_em || "")) || (b.at || 0) - (a.at || 0)).slice(0, 8);
     if (!ls.length) return "";
     return `<details class="nuc-d ent-hist"><summary>Já trazido (${um.length})</summary><ul class="ent-ls">${ls.map(L => {
       const p = []; if ((L.qc || {}).erros) p.push(`${L.qc.erros.length} no Caderno`); if ((L.qc || {}).n) p.push(`${L.qc.n} contadas no dia`); if ((L.qs || []).length) p.push(`${L.qs.length} questões`); if ((L.cards || []).length) p.push(`${L.cards.length} flashcards`); if ((L.l || []).length) p.push(L.partes ? `ficha em ${L.partes} partes` : "ficha");

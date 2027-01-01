@@ -29,7 +29,7 @@
     const x = L.length >= 5 ? {id:"@lote", lote:true, d:"", a:`${L.length} regras dos seus erros`, lei:"", qs:[], mais:cand.length > 24, arts:L.map((r, i) => ({art:String(i + 1), rs:[r]}))} : null;
     ulLoteC = {dia:today(), n:ulLoteN, fd:FD, x}; return x;
   }
-  const ulAcha = id => id === "@lote" ? ulLote() : mlTrechos().find(t => t.id === id) || ulTemas().find(t => t.id === id);
+  const ulAcha = id => id === "@lote" ? ulLote() : mlTrechos(true).find(t => t.id === id) || ulTemas().find(t => t.id === id);
   // fora da lei, só entra o que vale para outra questão: nada de conta com os números dela nem de nome de personagem
   const ulGeral = (q, c) => c.length >= 45 && !/\d ?(?:[×+÷*/−=<>]|[-–] )=? ?\(?\d|\bx\b/.test(c) && !(q.g === "RLM" && (c.match(/\d+/g) || []).length > 2) && !(c.slice(1).match(/(?<![.:?!“] )(?<!^)\b[A-ZÀ-Ú][a-zà-ú]{2,}/g) || []).some(w => String(q.e).includes(w) && !/^(Word|Excel|Windows|Outlook|Teams|Google|Chrome|Edge|OneDrive|Ctrl|Shift|Alt|Tab|Enter|Explorador|Bahia)$/.test(w));
   function ulRegra(q){   // a parte depois da citação; sem palavra em maiúsculas ou longa demais, não serve
@@ -65,7 +65,7 @@
       <ol class="ul${x.qs ? " ul-1" : ""}">${L.map(a => `<li>${x.qs ? "" : `<button type="button" class="ul-a" data-ul-art="${esc(a.art)}" aria-label="Abrir o artigo ${esc(a.art)}">${mlK(a.art).n.toLocaleString("pt-BR")}${mlK(a.art).n < 10 ? "º" : ""}${esc(mlK(a.art).s)}</button>`}<ul>${a.rs.map(lin).join("")}</ul></li>`).join("")}</ol></div>`;
   }
   function ulLista(b){   // entrada: assuntos por disciplina, com o que falta lembrar em cima
-    const l = Object.keys(est.ul || {}), S = new Map(); [...ulTemas(), ...mlTrechos()].forEach(x => { const n = ulArtigos(x).reduce((t, a) => t + a.rs.length, 0); if (n < 3) return; const ids = l.length ? ulNao(x).length : 0; (S.get(x.d) || S.set(x.d, []).get(x.d)).push([x, n, ids]); });
+    const l = Object.keys(est.ul || {}), S = new Map(); [...ulTemas(), ...mlTrechos(true)].forEach(x => { const n = ulArtigos(x).reduce((t, a) => t + a.rs.length, 0); if (n < 3) return; const ids = l.length ? ulNao(x).length : 0; (S.get(x.d) || S.set(x.d, []).get(x.d)).push([x, n, ids]); });
     let tot = 0, nl = 0; S.forEach(v => v.forEach(([, n, k]) => { tot += n; nl += k; }));
     b.innerHTML = `<div class="ml"><p class="cam-t"><b>${tot.toLocaleString("pt-BR")}</b><span>regras de 1 linha, com o que a banca troca coberto.${nl ? ` ${nl} para rever.` : ""}</span></p>${(z => z ? `<button type="button" class="btn primary" data-ml-t="@lote">${esc(z.a)}</button>` : "")(ulLote())}${[...S].map(([d, v]) => `<section data-disc="${esc(d)}"><h4>${esc(d)}</h4>${v.map(([x, n, k]) => `<button type="button" class="ed-a" data-ml-t="${esc(x.id)}"><i class="as-${k ? "fraco" : "novo"}"></i><span><b>${esc(x.a)}</b><small>${n} regras${k ? ` · ${k} para rever` : ""}</small></span></button>`).join("")}</section>`).join("")}</div>`;
   }

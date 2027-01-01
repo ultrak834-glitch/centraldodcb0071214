@@ -19,14 +19,23 @@
     return l.filter(q => q.e.slice(0, 80) !== og && !q.arq).map(q => { const B = irPal(`${q.e} ${q.a["ABCDE".indexOf(q.gab)] || ""} ${q.c}`); let n = 0; A.forEach(w => { if (B.has(w)) n++; }); const g = mesmo(q); return {q, n:n + (g ? 6 : 0), g}; })
       .filter(o => o.g || o.n >= (l.length <= 4 ? 3 : 4) + (semIa() ? 0 : 2)).sort((a, b) => b.n - a.n);
   }
-  // a primeira que ainda não saiu como espelho deste erro; todas já feitas, volta a mais antiga
+  // v710: a que ainda não saiu como espelho deste erro (nem nesta visita) e que ele não respondeu há pouco; todas já feitas, volta a mais antiga
+  const irSes = new Map();   // id do erro -> questões já trazidas nesta visita
+  function irVez(it, l){
+    const H = (it.historico || []).filter(h => h.tipo === "espelho"), S = irSes.get(it.id) || [], lim = addDays(today(), -10), qa = (typeof est !== "undefined" && est && est.qa) || {}, ini = t => String(t).slice(0, 100), cmd = q => q.tx ? isCauda(q) : q.e;
+    const vez = q => { let n = -1; H.forEach((h, i) => { if (h.bq ? h.bq === q.id : h.enunciado && ini(h.enunciado) === ini(cmd(q))) n = i; }); const s = S.lastIndexOf(q.id); return s < 0 ? n : 1000 + s; }, L = l.map(o => ({o, v:vez(o.q), n:o.n - (qa[o.q.id] && qa[o.q.id][1] > lim ? 12 : 0)})).sort((a, b) => a.v - b.v || b.n - a.n);
+    L[0].o.ja = L[0].v >= 0; return L[0].o;
+  }
+  // a questão do banco vira espelho: alternativas em outra ordem (o porquê de cada uma vai junto) e o texto separado do comando
+  function irMonta(it, o, par){
+    const q = o.q, L = LETTERS.slice(0, q.a.length), ord = shuffle(L.map((_, i) => i)), gi = "ABCDE".indexOf(q.gab), mt = q.tx ? /^(Leia o texto[^\n]*)\n\n([\s\S]+)\n\n([^\n]+)$/.exec(q.e) : null; if (it.id) irSes.set(it.id, (irSes.get(it.id) || []).filter(x => x !== q.id).concat(q.id));
+    return {base:null, prova:"", textoProva:"", check:{gabarito:L[ord.indexOf(gi)]}, checks:null, doutrina:false, ctxLei:"", texto_base:mt ? mt[2] : "", enunciado:mt ? mt[3] : q.e, alternativas:Object.fromEntries(L.map((x, i) => [x, String(q.a[ord[i]])])), gabarito:L[ord.indexOf(gi)],
+      comentarios:Object.fromEntries(L.map((x, i) => [x, String((q.p || {})[LETTERS[ord[i]]] || "")])), regra:String(q.c || ""), fonte:par === "artigo" ? "Questão pronta da Central, do mesmo artigo" : par === "assunto" ? "Questão pronta da Central, do mesmo assunto" : "Questão pronta da Central, da mesma regra", aviso:"", banco:q.id, tx:q.tx || "", mapa:Object.fromEntries(L.map((x, i) => [x, LETTERS[ord[i]]])), irma:true, par:par || "regra", ja:!!o.ja, local:true};
+  }
   function espIrma(it, so){
-    if (!it || typeof FD === "undefined" || !(DISC_LEGAL.test(it.disciplina || "") || irTemas(it).length)) return null; const leg = DISC_LEGAL.test(it.disciplina || ""); if (!FD){ Promise.resolve(fdLoad()).catch(() => {}); return null; }
+    if (!it || typeof FD === "undefined" || !(DISC_LEGAL.test(it.disciplina || "") || isGrupo(it))) return null; const leg = DISC_LEGAL.test(it.disciplina || ""); if (!FD){ Promise.resolve(fdLoad()).catch(() => {}); return null; }
     const n = Math.max(2, Object.keys(it.alternativas || {}).length || 5), l = (leg ? irmaLista(it) : irmaTema(it)).filter(o => o.q.a.length >= Math.min(n, 5) || n < 3); if (!l.length) return null; if (so) return true;
-    const feitas = (it.historico || []).filter(h => h.tipo === "espelho" && h.enunciado).map(h => String(h.enunciado).slice(0, 100)), vez = o => feitas.lastIndexOf(o.q.e.slice(0, 100)); l.sort((a, b) => vez(a) - vez(b) || b.n - a.n); if (!leg && vez(l[0]) >= 0 && semIa() && espAssTipo(it)) return null;   // todas já feitas: o gerador do assunto traz uma nova
-    const q = l[0].q, L = LETTERS.slice(0, q.a.length), ord = shuffle(L.map((_, i) => i)), gi = "ABCDE".indexOf(q.gab);
-    return {base:null, prova:"", textoProva:"", check:{gabarito:L[ord.indexOf(gi)]}, checks:null, doutrina:false, ctxLei:"", texto_base:"", enunciado:q.e, alternativas:Object.fromEntries(L.map((x, i) => [x, String(q.a[ord[i]])])), gabarito:L[ord.indexOf(gi)],
-      comentarios:Object.fromEntries(L.map(x => [x, ""])), regra:String(q.c || ""), fonte:l[0].fora || !leg ? "Questão pronta da Central, da mesma regra" : "Questão pronta da Central, do mesmo artigo", aviso:"", banco:q.id, mapa:Object.fromEntries(L.map((x, i) => [x, LETTERS[ord[i]]])), irma:true, local:true};
+    const o = irVez(it, l); return irMonta(it, o, !leg || o.fora || o.g || o.n >= 6 ? "regra" : "artigo");   // no mesmo artigo, mas sem falar do mesmo ponto: a tela diz isso
   }
   // no artigo aberto dentro do erro: todas as questões prontas dele, as mais parecidas primeiro
   function irmaBtn(c, regra){
@@ -41,3 +50,4 @@
   }
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-ir-ids]"); if (b){ e.preventDefault(); abrirTeste({ids:b.dataset.irIds.split(","), nome:b.dataset.irN}); } });
   if (window.__SEED) window.__ir = {irmaLista, espIrma, irmaTema, loc:i => espLocal(i, true)};   // só no teste
+  if (window.__SEED) window.__espq = () => items.filter(i => !i.exemplo && status(i).k !== "off").map(it => { const c = {id:it.id, st:status(it).k, d:it.disciplina, a:it.assunto, r:it.regra, g:it.gatilho, e:String(it.enunciado || "").slice(-200), ger:it.ger || "", et:it.etapa || 0}, z = it.ger ? espLocal(it) : espPerto(it); c.via = it.ger ? "ger" : z ? z.irma ? "irma" : "ass" : espList(it.id).length ? "ia" : ""; if (z){ c.par = z.par || ""; c.mr = z.regra; c.mg = z.gatilho || ""; c.me = String(z.enunciado).slice(-200); c.mb = z.banco || z.ger || ""; } if (isGrupo(it)) c.l = isLista(it).slice(0, 5).map(o => [o.q.id, +o.f.toFixed(2), Math.round(o.n), o.tema, o.mesma ? 1 : 0]); return c; });   // só no teste

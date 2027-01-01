@@ -1,0 +1,52 @@
+# ti|Informática
+area-transferencia|Área de transferência|área de transferência|Lugar invisível onde fica o que foi copiado ou recortado.|Ctrl+C guarda; Ctrl+V cola|||
+recortar|Recortar|recort(ar/a/ou)|Tira do lugar e guarda para colar em outro.|Ctrl+X||copiar|Recortar tira do lugar; copiar deixa o original.
+copiar|Copiar|-|Guarda uma cópia e deixa o original no lugar.|Ctrl+C||recortar|
+atalho-arq|Atalho (arquivo)|-|Ícone que só aponta para o arquivo; apagar o atalho não apaga o arquivo.|o ícone com setinha na área de trabalho|||
+extensao-arq|Extensão do arquivo|extens(ão/ões) (do /de )?arquivos?|Final do nome, que diz o tipo de arquivo.|.docx, .xlsx, .pdf|||
+lixeira|Lixeira|lixeiras?|Guarda o que foi apagado do computador, até esvaziar.|Shift+Del apaga sem passar por ela|||
+unidade-rede|Unidade de rede|unidades? de rede;unidades? mapeadas?|Pasta de outro computador que aparece como se fosse um disco.|a letra Z: no Explorador|||
+mala-direta|Mala direta|mala direta|Junta um modelo de carta com uma lista de nomes e faz uma carta para cada um.|200 convites com o nome de cada pessoa|||
+estilo-word|Estilo|estilos?( de (título/parágrafo))?|Conjunto de formatação aplicado com um clique; é dele que sai o sumário automático.|“Título 1” em todos os capítulos|||
+quebra-pagina|Quebra de página|quebras? de página|Começa página nova; a configuração continua a mesma.|Ctrl+Enter||quebra-secao|A de página só pula a folha; a de seção deixa mudar margem, orientação e cabeçalho.
+quebra-secao|Quebra de seção|quebras? de seção|Divide o documento em partes com configurações próprias.|uma página deitada no meio do texto||quebra-pagina|
+cabecalho-rodape|Cabeçalho e rodapé|-|Texto que se repete no alto ou no pé de todas as páginas.|o número da página|||
+recuo|Recuo|recuos?|Distância entre o texto do parágrafo e a margem.|a primeira linha mais para dentro||margem|Recuo é do parágrafo; margem é da página.
+margem|Margem|margens?|Espaço vazio entre o texto e a borda da folha.|2,5 cm de cada lado||recuo|
+pincel-formatacao|Pincel de formatação|pincel de formatação|Copia só a aparência do texto, não o conteúdo.|clique duplo aplica várias vezes|||
+controle-alteracoes|Controlar alterações|control(ar/e) (de )?alterações|O Word marca tudo o que for mudado, para aceitar ou rejeitar depois.|o texto apagado fica riscado|||
+celula|Célula|-|Encontro de uma coluna com uma linha.|B3: coluna B, linha 3||intervalo|
+intervalo|Intervalo de células|intervalos? de células;intervalos?|Grupo de células.|A1:A5 são cinco; A1;A5 são só duas||celula|Dois-pontos: de uma até a outra. Ponto e vírgula: só as citadas.
+referencia-relativa|Referência relativa|referências? relativas?|Muda quando a fórmula é copiada.|=A1 vira =A2 na linha de baixo||referencia-absoluta|O cifrão trava: $A$1 não muda; A1 muda.
+referencia-absoluta|Referência absoluta|referências? absolutas?;cifr(ão/ões)|Não muda quando a fórmula é copiada, por causa do cifrão.|=$A$1 continua igual||referencia-relativa|
+referencia-mista|Referência mista|referências? mistas?|Trava só a coluna ou só a linha.|$A1 trava a coluna; A$1 trava a linha||referencia-absoluta|Absoluta trava coluna e linha; mista trava só uma delas.
+funcao-excel|Função|-|Conta pronta do Excel, com nome e argumentos entre parênteses.|=SOMA(A1:A5)||argumento-excel|A função é a conta; os argumentos são o que ela usa.
+argumento-excel|Argumento da função|argumentos? da função|Cada informação que vai dentro dos parênteses, separada por ponto e vírgula.|em SE, são três||funcao-excel|
+alca-preenchimento|Alça de preenchimento|alças? de preenchimento|Quadradinho no canto da célula, que copia ou continua a sequência.|arrastar “jan” traz fev, mar, abr|||
+mesclar|Mesclar células|mescl(ar/a/agem/adas)( e centralizar)?|Junta várias células em uma só e guarda apenas o valor da primeira.|o título no meio da tabela|||
+filtro-excel|Filtro|filtros?;autofiltro|Esconde as linhas que não interessam, sem apagar nada.|mostrar só os de Campinas||classificar|Filtrar esconde; classificar muda a ordem.
+classificar|Classificar|-|Põe as linhas em ordem.|de A a Z ou do maior para o menor||filtro-excel|
+formatacao-condicional|Formatação condicional|formatação condicional|Muda a cor ou o ícone da célula conforme o valor dela.|nota abaixo de 5 fica vermelha|||
+validacao-dados|Validação de dados|validação de dados|Limita o que se pode digitar na célula.|só aceita números de 0 a 10|||
+congelar|Congelar painéis|congel(ar/amento)( de)? painéis|Linhas ou colunas que ficam paradas enquanto o resto rola.|o cabeçalho sempre à vista|||
+tabela-dinamica|Tabela dinâmica|tabelas? dinâmicas?|Resume muitos dados, arrastando campos para linhas, colunas e valores.|total de vendas por cidade|||
+navegador|Navegador|navegador(es)?;browsers?|Programa que abre páginas da internet.|Chrome, Edge e Firefox||site-busca|Navegador é o programa; buscador é o site que pesquisa.
+site-busca|Site de busca|(sites?/páginas?/ferramentas?) de (busca/pesquisa);buscador(es)?|Página que procura outras páginas.|Google e Bing||navegador|
+cookies|Cookies|cookies?|Arquivos pequenos que o site grava para lembrar de você.|o site já abre com o seu nome||cache|Cookies guardam informações suas; cache guarda cópias das páginas.
+cache|Cache|caches?|Cópia guardada de páginas e imagens, para abrir mais rápido.|o site antigo aparece até atualizar||cookies|
+guia-anonima|Navegação anônima|(navegação/janela/guia/modo) (anônim[oa]/privativ[oa]);InPrivate|Não guarda no computador o histórico, os cookies nem o que foi digitado.|o provedor e os sites ainda veem você|||
+url|URL|URLs?|Endereço da página.|https://www.tjsp.jus.br||dominio|
+dominio|Domínio|domínios?|Nome do site dentro do endereço.|tjsp.jus.br||url|URL é o endereço inteiro; domínio é o nome do site.
+https|HTTPS|HTTPS?|Conexão cifrada com o site; não garante que o site seja honesto.|o cadeado no endereço|||
+cco|Cco|Cco;cópia oculta|Cópia que os outros destinatários não veem.|mandar a muitos sem mostrar os endereços||cc|Cc todos veem; Cco ninguém vê.
+cc|Cc|Cc;com cópia|Cópia que todos veem.|o chefe recebe para saber||cco|
+responder-todos|Responder a todos|responder a todos|Responde a quem enviou e a todos em Para e Cc.|quem estava em Cco não recebe||encaminhar|Responder a todos não leva o anexo; encaminhar leva.
+encaminhar|Encaminhar|-|Manda a mensagem, com os anexos, a outra pessoa.|repassar o e-mail ao colega||responder-todos|
+spam|Spam|spams?;lixo eletrônico|E-mail que ninguém pediu, mandado a muita gente.|propaganda em massa||phishing|Spam incomoda; phishing tenta enganar para roubar dados.
+phishing|Phishing|phishings?|Mensagem falsa que imita banco ou órgão para roubar senhas.|“sua conta será bloqueada, clique aqui”||spam|
+nuvem|Nuvem|(na /em )?nuvem;armazenamento em nuvem|Arquivos guardados na internet, que abrem em qualquer aparelho.|OneDrive e Google Drive|||
+sincronizar|Sincronizar|sincroniz(ar/ado/ada/ação/a)|Deixar os arquivos iguais no computador e na nuvem.|mudou em um, muda no outro|||
+arquivos-demanda|Arquivos sob demanda|arquivos? sob demanda|O arquivo aparece na pasta, mas só é baixado quando se abre.|o ícone de nuvem no OneDrive|||
+canal-teams|Canal|cana(l/is)|Espaço de um assunto dentro de uma equipe do Teams.|o canal “Geral”||equipe-teams|Equipe é o grupo de pessoas; canal é o assunto dentro dela.
+equipe-teams|Equipe|-|Grupo de pessoas do Teams, com canais e arquivos próprios.|a equipe da 1ª vara||canal-teams|
+backup|Backup|backups?;cópias? de segurança|Cópia guardada em outro lugar, para recuperar o que se perder.|uma cópia fora do computador|||

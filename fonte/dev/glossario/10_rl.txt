@@ -1,0 +1,32 @@
+# rl|Raciocínio Lógico e Matemática
+proposicao|Proposição|proposiç(ão/ões)( simples/ compostas?)?|Frase que pode ser julgada verdadeira ou falsa.|“O fórum abre às 9h”; “Feche a porta!” não é|||
+conjuncao-log|Conjunção (e)|-|Só é verdadeira quando as DUAS partes são verdadeiras.|“Ana estuda E trabalha”||disjuncao|“E” exige as duas; “ou” aceita uma só.
+disjuncao|Disjunção (ou)|-|Só é falsa quando as DUAS partes são falsas.|“Ana estuda OU trabalha”||disjuncao-exclusiva|“Ou” aceita as duas; “ou… ou” aceita uma só.
+disjuncao-exclusiva|Disjunção exclusiva (ou… ou)|disjunç(ão/ões) exclusivas?;ou exclusivo|Verdadeira quando uma parte é verdadeira e a outra é falsa.|“OU vou de carro OU vou a pé”||disjuncao|
+condicional-log|Condicional (se… então)|condiciona(l/is)|Só é falsa quando a primeira parte é verdadeira e a segunda é falsa.|“Se chove, então levo guarda-chuva”||bicondicional|Condicional vale em um sentido; bicondicional, nos dois.
+bicondicional|Bicondicional (se e somente se)|bicondiciona(l/is);se e somente se|Verdadeira quando as duas partes têm o mesmo valor.|“Passa se e somente se acerta 50%”||condicional-log|
+antecedente-log|Antecedente e consequente|antecedentes?;consequentes?|Antecedente vem depois do “se”; consequente, depois do “então”.|“Se CHOVE, então MOLHA”|||
+suficiente|Condição suficiente|condiç(ão/ões) suficientes?;suficiente para|A parte do “se”: ela basta para o resto acontecer.|ser de Guaratinguetá basta para ser paulista||necessaria|Suficiente fica no “se”; necessária fica no “então”.
+necessaria|Condição necessária|condiç(ão/ões) necessárias?;necessári[oa] para|A parte do “então”: sem ela, a primeira não acontece.|ser paulista é preciso para ser de Guaratinguetá||suficiente|
+negacao|Negação|negaç(ão/ões)|Frase com valor sempre oposto ao da original.|negar “A e B” é “não A ou não B”||equivalencia|Negação: valor contrário. Equivalência: mesmo valor.
+equivalencia|Equivalência|equivalên(cia/cias);equivalentes?;logicamente equivalente|Frases que têm sempre o mesmo valor, ditas de outro jeito.|“Se A, B” = “não A ou B”||negacao|
+contrapositiva|Contrapositiva|contrapositivas?|Inverte e nega as duas partes do “se… então”; tem o mesmo valor.|“Se A, B” vira “Se não B, não A”||reciproca|Contrapositiva inverte E nega: equivale. Recíproca só inverte: não equivale.
+reciproca|Recíproca|recíprocas?|Só troca as partes de lugar; não tem o mesmo valor.|“Se A, B” vira “Se B, A”||contrapositiva|
+tautologia|Tautologia|tautologias?|Proposição que é sempre verdadeira.|“Chove ou não chove”||contradicao|Tautologia: sempre verdadeira. Contradição: sempre falsa. Contingência: depende.
+contradicao|Contradição|é (uma )?contradição;contradição lógica|Proposição que é sempre falsa.|“Chove e não chove”||tautologia|
+contingencia|Contingência|contingências?|Proposição que pode ser verdadeira ou falsa.|“Chove e venta”||tautologia|Tautologia: sempre verdadeira. Contingência: às vezes sim, às vezes não.
+premissa|Premissa|premissas?|Afirmação dada como verdadeira, de onde se tira a conclusão.|“Todo juiz estudou Direito”||conclusao-log|Premissa é o ponto de partida; conclusão é o que sai dela.
+conclusao-log|Conclusão|-|O que TEM de ser verdade se as premissas forem.|“Logo, Ana, que é juíza, estudou Direito”||premissa|
+argumento-valido|Argumento válido|argumentos? (válidos?/inválidos?);silogismos?;falácias?|A conclusão sai obrigatoriamente das premissas, mesmo que elas pareçam estranhas.|se um caso possível derruba a conclusão, é inválido||premissa|A premissa é o ponto de partida; o argumento é válido quando a conclusão sai dela sem falha.
+quantificador|Quantificador|quantificador(es)?|Palavra que diz a quantidade: todo, algum, nenhum.|a negação de “todo” é “algum não”|||
+mmc|MMC|MMC;mínimo múltiplo comum|Menor número que está na tabuada de todos.|ônibus que saem juntos de novo||mdc|“Juntos de novo”: MMC. “Maior pedaço igual, sem sobra”: MDC.
+mdc|MDC|MDC;máximo divisor comum|Maior número que divide todos sem sobra.|cortar fitas em pedaços iguais, os maiores||mmc|
+razao|Razão|raz(ão/ões) (entre/de);na razão|Divisão entre duas quantidades.|2 para 5 é 2/5||proporcao|Razão é uma divisão; proporção é a igualdade entre duas.
+proporcao|Proporção|proporç(ão/ões)|Igualdade entre duas razões.|2/5 = 4/10||razao|
+diretamente|Diretamente proporcional|diretamente proporciona(l/is)|As duas crescem juntas, no mesmo ritmo.|mais páginas, mais tempo||inversamente|Direta: crescem juntas. Inversa: uma cresce e a outra diminui.
+inversamente|Inversamente proporcional|inversamente proporciona(l/is)|Uma cresce e a outra diminui no mesmo ritmo.|mais escreventes, menos dias||diretamente|
+media-ponderada|Média ponderada|médias? ponderadas?|Média em que alguns valores pesam mais.|prova com peso 2 conta duas vezes||media-aritmetica|Aritmética: soma e divide pela quantidade. Ponderada: soma com pesos e divide pela soma dos pesos.
+media-aritmetica|Média aritmética|médias? aritméticas?|Soma de tudo dividida pela quantidade.|notas 6 e 8: média 7||media-ponderada|
+juros-simples|Juros simples|juros simples|Juros sempre sobre o valor inicial.|R$ 100 a 2% ao mês: R$ 2 por mês|||
+perimetro|Perímetro|perímetros?|Soma dos lados: a volta inteira.|quantos metros de cerca||area|Perímetro é o contorno; área é o que há dentro.
+area|Área|-|Medida do que há dentro da figura.|quantos metros de piso||perimetro|

@@ -1,0 +1,41 @@
+# ct|Cartório e normas do Tribunal
+autos|Autos|-|Conjunto das peças do processo, em papel ou digital.|a pasta do caso|LEI-CPC 189||
+autuacao|Autuação|autuaç(ão/ões);autuad[oa]s?;autuar(á)?|Formar os autos: dar capa, número e dados ao processo.|a petição chega e vira processo|LEI-NS3B 87|distribuicao|A distribuição define a vara; a autuação forma os autos.
+distribuicao|Distribuição|livre distribuição;distribuição (por dependência/dos feitos/livre);sorteio eletrônico|Sorteio que define qual juízo ou relator cuida do processo.|o sistema sorteia a 2ª vara|LEI-CF 93|prevencao|
+prevencao|Prevenção do juízo|prevent[oa]s?( o juízo)?;por prevenção;prevenção do juízo|O juiz ou relator que já cuidou do caso recebe também os ligados a ele.|o segundo recurso vai para o mesmo relator|LEI-CPC 304|distribuicao|Distribuição livre: sorteio. Prevenção: vai para quem já conhece o caso.
+juntada|Juntada|juntadas?|Pôr documento ou petição nos autos.|o aviso de recebimento entra no processo|LEI-CPC 203|desentranhar|Juntada põe nos autos; desentranhamento tira.
+desentranhar|Desentranhamento|desentranh(amento/ar/ado/ada/ados/adas)|Tirar peça ou documento dos autos.|devolver o contrato original à parte|LEI-NS3B 170|juntada|
+apensar|Apensar|apens(ar/o/os/amento/ado/ada/ados/adas)|Ligar um processo a outro para andarem juntos.|o incidente vai preso ao principal|LEI-NS3B 184|juntada|Juntada é de documento; apensamento é de processo.
+conclusao|Autos conclusos|conclus(o/os);conclus(ão/ões) ao (juiz/magistrado/relator);conclusão dos autos|Autos entregues ao juiz para despacho ou decisão.|o processo espera a sentença|LEI-NS3B 97|vista|Conclusos ao juiz; vista às partes ou ao Ministério Público; carga para levar os autos.
+vista|Vista dos autos|vista (dos autos/obrigatória/às partes/ao Ministério Público);com vista;abr(ir/irá/e) vista|Acesso aos autos para ler e se manifestar.|o promotor recebe o processo para opinar|LEI-CPC 203|conclusao|
+carga|Carga dos autos|em carga;carga (dos/de) autos;carga rápida;livro de carga|Retirada dos autos do cartório, com registro de quem levou.|o advogado leva o processo por uns dias|LEI-CPC 231|vista|Na vista, a pessoa examina; na carga, leva os autos.
+mandado|Mandado|-|ORDEM escrita do juiz, cumprida em geral pelo oficial de justiça.|mandado de citação|LEI-CPC 250|mandato|Mandado vem de mandar: é ordem do juiz. Mandato é poder dado a alguém: procuração ou cargo eletivo.
+mandato|Mandato|mandatos?|PODER dado a alguém para agir em nome de outro; também é o tempo do cargo eletivo.|a procuração do advogado|LEI-CPP 266|mandado|
+mandatario|Mandatário|mandatári[oa]s?|Quem age em nome de outro, com procuração.|o procurador que assina pelo cliente|LEI-CPC 242|mandato|Mandatário é a pessoa; mandato é o poder que ela recebeu.
+preposto|Preposto|prepostos?|Quem representa a empresa ou o patrão em um ato.|o gerente vai à audiência pela loja|LEI-CPC 242||
+procurador|Procurador|-|Quem recebeu procuração, em geral o advogado; também é o membro do Ministério Público ou da advocacia pública.|o advogado da parte|LEI-CPC 189||
+lavrar|Lavrar|lavr(ar/ado/ada/ados/adas/ará/atura/em);lavrar-se-á|Escrever o ato de forma oficial.|o escrivão escreve o termo da audiência|LEI-CPC 367||
+reduzir-termo|Reduzir a termo|reduzid[oa]s? a (termo/escrito);reduzir(-se-á)? a termo|Passar para o papel o que foi dito.|o pedido oral vira texto|LEI-9099 75||
+termo-autos|Termo nos autos|termos? nos autos;por termo nos autos|Registro escrito de um ato feito dentro do processo.|a confissão anotada pelo escrivão|||
+certidao-objeto|Certidão de objeto e pé|certid(ão/ões) de objeto e pé|Resumo do processo: do que trata e em que fase está.|o banco pede para saber do processo|LEI-NS3B 104||
+traslado|Traslado|traslad(o/os/ar/ada/adas/ando-se)|Cópia oficial de peça dos autos.|cópia da sentença para outro processo|LEI-RI 131||
+minuta|Minuta|minutas?|Rascunho do ato, antes de ser assinado.|o texto da decisão que o juiz vai conferir|LEI-NS3B 141||
+deprecante|Juízo deprecante|(juízo )?deprecant[ea]s?|Juízo que PEDE o ato por carta precatória.|a vara que manda a carta|LEI-NS3A 54|deprecado|DeprecaNTE pede; deprecaDO recebe e cumpre.
+deprecado|Juízo deprecado|(juízo )?deprecad[oa]s?|Juízo que RECEBE a carta e cumpre o ato.|a vara que ouve a testemunha|LEI-NS11 1252|deprecante|
+correicao|Correição|correiç(ão/ões);correiciona(l/is)|Fiscalização do cartório pela Corregedoria.|o juiz confere livros e processos|LEI-NS2 6|correicao-extra|
+correicao-extra|Correição extraordinária|correiç(ão/ões) extraordinárias?|Fiscalização excepcional, a qualquer momento e sem aviso.|a equipe chega sem avisar|LEI-NS2 6|correicao|Ordinária: uma vez por ano, com edital. Extraordinária: a qualquer momento, sem aviso.
+corregedor-permanente|Corregedor Permanente|corregedor(es)? permanentes?;corregedoria permanente|Juiz encarregado de fiscalizar as unidades ligadas a ele.|em geral, o juiz da própria vara|LEI-NS2 7|corregedor-geral|Permanente: o juiz de cada unidade. Geral: um desembargador, para o Estado todo.
+corregedor-geral|Corregedor Geral da Justiça|-|Desembargador que fiscaliza os cartórios e os juízes de primeiro grau no Estado inteiro.|assina os provimentos|LEI-RI 28|corregedor-permanente|
+oficio-justica|Ofício de justiça|ofícios? de justiça|O cartório judicial.|o lugar onde o escrevente trabalha|LEI-NS3A 26|oficio-carta|
+oficio-carta|Ofício (documento)|-|Carta oficial de um órgão a outro.|a vara pede dados ao banco|LEI-CPC 269|oficio-justica|“De ofício” é sem ninguém pedir; “um ofício” é uma carta; “ofício de justiça” é o cartório.
+visita-correcional|Visita correcional|visitas? correciona(l/is)|Fiscalização de um ponto da unidade, ou para ver se o que estava errado foi corrigido.|o juiz volta para conferir os mandados|LEI-NS2 6|correicao|A correição examina o serviço da unidade; a visita verifica um ponto dela.
+provimento-norma|Provimento (norma)|provimentos? (CG/CSM/nº/da Corregedoria)|Norma escrita pela Corregedoria ou pelo Conselho Superior da Magistratura.|muda uma regra do cartório|LEI-NS2 16-A||
+decano|Decano|decanos?|O desembargador mais antigo do tribunal.|substitui o Vice-Presidente na falta dele|LEI-RI 15||
+relator|Relator|-|Julgador que estuda o caso e apresenta o primeiro voto.|o desembargador sorteado|LEI-RI 39|revisor|O relator estuda e vota primeiro; o revisor confere o estudo e vota depois.
+revisor|Revisor|revisor(es)?|Julgador que examina o caso depois do relator.|o segundo a estudar o processo|LEI-RI 39|relator|
+vogal|Vogal|vogais;desembargadores vogais|Julgador que só vota, sem ser relator nem revisor.|o terceiro voto|LEI-RI 131|revisor|O revisor confere o estudo do relator; o vogal só vota.
+desembargador|Desembargador|-|Juiz do tribunal.|julga as apelações|LEI-RI 24||
+colegiado|Colegiado|colegiad[oa]s?|Grupo de julgadores que decide em conjunto.|a câmara com três votos|LEI-CPC 204|monocratica|
+monocratica|Decisão monocrática|(decis(ão/ões) )?monocráticas?|Decisão de um julgador sozinho.|o relator nega o recurso|LEI-CPC 1021|colegiado|Monocrática: um decide. Colegiada: o grupo decide.
+primeiro-grau|Primeiro e segundo grau|(primeiro/segundo) grau( de jurisdição)?;(primeira/segunda) instância|Primeiro grau: o juiz da vara. Segundo grau: o tribunal.|a sentença é do primeiro; o acórdão, do segundo|LEI-CPC 1010||
+indisponibilidade-sistema|Indisponibilidade do sistema|indisponibilidade do sistema;indisponibilidade da comunicação|O sistema fica fora do ar.|o eproc não abre no último dia do prazo|LEI-963 20|indisponibilidade|Do sistema: fora do ar. De bens: bloqueados.

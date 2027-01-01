@@ -32,7 +32,7 @@
   const lacRot = c => `art. ${c.k.n.toLocaleString("pt-BR")}${c.k.n < 10 ? "º" : ""}${c.k.s || ""}`, lacK = c => `${c.lei}|${c.k.n}${c.k.s || ""}`;
   async function lacDoArtigo(c, regra, erros){
     const f = await leiDados(c.lei).catch(() => null); if (!f) return null;
-    const d = document.createElement("div"), tira = tudo => { d.innerHTML = artHtml(f, c, regra, tudo); return [...d.querySelectorAll("p")].map(p => ({t:p.textContent, hit:p.classList.contains("art-hit")})); };
+    const d = document.createElement("div"), tira = tudo => { d.innerHTML = artHtml(f, c, regra, tudo); return [...d.querySelectorAll("p:not(.av-lei):not([data-fora])")].map(p => ({t:p.textContent, hit:p.classList.contains("art-hit")})); };
     return lacUnidade(lacK(c), leiSigla(f), lacRot(c), tira(false), erros) || lacUnidade(lacK(c), leiSigla(f), lacRot(c), tira(true).slice(0, 14), erros);
   }
   // artigos citados nos erros abertos, do que mais derrubou para o que menos; vencidos na frente, agendados para depois só se não houver outro

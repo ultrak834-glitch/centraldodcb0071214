@@ -178,9 +178,9 @@
   const REVOG = /^\s*(?:Art\.?\s*[\d.]+\s*[º°o]?(?:-[A-Z]{1,2})?\s*[.:\-–]*\s*|[IVXLC]+\s*[-–—]\s*|§\s*\d+\s*[º°o]?(?:-[A-Z])?\.?\s*|Par[áa]grafo [úu]nico\.?\s*|[a-z]\)\s*)?(?:[(\[]?\s*(?:revogad|vetad)|[(\[]\s*(?:suprimid|declarad[oa] inconstitucional|sem efeito))/i;   // 31/10/2026: "(Suprimida …)" e "(Declarado inconstitucional …)" do Alepe
   function unidade(f, a){
     const all = a[1].map(x => x[0]).filter(t => t && !t.startsWith("› "));
-    const vivos = all.filter(t => !REVOG.test(t));
-    const ref = f.tipo === "ref";
-    return {lei:f.id, rot:a[0], key:ref ? null : rotKey(a[0]), ref, all, notas:a[1].filter(x => x[0] && !x[0].startsWith("› ")).map(x => x[1] || ""), vivos:ref ? all : vivos};
+    const ref = f.tipo === "ref", ps = a[1].filter(x => x[0] && !x[0].startsWith("› ")), fora = ps.map(x => +x[3] || 0);   // fora: o STF derrubou (mod_artigo, avHtml); não vira questão
+    const vivos = all.filter((t, j) => !REVOG.test(t) && !fora[j]);
+    return {lei:f.id, rot:a[0], key:ref ? null : rotKey(a[0]), ref, all, notas:ps.map(x => x[1] || ""), avisos:ps.map(x => x[2] || ""), fora, vivos:ref ? all : vivos};
   }
   function filtraIncisos(u, faixa){
     const [a, b] = faixa.split("-").map(romano); let dentro = false; const sel = [0];
@@ -247,7 +247,7 @@
     const ini = anc.modo === "busca" ? 0 : (livres.length ? livres[Math.floor(Math.random() * livres.length)] : Math.floor(Math.random() * us.length));
     const pegos = []; let tam = 0;
     for (let i = ini; i < us.length && pegos.length < 4 && tam < ALVO_TXT; i++){
-      const u = us[i], idx = u.sel || u.all.map((_, j) => j), vivos = u.ref ? idx : idx.filter(j => !REVOG.test(u.all[j]));
+      const u = us[i], idx = u.sel || u.all.map((_, j) => j), vivos = u.ref ? idx : idx.filter(j => !REVOG.test(u.all[j]) && !u.fora[j]);
       let sel = vivos;
       const t = vivos.reduce((s, j) => s + u.all[j].length, 0);
       if (t > MAX_ART){   // artigo grande: caput + janela de dispositivos seguidos
@@ -266,7 +266,7 @@
       const f = leis[id], nome = leiNomeCurto(f), sig = leiSigla(f), cab = `### ${nome}${nome.includes(sig) ? "" : ` (${sig})`} — ${String(f.fonte || "").split(/\.\s/)[0]}`;
       const corpo = pegos.filter(p => p.u.lei === id).map(p => {
         const linhas = []; let ant = -1;
-        p.sel.forEach(j => { if (ant >= 0 && j > ant + 1) linhas.push("(…)"); const n = p.u.notas[j]; linhas.push(p.u.all[j] + (n && /ADI|STF|Vide|suspens|inconstitucional/i.test(n) ? ` [nota da fonte: ${n}]` : "")); ant = j; });
+        p.sel.forEach(j => { if (ant >= 0 && j > ant + 1) linhas.push("(…)"); const n = p.u.notas[j]; linhas.push(p.u.all[j] + (n && /ADI|STF|Vide|suspens|inconstitucional/i.test(n) ? ` [nota da fonte: ${n}]` : "") + (p.u.avisos[j] ? ` [aviso conferido: ${p.u.avisos[j].replace("|", ": ")}]` : "")); ant = j; });
         return (p.u.ref || (p.u.key && p.u.key.p) ? `## ${p.u.rot}\n` : "") + linhas.join("\n");   // parte da lei: o modelo vê "## Convenção, art. 9º"
       }).join("\n\n");
       return cab + "\n" + corpo;

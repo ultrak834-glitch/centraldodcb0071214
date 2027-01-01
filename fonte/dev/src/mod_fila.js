@@ -14,6 +14,9 @@
     const od = pgVence("ord").length; if (od) L.push({k:"ord", n:od, t:n => n > 1 ? `${n} ordens de processo` : "1 ordem de processo", m:.6, max:PG_N, f:() => ordemAbre(true)});
     const dg = dgVence().length; if (dg) L.push({k:"dia", n:dg, t:n => n > 1 ? `${n} diagramas` : "1 diagrama", m:.6, max:DG_N, f:() => diagramaAbre(true)});
     const qf = qfVence().length; if (qf) L.push({k:"faz", n:qf, t:n => n > 1 ? `${n} atos de quem faz` : "1 ato de quem faz", m:.15, max:QF_N, f:() => fazAbre(true)});
+    const pl = glVence().length; if (pl) L.push({k:"pal", n:pl, t:n => n > 1 ? `${n} palavras` : "1 palavra", m:.15, max:GL_N, f:() => palAbre(true)});
+    const cx = ctxVence().length; if (cx) L.push({k:"ctx", n:cx, t:n => n > 1 ? `${n} palavras no contexto` : "1 palavra no contexto", m:.25, max:CTX_N, f:() => ctxAbre(true)});
+    const mu = muVence().length; if (mu) L.push({k:"mud", n:mu, t:n => n > 1 ? `${n} regras que mudaram` : "1 regra que mudou", m:.3, max:MU_N, f:() => mudouAbre({so:true})});
     const rz = rzVence().length; if (rz) L.push({k:"rev", n:rz, t:n => n > 1 ? `${n} textos para revisar` : "1 texto para revisar", m:4, max:RZ_N, f:() => reviseAbre(true)});
     const hp = hpVence().length; if (hp) L.push({k:"sup", n:hp, t:n => n > 1 ? `${n} formatos de verdades e mentiras` : "1 formato de verdades e mentiras", m:1.2, max:HP_N, f:() => suponhaAbre(true)});
     const an = anVence().length; if (an) L.push({k:"ana", n:an, t:n => n > 1 ? `${n} redações por dentro` : "1 redação por dentro", m:4, max:AN_N, f:() => anatomiaAbre(true)});
@@ -25,6 +28,8 @@
     const fx = fxVence().length; if (fx) L.push({k:"faixa", n:fx, t:n => n > 1 ? `${n} recursos do Word e do Excel` : "1 recurso do Word ou do Excel", m:.25, max:FX_N, f:() => faixaAbre("", true)});
     const tk = tkVence().length; if (tk) L.push({k:"teclado", n:tk, t:n => n > 1 ? `${n} atalhos` : "1 atalho", m:.2, max:TK_N, f:() => tecladoAbre("", true)});
     const ar = vence(est.ar, k => { const x = /^(.+)\|(\d+)(.*)$/.exec(k); return x && leiFicha(x[1]); }); if (ar) L.push({k:"lacuna", n:ar, t:n => n > 1 ? `${n} artigos` : "1 artigo", m:.8, max:5, f:() => lacunaAbre({venc:true})});
+    const co = cobVence().length; if (co) L.push({k:"cob", n:co, t:n => n > 1 ? `${n} artigos que você cobriu` : "1 artigo que você cobriu", m:.5, max:COB_N, f:() => cobAbre({so:true})});
+    const fb = fbVence().length; if (fb) L.push({k:"branca", n:fb, t:n => n > 1 ? `${n} folhas em branco` : "1 folha em branco", m:4, max:1, f:() => brancoAbre({venc:true})});   // 31/12: mod_tela_branco.js
     const bz = bzVence().length; if (bz) L.push({k:"bizus", n:bz, t:n => n > 1 ? `${n} bizus` : "1 bizu", m:.25, max:BZ_N, f:() => bizusAbre({so:true})});
     const fc = FD ? FD.cards.filter(c => vivo(c) && cxVence(c.id)).length : 0; if (fc) L.push({k:"flash", n:fc, t:n => n > 1 ? `${n} cartões` : "1 cartão", m:.2, max:20, f:() => abrirFlash({modo:"venc", n:20})});
     return L;

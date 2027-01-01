@@ -34,7 +34,7 @@
   }
 
   // ---------- lembrete de inscrição (aba Hoje e cartão da prova) ----------
-  // 27/10/2026: o Douglas paga cada inscrição na véspera do limite (campo "lembrar"). Antes da véspera desse dia
+  // 27/10/2026: ele paga cada inscrição na véspera do limite (campo "lembrar"). Antes da véspera desse dia
   // o aviso fica só no cartão da aba Provas; a partir dela, aparece também no alto da aba Hoje.
   function inscricaoPendente(p){
     if (!p || !(p.status === "ativa" || (p.status === "arquivada" && p.faz_prova)) || !p.inscricao || p.inscricao_paga) return null;   // 19/11/2026: prova arquivada que ele vai fazer também lembra a inscrição
@@ -115,6 +115,7 @@
       <div class="pv-falta">${grande}</div>
       ${insc ? inscricaoHtml(insc, "card") : ""}
       ${corpo}
+      ${p.dia && /^(ativa|aguardando)$/.test(p.status) ? `<button type="button" class="btn" data-diaprova="">Dia da prova e depois</button>` : ""}
       ${acoesDe(p)}
     </article>`;
   }
