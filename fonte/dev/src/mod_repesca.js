@@ -13,7 +13,7 @@
   }
   function rcNova(i){
     const r = {id:i.id, it:i, picked:null, revealed:false, startedAt:Date.now(), mode:"espelho", pratica:true, rc:Math.max(1, feitasHoje() - (rcLe()[i.id] || [0])[0]), mq:null, gr:[]};
-    gdEntra(r); if (!r.mq){ r.mq = espPerto(i); if (!r.mq) r.mode = "original"; } return r;   // na Lógica, com os passos; sem outra questão da regra, a original
+    gdEntra(r); if (!r.mq){ r.mq = espPerto(i) || espOrig(i); if (!r.mq) r.mode = "original"; } return r;   // na Lógica, com os passos; sem outra questão da regra, a original
   }
   async function rcGrava(r, ok){
     const k = (rcLe()[r.id] || [0, 0])[1] + 1; rcMarca(r.id, feitasHoje(), k); r.rcFim = ok || k > 1; if (!r.rcFim || readOnly || !db) return;
@@ -21,7 +21,7 @@
     try { await db.collection("erros").doc(r.id).update({rp}); } catch(e){ handleWriteError(e); }
   }
   const rcHint = r => r.chute ? "Acertou no chute: a regra ainda não está firme. Amanhã ela volta." : r.acertou ? "A regra voltou. A revisão de amanhã continua marcada." : r.rcFim ? "Releia a regra. Amanhã ela volta." : "Releia a regra: ela volta mais uma vez hoje.";
-  const rcTopo = r => `<div class="rp-top"><div><b>Repescagem</b><span>Você errou esta regra há ${r.rc} ${r.rc === 1 ? "questão" : "questões"}. ${r.mode === "original" ? "É a mesma questão" : "A questão é outra"}, e a data da revisão não muda.</span></div>${r.revealed ? "" : `<button type="button" class="btn ghost sm" data-rc-pula>Pular</button>`}</div>`;
+  const rcTopo = r => `<div class="rp-top"><div><b>Repescagem</b><span>Você errou esta regra há ${r.rc} ${r.rc === 1 ? "questão" : "questões"}. ${r.mode === "original" || r.mq && r.mq.par === "original" ? "É a mesma questão" : "A questão é outra"}, e a data da revisão não muda.</span></div>${r.revealed ? "" : `<button type="button" class="btn ghost sm" data-rc-pula>Pular</button>`}</div>`;
   // a próxima do lote: a repescagem que já esperou, ou a seguinte da fila
   function rcSegue(done){
     const q = batch().filter(i => i.id !== done), v = rcVez(done); reviewing = v ? rcNova(v) : q.length ? {id:q[0].id, it:q[0], picked:null, revealed:false, startedAt:Date.now()} : null;

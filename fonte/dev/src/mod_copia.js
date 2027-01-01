@@ -1,7 +1,7 @@
   // ---------- 31/12/2026 (v702): Cópia à mão. Poucas linhas que valem ponto (prazo, regra, gatilho), uma por vez, em letra grande, para o caderno de papel ----------
   // Pedido dele: "eu sempre falei que eu gosto de copiar à mão coisas pra fixar melhor, como: prazos, regras, gatilhos". Ler e copiar sozinho fixa pouco:
   // a cada 3 linhas ele vira a folha e escreve de novo o que sumiu; a linha volta em D+1, D+3, D+7 e D+15, já coberta.
-  // Fontes: prazos do Quadro de prazos (qpLinhas), regras dos erros abertos (rgLista), gatilhos dos erros e dos bizus (BZ). Nada de Atualidades nem de prova arquivada.
+  // Fontes: prazos do Quadro de prazos (qpLinhas), regras dos erros abertos (rgLista), gatilhos dos erros e dos resumos (RES, mod_bizu.js). Nada de Atualidades nem de prova arquivada.
   // Agenda em est.af, chave "cop.<pz|er|bz>:<id>": [passo, data]; passo -1 = ele marcou para copiar e ainda não copiou.
   const CPM_N = 6, CPM_B = 3, CPM_REV = 4, CPM_T = {prazo:"Prazos", regra:"Regras", gatilho:"Gatilhos"};
   const cpmG = d => /portug/i.test(d) ? "Português" : /inform|tecnolog/i.test(d) ? "Informática" : /racioc|matem|estat/i.test(d) ? "RLM e Matemática" : "Direito";
@@ -145,7 +145,7 @@
     const roda = (L, f) => { const m = new Map(), out = []; L.forEach(x => (m.get(f(x)) || m.set(f(x), []).get(f(x))).push(x)); for (let i = 0, mais = true; mais; i++){ mais = false; m.forEach(v => { if (v[i]){ out.push(v[i]); mais = true; } }); } return out; };
     const er = []; try { rgLista().forEach(o => o.er.forEach(i => { const x = cpmErro(i, /^t:/.test(o.k) ? o.nome : ""); if (x) er.push(x); })); } catch(_){}
     roda(er, x => x.t + x.d).forEach(poe);
-    try { roda(bzTodos().filter(b => b.g && !b.meu).map(b => [b, bzPeso(b)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([b]) => { const s = cpmCurta(b.r, 190), g = cpmCurta(b.g, 150); return s && g ? {id:"bz:" + b.id, t:"gatilho", d:cpmG(b.d), p:b.t, s, g} : null; }).filter(Boolean), x => x.d).forEach(poe); } catch(_){}
+    try { roda(resTodos().filter(b => b.g).map(b => [b, resPeso(b)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([b]) => { const s = cpmCurta(b.r, 190), g = cpmCurta(b.g, 150); return s && g ? {id:"bz:" + b.id, t:"gatilho", d:cpmG(b.d), p:b.t, s, g} : null; }).filter(Boolean), x => x.d).forEach(poe); } catch(_){}
     if (FD) try { const q = new Map(qpLinhas().map(o => [o.k, o])), er = [], ou = []; CPM_P.forEach(([k, p, s]) => { const o = q.get("LEI-" + k); if (!o) return; const a = mlK(o.art); (qpSt(o) === "no" ? er : ou).push({id:"pz:" + o.k, t:"prazo", d:"Direito", p:`${p} (${qpSig(o.lei)}, art. ${a.n.toLocaleString("pt-BR")}${a.n < 10 ? "º" : ""}${a.s})`, s:s || o.rg, g:""}); }); er.concat(ou).forEach(poe); } catch(_){}
     cpmMemo = {k, l}; return l;
   }

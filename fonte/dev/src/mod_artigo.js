@@ -4,9 +4,11 @@
   const ART_MAX = 5;
   // 01/01/2027 (v712): aviso preso ao dispositivo (dev/mudou.py grava em lei/*.json: [texto, nota, "rótulo|aviso", fora]); fora 1 = caiu inteiro, 2 = caiu um trecho
   const avHtml = a => { if (!a) return ""; const [r, t] = String(a).split("|"); return `<p class="av-lei" data-av="${esc(r)}"><b>${esc(r)}</b>${esc(t)}</p>`; }, avFora = n => n ? ` data-fora="${n}"` : "";
+  // v725: “o art. 5º, LXII, manda… (o MP aparece no art. 306 do CPP)”: a lei do comentário entre parênteses não é a do artigo principal
+  const artFora = t => { const s = t.replace(/\((?=[^()]*\barts?\.\s*\d)[^()]*\)/gi, " "); return s === t ? t : /\barts?\.\s*\d/i.test(s) ? s : t.replace(/\(([^()]*\barts?\.\s*\d[^()]*)\)/gi, ", $1, "); };   // e o artigo que só aparece entre parênteses também conta
   function artCitado(it){
     if (!FD || !it) return null;
-    const disc = it.disciplina || it.disc || "", fts = [it.fonte && String(it.fonte).split(/\s+—\s+“/)[0], it.regra, it.assunto, it.explicacao].filter(Boolean).map(t => String(t).replace(/\bLei (?:Estadual )?SP (?=\d)/g, "Lei "));
+    const disc = it.disciplina || it.disc || "", fts = [it.fonte && String(it.fonte).split(/\s+—\s+“/)[0], it.regra, it.assunto, it.explicacao].filter(Boolean).map(t => artFora(String(t).replace(/\bLei (?:Estadual )?SP (?=\d)/g, "Lei ")));
     if (!DISC_LEGAL.test(disc) && !fts.some(t => leisNoTexto(t).length)) return null;
     // a lei pode estar num campo e o artigo em outro ("Art. 243, IX" na regra, "Lei 10.261" no assunto)
     const leis = fts.flatMap(t => refsDe(t).filter(r => r.lei && leiFicha(r.lei)).map(r => r.lei)), ds = DISC_LEGAL.test(disc) ? leisDaDisc(it.concurso || alvo(), disc).filter(leiFicha) : [];
@@ -36,7 +38,8 @@
     else if (sub.length){ const b = (mk.al && sub.find(x => x.t.startsWith(mk.al + ")"))) || sub.slice().sort((x, y) => y.n - x.n)[0]; if (mk.al && b.t.startsWith(mk.al + ")")) b.n = 9; if (b.n >= 2) b.hit = true; }
     if (!hs.length){ if (m && m.n >= 3) ord.slice(0, 2).filter(x => x.n >= Math.max(3, m.n - 1)).forEach(x => { x.hit = x.v = true; }); }
     else if (!sub.length && m && !m.hit && m.i > 0 && m.n >= 3 && Math.max(...hs.map(x => x.n)) === 0 && !outroPar){ hs.forEach(x => { x.hit = false; }); m.hit = m.v = true; av = `<span class="hint">A anotação cita outro inciso ou parágrafo; o trecho que trata disto é o destacado.</span>`; }
-    const curto = L.length <= ART_MAX || tudo; if (!curto) L.filter(x => !x.v).sort((x, y) => y.n - x.n).slice(0, Math.max(0, 3 - L.filter(x => x.v).length)).forEach(x => { if (x.n >= 2) x.v = true; });
+    const exMin = hs.some(x => x.n > 0 && x.hit) ? Math.max(4, ...hs.map(x => x.n)) : 2;   // v725: com o inciso citado já à vista, outro trecho só entra se falar do mesmo tanto
+    const curto = L.length <= ART_MAX || tudo; if (!curto) L.filter(x => !x.v).sort((x, y) => y.n - x.n).slice(0, Math.max(0, 3 - L.filter(x => x.v).length)).forEach(x => { if (x.n >= exMin) x.v = true; });
     let h = "", pulou = false; L.forEach(x => { if (!curto && !x.v){ pulou = true; return; } if (pulou){ h += `<p class="art-p">(…)</p>`; pulou = false; } h += `<p${x.hit ? ' class="art-hit"' : ""}${avFora(a[1][x.i][3])}>${esc(x.t)}</p>${avHtml(a[1][x.i][2])}`; }); if (pulou) h += `<p class="art-p">(…)</p>`;
     return h + av + `<div class="row">${curto ? "" : `<button type="button" class="btn ghost sm" data-art-tudo>Artigo inteiro</button>`}<button type="button" class="btn ghost sm" data-lacuna data-lac-ver="">Lacunas</button><button type="button" class="btn ghost sm" data-leiver="${esc(c.lei + "|" + keyArt(Object.assign({p:""}, c.k)))}">Abrir na lei seca</button></div>`;
   }

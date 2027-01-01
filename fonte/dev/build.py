@@ -22,7 +22,8 @@ inj = {
   'INCID': json.dumps(json.load(open('src/incid.json', encoding='utf8')), ensure_ascii=False, separators=(',', ':')),
   'ANCORAS': json.dumps({k: v for k, v in json.load(open('src/ancoras.json', encoding='utf8')).items() if k != '_'}, ensure_ascii=False, separators=(',', ':')),   # 21/10/2026: assunto do edital → artigos da lei
   'AULAS': rd('src/aulas.json'),   # 07/11/2026: aulas do Estratégia por assunto do TJ-SP e da PM SC (mod_aulas.js)
-  'BIZUS': rd('src/bizus.json'),   # 22/12/2026: bizus prontos (dev/gen_bizus.py, mod_bizu.js)
+  'BIZUS': rd('src/bizus.json'),   # v725: só mnemônicos que existem, com fonte (dev/bizus.py, mod_bizu.js)
+  'RESUMOS': rd('src/resumos.json'),   # v725: regra de uma linha e gatilho por artigo (lei seca e Cópia à mão)
   'MUDOU': rd('src/mudou.json').replace('</', '<\\/'),   # 01/01/2027: o que mudou na lei do edital (dev/mudou.py, mod_mudou.js)
   'GLOS': rd('src/glossario.json').replace('</', '<\\/'),   # 01/01/2027: Palavras (dev/glossario.py, mod_tela_palavras.js)
   'PROVAS': json.dumps(json.load(open('src/provas.json', encoding='utf8')), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),

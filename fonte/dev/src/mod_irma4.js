@@ -46,36 +46,28 @@
   }
   // quanto um texto solto (a regra de uma questão gerada na hora) fala do mesmo que a regra do erro
   function isNota(it, tx){ const g = isGrupo(it); if (!g || !FD) return 0; const P = isPerfil(it, isBase(g)), B = new Set([...isPal(tx), ...isAsp(tx)]); let v = 0; P.A.forEach((d, w) => { if (B.has(w)) v += d; }); return P.tem ? v / P.na : 0; }
-  // espelho sem IA: 1) questão pronta da mesma regra, ainda não usada; 2) questão montada na hora, da mesma regra; 3) a pronta já usada há mais tempo; 4) a mais próxima do assunto
+  // espelho sem IA: 1) questão pronta da mesma regra, ainda não usada; 2) questão montada na hora, da mesma regra; 3) a pronta já usada há mais tempo
   function espPerto(it){
-    const iq = espIrma(it); if (iq && !iq.ja) return iq; const t = espAssTipo(it); let m = null, v = -1;
-    if (t && t !== "tx") for (let k = 0; k < 8 && v < IS_REGRA; k++){ const q = espPorAssunto(it); if (!q) break; const n = isNota(it, `${q.regra || ""} ${q.gatilho || ""}`); if (n > v){ v = n; m = q; } }
-    if (m && v >= IS_REGRA) return Object.assign(m, {par:"regra"}); if (iq) return iq;
-    const l = isGrupo(it) ? isLista(it).filter(o => o.tema || o.a) : []; if (l.length && l[0].n >= 25) return irMonta(it, irVez(it, l), "assunto");
-    return m || (t === "tx" ? espPorAssunto(it) : null);
+    const iq = espIrma(it); if (iq && !iq.ja) return iq; const t = espAssTipo(it);
+    if (/^pt\b/.test(it.ger || "")) for (let k = 0; k < 8; k++){ const q = espLocal(it); if (!q) break; if (mrMesma(it, q)) return Object.assign(q, {par:"regra"}); }
+    if (t && t !== "tx") for (let k = 0; k < 8; k++){ const q = espPorAssunto(it); if (!q) break; if (mrMesma(it, q)) return Object.assign(q, {par:"regra"}); }
+    return iq;   // v725: nada do “mesmo assunto”; sem a mesma regra, volta a própria questão (mrTraz, mod_irma5.js)
   }
-  // o banco de questões chega logo depois da abertura. Sem ele, a primeira questão da revisão saía do gerador, só do mesmo assunto: agora a tela espera por ele (no máximo 2,5 s)
+  // o banco de questões chega logo depois da abertura. Sem ele, a primeira questão da revisão saía do gerador, só do mesmo assunto: agora a tela espera por ele (no máximo 4 s)
   function rvEspera(r, it){
     if (FD || fdErr || r.fdOk || (mirrors[it.id] && mirrors[it.id].q) || !(DISC_LEGAL.test(it.disciplina || "") || isGrupo(it))) return false;
-    if (!r.fdW){ r.fdW = 1; const vai = () => { r.fdOk = 1; if (reviewing === r && !r.mq) renderReview(); }; Promise.race([fdLoad(), new Promise(z => setTimeout(z, 2500))]).then(vai, vai); } return true;
+    if (!r.fdW){ r.fdW = 1; const vai = () => { r.fdOk = 1; if (reviewing === r && !r.mq) renderReview(); }; Promise.race([fdLoad(), new Promise(z => setTimeout(z, 4000))]).then(vai, vai); } return true;
   }
   setTimeout(() => { if (!FD && !fdErr) fdLoad().catch(() => {}); }, 900);
-  const PAR_TX = {regra:"mesma regra, outra questão", artigo:"mesmo artigo, outra questão", assunto:"mesmo assunto, outra questão"};
-  // correção do espelho: primeiro a regra da questão que ele acabou de responder; depois a do erro, que é a que precisa ficar
+  const PAR_TX = {regra:"mesma regra, outra questão", artigo:"mesmo artigo, outra questão", assunto:"mesmo assunto, outra questão", original:"a sua questão, em outra ordem"};
+  // correção do espelho: a regra da questão que ele acabou de responder. A do erro, quando é outro texto, fica na gaveta (v725, rvAntiga)
   const rvIgual = (a, b) => { const A = new Set(isPal(a)), B = new Set(isPal(b)); let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return !A.size || !B.size || n >= .8 * Math.min(A.size, B.size) && Math.max(A.size, B.size) <= 1.6 * Math.min(A.size, B.size); };
-  // na lei, a regra do erro que copia o artigo não se repete: o texto do artigo já vem logo abaixo
-  const rvDuas = (it, mq) => { const q = String(mq.regra || ""), e = String(it.regra || ""); return !!q && !!e && mq !== it && !rvIgual(q, e) && !(/^\s*arts?\. ?\d/i.test(e) && mq.par !== "assunto" && artCitado(it)); };
+  const rvDuas = (it, mq) => { const q = String(mq.regra || ""), e = String(it.regra || ""); return !!q && !!e && mq !== it && !rvIgual(q, e); };
   const rvPrim = (it, mq) => { const q = String(mq.regra || ""), e = String(it.regra || ""); return rvDuas(it, mq) ? q : q && e && q.length < e.length && !mq.irma ? e : q || e; };
   function rvRegras(it, mq){
     const gat = g => g ? `<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(g)}</div>` : "";
-    if (!rvDuas(it, mq)) return `<div class="rule">${esc(rvPrim(it, mq))}</div>${gat(it.gatilho || mq.gatilho)}`;
-    return `<div class="rule"><small class="rv-rt">Nesta questão</small>${esc(mq.regra)}</div>${mq.gatilho && mq.gatilho !== it.gatilho ? gat(mq.gatilho) : ""}<div class="rule rv-r2"><small class="rv-rt">${mq.par === "assunto" ? "A regra do seu erro, do mesmo assunto" : "A regra do seu erro"}</small>${esc(it.regra)}</div>${gat(it.gatilho)}`;
+    return `<div class="rule">${esc(mq.par === "original" ? mq.regra : rvPrim(it, mq))}</div>${gat(mrGat(it, mq))}`;
   }
-  // bizu e ficha escolhidos pela regra do erro, e não pelo nome do assunto (um erro de silogismo recebia o bizu de conjuntos, e um de e-mail, a ficha do processo eletrônico)
-  const isBzT = new WeakMap();
-  function isNotas(it, l, tx){
-    const g = isGrupo(it); if (!g || typeof FD === "undefined" || !FD) return null; const P = isPerfil(it, isBase(g)); if (!P.tem) return null;
-    return l.map(b => { let B = isBzT.get(b), v = 0; if (!B){ const t = tx(b); isBzT.set(b, B = new Set([...isPal(t), ...isAsp(t)])); } P.A.forEach((d, w) => { if (B.has(w)) v += d; }); return v / P.na; });
-  }
+  // ficha escolhida pela regra do erro, e não pelo nome do assunto (um erro de e-mail recebia a ficha do processo eletrônico). O bizu: bzDoErro (mod_bizu.js)
   function isFicha(it){ const c = {}; let m = ""; isLista(it).slice(0, 6).forEach(o => { const f = o.q.fi; if (f && fichaById(f) && (o.mesma || o.a)){ c[f] = (c[f] || 0) + o.n; if (!m || c[f] > c[m]) m = f; } }); return m; }
   if (window.__SEED) window.__is = {lista:isLista, nota:isNota, perto:espPerto, regras:rvRegras}; if (window.__SEED) window.__ff = i => { const r = fichaFor(i); return r ? [r.f[0], r.f[1].slice(0, 60)] : null; };   // só no teste

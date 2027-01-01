@@ -23,7 +23,7 @@
   function avDe(id){
     if (readOnly || !estLoaded || !db) return null;
     if (id === "g-play"){ const r = run, q = r && r.qs[r.idx]; if (!q || !q.enunciado || !q.alternativas || G.mode === "red" || (typeof altAtivo === "function" && altAtivo())) return null; return {o:q, resp:r.cfg.mode === "sim" ? !!r.finished : !!q.picked, regra:q.regra}; }
-    if (id === "review"){ const r = reviewing; if (!r || !r.it || r.it.exemplo) return null; const esp = r.mode === "espelho"; return esp && !r.mq ? null : {o:r, esp, resp:!!r.revealed, regra:r.it.regra || (esp ? r.mq.regra : "")}; }
+    if (id === "review"){ const r = reviewing; if (!r || !r.it || r.it.exemplo) return null; const esp = r.mode === "espelho" && !(r.mq && r.mq.par === "original"); return esp && !r.mq ? null : {o:r, esp, resp:!!r.revealed, regra:(esp ? r.mq.regra : "") || r.it.regra}; }
     const it = folha && folha.tipo === "teste" && folha.qs && folha.qs[folha.pos]; return it ? {o:it, resp:!!it.resp, regra:it.q.c} : null;
   }
   function avPainel(d){
@@ -60,7 +60,7 @@
   function avProxRev(){ const q = batch(); reviewing = q.length ? {id:q[0].id, it:q[0], picked:null, revealed:false, startedAt:Date.now()} : null; renderReview(); renderStats(); }
   async function avRevisao(m, tx){
     const r = reviewing, it = r.it; r.avA = "";
-    if (r.mode === "espelho" && r.mq){   // só o espelho sai; a revisão do erro continua com outra questão
+    if (r.mode === "espelho" && r.mq && r.mq.par !== "original"){   // só o espelho sai; a revisão do erro continua com outra questão
       const mq = r.mq, id = avId(mq); avGrava(id, m, tx, avRef(mq)); mq.av = m; persistMirror(mq, {av:m});
       if (r.revealed && !r.pratica && r.acertou === false){   // o erro não valeu: a revisão volta a como estava antes da resposta
         const a = {etapa:it.etapa || 0, dominada:!!it.dominada, proxima_revisao:it.proxima_revisao || today(), historico:it.historico || [], reincidente:!!it.reincidente, certeza:!!it.certeza};
