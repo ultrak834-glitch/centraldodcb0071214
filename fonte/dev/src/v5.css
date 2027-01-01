@@ -936,3 +936,5 @@ mark.cob{background:color-mix(in srgb,var(--gold,#d9a441) 30%,transparent);color
 /* V5 v721: tamanho da letra (o build põe --tz em todo tamanho em px até 24). Topo e abas crescem menos */
 V5 :is(#v5-bar,#v5-side){--tz:var(--tzc,1)}V5 .v5m-top{flex-wrap:wrap}V5 .v5m-t{min-width:0;flex:1 1 calc(130px*var(--tz,1))}V5 .v5m-t .lnk{white-space:normal;text-align:left}V5 .v5r-i{--tz:1}V5 body.v5-aj header.top .tz :is(button,output){font-size:16px}V5 body.v5-aj header.top .tz output{min-width:3.4em}
 @media print{:root{--tz:1!important;--tzc:1!important}}
+/* v723: tempo por matéria no simulado */
+.rtm-s .rtm-p{margin:12px 0 0}.rtm-q{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.rtm-q>span{width:100%;color:var(--muted);font-size:13px}html.v5 .rtm-q .chip{min-width:44px;min-height:44px;justify-content:center;font-variant-numeric:tabular-nums}.rtm-s .rtm-t{margin-top:12px}.rtm-s .rtm-t b{text-align:right}.rtm-t .at b{color:var(--red)}

@@ -396,7 +396,7 @@
     const v5Gat = k => { setTab("gerador"); window.scrollTo(0, 0); const b = document.querySelector(`#g-atalhos [data-gat="${k}"]`); if (b) b.click(); };
     const bg0 = abrirBuscaGlobal; abrirBuscaGlobal = function(){
       const r = bg0.apply(this, arguments), inp = $("cmdk-in"), res = $("cmdk-res"); if (!inp || !res) return r;
-      $("sheet-t").textContent = "Buscar"; inp.placeholder = "Assunto, lei, ficha, erro ou ação";
+      $("sheet-t").textContent = "Buscar"; inp.placeholder = "Assunto, lei, questão, erro ou ação";
       const cx = document.createElement("div"); cx.className = "v5-cmd"; res.before(cx);
       const pinta = () => { const q = normTxt(inp.value.trim()), ps = q.split(/\s+/).filter(Boolean);
         const l = v5Acoes.map((a, i) => [a, i]).filter(([a]) => ps.every(p => normTxt(a[0] + " " + a[1]).includes(p))).slice(0, q ? 4 : 9);
