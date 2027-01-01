@@ -338,7 +338,7 @@ vk-que-3|O segundo retoma “advogados”: os quais tinham prazo.|O “de” é 
 vk-paral-1|“A resumir” é verbo; “leitura” e “argumentação” são nomes.|Dois verbos e um nome no fim.|Três formas: oração com “que”, verbo e nome.|Três formas: infinitivo, nome e gerúndio.|
 vk-paral-2|“Compete” impõe tarefa; não pede favor.|São deveres, não suposições.|O infinitivo, aqui, não marca tempo.||Ações feitas iriam para o passado: distribuiu, controlou.
 vk-separt-1|Passiva: relógios são consertados.||Passiva: os documentos foram analisados.|Passiva: o edital foi publicado.|Passiva: casas são vendidas.
-vl-separt-1||Na passiva, o sujeito sofre a ação: “foi divertido” não cabe.|“Caso” não cabe: não há condição.||
+vl-separt-1||Na passiva, o sujeito sofre a ação: “foi divertido” não cabe.|“Caso” não cabe: não há condição.|“Isto” não cabe no lugar da oração: não é integrante.|O sujeito está na frase: o menino.
 vq-sin-3|“Ao escrivão” completa “entregou”; não indica lugar nem tempo.|O sujeito é “o advogado”.|Predicativo daria uma qualidade; o recurso é a coisa entregue.|Inverteu: sem preposição é o direto; com “a”, o indireto.|
 vq-sin-6|Diz de quem é a sessão: adjunto adnominal.|É o sujeito de “abriram”.||Lugar: adjunto adverbial.|Explica “a sessão”: aposto.
 wa-paral-1|Um nome (a saída) e uma oração (que fechassem).||Um verbo com “para” e um nome (o fechamento).|Uma oração com “que” e outra com “para”.|Uma oração com “que” e um gerúndio.
@@ -2633,3 +2633,1082 @@ yf-x-6|É o maior de todos.|É o segundo maior.|Seria o segundo se o 3 contasse 
 vi-win-4||Ctrl+P imprime.|F3 pesquisa; não renomeia.|F5 atualiza, e Alt+F4 fecha a janela.|F4 abre a barra de endereço, e Alt+Tab alterna janelas.
 vk-nomearq-1||As aspas são proibidas.|A interrogação é proibida.|A barra é proibida.|Os dois-pontos são proibidos.
 vl-busca-1|filetype: é para tipo de arquivo.|O traço não é o sinal de intervalo.||Dois-pontos não são o sinal de intervalo.|São três pontos, e site: pede um domínio.
+vk-futsub-1|São do passado; pediriam “me avisaria”.|São infinitivos; “quando” pede o futuro do subjuntivo.|O futuro do subjuntivo de ver é vir.|O futuro do subjuntivo de ter é tiver.|
+wa-dever-1|Seria em “ele deve estar chegando”.|Há prazo e ordem, sem hesitação.|Seria “quero que entregue”.|Seria “ele me deve 50 reais”.|
+vg-cls-1|Indica concessão: algo contra o esperado.||Indica causa; aqui é tempo.|Indica condição, mas o juiz já entrou.|Indica concessão e pediria o subjuntivo.
+vk-advcau-1|Seria “veio de ônibus”.|Seria “chorava em silêncio”.|Seria “chorava muito”.|Seria “chorava para ganhar colo”.|
+vp-cls-6|Seria “se o sistema cair”.|Seria “como manda a lei”.||Seria “rápido como um raio”.|A consequência é o adiamento, na outra oração.
+vp-cls-7|“Como” só é causa no começo da frase: “como chovia”.||Não marca o momento da redação.|Não compara dois graus.|Não há nada contra o esperado.
+wa-sufixo-1|É o ato de batizar.|É tremor de terra; aí não há sufixo.|É desastre natural; aí não há sufixo de doutrina.|É precipício; aí não há sufixo.|
+wd-aux-1||Seria “pode entrar”.|Seria “alguém chegou”.|Seria “devia ter chegado antes”.|Seria “deve assinar”.
+wd-circ-1||Seria com pessoa: “com o colega”.|Seria “com calma”.|Seria “com o vento, a porta bateu”.|Seria “para pegar a peça”.
+wd-circ-2|Seria com objeto usado: “com a chave”.|Seria “com pressa”.||Seria “com a chuva, atrasou”.|Seria “lutou com o rival”.
+wd-circ-3|Seria “veio de Minas”.|Seria “roupa de festa”.||Seria “falou de política”.|Seria “ficou de pé”.
+wd-circ-4||Seria “até a porta”.|Seria “talvez o juiz”.|Seria “até as 18 horas”.|Seria “menos o juiz”.
+e4|Prevê o futuro, como o horóscopo.||Tenta convencer, como campanha e sermão.|Mostra sentimentos do autor.|Cria regras, como lei e estatuto.
+p2|Indica causa.||Indica conclusão.|Indica condição.|Indica proporção.
+vg-pon-5|Acrescenta outra coisa; o trecho diz qual é a coisa.|Opõe, e não há contraste.|Conclui; o trecho só explica.|Concede, e não há contraste.|
+vs-pon-6|Marcam fala ou citação.|Marcam interrupção ou suspense.|Separam itens ou orações longas.|Anunciam o que vem; não isolam um trecho no meio.|
+lpv-2-q2|“A respeito” não tem crase, tempo passado pede há e hora pede às.||Tempo passado pede há, não à.|“A respeito” não tem crase, e “às 9h” tem.|Tempo passado pede há, não a.
+vg-cra-1|Comparecer à sessão tem crase; antes de “uma”, não há.|“Há” não serve para hora que ainda vem.||Antes de “uma” não há crase.|Comparecer pede a, e sessão pede artigo: à.
+vg-cra-3|É verbo: existir ou tempo passado.|Petição está no singular.|Petição é feminino.|Falta o artigo: ao pedido vira à petição.|
+vp-cra-10|Brasília não leva artigo, e o próprio lar não tem crase.|Falta a crase em à Bahia, e o próprio lar não tem.|Falta a crase em à Bahia, e Brasília não leva artigo.||O próprio lar não leva artigo: volto a casa.
+vp-cra-2|“A partir” não tem crase, a hora tem, e o futuro pede a.|Hora com “das” pede às, e “daqui a” não tem crase.|Antes de verbo (partir) não há crase.|“Há” é passado; daqui a dez dias é futuro.|
+vp-cra-8|Referir-se pede a: à situação, àquela.|Falta a crase em à situação, e sobra antes do plural.||Falta a crase em àquela.|A no singular antes de plural não tem crase.
+vs-cra-3|Das 13 h pede às 17 h.|Das pede às, e de segunda pede a sexta, sem crase.|17 horas é plural: às.||De segunda, sem artigo, pede a sexta, sem crase.
+vs-cra-4||“Dali a uma hora” é distância no tempo, sem crase.|Trocou: a hora do relógio é que leva crase.|A hora do relógio leva crase.|Há é tempo passado; aqui é a hora do relógio.
+vs-cra-8|No plural seria às peças.|Falta a crase: às peças.||Falta a crase: ao filme vira à peça.|Antes de “uma” não há crase.
+we-cra-3|Falta a crase: aos outros vira às outras.||Faltam as duas: ao que vira à que, e aos vira às.|Há é verbo; aqui é àquela que.|Falta a primeira: ao que recorreu vira à que.
+lpv-3-q1|Indica causa.|Indica causa.||Indica conclusão.|Indica condição.
+lpv-3-q2|Seria “embora”.||Seria “portanto”.|Seria “para que”.|Seria “desde que”.
+vp-coe-5|Indica oposição.|Indica algo contra o esperado.||Indica causa; só parece com portanto.|Indica oposição.
+vp-coe-8|Seria “para que”.|Seria “caso”.|Seria “na medida em que”.||Seria “tanto quanto”.
+vq-coe-2|Seria “porque”.||Seria “para que”.|Seria “embora”.|Seria “se”.
+vq-coe-3|Seria “para que”.||A causa é falar baixo, na oração anterior.|Seria “tão baixo quanto”.|Seria “se”.
+vq-coe-6|Indica causa.|Indica conclusão.||Acrescenta, não opõe.|Indica conclusão.
+wd-hip-3|Retoma por pronome, não por hiperônimo.|É repetição.|É o transmissor, não a categoria da dengue.||É sintoma, não a categoria.
+vg-reg-2|Referir-se pede a; discordar pede de.||Discordar pede de, não com.|Trocou: referir-se a, discordar de.|Referir-se pede a, não em.
+vg-reg-5||Lembrar-se e esquecer-se pedem de, não em.|Esquecer-se pede de.|Lembrar-se pede de.|Com o “se”, lembrar pede de.
+vp-reg-5|Com “aos”, a informação vem sem preposição: que.||Com “os”, a informação pede de: de que.|Com “os”, a preposição é de, não a.|As duas preposições juntas sobram.
+wj-reg-2|Falta a preposição: assistir ao filme.||Assistir, no sentido de ver, pede a, não em.|Falta a preposição: seria ao qual.|Assistir pede a, não de.
+wj-reg-3|Seria com desconfiar: desconfio de.||Confiar pede em, não a.|Falta a preposição em.|Seria com contar: conto com.
+wj-reg-6|Com “o réu” vem da, e com “ao réu” vem a.|Com “ao réu”, a data vem sem preposição.||Trocou a ordem.|Com “o réu”, a data pede de: da data.
+lpv-6-q1|Seria “até amanhã”.||Seria “exceto” ou “menos”.|Seria “aliás” ou “ou melhor”.|Seria “porque”.
+vi-figv-3||Diz o contrário do que se pensa.|Põe opostos lado a lado.|Dá ação humana a uma coisa; aqui ela é comparada.|Seria sem o “como”: a notícia foi uma bomba.
+vi-figv-5|Repete a mesma ideia, como “subir para cima”.|Seria com “como”.|Diz o contrário do que se pensa.|Suaviza; aqui há exagero.|
+vi-figv-6||Troca um nome por outro ligado a ele: “ler Machado”.|Diz o contrário do que se pensa.|Põe opostos lado a lado.|Exagera; aqui a frase suaviza.
+vi-sin-1|Pediram detalhes porque era curto, não confuso.|Nada na frase fala de rigor.||É atrasado.|É a favor.
+vi-sin-10|Seria iníqua, palavra parecida.|Seria morosa.||Seria onerosa.|Seria nociva, quase o contrário.
+vi-sin-11|Dar pouco não é ser injusto.|Nada fala de pressa.|Ele decidiu: deu poucas.||É o contrário.
+vi-sin-12|Fala do tom, não de fugir do assunto.||Fala do meio, não do conteúdo.|Fala do tamanho.|É quase sinônimo de evasiva.
+vi-sin-13||É o contrário.|É mostrar.|É causar; a preocupação já existia.|É não dar atenção.
+vi-sin-15|Vem antes da decisão.|Seria indeferiu.|Seria diferiu, com I.||Seria diferenciou.
+vi-sin-16|Seria prescrever.||É quase o contrário.|É criar regras de uso, não proibir.|Seria postergar.
+vi-sin-17|Seria presteza.||Seria determinação.|É falta de crença; só o som é parecido.|Seria descrição, com E.
+vi-sin-19|É quase sinônimo.||Fala de quem não se manifesta.|É próxima do sentido original.|Fala de quem comparece.
+vi-sin-2|Fala de idade, não de duração.|É sinônimo.||É próxima do sentido original.|Fala de serventia.
+vi-sin-20|É encurtar.|É o contrário.|É dizer antes da hora.|É debater, sem chegar à resposta.|
+vi-sin-21|Eles assinaram, logo estavam lá.|Demorar não é raiva.|Quem está convencido não demora.||Quem está satisfeito não demora.
+vi-sin-22|Nada fala de esforço.|Só lembra “pendente”.||É o contrário.|Nada fala de tempo.
+vi-sin-25|É sinônimo.|Cancelar é desistir, não mudar a data.||É terminada.|É divulgada.
+vi-sin-26|Quem confunde não prende a plateia.|Seria lacônico ou conciso.|É quase o contrário.|Ter fama não é falar bem.|
+vi-sin-3|É não dar atenção.|É o contrário.||É mostrar.|É medir.
+vi-sin-4|É próxima do sentido original.|Fala de confiança, não de tamanho.|É quase sinônimo.||É o efeito que ela causou na plateia.
+vi-sin-6|É quase o contrário.||É encurtar.|Seria postergou.|Seria retificou, com RE.
+vi-sin-7|É sinônimo.|Fala de interesse, não de trato.||Quem fala pouco pode ser gentil.|É sinônimo.
+vi-sin-9|É encurtar.|É tornar desnecessária.||É pôr outra no lugar.|É o contrário.
+vl-vocab-1||É falta de juízo.|É pôr-se no lugar do outro.|É falta de capacidade.|É vergonha de se expor.
+vq-fig-5|Põe opostos lado a lado.|Troca um nome por outro ligado a ele.||Exagera.|Suaviza.
+vq-fig-6|Seria com “como”.|Suaviza.|Troca um nome por outro ligado a ele.|Exagera.|
+vq-sig-1|Vem antes da decisão.|Seria indeferiu.|Vem antes da decisão.|Seria diferiu, com I.|
+vq-sig-10|É contar como é.|Vem depois do abuso; coibir é impedir.|É dizer antes que vai ocorrer.|É o contrário.|
+vq-sig-12|Fala de duração, não do resultado.|Fala de quem espera, não do resultado.|A espera pode ser longa e dar certo.|Fala de quem espera, não do resultado.|
+vq-sig-13|É quase o contrário.|É quem só pensa em si.|É fora do comum.||É quem muda a toda hora.
+vq-sig-2|É o contrário.|Fala da verdade, não do tamanho.|Fala de sentimento, não do tamanho.||Dizer pouco não é dizer mal.
+vq-sig-3||É quase sinônimo.|Fala de zelo.|Fala de qualidade.|Fala de clareza, não de tamanho.
+vq-sig-4||É o contrário.|Fala de duração.|É mostrar.|Vai além: mitigar só abranda.
+vq-sig-9|É quase o contrário.|Nada fala de memória.|Seria postergou.||Seria retificou, com RE.
+vq-sin-5|O sujeito é “São Paulo”.|É “sob chuva”.|Viria depois de verbo de ligação: “é a maior cidade”.||Seria chamamento: “São Paulo, acorde!”.
+vz-adjres-1|É por acaso; “justamente” indica a hora certa.|Chegou quando os casos começavam, não depois.|“Justamente na semana” mostra que não foi rotina.|É o contrário: chegou quando era preciso.|
+vz-adjres-2||É o contrário: ele fez de tudo.|Quem repete e pergunta tem paciência.|Nada mostra que ele se ache superior.|Repetiu para ajudar, não por falar demais.
+wc-sx-15|Seria “se”.|A causa são os muitos processos, na oração anterior.|Seria “tantos quanto”.|Seria “para que”.|
+wc-vb-2|O futuro do subjuntivo de ver é vir.|“Peça que” pede o subjuntivo: venha.||Vier é do verbo vir, de chegar.|Seria vir, de ver, e venha, de vir.
+wc-vb-5|É passado; “se houver” aponta para o futuro.|É passado; “se houver” aponta para o futuro.||É subjuntivo; a oração principal pede pedirá.|É um passado anterior a outro passado.
+wc-vb-7|É do subjuntivo: que eu requeira.|É do passado: ontem eu requeri.|Falta o i: requeiro.|Essa forma não existe.|
+we-que-8||Indica concessão.|Indica consequência.|Indica proporção.|Indica causa.
+wi-sig-11||Faltar dado não é mentir.|Seria pecar pelo excesso; aqui é pela falta.|É quase o contrário.|É o sentido religioso; aqui é figurado.
+wi-sig-3|Fala de força.|Fala de justiça.|Fala de duração.|É o contrário.|
+wi-sig-5|Ceder não é ser injusta.|Ela notou o atraso e o aceitou.||É o contrário.|Nada mostra deboche.
+wi-sig-6|Fala de dúvida, não de tamanho.||É sinônimo.|Fala de poder mudar ou não.|É sinônimo.
+wi-sig-7|É não levar em conta.|É o contrário.|É criar.||É encurtar.
+ye-cls-1|Seria “após a audiência”.|Seria “por telefone”.||Seria “por medo”.|Seria “sobre a mesa”.
+ye-cls-10|Seria “para que”.|Seria “tanto quanto”.||Seria “porque”.|Seria “se”.
+ye-cls-11|Seria “embora”.|A causa é falar baixo, na oração anterior.|Seria “para que”.|Seria “tão baixo quanto”.|
+ye-cls-13||Seria “quando percebemos”.|Seria “não sairá sem que assine”.|Seria “porque percebemos”.|Seria “para que víssemos”.
+ye-cls-15|É para ordem ou pedido: “defira logo”.|É para o que é dado como certo: “o juiz defere”.|Não indica a pessoa nem a dúvida: “deferir”.|Indica ação em curso: “deferindo”.|
+ye-cls-16||Nem todo -mente é modo: aqui cabe talvez.|Seria “certamente”.|Seria “muito”.|Seria “brevemente”.
+ye-cls-5|Seria “chorou de dor”.|Seria “falou de política”.||Seria “mesa de Ana”.|Seria “veio de Minas”.
+ye-cls-7|Seria “enviados pelo escrevente”.|Seria “enviados para consulta”.||Seria “adiado por falta de luz”.|Seria “parados por dois meses”.
+vk-dever-2|Seria “deve ter saído”.|Seria “ficou saindo”.|Seria “anda saindo”.||Seria “está para sair”.
+vq-pv-2|O presente é intervém, e falta o passado: conteve.||Intervir segue vir: interveio. Conter segue ter: conteve.|Conter segue ter: conteve.|Intervir segue vir: interveio.
+vq-pv-4|“Se houvesse” mostra que não ocorreu.|A forma em -ria não dá certeza.|O hábito do passado seria “andavam”.||A ordem seria com o imperativo.
+vq-pv-7|Indicativo: fato habitual.|“Certamente” e o indicativo dão certeza.||Imperativo: é uma ordem.|Indicativo: fato passado.
+wa-vozat-1||Seria de “seriam limpas”.|Seria de “têm sido limpas”.|Trocou quem limpa por quem é limpo.|Seria de “foram limpas”.
+vg-cls-5|Caso indica condição, e a audiência já ocorreu.|Como, no início, indica causa; a chuva não foi a causa.|Trocou: a chuva é o obstáculo, não a causa.|Se indica condição, e portanto é conclusão.|
+vg-cls-7||“Afim” é semelhante; finalidade é a fim de.|“Aonde” pede verbo de movimento.|“Ao encontro de” é a favor de; aqui há oposição.|“Afim” é semelhante, e “onde” é só lugar.
+vk-convers-2||Continua advérbio: modifica “falou”.|Continua adjetivo: qualifica “resposta”.|Continua advérbio: nega o verbo.|Continua verbo.
+vk-sufixo-1||Nenhum dos dois forma qualidade ou quantidade.|-ismo não indica lugar; seria redação.|Trocou a ordem.|Aumento é -ão, e diminuição é -inho.
+vk-sufixo-2|Coreano leva E: vem de Coreia.||Acriano leva I, e coreano leva E.|Açoriano leva I.|Açoriano e acriano levam I.
+vp-cls-10|Seria “aliás” ou “ou melhor”.|Seria “menos” ou “exceto”.|Seria “até a porta”.|Seria “até as 18 h”.|
+vz-indicpres-2|Seria de “examinou”.|Seria de “examinará”.||Seria de “examinava”.|Seria de “examine”.
+wd-aux-2|Chover é possível, não certo.||Trocou a ordem.|Recorrer é direito, não dever.|O réu tem direito, não força; e chover não é permissão.
+wd-aux-3|Seria “parou de sair”.|Seria “está para sair”.|Seria “anda saindo”.||Seria “está saindo”.
+wd-aux-4|Seria “reclamou”.|Seria “está para reclamar”.||Com o gerúndio, andar perde o sentido de caminhar.|Seria “acabou de reclamar”.
+wd-circ-5||Trocou a ordem.|A perícia é lugar, não tempo.|A perícia é o destino, e o exame é o objetivo.|O exame é o objetivo, não a causa.
+wd-circ-6||“Bem pouco” é muito pouco: também é intensidade.|Modo seria “falou bem”.|“Bastante” é muito: intensidade.|Modificam “falou” e “pouco”, não pessoas.
+wd-imp-3||É a forma de você.|É a forma afirmativa de tu, com um não.|É a forma afirmativa de vós, com um não.|É o presente do indicativo de tu.
+wj-vb-2|Vier é de vir (chegar); de ver é vir.|Rever faz revir no futuro do subjuntivo.|Ver faz vir no futuro do subjuntivo.||São infinitivos; “quando” pede vir e revir.
+wj-vb-4|A ordem seria com o imperativo.|O hábito seria “estudava” e “passava”.||“Se” e -sse tiram a certeza, e o tempo é passado.|Seria “se eu estudar, passarei”.
+m153|“Embora” não é causa, e “porquanto” não é conclusão.|“Embora” não é condição; seria “se”.|“Porquanto” traz a razão, não o objetivo.|“Porquanto” traz a razão, não o resultado.|
+l4|Seria citar um caso concreto.|Seria mostrar o que provoca o quê.||Seria comparar com situação parecida.|Seria rebater a posição contrária.
+vz-intercal-1|“No fórum” indica lugar; não explica um nome.|Há um termo só, não uma lista.||Não chama ninguém.|“No fórum” não tem verbo: não é oração.
+wj-pon-3|Seria “se houver tempo”.|Seria “mas falta tempo”.||Seria chamamento: “Ana, venha”.|Seria fala entre aspas ou após travessão.
+vg-cra-4|Tempo futuro pede a, não há.|Futuro pede a; “voltar a” e “a que” vão sem crase.|Antes de verbo e de “que” não há crase.||Tempo passado pede há, e “a que” não tem crase.
+vp-cra-5||A no singular antes de plural não tem crase.|“Todas” não aceita artigo antes: a todas as normas.|“Qualquer” não aceita artigo: a qualquer norma.|Obedecer pede a: falta a crase.
+vs-cra-2|“Alguém” não aceita artigo.|“Ele” não aceita artigo.|Antes de “uma” não há crase.||Pedro é masculino.
+vs-cra-7|Voltou de Lisboa: sem artigo, sem crase.|Voltou de Paris: sem artigo, sem crase.|Voltou de Campinas: sem artigo, sem crase.|Voltou de Roma: sozinha, sem artigo.|
+we-cra-13|“Até” indica limite.|“Com” indicaria companhia ou ingrediente.||“Para” indicaria destino.|Antes de “uma” não há crase.
+we-cra-2|“Alguma” não aceita artigo.||“Ela” não aceita artigo.|“Esta” não aceita artigo.|“Essa” não aceita artigo.
+we-cra-4|Curitiba não tem artigo, e a casa dos pais tem.||“À noite” leva crase, e Curitiba não.|Curitiba não tem artigo, e a casa dos pais tem.|Falta a crase em à noite.
+we-cra-6|Referir-se pede a: sem o acento há erro.|“À espera de” é locução: sem o acento há erro.|Hora leva crase: sem o acento há erro.||Obedecer pede a: sem o acento há erro.
+we-cra-7||Futuro pede a; passado pede há.|Distância não leva crase.|Distância pede a; passado pede há.|Distância pede a, não há.
+vk-isso-1|“Isso” não anuncia: a portaria vem depois.|A assinatura vem depois de “isso”.|“Isso” retoma a ação, não a pessoa.|“Isso” no singular retoma a ação, não as pessoas.|
+vp-coe-1|Seria “ela”; quem obrigou foi o fechamento.||São eles que foram obrigados.|Só aparece depois de “isso”.|Seria “eles” ou “estes”; “isso” retoma a ação.
+vp-coe-2|As filas vêm depois; “medida” é providência.||É o efeito da medida.|Os autos foram o objeto da ação.|Foi quem tomou a medida.
+vq-coe-7|São pessoas: quem rubrica é a secretária.|Trocou o cargo das pessoas.|Trocou a ordem: esta é a mais próxima.||“Aquele” é quem datou: uma pessoa.
+vg-con-2|“Interposto” também vai ao plural: interpostos.|Recursos é plural: foram interpostos.||Recursos e dúvidas pedem plural.|Existir concorda com dúvidas: existem.
+vg-con-4|“Urgente” também vai ao plural.||Com “se” e preposição, o verbo fica no singular, e é trata-se de.|O verbo fica no singular, e “urgente” vai ao plural.|Com “se” e preposição, o verbo fica no singular.
+vg-con-6|Também pode ser saiu: concorda com maioria.|“Saia” é do subjuntivo; não cabe aqui.|Também pode ser saíram: concorda com candidatos.||Falta o auxiliar: “ter saído”.
+vg-con-7|Minas Gerais, sem artigo, pede singular.|Os Estados Unidos pede plural, e Minas Gerais, singular.|Os Estados Unidos, com artigo, pede plural.||Os Estados Unidos pede plural, e Minas Gerais, singular.
+vp-con-3|Documentos foram enviados: enviaram-se.|Os documentos faltavam: plural.|Os dois verbos vão ao plural.|Faltar não leva o “se”.|
+vs-con-3||Com “a entrada”, o adjetivo varia: proibida.|Falta o artigo; sem ele seria “proibido entrada”.|Com “a paciência”, o adjetivo varia: necessária.|Com artigo, os dois adjetivos variam.
+vs-con-5|Anexo concorda: certidões anexas.|O plural não combina com “a certidão”.|“Em anexo” não varia.||Certidões pedem plural: seguem anexas.
+vz-indet-1|Salas são alugadas: alugam-se.||Terrenos são vendidos: vendem-se.|Relógios são consertados: consertam-se.|Editais são publicados: publicam-se.
+ye-con-11||Meio-dia é singular: era meio-dia.|Uma hora é singular: é uma hora e meia.|Dez minutos é plural: são dez para as onze.|Duas horas é plural: são duas horas.
+ye-con-7|Eu pede fui.||Nós pede redigimos.|Eu pede fui e redigi.|Com “que”, o verbo concorda com eu: redigi.
+ye-lac-1||Futuro pede a, e voltar à normalidade tem crase.|Fazer, para tempo, fica no singular.|“Daqui a” não tem crase, e “à normalidade” tem.|Fazer, para tempo, fica no singular, e o futuro pede a.
+vg-col-2|“Elas” não serve de objeto: seria as.|Encaminhar algo é direto: as, não lhes.|Verbo em R pede las: encaminhá-las.||O R só cai com o pronome depois do verbo.
+vg-col-3|A alguém pede lhe: as partes são a quem se comunica.|A alguém pede lhe, não los.|“Elas” não serve de objeto.||A alguém pede lhe, não nas.
+vk-oblq-1|Verbo em -m pede nas.|Las é para verbo em R, S ou Z.||“Elas” não serve de objeto.|Ouvir alguém é direto: as, não lhes.
+vk-oblq-3|Conhecer alguém é direto: os, não lhes.|Pronome não começa a frase, e vem junto do verbo.|“Talvez” atrai, e conhecer pede os.||“Eles” não serve de objeto.
+vp-col-4|Analisar algo é direto: os, não lhes.|Verbo em R perde a letra e pede los.|Analisar algo é direto: los, não lhes.|Nos é para verbo em som nasal.|
+vp-col-5|Lo é para verbo em R, S ou Z.||Assinar algo é direto: o, não lhe.|Depois de som nasal, o vira no.|O verbo não perde o -m: assinaram-no.
+vp-col-6|Ao advogado pede lhe, e a cópia pede a.|Ao advogado pede lhe, e a cópia pede a.|A cópia é objeto direto: a.||Ao advogado pede lhe.
+vp-col-7|Sujeito comum: o pronome pode vir antes ou depois.|Sujeito comum: pode vir antes ou depois.|Sujeito comum: pode vir antes ou depois.||Sujeito comum: pode vir antes ou depois.
+vs-reg-10|Com “a”, é ter como objetivo.|Com “a”, é ter como objetivo.|Com “a”, é ter como objetivo.||Com “a”, é ter como objetivo.
+vs-reg-3|Pagar a alguém: aos funcionários.|Perdoar a alguém: ao devedor.|A pessoa vem com a: pagou ao garçom a conta.||Perdoar a alguém: aos inimigos.
+vs-reg-6|Confiar pede em, e a ajuda é deles: cuja.||Trocou: confiar em, precisar de.|Faltam as preposições em e de.|Precisar pede de: de cuja ajuda.
+vs-reg-8||Preferir já traz a ideia de mais.|Preferir pede a, não do que.|Preferir não aceita antes, e pede a.|Preferir não aceita mais nem do que.
+vs-reg-9||Residente pede em: na Rua das Flores.|Aversão pede a: aversão a barulho.|Ansioso pede por ou para: por férias.|Medo pede de: medo de altura.
+wj-col-2|Pronome não começa a frase.|Depois do futuro não vai pronome.|Entregar os autos é direto: los, não lhes.||Depois do futuro não vai pronome.
+wj-col-6||“Que” atrai: se saia.|“Que” e “ninguém” atraem: o pronome vem antes.|“Ninguém” atrai: o atrapalhe.|“Ninguém” atrai, e atrapalhar é direto: o.
+wj-reg-7|Trocou: aspirar a, dispor de.||Faltam as preposições a e de.|Aspirar, no sentido de desejar, pede a, não em.|Dispor pede de: de que não dispõe.
+vi-sin-14|É quase o contrário.|Fala de tempo, não de fama.||Só lembra nota; não vem daí.|Só lembra notário; não vem daí.
+vi-sin-18|Fala de prazo, não de valor.|Fala de prazo, não de valor.||Houve motivo: a infração.|Seria vultuosa, com mais um U.
+vi-sin-24|É quase o contrário: ele o deixou para trás.||Interromper pede que já tivesse começado.|Seria preferiu, quase o contrário.|Seria pretendeu; só o som é parecido.
+vi-sin-5|Seria insolente.|Seria repetitivo.|Seria convincente.|Seria insipiente, com S.|
+vi-sin-8|Seria transitória.||Seria atípica.|Não se recolhe cadeira de chuva que já passou.|Seria intensa; ela ainda nem caiu.
+vk-descr-2|Expor é explicar um assunto; aqui há cena e fatos.|“Entrou, acendeu, encontrou” são ações: narração.||Trocou a ordem.|Não há defesa de ideia.
+vk-figpar-1|O par fala do trabalho, não de dúvida.|“De sol a sol” é o dia inteiro.|Leu ao pé da letra; os opostos somam tudo.||Chuva e seca juntas não deixam época de fora.
+vl-separt-2|Seria “cortou-se”: a pessoa age em si.|Seria trocável por caso.|Seria “queixou-se”: o verbo só existe assim.||Seria sem preposição: “vendem-se casas”.
+vl-vocab-2|Ser conhecido não é ser repetível.|Custo não está na palavra.||Rapidez não está na palavra.|Lembra réplica, de resposta; aqui é repetir.
+vo-parsub-1|O trecho não fala de falta de saber nem de pressa.|Imitação está; vaidade, não.|Falar como todos é o contrário de rebeldia.|Comodismo está; timidez, não.|
+vo-parsub-2|Ele atendia sorrindo, e cobrar pouco não prova pobreza.|Capricho está; cobrar pouco é o contrário de avareza.||Capricho está; orgulho, não.|Simpatia está; “nunca malfeito” afasta a pressa.
+vo-parsub-3|Empenho está; quem pede ajuda não é arrogante.||Humildade está; ensaiar o dobro não é desânimo.|Disciplina cabe; revolta, não.|Empenho está; o indiferente não releria o texto.
+vq-sig-11||Aqui é a pauta do papel.|Aqui é a ligação telefônica.|Aqui é o fio de costura.|Aqui é o trilho.
+vq-sig-5|Nada fala de memória.|Pode ser discutido; só não pode ser transferido.||Seria incompreensível.|Ampliar não é transferir.
+vq-sig-7||Trocou a primeira com a terceira: reunião é sessão.|Ceder o terreno é cessão, e o setor é seção.|Reunião é sessão, ceder é cessão e setor é seção.|Reunião é sessão, e ceder o terreno é cessão.
+vq-sin-1|É parte do complemento: faltaram ao encontro.||Faltar tem sujeito: alguém faltou.|Está escrito na frase, depois do verbo.|Com preposição não é sujeito.
+vq-sin-2|Existir tem sujeito: dúvidas.|O sujeito é alguém.|Sujeito indeterminado: alguém fez, sem dizer quem.|O sujeito vem depois: o novo escrevente.|
+vq-sin-4|Ficaria junto do nome: “a decisão rápida”.||Não indica circunstância; varia com “decisão”.|Ser não tem objeto.|Seria um nome que explica outro, entre vírgulas.
+vq-sin-7|Ser não tem objeto.|Não indica tempo, modo nem lugar.||Vem antes de “lista” e não a explica.|“Todos” está dentro da oração: é o sujeito de assinem.
+vq-sin-8|Medo não é advérbio.|Conjunção só liga; não pede complemento.||Seria “estou certo de que ele falta”.|Seria “temo que ele falte”.
+wa-parsub-1|Quem confere duas vezes não é desleixado.|Método está; vaidade, não.|Zelo cabe; “só então assinava” afasta a pressa.||Cautela está; anotar tudo afasta a preguiça.
+wc-col-1|“Elas” não serve de objeto.|Ouvir alguém é direto: as, não lhes.|Verbo em R perde a letra e pede las.|Ouvir alguém é direto: las, não lhes.|
+wc-col-2|Fazer algo é direto: o, não lhe.|O verbo não perde o -m: fizeram-no.|Depois de som nasal, o vira no.|Lo é para verbo em R, S ou Z.|
+wc-col-8|“Ele” não serve de objeto, e ao morador pede lhe.|Ao morador tem preposição: lhe.||O mandado não tem preposição: o.|Trocou a ordem.
+wc-sx-10|Seria “trata-se de casos”.|Seria trocável por caso.||Seria “vendem-se casas”.|Seria “cortou-se”.
+wc-sx-13||Causa seria no começo da oração, antes do verbo.|Não opõe nada.|Não há condição: o recurso já é intempestivo.|Não soma informação; tira a conclusão.
+wc-sx-4||Advérbio não varia: seria “ansiosamente”.|O objeto é “o resultado”.|Concorda com “candidatos”, não com “resultado”.|Quem está ansioso é o sujeito, não o resultado.
+wc-sx-5|Varia com “citação”: não é advérbio.|Não tem preposição; é qualidade do objeto.||Não completa um nome com preposição.|Nula é a citação, não o tribunal.
+wc-sx-6|O sujeito é “o alvará”.|A escrivã é quem age, não um lugar.|Liga-se ao verbo na passiva, não a um nome.|Na ativa vira sujeito: a escrivã expediu.|
+wc-sx-7|Seria de “eram devolvidos”.|Seria de “serão devolvidos”.||É outra forma da passiva, sem dizer quem.|Seria de “tinham sido devolvidos”.
+wc-sx-9||Tem preposição: indetermina o sujeito.|Tem preposição: indetermina o sujeito.|Tem preposição: indetermina o sujeito.|Viver não tem objeto: indetermina o sujeito.
+wc-vb-6|Perde a ideia de anterior à chegada.|É futuro do pretérito: ainda dependeria de algo.||Diria que ele ainda encerrava na chegada.|Indica repetição até agora.
+wd-dis-5|Seria “sussurrou”.|Seria “repetiu” ou “insistiu”.||Ele diz “errei”: fala de si.|Ele tem certeza do erro.
+we-pas-1|Seria de “leu”.|Seria de “leria”.||Trocou quem lê por quem é lido.|Seria de “lê”.
+we-pas-4||Seria de “seriam ouvidas”.|Falta o plural: três testemunhas.|Seria de “são ouvidas”.|Sem o “se”, a frase vira ativa.
+we-pas-5||Seria de “é pintado”.|Seria de “tinha sido pintado”.|É passiva, e some quem pintou.|Seria de “era pintado”.
+we-que-10|Introduz o que se perguntou: conjunção integrante.|Um ao outro: pronome recíproco.||Troca por caso: condicional.|Casas são vendidas: passiva.
+we-que-11|Não acompanha um nome.||Não explica um nome.|Não vem com preposição nem completa verbo.|Ser não tem objeto: isso é necessário.
+we-que-12|“Seja” está dentro da própria oração.|“Tenho” já tem objeto: medo.|É o sujeito de dentro da oração.||Sujeito não pede “de que”.
+we-que-5|O sujeito de “é” é “o livro”.|Não atribui qualidade ao livro.|“Antigo” não pede complemento.||Quem leu foi a aluna.
+we-que-6||Não explica o nome entre vírgulas.|Quem gostou é “o aluno”, na oração principal.|O objeto de “leu” é “o livro”.|“Gostou” não traz complemento na frase.
+we-que-7||Seria “trata-se de casos”.|Seria trocável por caso.|Seria “cortou-se”.|Seria “vendem-se casas”.
+we-que-9|Ela age em si: pronome reflexivo.|Viver não tem objeto: indetermina o sujeito.|É parte do verbo: queixar-se.|Tem preposição: indetermina o sujeito.|
+wi-int-3|“Ainda apresenta” diz que elas estão lá.||Não há comparação com o antigo.|“Ainda” mostra que vêm de antes.|Nada diz sobre o futuro.
+wi-int-5||Só para de interromper quem já interrompia.|Nada fala de saída.|Nada fala de chegada.|Qualquer pessoa presente pode interromper.
+wi-sig-1|É o contrário.||Seria “espalha aos quatro ventos”.|Seria “joga para debaixo do tapete”.|Seria “empurra com a barriga”.
+wi-sig-10|A frase não diz o que ele fez.|Seria “faltou quem o aconselhasse”.||Seria “quase ninguém o aconselhou”.|Faltar, aqui, é não haver, não é ausência em encontro.
+wi-sig-12|Só lembra calar; não vem daí.|Nada fala de cancelar.|É quase o contrário: vieram na hora.||Nada fala de conflito.
+wi-sig-2|Fala da verdade, não do tamanho.|Dizer pouco não é dizer mal.||Fala de sentimento, não do tamanho.|É o contrário.
+wi-sig-4||Quem insiste não se arrependeu.|É quase o contrário.|Ele já faz isso há tempo.|É o contrário.
+wi-sig-8|Com a ajuda, ele saberia.||Se pediu, ele sabia.|É o contrário.|Nada fala de homenagem.
+wi-sig-9|É o contrário: o silêncio chamou atenção.|Não há vizinhos na frase.|Nada diz quem causou o silêncio.||Fala de duração, não de sentido.
+ye-cls-12||Indica causa.|Indica finalidade.|Indica condição.|Negaria a demora.
+ye-cls-14||Mostra o estado do paciente; não há adjetivo.|Intensifica um advérbio: devagar.|É substantivo: o bem.|Indica modo: canta como?
+ye-cls-18|“Algum errou” já é afirmação, não dúvida.||Nenhum dos dois fala de qualidade.|Nada fala de lugar.|Trocou a ordem.
+ye-cls-20|Quem trabalha são pessoas, não as varas.||“Aquele” trabalha na criminal: é pessoa, João.|Trocou a ordem: este é o último citado.|Este é Pedro, e aquele é João.
+ye-cls-4|“Desde cedo” é tempo, e “passar” é objetivo.|“Desde cedo” marca o começo, não a razão.|Passar é objetivo, não lugar de destino.|“Cedo” é tempo, não lugar.|
+ye-lac-10||Dizer não pede de, e os dados eram.|Dizer não pede de, e o trecho dá o motivo.|Refazer a análise é motivo, não obstáculo.|Os dados eram, e conquanto indica concessão.
+ye-lac-2|Depender pede de, e enviar às escolas tem crase.|Depender pede de, e os recursos foram.|Depender pede de, e enviar às escolas tem crase.|Os recursos foram: plural.|
+ye-lac-3|Cujo não aceita artigo, e referir-se pede a.|Referir-se pede a, testemunha comparece e passado pede há.|Tempo passado pede há.|Referir-se pede a, e testemunha comparece.|
+ye-lac-4|Perder o prazo é consequência, não obstáculo.|Avisar alguém é direto, haver fica no singular, e há consequência.|Avisar alguém de algo: o, não lhe.||Haver, de existir, fica no singular, e há consequência.
+ye-lac-5||Haver fica no singular, e antes de verbo não há crase.|Já que é causa; o “fosse” pede embora.|Haver fica no singular, e o trecho opõe.|Caso é condição, e antes de verbo não há crase.
+ye-lac-8|Talvez pede subjuntivo, e o trabalho é a razão.|Por quê, com acento, só no fim da frase.|Pergunta indireta pede por que separado, e talvez pede subjuntivo.|Porquê junto e com acento é substantivo: o porquê.|
+vk-funcao-1|Seria “alô, está me ouvindo?”.|Seria “ai, que medo de agulha!”.||Seria “a vacina protege contra a gripe”.|Seria “vacina é palavra feminina”.
+vk-funcao-2|Seria metalinguagem.|Seria conativa; aqui o “vem” é só lamento.||Seria referencial.|Seria fática.
+vk-inter-1|A repetição já existe no provérbio original.|Verbo no futuro não liga um texto a outro.||Seria argumento de autoridade.|Seria metalinguagem.
+vk-inter-2|Fala do sentimento, com metáfora.|Testa o contato: função fática.||Fala com o sentimento, como se fosse pessoa.|Fala do que a pessoa sente.
+vk-manch-3|Diz o motivo: a chuva.||Diz o motivo: a greve.|Diz o motivo: a denúncia.|Diz o motivo: salários atrasados.
+vk-opin-1|Datas: informação que se confere.|Três meses: informação que se confere.||A previsão é da empresa, não de quem escreve.|Data: informação que se confere.
+vk-opin-2|“Deveria” é opinião.||“Infelizmente” é opinião.|“Surpreendentes” julga.|“Cansativo” e “mal organizado” julgam.
+vk-tese-1|Extrapola: o texto não fala do tamanho dos bueiros.|O texto aponta uma causa que se pode evitar.||Nada diz sobre a preocupação dos moradores.|Contradiz: “chove como sempre choveu”.
+vk-tese-2|“Um dos poucos” mostra que há outros.|“Poucos” é minoria.|Extrapola: escrever à mão não é não saber o resto.|Fala de escrever à mão, não de escrever crônicas.|
+vk-tipotx-1|Não define nada: anuncia o que vai ocorrer.||Não caracteriza os nascidos em agosto.|Não há tese nem argumento.|Os verbos apontam para o futuro, não para o passado.
+vl-posaut-1|Ele não critica nenhuma das duas.|Só diz que outros a preferem.|Só diz que alguns o preferem.||Não há deboche no trecho.
+vl-posaut-2|Ele começa pelos problemas.||Ele cita filas menores e reforma pronta.|Ele avalia: aponta faltas e melhoras.|Não há saudade: o presente melhorou.
+vo-disc-1|Há “perguntou se”: indireto.|Há travessão e verbo de dizer: direto.|Há “disse que”: indireto.||Há dois-pontos e travessão: direto.
+vo-disc-2|Só há uma personagem na cena.|Não há travessão nem aspas.||É a moça quem se pergunta, não o narrador.|Não há “disse que” nem ouvinte.
+vo-efeito-1|O final não volta ao guarda-chuva.||Continua a ideia de esquecer.|Faz uma pergunta; não dá solução.|Fala de pessoas, não do ônibus.
+vo-efeito-2|A pergunta só chama a atenção; ele sabe do assunto.||Está no início: abre o texto.|Não se espera resposta.|Quem pergunta é o próprio autor.
+vo-ironia-1||Duas horas de atraso não merecem elogio.|Não há morte no trecho.|A ideia não é repetida; é invertida.|O atraso foi mesmo de duas horas.
+vo-ironia-2|Trata o fato com leveza.|Não compara com outro tempo.|Não aponta culpado.||Não explica a causa.
+vo-ironia-3|O tio não fala.|As palavras são simples.|O assunto é o mesmo: guardar.|Há um tio só.|
+vz-bom-2|Só traz a prova do elogio.|Só soma: não trata o tamanho como defeito.|Só diz que confirmou a expectativa.|Só dá a razão do elogio.|
+vz-fimtx-1|Viagem é só a comparação do começo.||O autor defende a leitura.|Não há custos no trecho.|A paisagem é o que ele deixa de lado.
+vz-fimtx-2||Nada fala de tratamento.|As olheiras entram só como imagem.|Não há instrução.|É o contrário: mostra o prejuízo.
+wa-efeito-1||Continua a ideia: quem interrompe ao falar.|Não diz de onde vem a mania.|Não há pedido.|Não cita regra.
+wa-funcao-1||Não há ordem nem apelo.|Não há sentimento.|Não há trabalho com a forma.|Não testa o contato.
+wa-inter-1|É só uma exclamação.|É só um conselho.||É só informação.|Fala da própria palavra: metalinguagem.
+wa-ironia-1||Travar e salvar são palavras comuns.|Não ensina a salvar.|Há um computador só.|O elogio é de brincadeira: a máquina trava.
+wa-posaut-1|Ele diz o que pensa, sem inverter.|Ele cita a queda de um terço na evasão.|“Seria desonesto” é juízo.|Ele admite que há escolas sem biblioteca.|
+wd-dis-3|Refazia não dá a ideia de ordem.||Refaria é hipótese, não ordem.|O pedido está no passado: refizesse. E “hoje cedo” foi inventado.|Pedido entra com que, não com se.
+wi-int-1|Ele “não perde um jogo”: gosta.|Com o jogo no fim, desligar não surpreenderia.||Ele desligou: funcionava.|Nada fala de proibição.
+wi-int-2|Voltar a pede que ela tenha parado.||Nada fala de emprego novo.|Voltar a pede que ela já tenha chegado no horário.|Nada diz sobre o futuro.
+wi-int-4|A frase não diz que todos os aprovados receberam.|Não receber não indica aprovação.||Pode ter feito e não ter recebido.|Receber não é ler.
+wi-int-7|Comenta a frase inteira, não o modo de negar.|Quem acha bom é quem escreve.|Dúvida seria “talvez”.||O motivo não aparece.
+wi-int-8|“Nem todos” admite que alguns fizeram.|A frase não diz quantos.|A frase não diz quantos.||A frase não diz quantos.
+vk-descr-1||Ações em sequência: narração.|Ações em sequência: narração.|Defende uma opinião: argumentação.|Dá instruções: injunção.
+vk-descr-3|Defende uma ideia, com motivo: argumentação.||Caracteriza a pessoa: descrição.|Define: exposição.|Caracteriza o lugar: descrição.
+vk-manch-1|Falta quem agiu.|Falta o motivo da reclamação.|Falta o motivo.|Faltam quem adiou e o motivo.|
+vk-manch-2|Quem suspendeu foi a direção, não o prefeito.|Falta o principal: os empréstimos suspensos.||Falta o motivo.|A biblioteca não fechou.
+vz-bom-1|Ressalva: falta cinema.||Ressalva: chega a entediar.|“Quem dera” diz que não é tranquilo.|Ressalva: só se houver emprego.
+wd-dis-1||Não há dois-pontos nem travessão.|É o pensamento dele, sem ouvinte.|Não há “que” ligando a fala.|Não há verbo de dizer.
+wd-dis-2|Trocou o futuro pelo passado.|“Amanhã” vira no dia seguinte, não ontem.|Entregara é passado anterior; o futuro vira entregaria.|Afirmação entra com que, não com se.|
+wd-dis-4||Pergunta entra com se, não com que.|No indireto não há dois-pontos nem interrogação.|“Meu” vira dela.|“Você” vira ele.
+wi-int-6|A segunda termina em “caro”: desaconselha.||As duas dizem que é caro.|Trocou a ordem.|Pesa mais o que vem depois do mas.
+e38|É saber quem produziu ou recebeu a informação.|É ser coletada na fonte, com o máximo de detalhe.||É poder ser usada por quem tem autorização.|É restringir o acesso, não manter sem alteração.
+m212||Trocou os prazos, e quem julga é a autoridade superior.|Os 20 dias mais 10 são da resposta ao pedido.|Há recurso administrativo, à autoridade superior.|São 10 dias para recorrer e 5 para decidir.
+m211|Os 10 e os 5 dias são do recurso.|São 20 dias, e cabe prorrogar.|Prorroga só por 10 dias, e com justificativa.|São 20 dias, e a prorrogação pede justificativa.|
+l11|Falta avisar os titulares.|Falta avisar a ANPD.||A lei manda avisar a ANPD e o titular.|Quem comunica é o controlador.
+m139|Trocou: quem decide é controlador; quem executa é operador.|Trocou a empresa com a servidora.||Titular é o cidadão dono dos dados.|Titular é o cidadão; a servidora é o canal: encarregada.
+ls-le-10|É constranger a relação sexual não desejada.|É reter, subtrair ou destruir bens dela.||É dano emocional, com ameaça ou humilhação.|É ofender a integridade ou a saúde do corpo.
+ls-le-11|São 24 horas para comunicar, não 12.|São 24 horas para cada passo; 48 horas é do pedido da ofendida (art. 18).|São 24 horas, e o Ministério Público é avisado junto.|O juiz decide se mantém ou revoga a medida.|
+ls-le-12|São 48 horas (art. 18).|É o prazo do art. 12-C, quando a polícia já afastou o agressor.|São 48 horas (art. 18).||São 48 horas (art. 18).
+ls-le-15||O crime pede intenção de prejudicar, beneficiar ou agir por capricho.|A regra vale para qualquer agente público.|O prejuízo não muda: divergir não é crime.|O § 2º só afasta o crime; não cria punição.
+ls-le-01||Também não cabe fiança.|Também não cabem anistia nem fiança.|Também não cabem anistia, graça nem indulto.|Também não cabem indulto nem fiança.
+ls-le-02|Cabe prorrogar por igual período.|É a regra geral da Lei 7.960.|São 30 dias, prorrogáveis por mais 30.||São 30 dias, e a prorrogação pede extrema necessidade.
+ls-le-04|Uso permitido não é hediondo.|Omissão de cautela não está na lista.|Uso permitido não é hediondo.|Disparo em via pública não está na lista.|
+ls-le-05|É qualificadora do homicídio, não aumento da tortura.||É aumento do furto.|Está no furto e no roubo, não na tortura.|A idade é maior de 60 anos.
+ls-le-06|É a pena da tortura com lesão grave ou gravíssima.|É a pena de quem tortura, não de quem se omite.|É detenção, mas de 1 a 4 anos.|A omissão também é crime.|
+ls-le-08||Confissão é só uma das finalidades; o castigo é outra.|Castigo com intenso sofrimento é tortura (art. 1º, II).|Não exige morte; o resultado grave só aumenta a pena.|O caráter preventivo também está no art. 1º, II.
+tj-2-q2|Seria um terço do quadro; o limite é metade.|4,5 arredonda para cima: 5.||Passa da metade: 4,5 sobe só até 5.|É o limite de 70%, da Presidência, Vice, Corregedoria e Seções.
+tj-7-q2|24 horas é para autuar, e os atos têm 5 dias.||É o dobro do prazo certo.|5 dias é dos atos, não da conclusão.|3 dias é o envio à publicação.
+vj-t7-1|48 horas é a conclusão com tutela de urgência, no eletrônico.||5 dias é para executar os atos.|3 dias é para mandar publicar.|10 dias antes é a conferência da audiência.
+vj-t7-3|3 dias é o envio à publicação.|Os atos têm 5 dias, não 48 horas.||É o dobro do prazo certo.|5 dias é dos atos, não da conclusão.
+vn-lc-1|É mudar de posto de trabalho, a pedido.|É subir de nível e de grau.|É cargo compatível com a saúde do servidor.||É responder pelo cargo de outro, por um tempo.
+vt-3p-2|Fala de quando se repete, não da surpresa.||Fala da finalidade, não da surpresa.|Permanente é o juiz corregedor, não a correição.|Tem edital, com 15 dias de antecedência.
+tj-4-q2|É subir de nível e de grau.|É chegar a cargo em comissão de direção ou chefia.||É mudar de posto, a pedido.|É encaixar o servidor na tabela da lei nova.
+vd-tj1111-1|É passar a outro cargo, sem concurso.||Muda só o grau, no mesmo nível.|É chegar a cargo em comissão de direção ou chefia.|É encaixar o servidor na tabela da lei nova.
+vd-tj1111-5||Muda o nível e o grau, no mesmo cargo.|Não é o nome que a lei usa: é acesso.|É cargo compatível com a saúde do servidor.|Muda só o grau, no mesmo cargo.
+vt-4p-5|Muda o grau, não o posto.|É chegar a cargo em comissão de direção ou chefia.|Muda o nível e o grau, não o posto.|É cargo compatível com a saúde do servidor.|
+vn-lc-5|São 5%, a cada 5 anos.|Conta por quinquênio completo, não por ano.|O período é de 5 anos, não de 3.|São 5%, não 10%.|
+vn-lc-7|Só títulos não serve: a prova é obrigatória.|A lei não fala de entrevista.||A lei não fala de investigação social aqui.|Só títulos, nunca.
+xc-lc-3|O tempo corre inteiro.|90 dias é o limite do afastamento para curso ou congresso.|Corre normal, sem dobrar.||Comissão, pro labore e substituição não interrompem.
+vn-ri-12|Preside a Câmara Especial de Presidentes, que é outra.|Uniformiza a jurisprudência da Seção.||O Pleno só elege.|Aprecia, por exemplo, o foro íntimo do juiz.
+vn-ri-13||Integra a Câmara, mas não a preside.|Não integra: o recurso é contra decisão dele.|Integra a Câmara, mas não a preside.|Preside a Câmara Especial de Presidentes, que é outra.
+vn-ri-15|Integra: os Presidentes das Seções estão na lista.||Integra: é da direção.|Integra: o Decano está na lista.|Integra: é da direção.
+vn-ri-24||Cuida da primeira instância e das correições.|Substitui o Vice e o Corregedor.|Quem secretaria é o Vice.|Integra o Conselho, mas não o secretaria.
+vn-ri-3|Todos os desembargadores formam o Pleno.||Doze são só os eleitos.|Treze é o mínimo para instalar.|Cinco é a Câmara.
+vn-ri-31|Julgam os recursos; não uniformizam.|Cuida da primeira instância e das correições.|Só divulga acórdãos e cuida do acervo.||Aprecia, por exemplo, o foro íntimo do juiz.
+vn-ri-34||A pausa do Regimento é no fim do ano.|Até 6/1 é o plantão; a pausa vai a 20/1.|Começa em 20 de dezembro.|Vai de 20 de dezembro a 20 de janeiro.
+vn-ri-38|Vai à pauta: não está na lista dos que dispensam.|Vai à pauta: não está na lista dos que dispensam.||Vai à pauta; quem dispensa é o habeas corpus.|Vai à pauta: não está na lista dos que dispensam.
+vn-ri-39|Tarde demais: o resultado já foi proclamado.|Tarde demais: vem depois do resultado.||Cedo demais: os votos vêm depois dela.|Cedo demais: os outros ainda vão votar.
+vn-ri-41|Vale em feito originário, não em recurso.|Fala depois do recorrente.|A ordem segue o papel no processo, não a idade.|Quando não é parte, fala por último.|
+vn-ri-43|É o último critério.|Não está na lista.|Não está na lista.||Vem depois da entrância.
+vn-ri-6||O Pleno só elege.|Aprecia, por exemplo, o foro íntimo do juiz.|Não julga sozinho esse incidente.|É órgão fracionário: tem de mandar ao Órgão Especial.
+vd-tj850-5|São 2 dias úteis, não 3 corridos.||São 2 dias úteis, não 10 corridos.|É o prazo para voltar ao presencial depois da cessação.|São 2 dias úteis, não 24 horas.
+xc-8-9|Conta por semana: 3 dias.|São 3 dias, não 2.|São 3 dias, não 1.|4 dias é da entrância inicial, da intermediária com até 3 varas e do substituto.|
+tj-3-q6|São 15 dias, não 5.|São 15 dias, não 10.||São 15 dias, não 30.|60 dias é da correição ordinária.
+vj-t3-3||São 60 dias, não 90.|15 dias é da extraordinária e da visita.|São 60 dias, não 30.|São 60 dias, não 10.
+tj-4-q6|Totalidade é dos cargos de Chefe de Seção.|90% é do Coordenador.|No mínimo 90% é do Supervisor de Serviço.||É 70%, não 50%.
+vd-tj1111-4|É a totalidade, não 80%.|É do Supervisor de Serviço.|É do Diretor.||É a totalidade, não metade.
+xb-5-11|São 2 anos, não 10.|São 2 anos, não 5.||1 ano é a guarda de ofícios e mensagens.|São 2 anos, não 6 meses.
+tj-6-q6|48 horas é para reclamar de erro em ata.|São 5 dias, não 3.||São 5 dias, não 10.|15 dias é para convocar eleição de vaga no Órgão Especial.
+vj-t6-1|12 são só os eleitos.|São 25, não 21.|São 25, não 30.||Todos os desembargadores formam o Pleno.
+vj-t6-8|15 minutos antes é a afixação; 15 dias é a convocação de eleição.|48 horas é para reclamar de erro em ata.|São 5 dias, não 10.||São 5 dias, não 3.
+vj-t7-11|5 dias é para executar os atos.||São 3 dias, não 48 horas.|24 horas é para autuar.|10 dias antes é a conferência da audiência.
+vj-t7-7||De 2 a 6 horas é no prazo comum às partes.|De 2 a 6 horas é no prazo comum às partes.|24 horas é para autuar.|É 1 hora inteira, não meia.
+xb-7-25||São 5 dias, não 15.|São 5 dias, não 48 horas.|10 dias antes é a conferência da audiência.|3 dias é para mandar publicar.
+xb-7-29|Vai de 2 a 6 horas, não 48.|1 hora é a carga rápida.|Vai de 2 a 6 horas, não 24.|O teto é 6 horas, não o começo.|
+xb-7-33|São 11 meses, não 45 dias.|30 dias é o prazo do edital para retirar.|São 11 meses, não 6.|2 anos é a guarda das guias de diligência.|
+tj-8-n5|São 10 dias corridos, não 15.|Aqui os dias são corridos, não úteis.|São 10 dias corridos, não 5.||45 dias é para retirar o papel digitalizado.
+tj-8-n6|10 dias corridos é da intimação pelo portal e da triagem.||30 dias é dos autos físicos, no cumprimento eletrônico.|São 45 dias, não 60.|São 45 dias, não 90.
+tj-8-q6|24 horas é para autuar a inicial em papel.||Urgência são 48 horas, não 5 dias.|É a triagem das demais petições.|Urgência são 48 horas, não 15 dias.
+xb-8-13|São 45 dias, não 15.|30 dias é dos autos físicos, no cumprimento eletrônico.||60 dias é a ata da correição ordinária.|São 45 dias, não 90.
+xb-8-29|60 dias é a ata da correição ordinária.|São 30 dias, não 6 meses.|45 dias é para retirar o papel digitalizado.|São 30 dias, não 15.|
+xc-ri-3||5 dias é a antecedência da pauta.|São 15 dias, não 30.|São 15 dias, não 60.|São 15 dias, não 10.
+xc-9-3|Quem coordena é o CGe, não a SGS.||Cuida da ótica negocial e subsidia o CGe.|Quem coordena é o CGe, não a STI.|Cuida da ótica tecnológica e subsidia o CGe.
+vd-tj850-6||É mensal, não semanal.|Semestral é o relatório do gestor.|É mensal, não quinzenal.|É mensal, não bimestral.
+vt-2p-5|Mensal é a reunião virtual.||É semestral, não trimestral.|Anual é o relatório do Grupo de Acompanhamento.|É semestral, não bimestral.
+xc-8-7|É anual, não trimestral.|Mensal é a reunião do gestor com o servidor.|É anual, não a cada dois anos.|Semestral é a avaliação das unidades e o relatório do gestor.|
+vt-4p-3||3 anos é o tempo da estabilidade (CF, art. 41).|5 anos é o período do adicional por tempo de serviço.|É 1 ano, não 6 meses.|É 1 ano, não 2.
+vt-5n-1|É semanal, não quinzenal.|Mensal é a reunião do teletrabalho.|Anual é o relatório do Grupo de Teletrabalho.||É semanal, não diária.
+vt-5n-5|Dois anos é das guias de diligência do oficial.|É 1 ano, não 5.||É 1 ano, não 6 meses.|É 1 ano, não 3.
+vt-7n-13||15 dias é a antecedência do edital de correição.|30 dias é a espera dos autos no ofício antes do arquivo.|3 dias é para mandar publicar.|5 dias é para executar os atos.
+vt-7n-23|É 1 ano, não 5.||É 1 ano, não 6 meses.|2 anos é a guarda das guias de diligência.|É 1 ano, não 90 dias.
+vn-ri-10|Julga, por exemplo, o incidente de inconstitucionalidade.|Substitui o Vice e o Corregedor.|O Presidente suspende liminar; foro íntimo é com o Conselho.|O Pleno só elege.|
+vn-ri-18|O Regimento diz cúpula, não representação.|O Regimento diz cúpula, não assessoramento.|Direção é Presidente, Vice e Corregedor.|É cargo de cúpula, não de confiança.|
+vn-ri-20|O Ouvidor não entra: quem assume é o Decano.|Ele também é substituído pelo Decano.|O Presidente não acumula: quem assume é o Decano.|Quem assume é o Decano, não o presidente de Seção.|
+vn-ri-23|Substitui o Vice e o Corregedor.||A primeira instância é com o Corregedor, não com a Seção.|Preside a distribuição do Órgão Especial, não a da primeira instância.|A primeira instância é com o Corregedor.
+vn-ri-27|São 5, não 9.|São 5, não 4.||São 5, não 7.|Três é a turma que julga o recurso.
+vn-ri-28||São 3, não 4.|São 3, não 2.|São 3, não 7.|Cinco é a Câmara inteira; julga os embargos infringentes criminais.
+vn-ri-29||São 2 Câmaras, não 4.|Só quando o número de Câmaras é ímpar.|Isso seria a Seção inteira.|São 2 Câmaras, não 5.
+vn-ri-33|É das 9 às 17, não das 8 às 18.|É o horário dos atos no CPC.|Começa às 9, não às 11.||É das 9 às 17, não das 10 às 19.
+vn-ri-36|5 dias é a antecedência da pauta.||São 48 horas, não 24.|São 48 horas, não 10 dias.|São 48 horas, não 72.
+vn-ri-5|O mínimo é 13, não 15.|25 é o total de membros.|O mínimo é 13: 10 não é a maioria de 25.||O mínimo é 13, não 17.
+vn-ri-7||O Pleno só elege.|Não julga o conflito sozinho.|Cuida da primeira instância e das correições.|Aprecia, por exemplo, o foro íntimo do juiz.
+vn-ri-8||É o conflito entre Câmaras da mesma Seção.|Aprecia, por exemplo, o foro íntimo do juiz.|É o conflito entre órgãos de Seções diversas.|Fiscaliza a primeira instância; não julga conflito.
+xc-ri-1||Cuida da primeira instância e das correições.|Dirigem as Seções, não o Tribunal.|É outro órgão; na omissão, quem convoca é o Vice.|Substitui o Vice e o Corregedor.
+xc-ri-10||O ato é dela: quem julga é o Grupo.|O Pleno só elege.|Não julga o mandado sozinho.|Julga, por exemplo, conflito entre juízes.
+xc-ri-11|Vai de 6 meses a 1 ano, não de 2 a 4.|Um ano é o teto, não o começo.||Vai de 6 meses a 1 ano, não 3 meses.|Há prazo: de 6 meses a 1 ano.
+xc-ri-4|É o quórum de emenda à Constituição (CF, art. 60).|Basta a maioria simples.||É o quórum para recusar o juiz mais antigo (CF, art. 93).|Basta mais votos a favor que contra.
+xc-ri-6|Idade só desempata antiguidade, e por último.|Há critério: a antiguidade.|É o contrário do critério.||O Presidente não escolhe o vencedor.
+xc-ri-9|Aprecia, por exemplo, o foro íntimo do juiz.|O Pleno só elege.||Substitui o Vice e o Corregedor; não julga sozinho.|É outra: presidida pelo Vice, julga conflito entre juízes.
+vt-1p-2|Interno é magistrado, servidor, estagiário e voluntário.|Gestor é quem cuida dos acessos da unidade.||A perícia não muda: perito é externo.|Os tipos são dois: interno e externo.
+xc-9-12||O sistema é eletrônico; a falta leva à rejeição.|A pena é a rejeição, não multa.|Falta peça, não juiz.|A pena é a rejeição, não suspensão.
+xc-9-13||Cuida do sistema, não da petição.|Recebe o que o peticionante já classificou.|Decide a causa; não preenche o formulário.|Cuida do ofício; quem peticiona classifica.
+xc-9-18|Não é o órgão de classe do advogado.|Fiscaliza o cartório, não o advogado.|Seria se o usuário fosse defensor.|Seria se o usuário fosse promotor.|
+xc-9-4|O T do NGT é de tecnologia, não de disciplina.|O T do NGT é de tecnologia, não de jurisdição.|É a ótica do NGN.|O T do NGT é de tecnologia, não de orçamento.|
+vt-2p-3|É 70%, não um terço.|É o limite das unidades de primeiro grau.|É 70%, não 80%.||É 70%, não 30%.
+vt-2p-7|Para manter, o laudo se renova.||O laudo é anual, não a cada dois anos.|Semestral é o relatório do gestor.|Mensal é a reunião virtual do gestor.
+tj-3-q2|É para autoria indefinida ou infração não caracterizada.||É para demissão, dispensa ou cassação de aposentadoria.|Não está entre os procedimentos do art. 15.|É fiscalização da serventia, não processo contra servidor.
+vj-t3-4|O distribuidor distribui processos; não apura infração.||Pede falta caracterizada, com repreensão, suspensão ou multa.|Pede falta caracterizada, punida com demissão.|É fiscalização da serventia, não apuração de autoria.
+vj-t3-8|É todo mês, não a cada três.|É uma vez por mês, não a cada quinze dias.|Anual é a correição na serventia.|É rotina mensal, com ou sem denúncia.|
+xb-3-2|Vai à Corregedoria Geral, não ao Órgão Especial.|O envio é para revisão, não para publicar.||A Corregedoria Geral revisa, não só guarda.|O envio é para revisão, não para registro.
+vt-4p-1|São 36 meses, não 48.|São 36 meses, não 30.||24 meses é o da vitaliciedade do juiz (CF, art. 95).|12 meses é o interstício da progressão.
+vj-t5-3|Não está na lista dos livros obrigatórios.|Não está na lista dos livros obrigatórios.||Não está na lista dos livros obrigatórios.|Fichário por nome de autor é vedado.
+vj-t5-6|Para autoridade, quem assina é o juiz.||Lavrar não é assinar: para autoridade, é o juiz.|Não vale quando o destino é autoridade.|Não vale quando o destino é autoridade.
+vj-t5-8||1 ano é dos ofícios expedidos e recebidos.|Conta do último registro, não do primeiro.|São 2 anos, não 5.|São 2 anos, não 6 meses.
+vt-5n-3|3 dias é para mandar publicar.|10 dias antes é a conferência da audiência.||15 dias é a ata da correição extraordinária.|24 horas é para autuar a inicial.
+vt-5n-6||Azul também pode.|Só preta ou azul.|Preta também pode.|Vermelha não pode.
+xb-5-10|Folha com erro não se troca, nem por rasura.|Nunca se troca: a vedação não tem prazo.|Nem com autorização do juiz.|Nem com ressalva do escrivão.|
+xb-5-14|Cuida do Tribunal; o cartório é com o Corregedor Permanente.||Fiscaliza a lei nos processos, não os livros do cartório.|Só responde pelo próprio ofício.|Distribui os processos; não fiscaliza livros.
+xb-5-15|A ordem é pela data, não por quem recebe.||A ordem é pela data, com número em sequência.|Urgência não muda a ordem: vale a data.|A ordem é pela data, não pelo tema.
+xb-5-19||São do próprio servidor, sem firma do juiz.|Não estão na lista: ela é de soltura, prisão e requisição de preso.|Não estão na lista: ela é de soltura, prisão e requisição de preso.|São expedidas pelo ofício, sem firma do juiz.
+xb-5-8||O juiz decide; quem cadastra é o ofício.|A OAB não mexe no sistema do Tribunal.|Pede o benefício; quem cadastra é o ofício.|Cadastra a entrada; a decisão é lançada pelo ofício.
+vj-t6-4|Não está na linha de substituição.|O critério é o Decano, não o voto.|Dirige a Seção; não está na linha.|Não entra na linha: é a pegadinha.|
+vj-t6-5|Vai à pauta: não está na lista dos que dispensam.||Vai à pauta: não está na lista dos que dispensam.|Vai à pauta: não está na lista dos que dispensam.|Vai à pauta; quem dispensa é o habeas corpus.
+vj-t6-6|São 10 dias, com mais 10.|Cabe prorrogar por mais 10.||30 dias é do relator e do revisor.|5 dias é a antecedência da pauta.
+vj-t6-7|Cabe: não está na lista das exceções.||Cabe: não está na lista das exceções.|Cabe: é a exceção entre os agravos.|Cabe: não está na lista das exceções.
+vt-7n-15|De 2 a 6 horas é no prazo comum às partes.|De 2 a 6 horas é no prazo comum às partes.||24 horas é para autuar.|É 1 hora, não um dia.
+vt-7n-18|É a metade disso.|É metade, não um terço.|A multa é sobre o salário mínimo, não sobre a causa.|É meio salário, não dois.|
+vt-7n-22||60 dias é a ata da correição ordinária.|10 dias antes é a conferência da audiência.|15 dias é a ata da correição extraordinária.|São 30 dias, não 90.
+vt-7n-24|15 dias é a ata da correição extraordinária.|30 dias é o tempo dos autos desarquivados no ofício.|48 horas é a conclusão com tutela de urgência.|10 dias antes é a conferência da audiência.|
+vt-7n-5|24 horas é para autuar a inicial.|3 dias é para mandar publicar.||15 dias é a ata da correição extraordinária.|10 dias antes é a conferência da audiência.
+vt-7n-8||Telefonema é só para mensagem urgente.|5 dias é para executar os atos.|Basta chegar o 1º dia útil seguinte.|Sem confirmação, conta o dia útil seguinte.
+xb-7-1|Vão nas autuações, na horizontal.|É o contrário: na horizontal.||Vão nas autuações, não na última folha.|As Normas já mandam usar; não dependem de ordem.
+xb-7-21|Cuida da distribuição.|Os advogados acompanham; conferir é dever do ofício.|Cumprem mandados fora do cartório.|Fiscaliza o Estado todo; no dia a dia é o escrivão.|
+xb-7-23|Quem dita é o juiz, que rubrica as folhas.||Não depende de acordo.|O Ministério Público só subscreve.|O escrevente escreve o que o juiz dita.
+xb-7-26|É cedo demais: a ação nem começou.||O recurso ainda pode precisar do registro.|O recurso ainda pode precisar do registro.|É cedo demais: o processo continua.
+xb-7-28|A OAB não controla a carga do cartório.|É caso do cartório: Corregedor Permanente, não Geral.|Só distribui processos.|O escrivão cumpre; quem decide é o Corregedor Permanente.|
+xb-7-35||Nem com procuração.|Nem às partes.|Nem com hora marcada.|Nem com taxa paga.
+xb-7-36||Com segredo, o escrivão não autoriza sozinho.|A OAB não decide sobre segredo de justiça.|O parecer não basta: quem decide é o juiz.|No balcão, só sem segredo de justiça.
+xb-7-9|Valem como protocolo.|Provam o recebimento; não respondem à mensagem.|Não têm prazo de validade.|Valem sozinhas, sem certidão.|
+tj-8-n7|Conta a liberação nos autos, não a entrega no balcão.||Postar é só o começo.|Expedir é só o começo.|A assinatura vem antes; conta a liberação nos autos.
+vt-8p-10|5 dias é para executar os atos.||10 dias corridos é da intimação pelo portal.|45 dias é a guarda dos papéis.|48 horas é a conclusão com tutela de urgência.
+vt-8p-11||Anual é a correição na serventia.|Semanal é a auditoria do sistema.|Diária é a conferência das publicações.|É todo mês, não a cada quinze dias.
+vt-8p-13|O réu precisa da acusação, não dos antecedentes.||Falta a acusação: vai a denúncia.|No criminal basta a cópia da denúncia.|O inquérito não acompanha; vai a denúncia.
+vt-8p-14|São 10 dias, não 15.|45 dias é a guarda dos papéis já digitalizados.|5 dias é para executar os atos.|30 dias é dos autos físicos, no cumprimento eletrônico.|
+vt-8p-16|Não há regra de quinto dia útil; vale a consulta.|O que conta é a consulta, não o envio.||10 dias conta do envio, e só se não houver consulta.|Domingo não é dia útil: passa ao seguinte.
+vt-8p-3|Cedo demais: a decisão ainda pode ser atacada depois.|Cedo demais: o processo mal começou.||Ainda cabe rescisória depois disso.|Arquivar não encerra o prazo da rescisória.
+vt-8p-6|10 dias é para entregar o que não dá para digitalizar.||60 dias é a ata da correição ordinária.|30 dias é dos autos físicos, no cumprimento eletrônico.|São 45 dias, não 90.
+xb-8-12|A reconvenção segue a ação principal.|E-mail não é forma de apresentar reconvenção.|O formato segue o da ação, não a escolha do réu.||Só se a ação principal for eletrônica.
+xb-8-17|O lugar do advogado não pede destaque.|O número de autores não pede destaque.|O valor da causa não pede destaque.|O tamanho da petição não pede destaque.|
+xb-8-25|Não há o que transportar: nada se cobra.||Ninguém paga: nada foi transportado.|Urgência não cria cobrança.|Só há cobrança se for mídia por malote.
+xb-8-27|Desarquivar é tirar do arquivo, não retirar documento.||Sigilo esconde, mas o documento segue valendo.|Arquivar é guardar, não invalidar.|No digital não se apaga: o documento fica, sem efeito.
+xb-8-3|Distribui o que o advogado já montou.|Confere e movimenta; não monta a petição.|Julga; não monta os autos.||Cuida do sistema, não do conteúdo.
+xb-8-32|É o contrário.|O pedido do credor não basta.||A exceção é a da Resolução 303 do CNJ, não os juizados.|Não há cota por ano: é vedada, com exceções do CNJ.
+xb-8-33||Depois do pagamento já não serviria.|Carta precatória é entre juízos de comarcas diferentes.|Oficial cumpre mandado; aqui é comunicação entre órgãos.|A comunicação é direta e eletrônica, não por jornal.
+xb-8-4|É o último da ordem.|Não é um dos itens da ordem.|Vêm depois dos documentos pessoais.||Vêm depois da procuração.
+vn-lc-6|Não precisa: o efetivo continua dele.|Ele pode escolher o do efetivo.|A lei dá opção, não média.||Recebe um ou outro, não os dois.
+vn-lc-8||O servidor não escolhe.|Começa no primeiro, não no segundo.|Só na exceção do art. 39, não em qualquer caso.|Começa embaixo e sobe por progressão e promoção.
+xc-lc-1|Estagiário não ocupa cargo.|Emprego é da CLT; o quadro é de cargos.||Vitalício é o juiz, que não é desse quadro.|Faltam os cargos em comissão.
+xc-lc-2|O avaliado conhece os critérios; não os define.|São conhecidos antes da avaliação.|Todos ficam sabendo, não só quem recorre.||A informação vem antes.
+vn-ri-17|São cargos de cúpula, não de direção.|Presidentes das Seções são cúpula; faltam Vice e Corregedor.||O Decano não é da direção; falta o Corregedor.|Decano e Ouvidor não são da direção.
+vn-ri-26||Quem elege é o Órgão Especial, por 2 anos.|Há eleição e prazo: 2 anos.|São 2 anos, não 4.|O prazo está certo; quem elege é o Órgão Especial.
+vn-ri-32|Não precisa de todos.|Um terço é pouco: pede mais da metade.|Basta mais da metade.|Conta sobre os integrantes, não sobre os presentes.|
+vn-ri-35||São 30 minutos, não 2 horas.|São 30 minutos, não 20.|15 minutos antes é a afixação da pauta.|São 30 minutos, não 1 hora.
+vn-ri-37|São 5 dias, não 24 horas.|São 5 dias, não 3.|48 horas é para reclamar de erro em ata.|São 5 dias, não 10.|
+xc-ri-5|É o quórum para recusar o juiz mais antigo (CF, art. 93).|Maioria simples não basta no primeiro escrutínio.|Não exige todos.|É o quórum de emenda à Constituição (CF, art. 60).|
+xc-9-1|SAJ é outro sistema, não o modelo do eproc.|Não há escolha por unidade: vale a versão nacional.||Nada de versão própria.|Não há escolha por comarca: vale a versão nacional.
+xc-9-17|O recurso sai em autos próprios.|É por dependência ao processo de origem, não livre.||Nada de papel: corre no eproc.|Corre no eproc, em autos próprios.
+tj-2-q6|São 4 dias, não 1.|São 4 dias, não 2.|3 dias é da entrância final e da intermediária com mais de 3 varas.||O teletrabalho vale ali, com 4 dias presenciais.
+xc-8-10|Conta pelo fórum inteiro, não por andar.||É um terço, não um quarto.|É um terço, não dois terços.|Metade é o limite de servidores em teletrabalho nas varas.
+xc-8-11|Correição pede presença, não reunião virtual.|Os servidores também comparecem.|Não há escolha: todos comparecem.|O magistrado e os demais servidores também.|
+xc-8-12|Também pode agir de ofício.||Quem determina é a Corregedoria Geral.|A OAB não controla o trabalho do juiz.|O GA-Tel acompanha e relata; quem determina é a Corregedoria.
+xc-8-14|A remuneração continua inteira.|A condição protege o servidor: não há prejuízo.|Não há redução.|Não há compensação.|
+xc-8-4|A mudança é no interesse da Administração.||O GA-Tel acompanha; não altera o plano.|Pode mudar a qualquer tempo.|Não há espera de um ano.
+vj-t3-5|É para demissão, e quem conduz é o Corregedor Permanente.||Correição fiscaliza a serventia; não pune servidor.|O escrivão não instaura sindicância.|É para autoria indefinida, e o escrivão não instaura.
+xb-3-7|A absolvição pode ser revista enquanto não prescrita.|Ele mesmo reexamina.|Ele pode até aplicar a sanção.|Também pode agir de ofício.|
+vd-tj1111-2|Não acumulam, e 20% é do doutor.|Não acumulam: seria 15% mais 10%.|20% é do doutorado.|10% é da especialização.|
+vt-4p-4|Readaptação é por saúde; falta a promoção.|Remoção só muda o posto, e reintegração é volta de demitido.|Transferência não está na lista; falta a progressão.|Remoção só muda o posto, e recondução é volta ao cargo anterior.|
+xb-5-4|Nada se apaga.|A conservação é regra, sem ordem do juiz.|O registro é ligado ao usuário.|Ficam no sistema, não nos autos.|
+tj-6-q4|Cabe prorrogar, e são 10 dias.||São 10 dias, com mais 10.|30 dias é do relator e do revisor.|O prazo da vista é de 10 dias, mais 10.
+vj-t6-10|São 30 minutos, com registro em livro.|O registro está certo; o tempo é 30 minutos.|São 30 minutos, e o registro é em livro.|15 minutos antes é a afixação da pauta.|
+vj-t6-3|O mês está certo; o dia é a quarta-feira.|É em novembro, na segunda quarta-feira.||É em novembro, não em outubro.|É em novembro, não em fevereiro.
+vj-t7-2|Renumerar é vedado, mesmo com ordem do escrivão.|Renumerar é vedado.|As folhas ficam; só se certifica o erro.||Riscar e corrigir é renumerar: vedado.
+vt-7n-11|O que se publica é a decisão, não as razões.|O relatório não é publicado.||Falta o que foi decidido.|Só a parte dispositiva.
+vt-7n-16|1 hora é a carga rápida, de processo em andamento.|São 10 dias, não 30.||A procuração só é exigida com o processo em andamento.|São 10 dias, não 5.
+vt-7n-20|3 dias é para mandar publicar; aqui são 5.||Conta da intimação, e são 5 dias.|30 dias é dos objetos anexados, depois do trânsito.|São 5 dias, e o juiz pode fixar outro prazo.
+vt-7n-3|Nunca na própria petição.||Um termo só basta, com a relação.|O termo é do servidor, não do juiz.|O termo é necessário.
+vt-7n-6||Quem quer protestar é o credor.|Depende de pedido.|O pedido é por escrito.|Basta o pedido escrito do credor.
+vt-7n-7|E-mail particular não vale para ato oficial.|O da unidade vai no campo do destinatário.||Só o institucional de quem envia.|Cada um usa o seu.
+vt-7n-9|Uma das vias serve de contrafé.||São 3 vias, não uma por parte.|São 3 vias, não 2.|São 3 vias em papel.
+tj-8-n3|Queda entre 0h e 6h não prorroga.||Seria com queda de mais de 60 minutos entre 6h e 23h.|Queda entre 0h e 6h não devolve prazo.|As horas perdidas não são somadas ao prazo.
+tj-8-n4|Cumprimento de sentença é sempre eletrônico.|Não depende do devedor.||O Distribuidor não escolhe.|Nem o credor escolhe o papel.
+vt-8p-5||É automática: não espera ato da Presidência.|Conta do segundo dia, não do terceiro.|O primeiro dia ainda não suspende.|É automática: ninguém precisa pedir.
+xb-8-10||Vale mesmo com interrupções.|60 minutos é da queda comum, que só prorroga o prazo do dia.|Bastam mais de 3 horas.|Bastam mais de 3 horas.
+xb-8-11|Bastam cópias legíveis, sem tabelião.|Aqui a entrega é em papel.|Originais não são recebidos.|É o contrário: vedados os originais.|
+xb-8-19|São dias corridos, do protocolo.|São 10 dias, do protocolo.||São 10 dias corridos.|São 10 dias, não 5.
+xb-8-2||O tradutor só traduz.|Falta a assinatura eletrônica.|O juiz assina.|Falta a impressão com assinatura física.
+xb-8-23|No eletrônico o fax não vale.|É o contrário.|Nem na urgência: o fax ficou só no processo físico.|No eletrônico o fax não vale.|
+vn-ri-19|O Corregedor não entra na ordem; é o Decano.|Primeiro vem o Vice; o Corregedor não entra.|Trocou a ordem: primeiro o Vice.||O critério é o cargo, não a idade.
+vd-tj850-2|Qualquer penalidade disciplinar impede, por 2 anos.|São 2 anos, não 5.||O gestor não pode afastar a vedação.|Precisa passar de 2 anos.
+vj-t3-2|São 30 dias, e sem edital.|Só quem assume a partir de novembro usa a ordinária.|15 dias é o envio da ata da extraordinária.||É visita, não correição, e sem edital.
+vj-t3-6||Há suspensão de 20/12 a 20/1.|Dias úteis é do CPC.|São corridos, e há suspensão.|A suspensão vai até 20 de janeiro.
+vd-tj1111-6|Um só não basta: são 3.|São 3, não 5.|Têm de ser os 3 últimos.|São 3, não 2.|
+vj-t6-2||Faltam Vice, Corregedor e Seções; comissões não entram.|Os doze eleitos são do Órgão Especial.|Juiz assessor não integra; faltam Corregedor, Decano e Seções.|Ouvidor e Presidentes de Câmara não integram.
+vj-t7-5|Por telefone é vedado.|Nem com o número do processo.|Nem fora do segredo de justiça.||Não há exceção para advogado.
+m205|Tortura não: só perde fiança, graça e anistia (XLIII).|Os dois só perdem fiança, graça e anistia (XLIII).|Tortura sobra: só perde fiança, graça e anistia.|Terrorismo sobra, e falta o racismo.|
+ls-dp-28||Flagrante vale a qualquer hora.|Ordem judicial só durante o dia.|Flagrante, desastre e socorro dispensam a ordem.|Ordem de delegado não autoriza: tem de ser judicial.
+vj-jcarac-3|Difusos são de terceira dimensão.||Trocou a ordem.|Sociais são de segunda, e difusos, de terceira.|A primeira está certa; difusos são de terceira.
+m220|Rui tem 29; Governador pede 30.|Bia tem 18; Deputada pede 21.|Téo tem 33; Senador pede 35.|Rui (30 para Governador) e Bia (21 para Deputada) não chegam.|
+vd-cf-8|Basta avisar; não se pede autorização.|Nem ao juiz: basta o aviso prévio.||Não há autorização a negar; há aviso.|O aviso prévio é exigido.
+vd-cf-11|Perde fiança, graça e anistia, mas a CF não o chama de imprescritível.||Perde fiança, graça e anistia, mas a CF não o chama de imprescritível.|Perde fiança, graça e anistia, mas a CF não o chama de imprescritível.|Perde fiança, graça e anistia, mas a CF não a chama de imprescritível.
+vd-cf-13|Só cabe quando não for caso de habeas corpus nem habeas data.|Protege a liberdade de ir e vir.|É para falta de norma regulamentadora.|Anula ato lesivo ao patrimônio público.|
+vd-cf-14|É pedido à Administração contra ilegalidade ou abuso.|Anula ato lesivo ao patrimônio público.||Protege direito líquido e certo contra ato de autoridade.|Mostra ou corrige dados da própria pessoa.
+vd-cf-17|Mandado de segurança não está na lista dos gratuitos.||Mandado de injunção não está na lista dos gratuitos.|Mandado de segurança não está na lista dos gratuitos.|Nenhum dos dois mandados está na lista.
+vd-cf-18||A família também é avisada.|Toda prisão é comunicada, não só a ilegal.|Não depende de pedido do preso.|A CF diz imediatamente, sem falar em 24 horas.
+vd-rem8-1|Só cabe quando não for caso de habeas data.||Protege a liberdade de ir e vir.|Anula ato lesivo ao patrimônio público.|É para falta de norma regulamentadora.
+vd-rem8-2|Negaram a certidão, não o acesso a dados pessoais.||Protege a liberdade de ir e vir.|Anula ato lesivo ao patrimônio público.|É para falta de norma regulamentadora.
+vd-rem8-3|Mostra ou corrige dados da própria pessoa.||Protege a liberdade de ir e vir.|Anula ato lesivo ao patrimônio público.|Protege direito líquido e certo; aqui falta a própria norma.
+vd-rem8-4|É 1 ano, não 2.|Sindicato, entidade de classe e associação também podem.||Além de constituída, precisa de 1 ano de funcionamento.|A CF não fala em número de associados.
+vd-rem8-8|Mostra ou corrige dados da própria pessoa.|Anula ato lesivo ao patrimônio público.||Só cabe quando não for caso de habeas corpus.|É para falta de norma regulamentadora.
+vi-cf-5||A garantia não depende de advogado.|Vale também no processo administrativo.|Vale em qualquer processo, judicial ou administrativo.|No administrativo já vale por força da Constituição.
+vi-cf-7|Pena cruel nunca.|Perpétua nunca, nem por crime hediondo.||Trabalho forçado nunca.|Banimento nunca.
+vi-cf-9|Ataca a lei, e o cidadão não pode propor.|Mostra ou corrige dados da própria pessoa.|É de partido, sindicato ou associação.|É para falta de norma regulamentadora.|
+vi-cf-14|A CF não pede bons antecedentes.|Não depende do Ministério Público.|Pode ser com fiança também.||Pode ser sem fiança também.
+vi-cf-18|O limite é a herança, não um valor fixo.||Vale para o sucessor que nada fez: é dívida da herança.|O limite é a herança, não o patrimônio deles.|Há limite: o valor da herança.
+vi-cf-19|A mais grave nunca retroage.|Há exceção: quando beneficia o réu.||A mais branda alcança também os crimes passados.|Não depende de ser primário.
+vi-cf-21||O “salvo” vale só para o último caso: as telefônicas.|O sigilo das votações não tem essa exceção.|O “salvo” vale só para o último caso: as telefônicas.|O sigilo da fonte está em outro inciso, sem essa exceção.
+vd-cf8-11|Igualdade é do art. 5º.|Herança é do art. 5º.|Propriedade é do art. 5º.||Liberdade é do art. 5º.
+wg-cf-15|Está na lista do art. 6º.|Está na lista do art. 6º.||Está na lista do art. 6º.|Está na lista do art. 6º.
+vd-cf-19|São 120 dias, não 90.|São 120 dias, não 100.|É a licença ampliada por outras leis, não a da CF.||São 120 dias, não 150.
+vd-cf-20|Dos 14 aos 16, pode como aprendiz.|Trabalho noturno, só a partir dos 18.|Autorização dos pais não muda a regra.|Isso é a partir dos 16 anos.|
+vd-cf8-13|Cobra só os últimos cinco anos.|São dois anos para entrar, não três.|Cinco anos é o que se cobra; para entrar são dois.||Trocou: dois anos para entrar, cinco para cobrar.
+vd-sin3-2||Interferência e intervenção são vedadas.|O registro no órgão competente continua.|Nem do Estado nem de outra entidade.|É justamente o que a lei não pode exigir.
+vd-sin3-6||É o lado dos empregadores.|O Estado não decide sobre a greve.|A lei só define os serviços essenciais.|Julga os conflitos; não decide a oportunidade.
+vd-cf-1|A opção é para quem nasceu no exterior, filho de brasileiro.|Naturalização é pedida; não vem do nascimento.|O registro não muda: os pais estavam a serviço da Argentina.|A exceção vence: os pais estavam a serviço do país deles.|
+vd-cf-3|Está na lista dos privativos de nato (art. 12, § 3º).||Está na lista dos privativos de nato (art. 12, § 3º).|Está na lista dos privativos de nato (art. 12, § 3º).|Está na lista dos privativos de nato (art. 12, § 3º).
+vd-cf8-1||Não falta nacionalidade: nasceu no Brasil.|Os pais não estavam a serviço da Alemanha.|Opção é para quem nasceu no exterior.|Nasceu aqui: é nato, sem naturalização.
+vd-cf8-2||Residir é para quem não tem pai ou mãe a serviço.|A mãe brasileira estava a serviço do Brasil.|Registro é para quem não tem pai ou mãe a serviço.|É nata: não precisa se naturalizar.
+vd-cf-6|O idioma não é símbolo: no lugar dele vem o selo.|A moeda não é símbolo; faltam as armas.||Brasão de Estado não é símbolo da República.|A língua é o idioma oficial, não símbolo.
+vd-cf-23|Prorroga uma vez só.||Uma vez só, por igual período.|A validade é de até dois anos; pode ser menor.|Igual período: mais um ano, não dois.
+vd-cf-25||Há regresso, nos casos de dolo ou culpa.|Presta serviço público: responde.|A vítima não precisa provar culpa.|Dolo só interessa no regresso contra o motorista.
+vd-cf3-3|Empresa pública e fundação são autorizadas, não criadas.||Autarquia é criada, não autorizada.|Trocou: autarquia se cria; sociedade de economia mista se autoriza.|Trocou: autarquia se cria; empresa pública se autoriza.
+vd-cfk-2||É lei específica; complementar só define a área da fundação.|Trocou: autarquia se cria, e nada disso é por decreto.|Decreto não cria autarquia.|Trocou os verbos, e a lei é específica.
+wg-cf-2|A Administração pode prorrogar; não é obrigada.|Dois anos é o teto de cada período; cabe um novo.||É uma vez só.|Igual período: mais dois anos, não um.
+wg-cf-4|Execução e apoio técnico são de cargo efetivo.|Fiscalização e execução ficam fora; faltam direção e chefia.||Fiscalização fica fora; falta chefia.|Atendimento fica fora; falta assessoramento.
+wg-cf-5|É a troca da banca: a CF pede lei específica.|Decreto não limita esse direito.||Resolução não limita esse direito.|A CF pede lei, não acordo.
+wg-cf-9|A CF reserva o tema à lei complementar.||Não é caso de lei delegada: é lei complementar.|O estatuto não pode definir isso sozinho.|Decreto não define: é lei complementar.
+wg-cf-10|Não há divisão: quem responde é a empresa.||Regresso só com dolo ou culpa dele.|Quem responde perante a vítima é a empresa.|A empresa responde mesmo sem culpa.
+wg-cf-13||Ficam fora por inteiro.|Vale para todos os Poderes.|Não há regra só para aposentado.|É o contrário: ficam fora do teto.
+wg-cf-14|A aposentadoria encerra o vínculo que gerou o tempo.|O cargo não muda; o vínculo acaba.||Não depende de autorização: é efeito da CF.|Rompe, não suspende.
+vd-cf3-5|Conta: a única exceção é a promoção por merecimento.|Conta: a única exceção é a promoção por merecimento.|Antiguidade conta; o que fica fora é o merecimento.|Conta: a única exceção é a promoção por merecimento.|
+vz-cf-9|É todo ano, não a cada dois.|É todo ano, não todo mês.|É todo ano, não a cada semestre.||Publica todo ano, com ou sem reajuste.
+vd-cf3-7||Três anos é da estabilidade, que o comissionado não tem.|Não há opção: é o Regime Geral.|Regime próprio é de titular de cargo efetivo.|A previdência complementar é facultativa (art. 202).
+wg-cf-17|Isso é a previdência complementar.|Não é escolha: o servidor efetivo entra e contribui.|Assistência é outra coisa; aqui se contribui.||Não é provisório, e falta solidário.
+wg-cf-18|Não basta pedir: depende da incapacidade.|Idade não é requisito aqui.||O que se testa é a readaptação, não a vaga.|O inciso não pede tempo de serviço.
+vd-cf-29|Trocou: quem volta é reintegrado; quem sai é reconduzido.||Ele volta ao cargo, não espera vaga.|Ele volta ao próprio cargo; o ocupante é que sai.|Sem direito a indenização.
+vd-cf8-19|Falta a avaliação especial, obrigatória.|Dois anos é do texto antigo, e falta a avaliação.||A posse só inicia; a estabilidade vem depois de 3 anos.|São 3 anos, não 5.
+vz-cf-7||Ele é estável: não é exonerado, e não há indenização.|Quem fica é o reintegrado; o ocupante sai.|Sem direito a indenização.|A perda da vaga não aposenta ninguém.
+vd-cf-32|É função essencial à Justiça, fora do Judiciário.|Auxilia o Congresso; não é do Judiciário.||É advocacia pública, fora do Judiciário.|É função essencial à Justiça, fora do Judiciário.
+vd-cf92-1||É do Ministério Público, não do Judiciário.|É do Executivo.|É função essencial à Justiça, fora do Judiciário.|Auxilia o Congresso; não é do Judiciário.
+vd-cf92-2|É órgão: os Tribunais e Juízes Militares estão no art. 92.|É órgão (art. 92, II-A).||É órgão: os Tribunais Regionais Federais estão no art. 92.|É órgão: os Tribunais e Juízes Eleitorais estão no art. 92.
+vd-cf92-3|Tribunal Regional Federal atua só na sua região.|O Tribunal de Justiça, por exemplo, atua só no seu Estado.||Faltam os Tribunais Superiores.|Tribunal de Justiça atua só no seu Estado, e falta o Supremo.
+vd-cf92-5|Município não tem Judiciário.|São advocacia pública, não Judiciário.|Tribunal de Contas não é do Judiciário.||Câmara é do Legislativo, mesmo julgando contas.
+p21|Só o Presidente da Câmara precisa ser nato.|Só o Ministro do Supremo precisa ser nato.|Só o Presidente do Senado precisa ser nato.||Não está na lista; o Presidente da República está.
+m207|Faltou Diego: filho de brasileiro, registrado na repartição.||Carla sobra: os pais estavam a serviço da França.|Faltou Ana: turista não está a serviço de país.|Carla sobra, e faltam Bruno e Diego.
+l26|Convite e tomada de preços acabaram.||Convite acabou, e consulta não está no art. 28.|Tomada de preços acabou; faltam pregão e diálogo competitivo.|Credenciamento é procedimento auxiliar.
+vd-imp-1|Não há improbidade sem dolo, nem com pena menor.|Sem dolo, reparar ou não o prejuízo não muda nada.||O art. 11 também pede dolo.|Lesão ao erário também pede dolo.
+vd-imp-7|Vale por eleição, nomeação, designação ou qualquer vínculo.|Vale ainda que transitoriamente.|Vale mesmo sem remuneração.|Ela exerce a função: é o próprio agente.|
+vd-imp-8||4 anos é a proibição de contratar, no art. 11.|10 anos era o teto do texto antigo.|12 anos é da lesão ao erário.|8 anos é a prescrição da ação (art. 23).
+vd-imp3-2|4 anos é a proibição de contratar, no art. 11.|8 anos é a prescrição da ação (art. 23).|12 anos é da lesão ao erário.||10 anos era o teto do texto antigo.
+vd-imp4-6|Vai até o dobro, não o triplo.||Vai até o dobro, não dez vezes.|Aumento por fração é do Código Penal; aqui vai até o dobro.|A multa sobe; não vira serviço.
+vd-imp4-7||É o contrário: só multa, sem mexer nos direitos políticos.|Advertência não é sanção dessa lei.|A multa é justamente a sanção.|Perda da função é para ato mais grave.
+vd-i2k-1||4 anos é a proibição de contratar, no art. 11.|8 anos é a prescrição da ação (art. 23).|14 anos é do enriquecimento ilícito.|10 anos era o teto do texto antigo.
+vd-i2k-3|É do enriquecimento ilícito.|É do ato contra os princípios (até 24).||A lei não usa salário mínimo aqui.|O dobro é exceção, pela situação econômica do réu.
+vd-i2k-6|É de decisão de tribunal, em casos próprios.|Apelação é contra sentença.||Agravo interno é contra decisão de relator.|Há recurso previsto: agravo de instrumento.
+wa-imp410-2|É de decisão de tribunal, em casos próprios.|Saíram do CPC.|Apelação é contra sentença.||Reclamação preserva a autoridade de tribunal; não é recurso.
+vd-imp3-6|São 30 dias, comuns a todos.|São 30 dias, e o prazo é comum.|90 dias é a interrupção para tentar acordo.||15 dias é a contestação do CPC.
+vd-i2k-5|São até 48 parcelas.|São até 48, e com correção.||O teto é 48.|São até 48 parcelas.
+vd-imp-11|A remuneração continua, e há prazo.||A remuneração continua.|180 dias é o do Estatuto (Lei 10.261, art. 266).|Há prazo: 90 dias, prorrogáveis uma vez.
+vd-imp3-4|A remuneração continua.|Há prazo, e a remuneração continua.|São 90 dias, não 60.|180 dias é o do Estatuto (Lei 10.261, art. 266).|
+vd-imp-12|São 8 anos, não 10.|Conta do fato, não do conhecimento; na permanente, de quando cessa.|É a regra da redação antiga.||São 8 anos, não 5.
+vd-i2k-8|São 365 dias, e cabe prorrogar uma vez.|30 dias é o prazo para propor a ação, depois do inquérito.||São 365 dias, não 90.|São dias corridos, e a prorrogação é uma só.
+vd-e18-1|É o particular que presta serviço por delegação, como o cartório.|É quem dirige o Estado, como governador e deputado.|Não ocupa cargo: tem função por tempo certo.|Tem emprego, pela CLT, não cargo.|
+vy-es-2|É o conjunto de cargos da mesma denominação.|É a referência mais o grau.||É o número de funcionários da repartição.|É o conjunto de classes.
+vy-es-3|Gratificação é vantagem, não espécie de cargo.|Isso separa regimes de trabalho, não cargos do Estatuto.||Vitalício é caráter de nomeação (art. 13).|Classe e grau servem para organizar e pagar.
+vy-es-4|Lotação é número de funcionários; exercício é trabalhar.|Troca o grau pela gratificação.||Classe e carreira organizam os cargos, não o valor.|Gratificação não entra: é referência e grau.
+vy-es-5|O grau é letra, não número romano.|Número é da referência.|A lei não fala de cores.|Percentual é de adicional, não de grau.|
+vd-est-27|É a referência mais o grau.|É o conjunto de classes.|É o conjunto de carreiras e de cargos isolados.|É o número de funcionários da repartição.|
+vy-es-6|É a referência mais o grau.||É o conjunto de carreiras e de cargos isolados.|É o conjunto de atribuições de um funcionário.|É o número de funcionários da repartição.
+vd-e18-2|É a referência mais o grau.|É o conjunto de cargos da mesma denominação.|É o conjunto de classes.||É o número de funcionários da repartição.
+vd-e18-3||É provimento: está no art. 11, IV.|É provimento: está no art. 11, V.|É provimento: está no art. 11, VI.|É provimento: está no art. 11, I.
+vy-es-8|Estável e probatório são situações depois da nomeação.|Acesso e permuta são outras formas de mudar de cargo.||Temporário e precário não estão no art. 13.|Faltam vitalício e em comissão.
+vy-es-9|Os títulos valem no máximo 50.|As provas vão até 100.|Os títulos vão até 50, não 30.||A escala é de 0 a 100.
+vy-es-10|A idade não divide a classificação.|A escolaridade é requisito, não critério de divisão.|Nada se decide por sorteio.||Tempo de serviço não divide o concurso.
+xa-es-5|Temporário não ocupa cargo efetivo.||Vitalício é dos casos da Constituição, como o juiz.|Cargo em comissão é de livre nomeação, sem transferência.|Interino ocupa por pouco tempo; não se transfere.
+vy-es-15|Há regra: mesmo padrão ou igual remuneração.|A regra é o mesmo padrão, não um maior.||Ex-officio não pode: só a pedido.|A pedido pode.
+xa-es-4|Quem pede são os dois funcionários.|Permuta é troca: os dois pedem.|O chefe não pede pelos dois.||Não é iniciativa do órgão.
+vd-est-23||É a volta de quem estava em disponibilidade.|É passar de um cargo efetivo a outro.|É a volta do ex-funcionário, sem ressarcimento.|É a volta do aposentado.
+vd-e18-4|Aproveitamento é de quem estava em disponibilidade.|Readmissão não vem de decisão judicial.|Reversão é do aposentado.||Transferência é de quem está no cargo.
+vy-es-18|120 dias é a suspensão da posse, pela perícia (art. 53).||90 dias é a nova inspeção no aproveitamento (art. 38).|São 30 dias, não 15.|São 30 dias, não 60.
+xa-es-6|É a volta de quem estava em disponibilidade.||É a volta do ex-funcionário, sem ressarcimento.|É a volta do aposentado.|É mudar para cargo do mesmo padrão.
+vy-es-19||5 anos é o período do adicional por tempo de serviço.|São 3 anos, não 2.|São 3 anos, não 180 dias.|1 ano é o da progressão e da promoção, na LC 1.111.
+vd-est-22|É a volta do ex-funcionário, sem ressarcimento.|É mudar de cargo por causa da saúde, sem sair do serviço.|É a volta por decisão judicial.||É a volta de quem estava em disponibilidade.
+vd-est-24|É a elevação a cargo de maior responsabilidade.|É a volta do aposentado.||É a volta do ex-funcionário, sem ressarcimento.|É a volta por decisão judicial.
+vy-es-21|São 90 dias, não 60.|30 dias é o decreto de reintegração (art. 32).||120 dias é a suspensão da posse, pela perícia (art. 53).|São 90 dias, não 180.
+xa-es-7||Volta ao cargo que tinha, ou ao que o substituiu.|Não há rebaixamento: é o cargo resultante.|Não vira cargo em comissão: é o resultante da transformação.|O cargo antigo não é recriado.
+vy-es-26|É o número de funcionários da repartição.|É forma de provimento: vem antes da posse.||É quando ele assume as atribuições.|Só confirma o resultado do concurso.
+vd-e18-8|A idade vale também para cargo em comissão.|A lei pede 18, não 21.|Com 16 ainda não pode.||A lei pede 18, não 20.
+xa-es-8|Chefes dão posse nos demais casos.|Não é exclusivo do Governador.||Desembargador é do Judiciário, não dessa lista.|Não está na lista do art. 48.
+vy-es-27|O funcionário também assina, ao prometer cumprir os deveres.|A autoridade também assina.|Assina quem der a posse, não sempre o Governador.|A autoridade não é dispensada.|
+vd-est-20|Cabe prorrogar por mais 30.|São 30 dias mais 30.|São 30 dias, e quem pede a prorrogação é o interessado.|Conta da publicação, não da intimação.|
+vd-e18-6||São 30 dias, com mais 30.|Conta da publicação, e cabe prorrogar.|A prorrogação depende de pedido do interessado.|São 30 mais 30, a pedido do interessado.
+vy-es-30|São até 120 dias, não 60.|30 dias é a suspensão pelo recurso do candidato.||90 dias é a nova inspeção no aproveitamento (art. 38).|São até 120 dias, não 180.
+vy-es-31|30 dias é o tempo de suspensão do prazo da posse.||São 5 dias, não 10.|São 5 dias, não 15.|São 5 dias, não 3.
+vy-es-32|É o ato que investe no cargo.||É forma de provimento.|É o preenchimento do cargo.|É o número de funcionários da repartição.
+vd-e18-7|Disponibilidade é de servidor estável sem cargo.||É pena por falta grave; aqui não houve falta.|Ato sem efeito é para quem não tomou posse.|Demissão é pena; aqui não houve falta.
+wa-e187-1|Conta da publicação, não da ciência do chefe.|Da posse é na primeira investidura.|Não espera o mês virar: conta da publicação.|O pedido ainda não é o ato.|
+vy-es-34|São 8 dias, não 10.|São 8 dias, não 15.|5 dias é para recorrer do laudo da posse (art. 53).||30 dias é o prazo para entrar em exercício (art. 60).
+xa-es-12||Cuida do pessoal; quem autoriza é o Governador.|O chefe não basta: é o Governador.|Fiscaliza contas; não autoriza viagem.|É do Legislativo; a autorização é do Governador.
+vi-es-1|O afastamento é com prejuízo da remuneração.|A perda é total, não de um terço.||Não há prazo com remuneração: a perda vai até a decisão final.|A perda é total, não da metade.
+vy-es-36||Isso é do vereador sem remuneração (art. 74).|O prejuízo é total.|Nesse mandato, ele não recebe pelo cargo.|Compatibilidade de horários é assunto do vereador.
+vy-es-38|O que a lei veda é tirá-lo do lugar.|Férias não são vedadas.|O tempo continua a contar.|A lei não veda essa promoção.|
+vi-es-4|Com prejuízo é quando não representa o Brasil nem o Estado.|Não há meio-termo: recebe por inteiro.||Recebe a remuneração inteira.|Não há desconto em férias.
+vi-es-5||Sem prejuízo só quando representa o Brasil ou o Estado.|Não há meio-termo: perde o vencimento.|É afastamento autorizado, não falta.|8 dias é do casamento e do luto.
+vi-es-6|O chefe não basta: é o Governador.|Cuida das finanças; quem autoriza é o Governador.|É do Legislativo; quem autoriza é o Governador.|O diretor não basta: é o Governador.|
+xa-es-15||Adicional e sexta-parte pedem tempo prestado ao Estado.|Promoção e licença-prêmio pedem tempo prestado ao Estado.|Estabilidade e promoção pedem tempo prestado ao Estado.|Férias e licença-prêmio pedem tempo prestado ao Estado.
+vy-es-39|O ano conta 365 dias, não 300.|366 é o ano bissexto.||360 é o ano comercial, usado em juros.|O ano conta 365 dias, não 240.
+vd-est-26|2 dias é o luto de avós, netos, sogros, padrasto e madrasta.|5 dias é para recorrer do laudo da posse (art. 53).|São 8 dias, não 15.||3 dias é a regra da CLT.
+vd-e18-11||5 dias é para recorrer do laudo da posse (art. 53).|Para avô são 2 dias, não 3.|Para avô são 2 dias, não 1.|8 dias é para cônjuge, filhos, pais e irmãos.
+xa-es-16||O artigo só cita disponibilidade e aposentadoria.|O artigo só cita disponibilidade e aposentadoria.|Sexta-parte é só para os afastamentos do inciso I.|Adicional é só para os afastamentos do inciso I.
+vy-es-40|Conta para a aposentadoria.|Conta para aposentadoria, não para férias.|Conta inteiro.||Conta simples, sem dobrar.
+vy-es-42|Não conta nada, nem metade.||Nem para disponibilidade.|Nem para aposentadoria.|Só o tempo remunerado conta.
+vd-e18-12|Suspensão não tira do cargo: ele volta.||Aproveitamento é provimento.|Reintegração é provimento.|Reversão é provimento.
+vd-est3-14|Cargo técnico só acumula com professor.|Juiz só acumula com professor.|Falta um cargo de professor.|São no máximo dois.|
+vd-e2k-1|Recebe um ou outro.|Ele está trabalhando, não em disponibilidade.|O cargo efetivo continua dele.|Só se optar por ele.|
+vd-est3-4|São 5 anos, não 10.|São 5 anos, não 2.|8 anos é a prescrição da improbidade.||São 5 anos, não 3.
+vd-e2k-2|São 5 anos, não 2.|São 5 anos, não 10.|8 anos é a prescrição da improbidade.|São 5 anos, não 3.|
+vn-es-2||Achar sem fundamento não permite recusar o protocolo.|Ela recebe e decide; não devolve.|Qualquer pessoa pode pedir, sem advogado.|Nem com autorização do chefe.
+vn-es-3|São 30 dias, não 15.|120 dias é a suspensão do prazo da posse, pela perícia.||São 30 dias, não 10.|São 30 dias, não 60.
+vi-es-12|Pode, se autorizado.|A lei não fala em quilômetros.|Ser estável não dispensa a autorização.||Comunicar não basta: precisa de autorização.
+vi-es-11||Ter ações é permitido em qualquer caso.|Não depende de aposentadoria.|Não precisa de autorização para ser acionista.|Não precisa vender.
+wa-es10-1|Administrar é proibido.|Dirigir é administrar: proibido.|Contratar com o Governo por outra pessoa é proibido.|Gerir é proibido.|
+wa-e2k8-2|Não precisa ter levado vantagem.|Sem culpa responde o Estado, não o funcionário.||Não depende de condenação penal.|Culpa também basta.
+vn-es-4|A lei cobra o custo, não uma doação.|Paga e ainda pode ser punido.||Também paga o custo.|O artigo não exige dolo.
+vd-e2p-3|Está na lista (art. 251, V).|Está na lista: é a mais branda (art. 251, I).|Está na lista: é a pena do inativo (art. 251, VI).||Está na lista (art. 251, III).
+vd-est-5|Multa não é a mais branda: a primeira da lista é a repreensão.|É sempre por escrito.||Advertência não existe nessa lei.|Advertência não existe nessa lei.
+vd-est-4|Convertida em multa, ele continua trabalhando.||O limite é 90 dias, mesmo sem reincidência.|São 90 dias, e pode virar multa.|São 90 dias; “por escrito” é da repreensão.
+vi-es-16||180 dias é o afastamento preventivo (art. 266).|30 dias é o limite do Diretor para suspender.|120 dias é a suspensão do prazo da posse, pela perícia.|60 dias é o limite do Coordenador para suspender.
+vd-est-3||Multa só cabe onde a lei prevê; aqui ela manda demitir.|Suspensão é para falta grave ou reincidência.|A bem do serviço público é para quem lesa os cofres públicos.|Repreensão é para indisciplina ou dever não cumprido.
+vd-est-2|A simples é para ineficiência, faltas e uso indevido de dinheiro.|Suspensão é para falta grave ou reincidência.|Cassação é para quem já está inativo.||Multa no lugar da suspensão não cabe em caso de propina.
+vd-est3-9|Suspensão é para quem está trabalhando.|A aposentadoria não apaga a falta da ativa.|Os 50% são sobre o vencimento de quem trabalha.|Repreensão é para falta leve.|
+vd-est3-1|180 dias é o afastamento preventivo.|90 dias é do Chefe de Gabinete.||30 dias é dos Diretores.|15 dias é para cumprir diligência (art. 296).
+vd-est3-2||Ele pode suspender, mas só até 30 dias.|60 dias é do Coordenador.|90 dias é do Chefe de Gabinete.|A competência vem da lei, não de acordo.
+vd-e2k-10||30 é do Diretor, e 60, do Coordenador.|60 é do Coordenador; o limite legal é do Chefe de Gabinete.|O Diretor vai só até 30; 60 é do Coordenador.|O Chefe de Gabinete vai até 90; 60 é do Coordenador.
+vd-est-12|Prescreve em 2 ou 5 anos, conforme a pena.||São 2 anos, não 1.|5 anos é para demissão e cassação.|Conta do dia da falta, não de quando a administração soube.
+vd-est3-6|São 5; 10 anos é a proibição de voltar, na demissão a bem.|São 5 anos, não 3.|A lei fixa prazo de prescrição para todas as penas.||2 anos é para repreensão, suspensão ou multa.
+vd-est3-3||Processo é para falta que pode dar demissão ou cassação.|Sindicância é para falta que pode dar repreensão, suspensão ou multa.|O termo é assumido pelo funcionário; aqui nem se sabe quem foi.|São 30 dias; 60 é da sindicância.
+vd-e2k-11||Processo é para falta definida, que pode dar demissão.|São 30 dias; 60 é da sindicância.|Inquérito é da polícia, para crime.|Sindicância vem depois, com a falta e o autor definidos.
+vd-est-18|Há limite: 180 dias, com uma prorrogação.|É sem prejuízo: ele continua recebendo tudo.||São 180 dias, e cabe uma prorrogação.|Recebe por inteiro, por até 180 dias.
+vd-est3-12|Não devolve nada: o tempo já conta como trabalhado.||Não é descontado, e conta como exercício.|Não é descontado da suspensão.|Conta como efetivo exercício.
+vd-est3-11|São 1 e 2 anos; 5 é a prescrição da demissão.|2 e 5 anos são os prazos de prescrição.|1 ano é o mínimo, não o máximo.||O máximo é de 2 anos.
+vd-e2p-5|Não se abre sindicância contra quem já saiu.|O dolo não muda a regra.||Processo é para falta que pode dar demissão.|Revelia só existe em procedimento aberto; aqui nem abre.
+vd-est-7|8 testemunhas é do processo penal (CPP, art. 401); 30 dias, da apuração preliminar.|5 testemunhas é do processo administrativo.|5 testemunhas e 90 dias são do processo administrativo.|90 dias é do processo administrativo.|
+vd-est-8||Os 90 dias contam da citação, não da portaria.|São 8 dias para instaurar e 90 para concluir.|Conta do recebimento da determinação, e são 90 dias.|São 8 dias, contados da determinação, não da falta.
+vd-e2k-13|8 dias é o prazo para instaurar o processo.|15 dias é para cumprir diligência.||5 dias é para a defesa falar sobre a diligência.|3 dias é para pedir provas, depois do interrogatório.
+vd-e2k-14|3 testemunhas é da sindicância; as provas são em 3 dias.||8 testemunhas é do processo penal (CPP, art. 401).|7 dias é das alegações finais.|3 testemunhas é da sindicância.
+vn-es-14|As do acusado vêm depois.||A lei só fala em testemunhas do presidente e do acusado.|A lei só fala em testemunhas do presidente e do acusado.|A ordem está na lei, não é sorteada.
+vd-e2p-9|A defesa tem de ser intimada.|Não suspende: a instrução segue.|Não suspende por prazo nenhum.|Não depende de juiz: quem ouve é a autoridade do lugar.|
+vd-est-9|5 dias é para a defesa falar sobre a diligência.||3 dias é para pedir provas.|10 dias é do relatório.|15 dias é para cumprir a diligência.
+vd-e2k-17|8 dias é para instaurar o processo.|7 é das alegações finais, e 15, da diligência.|O julgamento é em 20 dias; 30 é do recurso.|Os dois prazos estão trocados.|
+vy-es-50|7 dias é das alegações finais.|10 dias é do relatório.||30 dias é do recurso.|60 dias é para concluir a sindicância.
+vd-e2p-11|30 é do recurso, e 10, do relatório.|10 dias é do relatório; a diligência tem 15.||A defesa tem 5 dias, não 10.|Os dois prazos estão trocados.
+vd-e2p-12|30 dias é o prazo do recurso.|5 dias é para a defesa falar sobre a diligência.|15 dias é para cumprir a diligência.||10 dias é do relatório.
+vn-es-18|A lei não exige bens nos autos, e sim a vida funcional.||Férias não interessam à apuração.|Estado civil não interessa à apuração.|Estudo não interessa à apuração.
+vd-est-13|São 5 ou 10 anos, não 15.|São 5 ou 10 anos, não 8.|5 anos é da demissão simples.|2 anos é a prescrição das penas leves.|
+vd-est3-5|2 anos é a prescrição das penas leves.||São 5 ou 10 anos, não 3.|10 anos é da demissão a bem do serviço público.|São 5 ou 10 anos, não 8.
+vd-e2k-21||Conta do cumprimento da pena, e só em efetivo exercício.|10 anos é a proibição de voltar, na demissão a bem.|São 5 anos, contados do cumprimento.|São 5; 2 anos é a prescrição das penas leves.
+vd-e2p-14||Com o pedido de exoneração, o processo nem começa.|Nem como sindicância.|A lei não prevê essa troca.|O número de faltas não muda a regra.
+vd-e2k-18||Não muda de tipo: acaba.|Não suspende: extingue.|A exoneração não é negada por isso.|O pedido feito até o interrogatório encerra o processo.
+vd-est-10|O recurso não tem efeito suspensivo.|Cabe recurso; a revisão só vem quando ele não cabe mais.|São 30 dias, sem efeito suspensivo.||Cabe uma vez só, em 30 dias.
+vd-e2k-19||Apelação é do processo judicial.|Não há autoridade acima do Governador para recorrer.|Não pode ser renovado.|Revisão cabe a qualquer tempo, e só com fato novo ou vício.
+vy-es-53||Caução não muda a regra.|É o contrário: nunca suspendem.|Nem na demissão.|Não suspendem por prazo nenhum.
+vd-est-11||Não há prazo, e injustiça sozinha não serve.|Não há prazo: é a qualquer tempo.|Cabe justamente quando não há mais recurso.|A revisão nunca agrava a pena.
+vy-es-54|Só se for procedente, e há outros resultados possíveis.|Prova nova serve para reduzir ou anular, não para agravar.||Ouvir o funcionário não autoriza agravar.|Pode também ser reduzida ou anulada.
+vn-es-20|30 dias é o prazo do recurso.|15 dias é para cumprir diligência no processo.|10 dias é do relatório.||5 dias é para a defesa falar sobre a diligência.
+vd-e2p-16|Está no art. 321.|Está no art. 321.|Está no art. 321.|Está no art. 321: modificar, só que para menos.|
+vn-es-23|A data é do servidor, não do trabalho em geral.|A lei é dos funcionários, não do Judiciário.|A lei não fala da Constituição nessa data.|Vale para todo funcionário, não só o magistrado.|
+vd-est-19|O dia inicial não entra na conta.|Dias úteis é do CPC; aqui são corridos.|São corridos, e sem o dia inicial.||O prazo é igual para os dois lados.
+we-imp-13|Vai além: pega tio e sobrinho, que são de terceiro grau.||Primo, que é de quarto grau, fica fora.|O terceiro grau entra: é inclusive.|Vai além: pega tio e sobrinho, que são de terceiro grau.
+we-imp-14|Indicar não causa, por si, perda ao erário.||Receber o salário do cargo que ocupa não é enriquecimento ilícito.|Só com dolo e finalidade ilícita.|A nomeação não passa pelo Ministério Público.
+e43|Estão trocados: o restaurante não tem contrato com a Administração.||Hierárquico é entre chefe e subordinado.|Regulamentar é editar norma, não multar.|O restaurante é particular em geral: polícia.
+p19|Passiva é solicitar, receber ou aceitar promessa.||Prevaricação é por interesse ou sentimento pessoal, sem vantagem.|Peculato é ficar com bem que está com ele pelo cargo.|Ativa é do particular que oferece ou promete.
+p18|Erro de proibição é achar permitido o que é proibido.||Sem dolo não há furto, que não tem forma culposa.|Putativa é imaginar uma agressão que não existe.|Ninguém o forçou.
+ls-dp-03||Crime putativo é achar que é crime algo permitido.|Arrependimento eficaz é impedir o resultado depois de agir.|Erro de tipo é enganar-se sobre elemento do crime.|Desistência é parar no meio, por vontade própria.
+ls-dp-07||Perigo atual é requisito dele.|Não ter provocado o perigo é requisito dele.|Vale para direito próprio ou alheio.|Não haver outro modo de evitar é requisito dele.
+ls-dp-10||12 anos é para pena máxima de mais de 4 até 8.|4 anos é para pena máxima de 1 a 2.|16 anos é para pena máxima de mais de 8 até 12.|O art. 109 não tem prazo de 6 anos.
+ls-dp-12|Exação é cobrar tributo indevido ou de modo vexatório.|Prevaricação é por interesse ou sentimento pessoal.|Ativa é do particular que oferece ou promete.||Passiva é solicitar, receber ou aceitar promessa.
+vz-cp-8|Guia de tributo não é documento particular.|Ideológica é mentira em papel íntegro; aqui o valor foi alterado.||Petrecho é o objeto usado para falsificar.|Ele alterou a guia; não destruiu nem escondeu.
+vz-cp-14||Quem falsifica pega reclusão de 2 a 8 anos; este, detenção ou multa.|Comete, porque devolveu já sabendo da falsidade.|A lei não exige lucro.|É menor, por ter recebido de boa-fé.
+vd-cpk-3|Não dobra: é um sexto a mais.|É um sexto, não metade.|Um terço é da fraude em certame (art. 311-A, § 3º).|O cargo aumenta a pena.|
+vz-cp-7|No documento público é um sexto, não metade.|No certame é um terço, não metade.||As frações estão trocadas.|Na ideológica é um sexto, não um terço.
+vd-fp-4||Contrato de locação é documento particular.|Carta é documento particular.|Cartão se equipara a documento particular (art. 298).|Recibo de compra e venda é documento particular.
+vd-cpk-5|Não destruiu nem escondeu documento.|Parece, mas a carteira de trabalho tem regra própria no art. 297.|Essa é de quem atesta em razão de função pública.|A lei aplica a pena do documento público.|
+vd-fp-5||Papel público é o da lista do art. 293, como selo e guia.|O material não importa: a lei o equipara.|Vale para cartão de qualquer banco.|Equipara-se a particular, não a público.
+vd-fp-7|Essa é de certidão ou atestado (art. 301, § 1º).|Ideológica é mentira em papel íntegro; aqui ele foi rasurado.|Contrato entre particulares não é documento público.||Ele alterou; não destruiu nem escondeu.
+vd-cp-15|Uso é apresentar papel falso já pronto.|Falsa identidade é passar-se por outra pessoa.||A escritura é verdadeira; falso é o que se declarou.|Ninguém reconheceu firma falsa.
+vd-fp-6|Uso é apresentar papel falso já pronto.|A escritura é verdadeira; falso é o que se declarou.||Escritura é documento público, e não foi adulterada.|Ele não se passou por outra pessoa.
+vd-cpk-7|Dois meses a um ano é da certidão falsa (art. 301).|Um a cinco anos é para documento público.||Dois a oito anos é de papéis públicos (art. 293).|Dois a seis anos é de falsificar documento público (art. 297).
+vd-cpk-8||Vale também para particular: são duas hipóteses.|É um sexto; um terço é da fraude em certame.|O crime continua ideológico, com pena maior.|Altera: um sexto a mais.
+vd-fp-9|Dois meses a um ano é da certidão falsa (art. 301).||Dois a seis anos é de falsificar documento público.|É reclusão, não detenção.|Um a cinco anos é se o documento é público.
+vz-cp-13|Vale para documento público ou particular.|A lei não exige meio eletrônico.|Uma pessoa só basta.|A lei não exige lucro.|
+vd-fp-12|É detenção, de 1 mês a 1 ano.|Dois meses a um ano é da certidão dada em função pública (art. 301).|Um a cinco anos é de falsificar documento particular.|Multa só se houve fim de lucro.|
+vz-cp-11|Três meses a um ano é da falsa identidade (art. 307).|É a mesma pena, sem corte.||Falsa identidade é sem documento; ele usou um papel falso.|Tem prisão, igual à da falsificação.
+vd-cp-14|O documento é verdadeiro.||Ela não escreveu nada falso: destruiu.|Extravio é de quem guarda em razão do cargo.|Ela não falsificou: destruiu.
+vd-fp-14|Ele não falsificou: destruiu.||Não há declaração falsa.|Extravio é de quem guarda em razão do cargo.|O documento é verdadeiro.
+vd-fp-15|No particular é de 1 a 5 anos.|2 a 8 anos é de papéis públicos; aqui é de 2 a 6.||Está trocado: o público tem a pena maior.|1 a 5 e 1 a 3 são da falsidade ideológica.
+vd-fp-16||Não há documento nenhum.|Ideológica é mentira escrita em documento.|Essa é de quem atesta em razão de função pública.|Não usou documento: só falou.
+vd-cp8-2||Ela não apresentou documento.|O enunciado já exclui crime mais grave.|Ideológica é mentira escrita em documento.|Não há documento nenhum.
+vz-cp-1|Emprestar o título é o segundo crime, não o primeiro.|Fabricar a carteira é falsificação de documento público.|A ordem está trocada.||Fabricar não é falsa identidade: é falsificação.
+vz-cp-3|São de detenção, não de reclusão.|No segundo, a multa vem junto com a detenção.|Está trocado: “ou multa” é da falsa identidade.||Os dois são de detenção.
+vd-cp8-3|A lei pune quem usa e quem empresta.||É crime, com detenção de 4 meses a 2 anos.|O crime é justamente com documento verdadeiro.|Nada foi falsificado.
+vd-fp-18|Não destruiu documento.|Não se passou por outra pessoa.|A prova é verdadeira; o que vazou foi o conteúdo.||Não inseriu declaração falsa.
+vd-fp-20||1 a 4 anos é a forma simples, sem dano.|Um terço a mais é para funcionário público, não para o dano.|2 a 8 anos é de papéis públicos falsos (art. 293).|É reclusão, e maior.
+vd-cp8-4|É reclusão, não detenção.|2 a 6 anos é só com dano à Administração.|Um terço a mais é só para funcionário público.|É reclusão de 1 a 4 anos, com multa junto.|
+vz-cp-5|Está no inciso IV.||Está no inciso II.|Está no inciso I.|Está no inciso III.
+vd-cp3-2|A lei reduz a pena; não troca por multa.|Produz: reduz de metade.|Um a dois terços é do arrependimento posterior (art. 16).|Extingue só se vier antes da sentença irrecorrível.|
+vd-cp-13||Ele não provocou o engano: só se aproveitou.|Ele não exigiu nem cobrou nada.|Culposo é por descuido; ele ficou de propósito.|Ele não pediu nem aceitou vantagem.
+vd-cpk-17|Vai de um terço até a metade.||O dano ao administrado também aumenta.|Um sexto é das falsidades.|Não dobra: vai até a metade.
+vd-cpk-18|2 a 6 anos é de suprimir documento público (art. 305).|2 a 12 anos é do peculato e da concussão.||1 a 5 anos é de suprimir documento particular (art. 305).|3 a 8 anos é do excesso de exação.
+vd-cpk-19|Peculato exige proveito próprio ou alheio; foi para a repartição.||Concussão é exigir vantagem.|Exação é sobre cobrança de tributo.|Há crime mesmo sem proveito próprio.
+vd-cp-1|Exação é cobrar tributo; aqui o dinheiro é para ele.|Prevaricação não tem vantagem: é por interesse ou sentimento pessoal.|Exigir já consuma o crime, mesmo sem pagamento.||Passiva é pedir, sem impor; ele exigiu.
+vd-cpk-20|O caput é vantagem para alguém; aqui é tributo para os cofres.||Passiva é pedir ou receber vantagem, não cobrar tributo.|Ninguém errou: ele cobrou o que sabia não ser devido.|Não foi por sentimento pessoal: foi cobrança indevida.
+vn-cp-31|Prevaricação é por interesse ou sentimento pessoal.|Ninguém errou: ele cobrou sabendo.||Passiva é pedir ou receber vantagem.|A simples é exigir vantagem; aqui é tributo.
+vn-cp-34|I e II estão trocados, e IV não é perdoar subordinado.|Corrupção ativa é do particular, e II é do funcionário.|I e II estão trocados, e III é prevaricação.||III e IV estão trocados.
+vd-cp-2|Tráfico é cobrar para influir em outro funcionário.|Advocacia é defender interesse privado perante a Administração.|Prevaricação não tem vantagem.|Concussão é exigir; ele só pediu.|
+vd-cp-4|O caput exige vantagem; ele só atendeu a um pedido.|Prevaricação é por motivo dele, não por pedido de outro.||Condescendência é perdoar subordinado.|Concussão é exigir vantagem.
+vd-cpk-22|Com propina, continua corrupção passiva.|Pesa: a pena sobe.|É um terço, não um sexto.||Omitir o ato aumenta a pena, não reduz.
+vn-cp-33|Pedir já basta; não precisa receber.|Ativa é do particular que oferece ou promete.|Tráfico é cobrar para influir em funcionário.|Vale antes de assumir, se for em razão do cargo.|
+vd-cp-3||Ele não largou o cargo.|Condescendência é perdoar subordinado.|Não houve vantagem.|Privilegiada exige pedido de outra pessoa.
+vd-cp8-6|Não exigiu nada.|Não houve vantagem.|Condescendência é perdoar subordinado.|Ele deixou de fazer o próprio ato; não pediu por ninguém.|
+wg-cp-11|Ele não defendeu interesse de ninguém.|Não houve vantagem.|Ele não largou o cargo.|Condescendência é perdoar subordinado.|
+vd-cp-5|Advocacia é defender interesse privado perante a Administração.||Com pena de subordinado, há crime próprio.|Favorecimento é ajudar o autor de crime a escapar da autoridade.|Privilegiada exige pedido de outra pessoa.
+vd-cp8-7|Com pena de subordinado, há crime próprio.|Ele não defendeu interesse privado perante a Administração.|Favorecimento real é ajudar a garantir o proveito do crime.||Culposo é contribuir por descuido; ele só soube depois.
+vd-cp-6|Exploração é pedir dinheiro para influir em juiz, perito ou testemunha.||Ele não deixou de fazer ato dele.|Tráfico exige vantagem a pretexto de influir.|Ninguém ofereceu vantagem.
+vd-cp8-8|Ninguém ofereceu vantagem.|Exploração é pedir dinheiro para influir em juiz ou perito.|É crime mesmo com interesse legítimo; o ilegítimo aumenta a pena.||Tráfico exige vantagem a pretexto de influir.
+vn-cp-1|Ele não largou o cargo.|Exação é sobre cobrança de tributo.|Não exigiu vantagem.||Desobediência é de quem não cumpre ordem legal.
+vn-cp-3|Condescendência é perdoar subordinado.|Já é crime; o prejuízo só aumenta a pena.|Não foi um ato só: ele largou o cargo.||Não descumpriu ordem: largou o cargo.
+vd-cp7-6|Usurpação é de quem nunca teve a função.||Prevaricação é falhar em ato de ofício por interesse pessoal.|Há crime próprio para quem continua depois de suspenso.|É o contrário: ele continuou trabalhando.
+vn-cp-41|Basta emprego ou função, mesmo transitória.|A lei o equipara a funcionário.||A lei dispensa até a remuneração.|Concurso não é exigido para efeitos penais.
+vn-cp-42|Um a dois terços é a redução da tentativa.|Sexta parte é das falsidades, com uso do cargo.|Metade é do tráfico de influência.||Em dobro é do contrabando por avião ou navio.
+vn-cp-8|Antecipado é de quem vai assumir e entra antes da hora.|Ele não cobrou para influir em ninguém.|Desacato é ofender funcionário.|Concussão é de funcionário que exige vantagem.|
+vn-cp-9|O local não muda a pena.|Ter sido funcionário não muda a pena.|Uniforme não muda a pena.||A idade da vítima não está no artigo.
+vd-cp-21|Desacato é ofender; ele usou força contra o ato.|Coação visa favorecer um interesse no processo.|Arbitrária é a violência do funcionário.|Desobediência é sem violência.|
+vn-cp-12|I teve violência: é resistência, não desobediência.|II e III estão trocados.|I é violência, e III é ofensa: estão trocados.||I e II estão trocados.
+vn-cp-13|Não afasta: é o caso mais grave dela.||Com violência, continua resistência.|Pesa: passa a reclusão.|Aumenta: passa a reclusão.
+wg-cp-1|Desobediência é sem violência nem ameaça.|Ele quis impedir o ato, não influir no processo.||Prevaricação é do funcionário.|Desacato é ofender; ele usou força.
+wg-cp-2||O registro não muda a pena.|Fugir não muda a pena.|Feito no mesmo dia, o ato se executou.|A ameaça já faz parte do crime simples.
+vn-cp-10|Sem violência já é desobediência.|Desacato é ofender.|Não há processo nem ameaça.||Resistência exige violência ou ameaça.
+wg-cp-3||Ele não cobrou nada para influir.|Resistência exige violência ou ameaça.|Ele não ofendeu.|Prevaricação é do funcionário.
+vn-cp-11|Não houve ameaça para influir em processo.|Não houve violência nem ameaça.||Ele não acusou ninguém de crime.|Ele cumpriu a ordem.
+vd-cp-7|Exploração é para influir em juiz, perito ou testemunha, não em fiscal.|Advocacia é de funcionário; ele é particular.|Ele não ofereceu nada: cobrou.||Concussão é de funcionário que exige.
+vn-cp-15|A insinuação já aumenta.|Um terço é da exploração de prestígio.|Sexta parte é das falsidades.|Não dobra: é metade a mais.|
+wg-cp-5|Ele não ofereceu nada: cobrou.||Passiva é do funcionário; ele é particular.|Exploração é para influir em juiz, perito ou testemunha.|Concussão é de funcionário que exige.
+wg-cp-6|Ser funcionário não está no aumento.||Amizade não muda a pena.|Receber dinheiro já faz parte do crime.|A idade da vítima não está no artigo.
+vn-cp-17|Quando o funcionário cede, a pena sobe.|Aumenta, não reduz.|Não dobra: é um terço.||Metade é do tráfico de influência.
+vn-cp-18|Exigir é da concussão.||Entregar o que foi pedido não está no tipo.|Aceitar promessa é da corrupção passiva.|Solicitar é da corrupção passiva.
+vd-cp-22|Há crime próprio para quem rasga edital.||Essa é de livro, processo ou documento sob custódia.|Poder reimprimir não apaga o crime.|Edital afixado tem crime próprio.
+wg-cp-7|Edital afixado tem crime próprio.|Subtração é de processo ou documento sob custódia.||Fraude é mudar lugar ou coisa para enganar juiz ou perito.|O edital não é dele.
+vd-cp7-9|Fraude é mudar lugar ou coisa para enganar juiz ou perito.|Não era edital nem selo: era processo.|Extravio é do funcionário que tem a guarda.||Peculato é de funcionário.
+vn-cp-40||Não era edital nem selo: era processo.|Extravio é do funcionário que tem a guarda.|Fraude é mudar lugar ou coisa para enganar juiz ou perito.|Peculato é de funcionário.
+wg-cp-8|É mais grave: reclusão de 2 a 5 anos.|Detenção ou multa é de rasgar edital (art. 336).|Multa sozinha não: há reclusão.|Prisão simples é de contravenção.|
+vd-cp-18|Nessa não se aponta ninguém.|Falso testemunho é de testemunha ou perito.|Calúnia é só imputar; aqui abriu inquérito.||Ela acusou o outro, não a si.
+vn-cp-27|Não dobra: é um sexto.|É um sexto, não um terço.|É um sexto, não metade.|Metade a menos é para contravenção.|
+vn-cp-28|Não vira multa: cai pela metade.||Um sexto a mais é para anonimato.|É menor: cai pela metade.|É metade, não um terço.
+vd-cp8-10|Autoacusação é acusar a si mesmo.|Fraude é mudar lugar ou coisa para enganar juiz ou perito.|Denunciação aponta uma pessoa; ele não apontou ninguém.|Falso testemunho é de testemunha ou perito.|
+vn-cp-30|I não aponta ninguém, e II aponta: estão trocados.|II acusa o vizinho, e III acusa a si: estão trocados.|I não aponta ninguém; III é assumir a culpa na delegacia.|I não é contra si, e III não é testemunho.|
+vd-cp7-1|O crime existiu; falso é o autor.|Fraude é mudar lugar ou coisa para enganar juiz ou perito.|Ele não depôs como testemunha: assumiu a culpa.|Denunciação é acusar outro; ele acusou a si.|
+vd-cp8-11|Denunciação é acusar outro; ele acusou a si.|Ele usou o próprio nome.|Favorecimento real é garantir o proveito do crime.|O crime existiu; falso é o autor.|
+wg-cp-9|O crime existiu; falso é o autor.|Denunciação é acusar outro; ele acusou a si.|Favorecimento real é garantir o proveito do crime.|Ele não depôs como testemunha: assumiu a culpa.|
+vn-cp-20||Atestado falso é do médico ou de quem certifica em função pública.|Favorecimento é ajudar o autor de crime a escapar da autoridade.|Ele não acusou ninguém.|Fraude é mudar lugar ou coisa; ele mentiu no laudo.
+vn-cp-21|Vale para qualquer processo judicial, não só o penal.|O juízo arbitral também entra.|Faltam o processo administrativo e o juízo arbitral.|Faltam o administrativo, o inquérito e o juízo arbitral.|
+vn-cp-22|Há limite: antes da sentença.|O limite é a sentença, não o trânsito em julgado.|Não depende de o juiz aceitar, e sim do momento.|Não reduz pena: ou afasta a punição ou não serve.|
+vd-cp7-3|Resistência é contra a execução de ato legal de funcionário.|Fraude é mudar lugar ou coisa, sem ameaçar ninguém.||Exercício arbitrário é fazer justiça por conta própria.|Ninguém foi acusado de crime.
+vn-cp-23|Resistência é contra a execução de ato legal de funcionário.|Com dinheiro seria o art. 343; aqui foi ameaça.|Exercício arbitrário é fazer justiça por conta própria.||Fraude é mudar lugar ou coisa, sem ameaçar ninguém.
+vd-cp7-4|Ele não descumpriu ordem de funcionário.||Ele não exerceu função pública.|Não há processo nem ameaça a quem atua nele.|Fraude é mudar lugar ou coisa para enganar juiz ou perito.
+xa-cp-1|É crime mesmo sendo dele, porque estava com terceiro.|A lei prevê detenção e multa.|A coisa é dele, não alheia.|A lei não exige violência.|
+vd-cp7-5|Ideológica é mentira escrita em documento.|Exercício arbitrário é fazer justiça por conta própria.|Não houve violência nem ameaça.|Falsa perícia é do perito; quem enganou foi a parte.|
+vd-cp8-12|Falsa perícia é do perito; quem enganou foi o réu.|Não houve violência nem ameaça.||Exercício arbitrário é fazer justiça por conta própria.|Ideológica é mentira escrita em documento.
+vn-cp-25|Exercício arbitrário é fazer justiça por conta própria.|Ele não descumpriu ordem.|Falsa perícia é do perito; quem enganou foi a parte.||O muro não é documento.
+vd-cp-8|Concussão é de funcionário que exige.|Patrocínio infiel é do advogado que trai o cliente.||Passiva é do funcionário; ele é particular.|Tráfico é para influir em outro funcionário, não em juiz.
+vd-cp8-15|Ativa é oferecer vantagem ao funcionário; ela pediu.||Tráfico é para influir em outro funcionário, não em juiz.|Advocacia é de funcionário que usa o cargo.|Passiva é do funcionário; ela é particular.
+vn-cp-14||Tráfico é para influir em outro funcionário; perito está no art. 357.|Passiva é do funcionário; ele é particular.|A lei tem crime próprio para isso.|Ativa é oferecer vantagem ao funcionário; ele cobrou.
+vn-cp-16|Um sexto não está no artigo: é um terço.||Metade é do tráfico de influência.|Um quarto não está no artigo: é um terço.|Dois terços não está no artigo: é um terço.
+m218|Alegar falsamente já é crime, com esse fim.|20 a 40 anos é a pena do art. 2º; esta é a do art. 3º.|Basta a finalidade; não precisa obter a vantagem.||A vítima pode ser qualquer pessoa.
+ls-dp-15||Nem sem autoria: quem arquiva não é ela.|Comunicar não dá esse poder.|A proibição vale para qualquer crime.|Nem se o fato não for crime.
+ls-dp-19|O particular pode prender, sem depender de ratificação.|Qualquer do povo pode; só a polícia deve.|Está trocado: o povo pode, a polícia deve.|Qualquer pessoa também pode.|
+ls-dp-24|Conta o tempo máximo, não o tipo de pena.|4 anos exatos também cabe.|O teto é 4, não 8.|O teto é 4; 2 anos é do menor potencial ofensivo.|
+ls-dp-25|A confissão nunca supre o exame.|É indispensável, não facultativo.|Não depende de pedido.||Testemunha só supre se os vestígios sumiram (art. 167).
+l25|O delegado só vai até 4 anos de pena máxima.||Não está entre os inafiançáveis, como racismo, tortura e hediondos.|Pode ser dispensada pela situação econômica do preso.|Com pena acima de 4 anos, vai de 10 a 200.
+vd-j1p-1||O do réu serve, mas não é obrigatório.|O domicílio de quem pede também serve.|O local do fato também serve.|A capital não entra na regra.
+vd-jec-4|Pessoa física capaz pode.|Pode: é a regra.||Microempresa pode propor.|Com 18 anos pode, sem assistência.
+vd-j18-4||Município é pessoa jurídica de direito público.|Está na lista dos que não podem.|Está na lista dos que não podem.|Está na lista dos que não podem.
+vd-j1k-3|Pode: é a regra.|Pode propor, como a microempresa.||Pode, sem assistência.|Pode propor.
+vd-j18-6||O litisconsórcio é admitido.|Nenhuma forma de intervenção entra.|Denunciação é intervenção de terceiro: não entra.|A assistência não entra.
+vd-j1k-5||Nenhuma forma de intervenção entra.|O litisconsórcio é admitido.|Está trocado: litisconsórcio sim, assistência não.|Nem com autorização: a lei veda.
+vd-jec-7|São dias úteis, não corridos.|Vale também para recurso.|São dias úteis, sem depender de acordo.||São úteis para todos os atos.
+vd-j1p-6|O réu não precisa aceitar.|O patrimônio do réu não conta.|Vinte é o limite para ir sem advogado.||Sessenta é do Juizado da Fazenda Pública.
+vd-jec-8||5 dias é dos embargos de declaração.|A lei não usa 45 dias.|30 dias é para habilitar sucessores (art. 51).|10 dias é do recurso.
+vd-j1k-6|5 dias é dos embargos de declaração.|A lei não usa 60 dias nessa fase.|10 dias é do recurso.||30 dias é para habilitar sucessores (art. 51).
+vd-j1p-8|Não precisa ser sócio: basta ser o da recepção.|Não precisa de procuração.|A lei não pede confirmação depois.|A lei não pede testemunhas.|
+vd-j1p-9|Vale: a falha foi de quem não avisou.||Não se repete: já vale.|Não suspende: o processo segue.|Vale mesmo sem mão própria.
+vd-jec-9|São dois anos; um ano é da pena mínima, na suspensão (art. 89).|O teto é dois anos, e a multa não exclui.|Pena mínima de até um ano é da suspensão do processo.|Vale a pena máxima, com multa ou sem.|
+vd-j28-1|Vale a pena máxima, não a mínima.|São dois anos, e a contravenção também entra.|Crimes de até dois anos também entram.||O teto é dois; quatro anos é da fiança do delegado.
+vt-jr-1|Depende de prejuízo, não de pedido do Ministério Público.|Pode ser, se houve prejuízo.|Forma não basta: o ato vale se atingiu a finalidade.||Sem prejuízo não há nulidade.
+vd-jec-13||São cinco anos, não dois.|Não gera reincidência.|Não consta dos antecedentes nem tem efeito civil.|Impede por cinco anos.
+vd-j2p-5|São 5 dias, não 3.|São 5 dias, não 24 horas.|10 dias é da apelação.||15 dias é da sessão de conciliação, no cível.
+vd-jec-17|Infringentes são contra acórdão não unânime (CPP, art. 609).|Sentido estrito é do CPP, e em 5 dias.|São dez dias; cinco é a apelação do CPP.||Esse é o caminho do CPP, fora do Juizado.
+vd-j28-6|Esse é o recurso do Juizado Cível.|Sentença do Juizado Criminal é atacada por apelação.|São 10 dias, não 15.||5 dias e 8 para as razões é do CPP.
+vd-j2p-7|São 10 dias, não 15.||5 dias é a apelação do CPP.|As razões vão na própria petição.|5 dias e 8 para as razões é do CPP.
+vd-j2p-8|Agravo de instrumento é do processo civil.||Sentido estrito é no CPP comum (art. 581, I).|Infringentes são contra acórdão não unânime (CPP, art. 609).|Carta testemunhável é contra recurso negado (CPP, art. 639).
+vt-jr-6|São 5 dias, não 15.||2 dias é do CPP comum.|10 dias é da apelação.|Também pode ser por escrito, e são 5 dias.
+vd-jec-16||Lesão grave não depende de representação.|Só as leves e as culposas.|A culposa também depende.|Grave não entra; entra a culposa.
+vd-jec-14|O mínimo é dois anos, e o máximo, quatro.|O mínimo é dois anos, e o máximo, quatro.||Quatro é o máximo, não o mínimo.|O máximo é quatro anos.
+vd-jec-15|Basta ser outro crime; a lei não separa o culposo.|Basta ser processado; não precisa de condenação.|Não prorroga: revoga.|“Poderá” é para contravenção ou outra condição descumprida.|
+vd-cpp2-1|Suspeição é por amizade, dívida ou conselho.|O problema é a pessoa do juiz, não o juízo.|Não pode atuar em nada do processo.||Ele já atuou no caso: não pode julgar.
+vz-pp-4|Colateral também conta, até o terceiro grau.||Vale até o terceiro grau, não só para pai e filho.|A vontade do réu não muda a regra.|Só não servem juntos no mesmo processo.
+vd-cpp-2|Incompatibilidade é entre juízes parentes no mesmo processo.|Impedimento é ter atuado no caso ou ser parte.|O problema é a pessoa do juiz, não o juízo.|Dívida é sempre suspeição, vencida ou não.|
+vd-cpp2-2|Impedimento é ter atuado no processo ou ser parte.|O problema é a pessoa do juiz, não o juízo.|Não há parentesco no caso.|A denúncia não tem defeito.|
+vz-pp-2|Incompatibilidade é entre juízes parentes no mesmo processo.|O problema é a pessoa do juiz, não o juízo.||Impedimento seria se o filho fosse parte neste processo.|Troca-se o juiz; a ação continua.
+vd-cpp-3|A lei proíbe declarar nesse caso.||Não vira impedimento: o juiz continua.|Nem o tribunal pode reconhecer.|A gravidade não importa: foi provocada.
+vd-cpp3-4|A regra vale também para o Ministério Público.|A concordância das partes não muda a regra.|Vale para parente do juiz ou das partes.||Quem sai é o promotor.
+vd-cppb-1|Fugir não tira o direito ao defensor.|Precisa de defensor desde o começo.|O juiz nomeia mesmo sem ele aparecer.||Vale para qualquer crime.
+vz-pp-9||A lei não pede segredo, e sim fundamentação.|O juiz não aprova a defesa.|A lei não fala em vias.|Oral não é exigência: o que se exige é fundamentar.
+vz-pp-7|Quem não é pobre paga, mesmo sem ter escolhido.|Quem não é pobre paga do próprio bolso.|Pode: ninguém fica sem defensor.||Pode trocar a todo tempo.
+vz-pp-5|Não atua em momento nenhum.|A concordância do Ministério Público não muda a regra.|Vale desde o começo, não só no recurso.|Réu não escolhe juiz; quem sai é o defensor.|
+vd-cppm-1|Rogatória é para o estrangeiro.|Edital é para réu não encontrado.|Publicação é para intimar o advogado constituído.||Precatória é para réu em outra comarca.
+vd-cpp2-5|Edital é para réu não encontrado.|Rogatória é para o estrangeiro.||Publicação é para intimar o advogado constituído.|Hora certa é para réu que se oculta.
+vd-cppm-5|Ele também é notificado.|O chefe é só avisado; não decide.||O Ministério Público do Trabalho não entra.|O chefe também é notificado.
+vd-cpp-4|Edital é para réu não encontrado.|Por intermédio do chefe é só o militar.|O advogado não recebe citação pelo preso.||Precatória é para réu em outra comarca.
+vd-cit3-4|30 dias é a audiência do rito sumário.|20 dias é o mínimo do edital no CPC.|10 dias é para responder à acusação.|5 dias é para apelar.|
+vd-cpp7-1||Citação por correio é do processo civil.|São 15 dias, não 30.|São 15 dias, não 5.|Familiar não recebe citação por ele.
+vd-cppm-6|A resposta vem depois da citação.|Receber a denúncia não basta: falta citar.||Oferecer a denúncia é só o começo.|O interrogatório é no fim da audiência.
+vd-cpp2-6||Suspensão é para citado por edital que não aparece (art. 366).|A citação já foi feita e vale.|Mudar de casa não extingue o processo.|Não suspende: ele já foi citado em pessoa.
+xa-pp-3|Edital é para réu não encontrado.|Precatória é entre juízes do Brasil.||Carta de ordem é do tribunal para juiz inferior.|Hora certa é para réu que se oculta.
+vd-cpp-8|O constituído é intimado por publicação.|O nomeado é intimado em pessoa.|Está trocado.|Edital não serve para intimar defensor.|
+vd-cpp-9|Nada no caso indica rito especial.|Estar preso não muda o rito.|Sumário é para pena menor que 4 anos.||Sumaríssimo é para pena de até 2 anos.
+vd-cppb-4||O rito vem da lei, não da escolha do juiz.|Sumaríssimo é para pena de até 2 anos.|Sumário é para menos de 4; aqui são 4 exatos.|Ser primário não muda o rito.
+vd-cpp8-1|Sumaríssimo é para pena de até 2 anos.|O enunciado exclui rito especial.|Ordinário começa em 4 anos.|Júri é para crime doloso contra a vida.|
+vd-cppk-3|3 anos é sumário; sumaríssimo vai até 2.|4 anos exatos já é ordinário.|Está trocado.|3 anos fica abaixo de 4: sumário.|
+vd-cpp-10|5 dias é para apelar.||8 dias é para as razões da apelação.|15 dias é do edital de citação.|48 horas é para o juiz decidir a fiança.
+vd-cppk-4||Receber a denúncia não basta.|Não há sorteio de juiz.|Antiguidade não conta.|Decretar a prisão não basta.
+vd-cpp8-5|A lei não usa 45 dias.|90 dias é a primeira fase do júri.|10 dias é para responder à acusação.|30 dias é do sumário.|
+vd-cpp8-6|O interrogatório é o último, não o primeiro.||O interrogatório vem depois de todas as testemunhas.|As de acusação vêm antes das de defesa.|Começa pelo ofendido.
+vd-cppb-8|3 testemunhas é do Juizado Cível.|Essas não entram na conta.|5 é do sumário e do plenário do júri.|São 8, e as referidas não contam.|
+vd-cppb-9|Está trocado: 5 para as partes e 10 para o juiz.|O prazo é sucessivo: um depois do outro.|O juiz tem 10 dias, não 5.||São 5 sucessivos e 10 para a sentença.
+vd-cppk-6|O prazo é sucessivo, e a sentença sai em 10.|São 5 dias, não 15.||Está trocado, e o prazo é sucessivo.|São 5 dias para as partes e 10 para a sentença.
+vd-cpp7-3|5 dias é o rol do plenário (art. 422).||30 dias é a audiência do sumário.|8 dias é para as razões da apelação.|15 dias é do edital de citação.
+vd-cpp7-4||3 testemunhas é do Juizado Cível.|São 8, não 10.|5 é do plenário e do sumário.|São 8, não 6.
+xd-p-1||Não espera a pronúncia.|Não vão direto ao tribunal.|Correm separado, para não travar o processo.|Jurado não decide exceção.
+vd-cppm-9|5 dias é para ouvir o Ministério Público depois da defesa.|15 dias é do edital de citação.|3 dias úteis é para juntar documento ao plenário (art. 479).|São 10 dias, não 20.|
+vd-cppm-10|15 dias é do edital de citação.|3 dias úteis é para juntar documento ao plenário (art. 479).||48 horas é para o juiz decidir a fiança.|10 dias é da resposta do acusado.
+xa-pp-5|60 dias é a audiência do ordinário.||5 dias é para ouvir o Ministério Público (art. 409).|15 dias é do edital de citação.|30 dias é a audiência do sumário.
+vd-cppm-11|São 90 dias, não 120.|30 dias é a audiência do sumário.|60 dias é a audiência do ordinário.||São 90; seis meses é do desaforamento por excesso de serviço.
+vd-cppb-10||Desclassificar é quando o crime não é do júri (art. 419).|Quem condena é o júri, na segunda fase.|Impronúncia é quando faltam esses indícios.|Absolver agora exige prova, como a de que não foi ele.
+vd-cppb-12||Impronúncia é por falta de indícios; aqui há prova.|Com prova de que não foi ele, o juiz absolve já.|Contra absolvição sumária cabe apelação.|É absolvição, e cabe apelação.
+vd-cppm-15|3 testemunhas é do Juizado Cível.||8 é da primeira fase.|São 5; 10 dias é o prazo da resposta, na primeira fase.|São 5, não 6.
+xa-pp-10|É uma vez por ano, não duas.|É todo ano, não a cada dois.|Para a reunião se faz o sorteio, não o alistamento.||É uma vez por ano, não por mês.
+xa-pp-11|1.500 é o teto dessa faixa, não o piso.|300 a 700 é para mais de 100 mil habitantes.||Essa faixa não existe no artigo.|80 a 400 é para comarca menor.
+xa-pp-12||31 de dezembro não está no artigo.|1º de novembro não está no artigo.|10 de novembro é a publicação definitiva.|É dia 10, não 15.
+vd-cppm-16|O Conselho não julga processo.||Jurado não decide isso.|O juiz só pede ou é ouvido.|O Ministério Público só requer.
+vd-cppm-17|São seis meses, não um ano.||São seis meses, não três.|90 dias é o fim da primeira fase.|São seis meses, não dois anos.
+vd-cppm-18|O artigo olha a prisão, não a idade.|Número de testemunhas não conta.|Estar preso vem antes da antiguidade.|Preso vem antes de solto.|
+vd-cppm-19|São 5 dias, não 24 horas.||15 é o número de jurados para abrir a sessão.|10 dias é da resposta do acusado.|3 dias úteis é para juntar documento ao plenário.
+vd-cppm-20||São 25, não 21.|15 é o mínimo para abrir a sessão, e as portas ficam abertas.|As portas ficam abertas.|7 é o Conselho de Sentença, sorteado no dia.
+vd-cppm-21|Com 16 ainda não pode: são 18.|São 18 anos, não 30.|São 18 anos, não 21.||25 é o número de jurados sorteados, não a idade.
+xa-pp-17|A formação do Conselho vem depois da chamada.|Ainda pode depois do sorteio, até a chamada.||5 dias antes é do assistente que quer atuar (art. 430).|No fim já é tarde.
+xd-p-3|O escrivão registra na ata; não decide.||Jurado não dispensa jurado.|Quem decide é o juiz do júri, não o tribunal.|O Ministério Público não decide.
+vd-cpp-14|O Conselho tem 7, não 5.|São 25 sorteados; 7 é o Conselho.||São 25, não 21.|15 é o mínimo para abrir a sessão.
+vd-cppm-26|A concordância das partes não muda a regra.|Conhecer o caso é justamente o problema.||Nem como suplente.|Novo compromisso não resolve.
+vd-cppm-27|Contam para o número legal.|Não depende da defesa.||Não depende de suplentes.|Contam por inteiro.
+vd-cppm-30|Solto e intimado não adia nenhuma vez.|O julgamento segue sem ele.||Quem julga continua a ser o júri.|Faltar solto não suspende nem prende.
+vd-cppm-31||Só com pedido de mandado e declaração de que é imprescindível.|A lei não prevê essa suspensão.|Isso seria se a parte a tivesse declarado imprescindível.|A falta dela não anula o julgamento.
+xd-p-4|7 é o Conselho, sorteado depois.|São 25, não 21.|15 é o mínimo de presentes.||São 25, não 30.
+vd-cppm-32|São 15, não 10.|25 é o total sorteado.|7 é o Conselho de Sentença.|São 15, não 21.|
+vd-cppm-34|São 3, não 5.|A defesa fala primeiro.|7 é o Conselho; as recusas são 3.||São 3, e a defesa fala primeiro.
+xa-pp-23|15 é o mínimo para abrir a sessão.|25 é o total sorteado.||O Conselho tem 7, não 5.|O Conselho tem 7, não 12.
+xa-pp-26|O juiz não pergunta sozinho.|O assistente pergunta depois.|Jurado pergunta por meio do juiz.||Nas da defesa, o Ministério Público vem depois.
+vd-cppm-35|Pode, mas por meio do juiz.||Direto só quem acusa e quem defende.|É pelo juiz, não pelo defensor.|É pelo juiz, não pelo Ministério Público.
+xa-pp-28|Fala já na acusação, não só na réplica.|O Ministério Público fala primeiro.|Fala mesmo com o Ministério Público presente.||A defesa só fala depois de toda a acusação.
+vd-cpp-17||A réplica e a tréplica têm 1 hora.|O debate é de 1h30, e a réplica, de 1 hora.|Esse é o tempo com mais de um acusado (§ 2º).|O debate é de 1h30, não de 1 hora.
+vd-cppm-37||Jurado não autoriza nada, e são 3 dias úteis.|São 3 dias úteis, e a outra parte tem de saber.|Conta em dias úteis, não corridos.|24 horas é pouco: são 3 dias úteis.
+vd-cppm-39|Cada quesito trata de uma coisa só.||Só afirmativas.|São afirmativas e simples, não detalhadas.|Afirmativas, não negativas.
+vd-cppm-40|A absolvição é o terceiro.|A qualificadora é o último.||Falta a materialidade, que abre a lista.|A materialidade vem antes da autoria.
+xa-pp-32|Jurado responde ao quesito; não dá a sentença.|Jurado responde ao quesito com sim ou não.||As palavras são sim e não.|Procedente é de ação cível.
+xa-pp-33|O juiz confere os votos; quem recolhe é o oficial.|O Ministério Público só acompanha.||Jurado só vota.|O escrivão registra no termo.
+xa-pp-34|Basta a maioria: 4 de 7.||Três quintos não é quórum do júri.|O juiz não vota.|Dois terços não é quórum do júri.
+vd-cpp2-7|60 dias é do ordinário.|A lei não usa 45 dias.|90 dias é a primeira fase do júri.||20 dias é para as diligências da restauração de autos.
+vd-cpp9-9|A lei não usa 45 dias.|15 dias é do edital de citação.||90 dias é a primeira fase do júri.|60 dias é do ordinário.
+vd-cpp2-8|8 é do ordinário.||São 5, não 6.|3 é do Juizado Cível.|São 5, não 10.
+vd-cpp9-10|8 é do ordinário.|São 5, não 10.|São 5, não 6.|3 é do Juizado Cível.|
+vd-cpp2-9|10 minutos é só a prorrogação.|São 20 para cada um, não 30 ao todo.|O tempo é de cada acusado, não dividido.|Cabe prorrogar por mais 10.|
+vd-cpp9-13|Ordinário é para pena de 4 anos ou mais.|Júri é para crime doloso contra a vida.||Sumaríssimo é o do próprio Juizado.|O rito vem da lei, não da escolha.
+xa-pp-38|A lei permite trocar.|O processo é refeito, não extinto.|O escrivão só certifica o que lembra.||A lei não presume depoimento.
+xa-pp-40|30 dias é a audiência do sumário.||15 dias é do edital de citação.|10 dias é o edital para as partes, na restauração.|5 dias é para o juiz pedir esclarecimentos.
+xa-pp-41||Não se paga nada de novo.|Nem depois da sentença.|O que foi pago continua valendo; não se devolve.|Só paga quem causou o extravio, e em dobro.
+vd-cppm-44|Os originais é que valem.|Segue em um só: nos originais.||Nada é anulado.|O processo continua.
+vd-cpp-20|A vontade do acusado não muda a regra.|Depois de interposto, não pode.|Nem com homologação.||As razões não abrem essa chance.
+vd-cppm-48|O escrivão não assina por ele.||O réu pode recorrer sem depender do advogado.|São duas testemunhas, não três.|O diretor não assina por ele.
+vd-cpp-22|Motivo que não é pessoal aproveita a quem não recorreu.|Motivo só pessoal não aproveita.|Não precisa pedir.||Não precisa de revisão criminal.
+vd-cpp-12||Embargos servem para obscuridade ou omissão.|Há recurso próprio na lei.|Agravo de instrumento é do processo civil.|Apelação é no Juizado Criminal (Lei 9.099, art. 82).
+vd-cpp-19|Esse é o caminho do Juizado Criminal.||Agravo de instrumento é do processo civil.|Apelação é contra sentença.|São 5 dias, não 10.
+xa-pp-43|2 dias é para as razões do recurso.||10 dias é o prazo já prorrogado em dobro.|15 dias é da apelação do ofendido (art. 598).|24 horas é para decidir habeas corpus (art. 660).
+vd-cppm-49|São 2 dias, não 5.|Ele reexamina antes de mandar.||Também pode reformar.|Quem julga em definitivo é o tribunal.
+xa-pp-44|Tem limite: o dobro.|O limite é o dobro, não 24 horas.|É o dobro, não o triplo.||A lei permite prorrogar.
+vd-cpp-23|Interpor é em 5; 10 é do Juizado Criminal.||As razões são em 8, não 10.|Está trocado.|3 dias é para contravenção ou assistente.
+vd-cppm-51|São 15 dias; 8 é das razões.|Conta do fim do prazo do Ministério Público.||5 dias é do Ministério Público e do réu.|São 15, e não conta da intimação do réu.
+xa-pp-46|Pode atacar só uma parte.|Não se limita à pena.|Não se limita à absolvição.||Não se limita às nulidades.
+vd-cpp7-6|5 dias é para interpor.|15 dias é da apelação do ofendido (art. 598).|3 dias é para contravenção.|10 dias é do Juizado Criminal.|
+vd-cpp7-7|10 dias é do Juizado Criminal.|2 dias é das razões do recurso em sentido estrito.|5 dias é para interpor.||8 dias é das partes.
+vd-cppm-50||10 dias é do Juizado Criminal.|5 dias é para interpor.|15 dias é da apelação do ofendido (art. 598).|2 dias é das razões do recurso em sentido estrito.
+xa-pp-47|O escrivão não dá parecer.|A lei não pede nova intimação.|Sobem mesmo sem as razões.||São 5 dias, não 15.
+vd-cpp-24|São 10 dias, não 15.|São 10 dias, contados da publicação.|2 dias é dos embargos de declaração.|8 dias é das razões de apelação.|
+vd-cppm-52|8 dias é das razões de apelação.|5 dias é para apelar.||15 dias é da apelação do ofendido (art. 598).|2 dias é dos embargos de declaração.
+xa-pp-48|Não há prazo em dias: é a primeira sessão.|Não há prazo em dias: é a primeira sessão.||Não passa por revisor.|É a primeira, não a última.
+vd-cppm-54|O relator não desempata.|O empate favorece o réu, não a decisão anterior.|É o contrário: favorece o réu.||O empate já decide a favor do réu.
+vd-cppm-53|Só o réu apelou: a pena não pode subir.||Parecer não autoriza piorar.|O próprio tribunal decide.|Reduzir pode; aumentar é que não.
+vd-cpp7-8|Conta da publicação, não da intimação do réu.|5 dias é no CPC.||8 dias é das razões de apelação.|10 dias é dos embargos infringentes.
+xa-pp-59|Réu preso não muda a regra.|Quem julga é o Supremo.|Ele não suspende a decisão.||As razões fazem parte do recurso.
+xa-pp-55|Contra a pronúncia cabe recurso em sentido estrito.|Só serve para recurso negado ou travado.||Só serve para recurso negado ou travado.|Contra isso cabe recurso em sentido estrito (art. 581, X).
+vd-cppm-57|5 dias é do recurso em sentido estrito.|15 dias é da apelação do ofendido (art. 598).||24 horas é para decidir habeas corpus.|São 48 horas, não dias úteis.
+xa-pp-56|48 horas é o prazo para pedir a carta.||Réu preso não muda a regra.|O escrivão só entrega a carta.|Ela não suspende nada.
+xd-p-10|Quem tem o preso sob guarda é que informa.|Quem tem o preso sob guarda é que informa.|O impetrante pede; quem informa é o detentor.||A família não tem esse dever.
+vd-cpp9-4||Não há mais o que conceder.|Inepto é pedido mal feito.|Não se julga o mérito: o pedido perdeu o objeto.|Deserto é recurso sem preparo.
+vd-hc3-3||São 24 horas, não 3 dias.|5 dias é do recurso em sentido estrito.|10 dias é dos embargos infringentes.|48 horas é para pedir carta testemunhável.
+vd-cpp9-2|Mandado de segurança é outra ação.|Alvará de soltura é para quem está preso.||Ainda não há mandado de prisão para desfazer.|Carta de sentença serve para executar decisão.
+vd-cpp9-6|10 dias é dos embargos infringentes.|5 dias é do recurso em sentido estrito.||São 24 horas, não 3 dias.|48 horas é para pedir carta testemunhável.
+vd-cppm-60|5 dias é do recurso em sentido estrito.|48 horas é para pedir carta testemunhável.|10 dias é dos embargos infringentes.|São 24 horas, não 72.|
+vd-j38-4|O teto é 60 salários, não 40.||Conta só doze, e há teto.|São doze parcelas, não vinte e quatro.|São doze parcelas, não seis.
+vd-j38-1|Sociedade anônima não está na lista de autores.|Microempresa e pequeno porte também podem.||Município e autarquia são réus aqui.|Empresa pública é ré, não autora.
+vd-j38-5|Não há prazo em dobro.|São 30 dias, e sem prazo especial.|São 30 dias, não 15.||São 30 dias, e sem prazo em dobro.
+vd-j3p-2|Conta antes da audiência, não da nomeação.|São 5 dias, não 10.|20 dias é no CPC comum (art. 477).|Tem de vir 5 dias antes.|
+vd-jef-4|Não há reexame nessas causas.||A sentença vale sem confirmação.|Nem na Turma Recursal.|Nenhum valor faz surgir reexame aqui.
+vd-jef-6||15 dias com multa é do CPC, entre particulares (art. 523).|Pequeno valor dispensa precatório.|São 60 dias, não 90.|São 60 dias, não 30.
+vd-j38-8|60 é o teto da causa, não do pagamento.|60 é o teto da causa; Estado é 40, e Município, 30.||Está trocado.|Município é 30.
+vd-j3p-3||São 60 dias, não 90.|São 60, contados da entrega da requisição.|15 dias é do CPC, entre particulares (art. 523).|Conta da entrega da requisição, não da sentença.
+vd-j3p-5|São 2 anos, não 1.|A recondução é vedada, em regra.|São 2 anos, não 3.||São 2 anos, e sem recondução, em regra.
+xa-fz-5||Prova não entra: só direito material.|Fato não entra: só direito material.|Direito processual não entra.|Competência é questão processual.
+xa-fz-7|Nem a pedido do autor.||Ficam onde estão; não vão ao tribunal.|Seguem normalmente onde foram propostas.|Não são remetidas em prazo nenhum.
+vd-cpc-1|Impedimento é vínculo com o processo, como parente ou já ter atuado.|A data da dívida não muda: é suspeição.|O problema é a pessoa do juiz, não o juízo.||O problema é a pessoa do juiz, não o juízo.
+vd-cpc-4|A lei não ressalva valor.|Presente é suspeição, não impedimento.||Vale antes ou depois de o processo começar.|Presente é suspeição, em qualquer momento.
+vd-cpc8-1|Impedimento é vínculo com o processo, não dívida.|O problema é a pessoa do juiz, não o juízo.||A lei chama isso de suspeição, não de nulidade.|O problema é a pessoa do juiz, não o juízo.
+vd-cpc8-3|Não precisa contar a ninguém.||Não precisa provar.|As partes não aprovam nada.|A lei dispensa declarar as razões.
+vd-cpc-6|São 15 dias, não 5.|Conta do conhecimento do fato, não da citação.|São 15, contados do conhecimento do fato.||São 15 dias, não 48 horas.
+xd-c-1||O número segue os juízos, não os promotores.|O número segue os juízos, não os advogados.|O número segue os juízos, não os distritos.|O número segue os juízos, não os escrivães.
+vd-cpc8-7|São 5 dias, não 48 horas.|São 5 dias, não 10.|Silêncio é recusa, não aceitação.|São 5 dias, e o processo não para.|
+vd-cpc8-10|A lei permite mudar o procedimento por acordo.|Não depende de o processo ser eletrônico.||Pode também durante o processo.|Não precisa de homologação do tribunal.
+xd-c-2|A sentença também pode ser digital.|Não depende de acordo.||Vale também com sigilo.|Vale em qualquer grau.
+xd-c-3|O padrão é aberto, não de cada comarca.||Advogado não define o padrão.|Sigilo só nos processos em segredo de justiça.|É o contrário: abertos.
+vd-cpc8-12|Acórdão é julgamento de colegiado.|Ordinatório não decide: só movimenta.|Sentença encerra a fase ou a execução.|Despacho não decide nada.|
+vd-cpcm-8|Despacho só movimenta o processo.|Monocrática é de um julgador só.||Interlocutória é do juiz, no meio do processo.|Sentença é do juiz, no primeiro grau.
+vd-cpcm-10|Da sentença sai o dispositivo; ementa é do acórdão.|Interlocutórias, sentenças e acórdãos também saem.|Não sai inteiro teor.|Sai o dispositivo, não a fundamentação.|
+vd-cpcm-11|Endereço não está na lista.||Valor da causa não está na lista.|Advogado não está na lista.|A lista fala em juízo, não no nome do juiz.
+vt-pc-11|O juiz não rubrica esses termos.||Advogado não rubrica esses termos.|O oficial trabalha com mandados.|O distribuidor só reparte os processos.
+vt-pc-10||Não depende de acordo.|A lei permite.|Vale também no primeiro grau.|O CPC trata do processo civil.
+vd-cpc8-15|Vale o horário do juízo, não o do advogado.|20 horas é o fim dos atos em geral (art. 212).||Vai só até o último dia.|Fim do expediente é para petição em papel.
+vd-cpcm-16|Acidente de trânsito não está na lista.||Usucapião não está na lista.|Cobrança não está na lista.|Anulatória não está na lista.
+vd-cpcm-17||Sábado e domingo também são.|Faltam o sábado e os dias sem expediente.|Sábado também é feriado forense.|Dia sem expediente também conta.
+xa-pc-2|O domicílio do autor não é a regra.||As partes não escolhem o lugar.|O tribunal fica para o recurso.|A casa do juiz não é lugar de ato.
+vd-cpc-10|São 5 dias, não 3.||48 horas é para comparecer (§ 2º).|15 dias é dos recursos em geral.|10 dias é para o juiz dar decisão interlocutória.
+vd-cpc8-16|10 dias é para o juiz dar decisão interlocutória.|15 dias é dos recursos em geral.|São 5 dias, não 3.|48 horas é para comparecer (§ 2º).|
+vd-cpcm-19|Recomeçar do zero é interrupção.|Nada dobra: volta só o que faltava.||Não depende do juiz: é o que faltava.|Nove é o que já correu.
+vd-cpcm-20|São dois meses, não quinze dias.||São dois meses, não trinta dias.|São dois meses, não seis.|Sem calamidade, o teto é dois meses.
+vd-cpc-7|Sexta é o dia da publicação; a conta vem depois.||Sábado não é dia útil.|Segunda já é o dia útil seguinte ao da publicação.|Disponibilizar ainda não é publicar.
+vd-cpc8-17|Disponibilizar ainda não é publicar.|Segunda é o dia da publicação.|Terça já é o primeiro dia útil depois da publicação.||São dois passos, não uma semana.
+vd-cpc8-19||Despacho é em 5, não em 3.|Despacho é em 5, e interlocutória, em 10.|Interlocutória é em 10, não em 15.|Sentença é em 30, não em 20.
+vd-cpcm-24|O limite é o próprio prazo dele, não 30 dias.|Excede por mais um prazo igual, não por dois.|Tem limite: igual tempo.|É o tempo inteiro, não a metade.|
+vd-cpc8-20||Executar é em 5 dias, não em 3.|Conclusão é em 1 dia, não em 5.|Conclusão é em 1 dia, não em 2.|Executar é em 5 dias, não em 48 horas.
+xd-c-4|O réu não avisa o juízo de origem.|O oficial responde ao juiz deprecado.|O advogado não faz essa comunicação.|O Ministério Público não faz essa comunicação.|
+vd-cpcm-27|Arbitral é pedido de árbitro.|Está trocado: ordem é do tribunal.|Rogatória é para o estrangeiro.||Rogatória é para o estrangeiro; o outro juízo é do Brasil.
+vd-cpcm-28|Notificação não chama para integrar o processo.|Contrafé é a cópia que fica com o citado.||Precatória é o pedido de um juízo a outro.|Intimação só dá ciência de ato.
+vd-cpcm-29||10 dias é para o autor viabilizar a citação (art. 240, § 2º).|30 dias é para o juiz dar sentença.|São 45 dias, não 100.|15 dias é para contestar.
+vd-cpc-19|Citar outro parente não resolve: a lei manda esperar.||O luto impede, mesmo ele estando em condições.|São 7 dias, não 15.|3 dias é dos noivos.
+vd-cpc8-25|Edital é para quem não se sabe onde está.|Pode ser em qualquer lugar, mas não no casamento.|7 dias é do luto; noivos, 3.||O cônjuge não recebe por ele.
+vd-cpc8-26|2 dias úteis é para fazer a citação.|São 3 dias úteis, contados do recebimento.|São 3 dias úteis, não 5.|São 3 dias, e úteis.|
+vd-cpc8-27|Empresa privada recebe citação eletrônica.||Vale para qualquer comarca do País.|O valor da causa não muda a forma.|O número de réus não muda a forma.
+vd-cpc8-30|Conta da juntada do mandado, não da citação.|São 10 dias, não 15.|São 10 dias, contados da juntada.|São 10 dias, não 48 horas.|
+vt-pc-14|Vizinho só entra na citação com hora certa.||Sem endereço, o correio não serve.|Hora certa é para quem se oculta.|O escrivão só cita quem aparece no cartório.
+vd-cpc8-31|Vai de 20 a 60, não de 15 a 30.|O mínimo é 20, não 10.||Vai de 20 a 60, não de 30 a 90.|O máximo é 60, não 45.
+vd-cpcm-37|A multa é em salários mínimos, e vai para o citando.|São cinco salários, não um.||São cinco salários, para o citando.|Vai para o citando, não para o Estado.
+vd-cpcm-38|Cobrança tem réu certo.|Reparação tem réu certo.|O inquilino é conhecido.||O devedor de alimentos é conhecido.
+xa-pc-4||Oficial cumpre mandado; não expede carta.|Edital é para réu não encontrado.|Telefone é possível, mas não é a preferência.|Telegrama é possível, mas não é a preferência.
+xa-pc-5|Não espera a audiência.|É no mesmo dia ou no dia útil seguinte.||O despacho vem depois da confirmação.|É no mesmo dia ou no dia útil seguinte.
+vt-pc-16|30 dias é para o juiz dar sentença.|15 dias é para contestar.||5 dias é para a parte, quando não há prazo fixado.|48 horas é para comparecer.
+vt-pc-18|Certidão só atesta o que aconteceu.|Citação chama para o processo.|Notificação extrajudicial é fora do processo.||Distribuição é a escolha do juízo.
+xa-pc-6|Edital é o último recurso.|Em cartório, só se a pessoa estiver lá.|Oficial, só quando falham o eletrônico e o correio.||O correio vem depois do eletrônico.
+vd-cpc8-33|A própria retirada já vale; não precisa de termo.|Vale mesmo antes da publicação.|Ao levar os autos, já tomou ciência.||É na hora da retirada, não cinco dias depois.
+vd-cpc8-34|Vale mesmo sem alguém receber.||A falha foi de quem não avisou.|Não precisa repetir.|Não precisa repetir.
+vd-cpc8-35|Antecipação é uma forma da urgência.|As duas são formas da urgência.||Cautela já é uma forma da urgência.|Falta a evidência.
+xa-pc-12|Negar, modificar e revogar também.||Conceder, modificar e revogar também.|Faltam modificar e revogar.|Faltam conceder, negar e modificar.
+vd-cpc8-37||Justificação não afasta o perigo de irreversibilidade.|A lei manda negar, não converter.|Probabilidade, sozinha, não basta.|Caução não afasta essa proibição.
+vt-pc-22||Antecipada já entrega o que se pede; estas só garantem.|Evidência dispensa urgência.|Executiva não é espécie de tutela de urgência.|Satisfativa entrega o direito; estas só garantem.
+vd-cpc8-38|30 dias é para o pedido principal, na cautelar.|Sem aditar, extingue sem julgar o mérito.||5 dias é para emendar quando a tutela é negada (§ 6º).|São 15 ou mais, nunca menos.
+vd-cpcm-43|30 dias é para o pedido principal.|São 5 dias, não 10.||São 5 dias, não 3.|15 dias é do procedimento comum.
+vd-cpc8-40||15 dias é para aditar, na antecipada.|É nos mesmos autos, sem novas custas.|São 30 dias, não 60.|5 dias é para o réu contestar a cautelar.
+vd-cpcm-44|15 dias é para aditar, na antecipada.|5 dias é para o réu contestar a cautelar.|45 dias é para efetivar a citação.|São 30 dias, não 60.|
+xa-pc-14|Só vale onde faltar regra própria.||Não depende das partes.|Aplica-se, para completar.|Vale para todo procedimento especial e para a execução.
+vd-cpcm-48|Multa contratual tem de ser pedida.|Restituição em dobro tem de ser pedida.||Lucros cessantes têm de ser pedidos.|Dano moral tem de ser pedido.
+xa-pc-15|Ter fiador não muda o pedido.||Prestações em sequência são outro caso (art. 323).|O número de credores não torna o pedido alternativo.|O ponto é poder escolher o modo, não deixar de cumprir.
+vd-cpcm-50||Alternativo não tem ordem de preferência.|Genérico é pedido sem valor definido.|Na cumulação, ele quer os dois.|Os dois pedidos estão escritos.
+xd-c-6|As despesas são descontadas.|Recebe, mesmo sem ter participado.|Não precisa de nova ação.|Recebe só a parte dele.|
+vd-cpcm-52|O limite é o saneamento, não a sentença.||Sem consentimento, só até a citação.|Pode, com consentimento.|Quem consente é o réu.
+vd-cpc2-1|A lei chama esse defeito de inépcia.|Improcedente é julgar o mérito.||Intempestiva é a feita fora do prazo.|Incompetente é o juízo, não a petição.
+vd-cpcm-53|São 5 dias, não 48 horas.|15 dias é para apelar.|São 5 dias, não 10.||30 dias é para dar sentença.
+vd-cpc2-3|São 30 e 20 dias, não 15 e 10.||20 dias é para citar o réu; a audiência pede 30.|São 30 e 20 dias, não 60 e 30.|O réu tem de ser citado 20 dias antes, não 15.
+vd-cpc2-6|Juntada só vale quando não há audiência.|Com audiência, não conta da citação.||Conta da própria audiência, não da publicação da ata.|No despacho inicial o réu nem foi citado.
+xa-pc-17|Nas razões finais a defesa já passou.|Reconvenção é pedido do réu contra o autor.|O prazo é de 15 dias.|Ali se tenta acordo, não defesa.|
+vd-cpc2-7|Essa o juiz vê sozinho.||Essa o juiz vê sozinho.|A absoluta o juiz vê sozinho; a relativa, não.|Essa o juiz vê sozinho.
+vd-cpc2-8|Coisa julgada é quando a outra já terminou.|Perempção é não poder propor de novo após três abandonos.|Conexão é ter em comum só o pedido ou a causa de pedir.|Na continência, um pedido é mais amplo que o outro.|
+vd-cpcm-54|São 3 a 5%, não 1 a 3%.|São 3 a 5%, não 5 a 10%.|10 a 20% é da sucumbência comum.||São 3 a 5%, e sobre o valor da causa.
+xa-pc-19|São 15 dias, não 10.|30 dias é o teto para corrigir vício (art. 352).|5 dias é para pedir ajustes no saneamento.||20 dias é a antecedência para citar o réu para a audiência.
+vd-cpc2-9||O modo da citação não muda esse ônus.|Empresa também tem de impugnar.|Reconvir não dispensa de impugnar.|O dispensado é o dativo, não o contratado.
+vd-cpc2-10|Não perdeu: pode reconvir sem contestar.|O autor não precisa concordar.|É no prazo da defesa, antes do saneamento.||Uma não depende da outra.
+vd-cpc2-11|O autor não precisa consentir.||Nada fica suspenso.|Ela tem vida própria.|Fica no mesmo juízo.
+vd-cpc2-13||Não volta para a conciliação.|Pagamento é mérito, e antes se ouve o autor.|São 15 dias, não 10.|São 15 dias, não 5.
+vd-cpcn-3|30 dias é o teto para corrigir vício (art. 352).|São 15 dias, não 10.||São 15 dias, não 48 horas.|5 dias é para pedir ajustes no saneamento.
+vd-cpcn-4||Não é prazo fixo: o juiz fixa, até 30 dias.|A lei só põe o teto de 30 dias.|É o contrário: 30 é o máximo.|O teto é 30 dias, não dois meses.
+xa-pc-22|Agravo interno é contra decisão do relator.|Embargos de divergência são no Supremo ou no STJ.|Apelação é quando acaba o processo todo.|Ordinário vai ao Supremo ou ao STJ.|
+vd-cpc2-14|Reclamação protege decisão de tribunal; não substitui recurso.|Agravo interno é contra decisão do relator.||Apelação é contra sentença, e o processo ainda segue.|Adesivo acompanha o recurso da outra parte.
+vd-cpc2-15|São 10 no total e 3 por fato.|8 é do processo penal; aqui são 10.|São 3 por fato, não 5.|São 10 no total e 3 por fato.|
+vd-cpc2-16|Conta do saneamento, e são 5 dias.||São 5 dias, não 15.|O prazo é comum, não um depois do outro.|São 5 dias, e a decisão fica estável.
+vd-cpcn-7|Testemunhas são as últimas.|O perito é o primeiro.|Testemunhas vêm depois das partes.|O perito é o primeiro, não o último.|
+vd-cpc2-17|15 minutos não bastam: tem de passar de 30.|O acordo é só uma das hipóteses.|O atraso do juízo é justamente o motivo.||Basta passar de 30 minutos.
+vd-cpc2-18|10 é a prorrogação; o tempo é 20.|Cabe prorrogar por 10.||São 20, não 30.|São 20, não 15.
+vd-cpcn-8|A lei pede concordância, não força maior.|Não há custa para isso.||Não depende do Ministério Público.|O tribunal não entra nisso.
+vd-cpcn-9|São 30 dias, não 60.||15 dias é para a parte recorrer.|5 dias é para despacho.|10 dias é para decisão interlocutória.
+vd-cpcn-12|O valor é o que este juiz achar adequado.|A lei permite.|A lei não exige as mesmas testemunhas.||Tem de ouvir as partes.
+xd-c-8|O que a lei ressalva é a prova técnica: a perícia.||Acordo não substitui perícia.|Segredo não tem relação com isso.|A ressalva da lei é a perícia.
+xa-pc-29|Direito processual é federal: o juiz conhece.||O federal o juiz conhece.|O constitucional o juiz conhece.|O federal o juiz conhece.
+xa-pc-32|É 1 mês, não 15 dias.|É 1 mês, não 1 ano.|É 1 mês, não 5 dias.|É 1 mês, não 3.|
+xa-pc-30|Delegado faz inquérito.||O escrivão trabalha no processo.|O oficial cumpre mandado.|O perito faz laudo.
+vd-cpcn-15|Outros saberem não dispensa de depor.||Ser antigo não dispensa de depor.|A versão do outro não dispensa de depor.|Prejuízo econômico não está na lista.
+vd-cpcn-17||O silêncio dos outros não os prejudica.|Vale contra, não a favor.|Vale contra ele, mesmo sozinho.|Nunca alcança os outros.
+xa-pc-33|Direito disponível pode ser confessado.|Interesse só dele pode ser confessado.||Contrato verbal pode ser confessado.|Dívida vencida pode ser confessada.
+xd-c-13|Proibir testemunha não é o critério.|Prisão não tem relação com isso.||Se a lei exige documento, a oral não vale.|É feita fora do processo, sem juiz.
+xa-pc-35|Vale também fora do processo.||Só se divide se vierem fatos novos.|Confissão é irrevogável (art. 393).|A lei não a faz sigilosa.
+vd-cpcn-18|São 15 dias, não 10.|5 dias é para a parte, não para terceiro.||São 15 dias, não 3.|São 15 dias, não 30.
+xa-pc-36|15 dias é para ele responder.|São 5 dias, não 48 horas.|São 5 dias, não 3.|São 5 dias, não 10.|
+xa-pc-38|Documento particular não substitui.|Testemunha não substitui.|Nem a confissão substitui.||Nem a perícia substitui.
+vd-cpcn-21||O oficial era incompetente: não vale como público.|A assinatura das partes já basta.|Vale, como particular.|Vale como documento, não como começo de prova.
+xa-pc-39|Prova também que ele sabia.|O fato tem de ser provado à parte.|Está trocado.|Prova a ciência, não só a data.|
+xd-c-15|O combinado não vale contra terceiros.|A palavra do autor não prova a data para terceiros.||Conta a apresentação do documento, não a da ação.|O exame do juiz não fixa a data.
+vd-cpcn-22|Vale esteja o título com quem estiver.|Prova contra ele, e a favor de quem deve.|Vale mesmo sem assinatura.|Não precisa de firma reconhecida.|
+xa-pc-41|A lei pede autenticação ou perícia, não testemunha.|O juiz não depõe no próprio processo.|Escritura não prova se a foto é verdadeira.|Antes de descartar, a lei manda fazer perícia.|
+xa-pc-42||Vale como prova, não só como indício.|Quem confere é o escrivão.|Vale no processo, não só entre eles.|O valor é o mesmo.
+xa-pc-45|Ele só provaria se a dúvida fosse a autenticidade (art. 429, II).|Perito ajuda a provar; não tem ônus.||Escrivão não tem ônus de prova.|O ônus é só de quem alega a falsidade.
+vd-cpcn-24|São 15 dias, contados da intimação.|São 15 dias, não 5.|São 15 dias, da intimação da juntada.|Não espera a sentença.|
+vd-cpcn-26|São 15 dias, não 3.|São 15 dias, não 10.|São 15 dias, não 30.||5 dias é para a parte exibir documento (art. 398).
+vd-cpc2-22|Incapaz é quem não pode perceber ou contar o fato.|A lei não fala em isento.|Impedido é cônjuge, parente até o terceiro grau ou parte.||A lei não o dispensa: o põe sob suspeita.
+xa-pc-48||Para no terceiro grau.|Para no terceiro grau; primo fica fora.|Vai além: alcança tio e sobrinho.|Vai além: alcança irmão, tio e sobrinho.
+vd-cpcn-28||Impedido é se souber de fatos.|Não precisa parar o processo.|Suspeição é por amizade, dívida ou conselho.|Nada sabe: não tem o que depor.
+xa-pc-51||Delegado não está na lista.|Tabelião não está na lista.|Oficial de justiça não está na lista.|Vereador não está na lista; prefeito, sim.
+vd-cpcn-29|São três, ouvidas em separado.|São três, na hora.|São na hora, sem prazo para arrolar.|São três, não dez.|
+vd-cpcn-30|O escrivão só registra.||Começa quem arrolou, não sempre o réu.|As partes perguntam, e o juiz também pode.|Não passa pelo juiz: é direto.
+xa-pc-52||São 3 dias, não 10.|São 3 dias, não 15.|São 3 dias, não 5.|São 3 dias, não 48 horas.
+vd-cpcn-33|Inspeção é do juiz; acareação é entre pessoas.|Confissão é da parte.||Depoimento é prova oral.|Inspeção é do juiz; exibição é de documento.
+vd-cpcn-34||20 dias é a antecedência do laudo.|5 dias é para o perito propor honorários.|São 15 dias, não 30.|10 dias é para intimar o perito para a audiência.
+xd-c-26|As partes também podem recusar.|A lei permite recusar perito.|Não espera o laudo.||Ele sai, e o juiz nomeia outro.
+vd-cpcn-36||São 5 anos, não 2.|São 5 anos, não 10.|São 5 anos, não 3.|São 5 anos, não 1.
+xd-c-27|Ainda pode, durante a diligência.||Pode perguntar já, sem esperar recurso.|Não precisa anular nada.|O autor só é avisado.
+xd-c-28|Assistente técnico só ajuda a parte.||O escrivão não decide.|O Ministério Público não decide.|O perito responde; não indefere.
+vd-cpcn-38||É a metade do prazo, não o dobro.|A metade de 30 é 15, não 5.|A metade de 30 é 15, não 10.|É a metade, não outro prazo inteiro.
+vd-cpcn-39|10 dias é para intimar o perito para a audiência.|15 dias é para as partes falarem do laudo.||São 20 dias, não 30.|5 dias é no Juizado da Fazenda Pública.
+xa-pc-53||10 dias é para intimar o perito para a audiência.|5 dias é no Juizado da Fazenda Pública.|São 20 dias, não 30.|15 dias é para as partes falarem do laudo.
+xa-pc-54|5 dias é para o perito propor honorários.||10 dias é para intimar o perito para a audiência.|São 15 dias, não 30.|20 dias é a antecedência do laudo.
+xa-pc-55|5 dias é para o perito propor honorários.|48 horas é a regra geral; aqui são 10 dias.||15 dias é para as partes falarem do laudo.|20 dias é a antecedência do laudo.
+xd-c-30|Quem inspeciona é o próprio juiz.|É faculdade, e sem número fixo.|Não depende das partes.|Pode ter ajuda de perito.|
+xa-pc-59|Ata notarial é do tabelião.|Laudo é do perito.|Termo de compromisso não registra inspeção.|Escritura é do tabelião.|
+vd-cpc2-28|É em pessoa, e são 5 dias.|São 5 dias, não 15.||Tem de ser o próprio autor, em pessoa.|Quem tem de agir é o autor.
+vd-cpc2-32|Em defesa ele ainda pode alegar.||O tempo não devolve o direito de propor.|Pagar custas não devolve o direito de propor.|O réu não pode liberar.
+vd-cpc2-30|Resolve o mérito: ele abriu mão do direito.|Quem renuncia não pode propor de novo.|Não precisa do tribunal.||Desistir é deixar o processo; renunciar é deixar o direito.
+vd-cpc2-31|Prescrição é mérito.|Prescrição não é pressuposto processual.|Prescrição não é falta de interesse.|Perempção vem de três abandonos.|
+vd-cpcn-42|Ementa é de acórdão.||Valor da causa é da petição inicial.|Ementa é de acórdão; faltam os fundamentos.|Voto e ementa são de acórdão.
+vd-cpc2-33||O próprio juiz corrige.|Erro de cálculo dispensa embargos.|Pode agir sozinho, sem pedido.|Erro de cálculo é exceção: pode corrigir.
+vd-cpc2-34|A lei não usa 200 salários.|100 é para Município que não é capital.||1.000 é para a União.|60 é o teto do Juizado da Fazenda Pública.
+xa-pc-61|Basta o ilícito.|Nem dano é preciso provar.|Tanto faz quem é o réu.|Nem culpa é preciso provar.|
+xa-pc-62||Não se desconta: soma.|Cabe mesmo com multa.|Uma não espera a outra.|Não substitui: soma.
+vd-cpcn-46|Preclusão é perder a vez de praticar um ato.|Conexão é entre ações parecidas.|Litispendência é repetir ação em curso.||A formal vale só dentro do processo; esta é de mérito.
+vd-cpc2-36|Só quem foi parte e venceu executa.||Parentesco não a coloca no processo.|Os efeitos são entre as partes.|Intimar não a torna parte.
+xa-pc-66||São 15 dias, não 20.|São 15 dias, não 10.|São 15 dias, não 5.|São 15 dias, não 30.
+vd-cpc8-45||A falta de bens do devedor não muda a regra.|O juiz não pode incluir quem não participou.|Citar agora não resolve.|Ser fiador não basta: tinha de ter participado.
+vd-cpc8-46|Escritura é título extrajudicial.|Nota promissória é título extrajudicial.|Contrato com testemunhas é título extrajudicial.||Cheque é título extrajudicial.
+vd-cpc-15|São 3 dias, não 5.|São 3 dias, não 48 horas.||15 dias é para o devedor pagar.|São 3 dias, não 10.
+vd-cpcb-12|Os honorários também entram.|São 10% e 10%, não 5% e 5%.|Tem multa, e os honorários são 10%.|A multa é de 10%, não de 20%.|
+vd-cpc8-47|Incide no que ficou sem pagar.||Incide a multa também, e só no restante.|Os honorários também incidem.|O que foi pago fica de fora.
+vd-cpcn-50|São 5 dias, não 10.|3 dias é para pagar alimentos.|30 dias é para a Fazenda impugnar.||15 dias é para o devedor pagar.
+vd-cpcn-51|15 dias é da dívida comum.|São 3 dias, não 24 horas.|São 3 dias, não 10.|São 3 dias, não 5.|
+vd-cpcn-52||Vai de 1 a 3 meses.|É fechado, e separado dos comuns.|Vai de 1 a 3 meses, em regime fechado.|O regime é fechado.
+vd-cpcn-53|O teto é 50%, não 30%.|Conta sobre o líquido, não o bruto.||O teto é 50% do líquido.|O teto é metade, não um terço.
+vd-cpc8-48||A multa não vale para a Fazenda.|São 30 dias diretos, e sem multa.|15 dias com multa é do particular.|São 30 dias, não 60.
+vd-cpcn-54|São dois, não um.|São dois oficiais.|Policial só se precisar de força.|São dois, não três.|
+vd-cpcn-55||Busca e apreensão é para coisa móvel.|Sequestro só garante enquanto o processo corre.|Arresto garante dívida em dinheiro.|Penhora é para pagar dívida em dinheiro.
+vd-cpcn-56|Agravo retido não está na lista.|Mandado de segurança é ação, não recurso.||Reclamação não está na lista de recursos.|Embargos infringentes não estão na lista do CPC.
+vd-cpck-2||Apelação admite adesivo.|Recurso especial admite adesivo.|É apelação: admite adesivo.|Recurso extraordinário admite adesivo.
+xd-c-40||Preparo em dobro não desfaz a aceitação.|O autor não tem esse poder.|Ele aceitou a decisão inteira.|O prazo não importa: já aceitou.
+vd-cpcp-1|Agravo interno é contra decisão do relator.|Agravo de instrumento é contra interlocutória.|Ordinário é contra certas decisões de tribunal.|Apelação é contra sentença.|
+xd-c-41|Não se limita à fundamentação.|Não se limita às custas.||Não se limita à parte unânime.|Pode atacar só um ponto.
+vd-cpcp-3||Não depende de preparo dos outros.|Cada um pode recorrer sozinho.|Não precisam aderir.|Com interesses iguais, alcança todos.
+vd-cpcp-4|São 5 dias, não 15.|São 5 dias, e sem despacho.|São 5 dias, sem precisar de pedido.|Não precisa de despacho.|
+vd-cpcp-6|Causa pronta não volta: o tribunal decide.|Não depende das partes.|Nada é suspenso.|Já está pronta: não precisa de mais prova.|
+vd-cpcp-5||Pagar custas não abre essa chance.|Trocar de advogado não abre essa chance.|A outra parte não decide isso.|Injustiça da sentença é o próprio recurso.
+vd-cpcb-7|Nessa fase cabe agravo.||Isso é para a fase de conhecimento.|Agravo interno é contra decisão do relator.|Apelação é contra sentença.
+vd-cpcp-9|São 15 dias, não 30.|São 15 dias, não 10.|São 15 dias, não 3.||5 dias é para o relator agir.
+vd-cpcp-10|São 5 dias, não 3.||São 5 dias, não 10.|15 dias é dos outros recursos.|São 5 dias, não 48 horas.
+vd-cpc-11||Interrompem o prazo, e não seguram a decisão.|São 5 dias, sem preparo.|O efeito suspensivo não é automático.|Alteram: o prazo recomeça do zero.
+vd-cpcb-1||Alteram: o prazo recomeça.|Não seguram os efeitos da decisão.|Está trocado nas duas partes.|Interrompem: o prazo recomeça do zero.
+vd-cpcp-11|É até 2%, não 1%.|É até 2%, não 20%.||É até 2%, não 5%.|10% é na repetição.
+vd-cpcp-12||A lei não prevê essa conversão.|Depósito não reabre a porta dos embargos.|Nem com multa: o terceiro não entra.|O presidente não julga: eles não entram.
+vd-tj1111-3||São 360 horas, não 240.|São 360 horas, não 720.|São 360 horas, não 400.|São 360 horas, não 180.
+vd-sin3-5|É mais de 200, não de 100.||É mais de 200, não de 50.|É mais de 200, não de 500.|É mais de 200, não de 300.
+vd-e2k-8||É a décima parte, não a metade.|É a décima parte, não a terça.|É a décima parte, não a quinta.|É a décima parte, não a vigésima.
+vt-7n-1|São 200 folhas, não 300.|São 200 folhas, não 500.|São 200 folhas, não 150.|São 200 folhas, não 100.|
+xc-9-7|São 24 horas, não 10 dias.|São 24 horas, não 72.|São 24 horas, não 5 dias.||São 24 horas, não 48.
+xc-8-13|São 5 dias, não 10.||São 5 dias, não 30.|São 5 dias, não 15.|São 5 dias, não 24 horas.
+xc-lc-4|São até 90 dias, não 60.|São até 90 dias, não 30.|São até 90 dias, não 120.|São até 90 dias, não 180.|
+vu-win-4|Asterisco no lugar errado: acha arquivos chamados “pdf”.|# não é curinga de pesquisa.||@ não é curinga de pesquisa.|? vale por um caractere só: acharia “a.pdf”, não todos.
+vn-ri-14|É membro do Conselho; quem preside é o Presidente.||É membro do Conselho; quem preside é o Presidente.|É membro do Conselho; quem preside é o Presidente.|O Ouvidor nem é membro do Conselho.
