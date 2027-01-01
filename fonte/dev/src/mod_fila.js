@@ -15,6 +15,7 @@
     const dg = dgVence().length; if (dg) L.push({k:"dia", n:dg, t:n => n > 1 ? `${n} diagramas` : "1 diagrama", m:.6, max:DG_N, f:() => diagramaAbre(true)});
     const qf = qfVence().length; if (qf) L.push({k:"faz", n:qf, t:n => n > 1 ? `${n} atos de quem faz` : "1 ato de quem faz", m:.15, max:QF_N, f:() => fazAbre(true)});
     const pl = glVence().length; if (pl) L.push({k:"pal", n:pl, t:n => n > 1 ? `${n} palavras` : "1 palavra", m:.15, max:GL_N, f:() => palAbre(true)});
+    const cx = ctxVence().length; if (cx) L.push({k:"ctx", n:cx, t:n => n > 1 ? `${n} palavras no contexto` : "1 palavra no contexto", m:.25, max:CTX_N, f:() => ctxAbre(true)});
     const mu = muVence().length; if (mu) L.push({k:"mud", n:mu, t:n => n > 1 ? `${n} regras que mudaram` : "1 regra que mudou", m:.3, max:MU_N, f:() => mudouAbre({so:true})});
     const rz = rzVence().length; if (rz) L.push({k:"rev", n:rz, t:n => n > 1 ? `${n} textos para revisar` : "1 texto para revisar", m:4, max:RZ_N, f:() => reviseAbre(true)});
     const hp = hpVence().length; if (hp) L.push({k:"sup", n:hp, t:n => n > 1 ? `${n} formatos de verdades e mentiras` : "1 formato de verdades e mentiras", m:1.2, max:HP_N, f:() => suponhaAbre(true)});

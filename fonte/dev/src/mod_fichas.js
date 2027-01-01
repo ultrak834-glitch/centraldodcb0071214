@@ -122,6 +122,7 @@
     if (folha.tipo === "faz"){ qfRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: Quem faz?
     if (folha.tipo === "ouvelei"){ const b = $("sheet-body"); olRender($("sheet-t"), b); return; }   // 01/01/2027: Ouvir a lei
     if (folha.tipo === "nivel"){ const b = $("sheet-body"); nvRender($("sheet-t"), b); b.scrollTop = 0; return; }   // 01/01/2027: Teste de nível
+    if (folha.tipo === "ctx"){ ctxRender($("sheet-t"), $("sheet-body")); if (!folha.manter) $("sheet-body").scrollTop = 0; folha.manter = false; return; }   // 01/01/2027: Palavra no contexto
     if (folha.tipo === "pal"){ palRender($("sheet-t"), $("sheet-body")); return; }   // 01/01/2027: Palavras
     if (folha.tipo === "mudou"){ muRender($("sheet-t"), $("sheet-body")); return; }   // 01/01/2027: O que mudou na lei
     if (folha.tipo === "circ"){ ciRender($("sheet-t"), $("sheet-body")); return; }   // 25/12: mod_tela_circuito.js

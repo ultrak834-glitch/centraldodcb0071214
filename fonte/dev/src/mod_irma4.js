@@ -40,6 +40,8 @@
     const fina = [...T.values()].some(t => !t.l);   // há questões da regra exata: as do assunto inteiro só contam como “mesma regra” quando batem muito
     const out = []; s.forEach((v, i) => { const q = b.qs[i]; if (q.arq || (og && String(q.e).slice(0, 80) === og)) return; const f = v / P.na, t = T.get(q.id), a = as.has(q.as), l = t && t.l, n = l === "tx" ? .3 + f : f + (t ? l ? .05 : .2 : 0) + (a ? .05 : 0);
       if (n >= .2) out.push({q, f, n:n * (frase && q.tx ? 85 : 100), tema:t ? t.k : "", a, mesma:P.tem && (l === "tx" || (t ? f >= (l ? fina ? .4 : IS_LARGO : IS_TEMA) : f >= IS_REGRA && (c.get(i) || 0) >= 3)), g:true}); });
+    const zv = /^(zv-.+-)([12])$/.exec(it.qid || ""), par = zv && b.qs.find(q => q.id === zv[1] + (3 - zv[2]) && !q.arq);   // errou uma palavra: a irmã é a mesma palavra em outra frase (v720)
+    if (par) return [{q:par, f:1, n:100, tema:"", a:true, mesma:true, g:true}, ...out.filter(o => o.q !== par).sort((x, y) => y.n - x.n).slice(0, 8).map(o => Object.assign(o, {n:Math.min(o.n, 40)}))];
     out.sort((x, y) => y.n - x.n); const m = out.length ? out[0].n * .45 : 0; return out.filter(o => o.n >= m).slice(0, 40);
   }
   // quanto um texto solto (a regra de uma questão gerada na hora) fala do mesmo que a regra do erro

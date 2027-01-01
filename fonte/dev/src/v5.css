@@ -922,3 +922,8 @@ V5 .sb.meta{flex-wrap:nowrap;align-items:stretch;color:inherit;font-size:inherit
 .nv-d{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;min-height:48px;padding:12px 6px;border-radius:10px;color:var(--ink)}.nv-d b{font-weight:600}.nv-d span{font-size:14px;color:var(--muted)}.nv-d .nv-b{height:6px;margin-top:4px}
 .nv-d:focus-visible{outline:2px solid var(--primary);outline-offset:1px}@media (hover:hover){.nv-d:hover{background:rgba(128,128,128,.1)}}
 .nv-g{display:flex;flex-wrap:wrap;gap:6px 16px}.nv-g span{display:inline-flex;align-items:center;gap:6px}.nv-g i{width:10px;height:10px;border-radius:3px}
+/* V5 v720: Palavra no contexto (mod_tela_contexto.js) */
+.ctx-f{margin:6px 0 2px;font-size:21px;line-height:1.45;text-wrap:pretty}.ctx-p{background:color-mix(in srgb,var(--primary) 26%,transparent);color:inherit;border-radius:5px;padding:1px 5px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ctx-q{margin:0;color:var(--muted);font-size:15.5px;line-height:1.45}.ctx-q b{color:var(--ink);font-weight:600}
+.ctx-a:focus{outline:none}.ctx-a button{display:grid;gap:3px;align-content:center}.ctx-a button small{color:var(--muted);font-size:14px;line-height:1.4}.ctx-a button:disabled{opacity:1}
+.ctx-o{display:grid;gap:4px;margin-top:8px}.ctx-o p{margin:0}.ctx-o small{color:var(--muted);font-size:14px}.ctx-o .ctx-p{background:none;padding:0;text-decoration:underline;text-decoration-color:var(--primary);text-underline-offset:3px}.pm-fim .ctx-p{background:none;padding:0}
+@media (max-width:640px){.ctx-f{font-size:19px}}
