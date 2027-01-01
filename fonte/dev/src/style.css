@@ -3080,8 +3080,8 @@ html.v4:not(#v4) .v108-pill{background:var(--primary-soft)!important;color:var(-
 .bz-t{font-size:16px;line-height:1.3}
 .bz-s{justify-self:start;max-width:100%;padding:8px 16px;border-radius:12px;background:color-mix(in srgb,var(--bzc) 70%,#fff);color:#12141c;font-weight:800;font-size:clamp(19px,5.2vw,26px);letter-spacing:.02em;line-height:1.2;overflow-wrap:anywhere;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .bz-it{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-.bz-it li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-size:15px;line-height:1.35}
-.bz-k{min-width:34px;height:34px;padding:0 8px;display:grid;place-items:center;border-radius:9px;background:color-mix(in srgb,var(--bzc) 22%,transparent);border:2px solid var(--bzc);font-weight:800;font-size:15px}
+.bz-it li{display:grid;grid-template-columns:fit-content(52%) 1fr;gap:10px;align-items:center;font-size:15px;line-height:1.35}
+.bz-k{min-width:34px;min-height:34px;padding:4px 8px;line-height:1.25;display:grid;place-items:center;border-radius:9px;background:color-mix(in srgb,var(--bzc) 22%,transparent);border:2px solid var(--bzc);font-weight:800;font-size:15px}
 .bz-r,.bz-g{font-size:14.5px;line-height:1.4;padding:9px 12px;border-radius:10px;background:var(--s2,rgba(128,128,128,.08))}
 .bz-g{background:var(--amber-soft,rgba(255,180,84,.14))}
 .bz-erro{display:grid;gap:10px;margin:10px 0}
