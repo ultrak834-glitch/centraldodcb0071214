@@ -49,7 +49,7 @@
   // Só a data muda: etapa, histórico e contagem de acertos ficam como estavam, e tocar de novo desfaz.
   const rgEsp = new Map();   // id -> data que estava antes
   function rgIrmaos(r){
-    if (r.acertou !== true || r.chute || r.pratica || readOnly || (r.conf ? r.conf !== "c" : confOn())) return "";
+    if (r.acertou !== true || r.chute || r.pratica || readOnly || (r.conf ? !plFirme(r) : confOn())) return "";
     if (!r.rgIr){ const k = regraKey(r.it), t = today(); r.rgIr = k ? items.filter(i => i.id !== r.it.id && !i.dominada && status(i).k === "due" && regraKey(i) === k && (i.regra || i.gatilho) && (!isGrupo(i) || isNota(r.it, `${i.regra || ""} ${i.gatilho || ""}`) >= IS_REGRA) && !(i.historico || []).some(h => h.data === t)).slice(0, 8).map(i => i.id) : []; }
     const L = r.rgIr.map(id => items.find(i => i.id === id)).filter(Boolean); if (!L.length) return "";
     return `<div class="rgi"><b>${L.length > 1 ? `Mais ${L.length} erros desta regra esperam revisão` : "Mais 1 erro desta regra espera revisão"}</b><span class="hint">Leia a regra. Se já está firme, adie por 3 dias.</span><ul>${L.map(i => { const v = rgEsp.has(i.id); return `<li${v ? ' class="on"' : ""}><span>${esc(clip(i.regra || i.gatilho, 170))}</span><button type="button" class="btn sm" data-rg-esp="${esc(i.id)}" aria-pressed="${v}">${v ? `Volta ${br(i.proxima_revisao).slice(0, 5)} ✓` : "Adiar"}</button></li>`; }).join("")}</ul></div>`;

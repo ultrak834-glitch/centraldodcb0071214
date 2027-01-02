@@ -376,21 +376,22 @@
     const it = f.qs[f.pos], q = it.q, r = it.resp, pre = !r && it.pre;
     // 10/12/2026 (v220): certeza também no Teste da ficha (questões-espelho e o material trazido pela Entrada). Mesma regra do Treino:
     // a certeza vem antes do gabarito; acerto no chute e erro com certeza vão para o Caderno (o erro com certeza ganha 1 revisão a mais).
-    const tcm = r && it.conf ? TQ_CONF[(r === q.gab ? "ok" : "no") + it.conf] : "";
+    const tcm = r && it.conf ? it.conf === "x" && r === q.gab ? "<b>Acertou no chute:</b> a regra ainda não está firme. Mande para o Caderno." : plMsg(it, r === q.gab) : "";
     b.innerHTML = `<div class="meta"><span class="chip">${esc(GN[q.g] || q.g)}</span>${q.fi ? `<button type="button" class="lnk" data-fir="${esc(q.fi)}">ficha ${esc(q.fi)}</button>` : ""}<span class="chip ex">${f.pos + 1} de ${f.qs.length}</span></div>
       <div class="stem">${esc(q.e)}</div>
       <div class="alts">${q.a.map((tx, i) => { const l = LETTERS[i]; const cls = r ? (l === q.gab ? "right" : l === r ? "wrong" : "") : l === pre ? "sel" : ""; return `<button class="alt ${cls}" type="button" data-tq="resp" data-l="${l}" ${r ? "disabled" : ""}><span class="let">${l}</span>${r && (q.p || {})[l] && (l === r || l === q.gab || it.todas) ? `<span class="abody"><span>${esc(tx)}</span><span class="acom">${esc(q.p[l])}</span></span>` : `<span>${esc(tx)}</span>`}</button>`; }).join("")}</div>
-      ${pre ? `<div class="g-conf g-acts tq-conf" role="group" aria-label="Quanta certeza?"><span class="gc-t">Antes do gabarito: quanta certeza na <b>${esc(pre)}</b>?</span><div class="gc-b"><button class="btn primary" type="button" data-tq="conf" data-c="c">✔ Certeza</button><button class="btn" type="button" data-tq="conf" data-c="d">≈ Dúvida</button><button class="btn" type="button" data-tq="conf" data-c="x">🎲 Chute</button></div></div>` : ""}
-      ${r ? `<div class="verdict ${r === q.gab ? "ok" : "no"}">${r === q.gab ? "Acertou" : "Errou"}</div>${tcm ? `<div class="g-cmsg${r === q.gab && it.conf !== "x" ? "" : " no"}${r !== q.gab && it.conf === "c" ? " hiper" : ""}">${tcm}</div>` : ""}${!it.todas && Object.keys(q.p || {}).some(l => l !== r && l !== q.gab) ? `<div><button class="btn ghost sm" type="button" data-tq="todas">Por que as outras caem</button></div>` : ""}<div class="rule">${esc(q.c)}</div>${dvBar(it, dvDoTeste(it))}
+      ${pre ? plHtml("data-tq", pre, tqQ(q), destinoFicha(q.g, fById(q.fi))[2], "tq-conf") : ""}
+      ${r ? `<div class="verdict ${r === q.gab ? "ok" : "no"}">${r === q.gab ? "Acertou" : "Errou"}</div>${tcm ? `<div class="g-cmsg${(it.conf === "p" ? r === q.gab || it.pal && it.pal.ok : r === q.gab && it.conf !== "x") ? "" : " no"}">${tcm}</div>` : ""}${!it.todas && Object.keys(q.p || {}).some(l => l !== r && l !== q.gab) ? `<div><button class="btn ghost sm" type="button" data-tq="todas">Por que as outras caem</button></div>` : ""}<div class="rule">${esc(q.c)}</div>${dvBar(it, dvDoTeste(it))}
         <div class="row"><button class="btn primary" type="button" data-tq="prox">${f.pos + 1 < f.qs.length ? "Próxima" : "Ver resultado"}</button>${it.saved ? `<span class="chip done">No caderno · revisão amanhã</span>` : tqVai(it) ? `<button class="btn" type="button" data-tq="salvar">Mandar para o caderno</button>` : ""}</div>` : ""}`;
   }
-  const TQ_CONF = {okc:"Certeza e acertou: regra firme.", okd:"Acertou na dúvida: releia a regra abaixo antes de seguir.", okx:"<b>Acertou no chute:</b> a regra ainda não está firme. Mande para o Caderno.",
-    noc:"<b>Errou com certeza.</b> É o erro que mais se corrige (hipercorreção): leia a regra devagar. No Caderno, ganha 1 revisão a mais.", nod:"Errou na dúvida: a regra abaixo é o que faltava.", nox:"Errou no chute: o assunto ainda não está na cabeça."};
+  const tqQ = q => ({enunciado:q.e, alternativas:Object.fromEntries(q.a.map((x, i) => [LETTERS[i], x])), gabarito:q.gab, regra:q.c, comentarios:q.p || {}});
+  // v729: leis fora do edital da prova da vez. Nada apagado: abrem pela busca e pelo grupo no fim da lista
+  const LEI_ED = {"TJ-SP Escrevente":/^LEI-(CF|CP|CPP|CPC|9099|12153|8429|SP10261|13146)$/}, leiFora = f => f.g === "LS" && !!LEI_ED[alvo()] && !LEI_ED[alvo()].test(f.id);
   const tqVai = x => !!x.resp && (x.resp !== x.q.gab || x.conf === "x");   // vai ao Caderno: erro ou acerto no chute
   function tqResponder(it, l, conf){
     it.resp = l; it.pre = null; it.conf = conf || null; est.qa[it.q.id] = [l, today()]; estSalvar(); folha.manter = true; folhaRender();
     if (db && !readOnly){ const dst = destinoFicha(it.q.g, fById(it.q.fi)), d = {criado_em:today(), concurso:dst[0], banca:dst[1], disciplina:dst[2], assunto:(fById(it.q.fi) || {}).t || it.q.g, marcada:l, gabarito:it.q.gab, acertou:l === it.q.gab, origem:"ficha"};
-      if (conf) d.certeza = {c:"alta", d:"media", x:"chute"}[conf];
+      if (plReg(conf)) d.certeza = plReg(conf); if (it.pal && typeof it.pal.ok === "boolean") d.palavra = {t:it.pal.t, ok:it.pal.ok};
       db.collection("treinos").add(d).catch(() => {}); }
   }
   async function testeSalvar(it){
@@ -426,7 +427,7 @@
       if (typeof confOn === "function" && confOn()){ it.pre = it.pre === ds.l ? null : ds.l; folha.manter = true; folhaRender(); const c = document.querySelector("#sheet-body .tq-conf button"); if (c && window.innerWidth <= 640) c.focus({preventScroll:false}); return; }
       tqResponder(it, ds.l);
     }
-    else if (ds.tq === "conf"){ const it = folha.qs[folha.pos]; if (it.resp || !it.pre) return; tqResponder(it, it.pre, ds.c); }
+    else if (ds.tq === "conf"){ const it = folha.qs[folha.pos]; if (it.resp || !it.pre) return; if (ds.w) it.pal = plVe(ds.w, tqQ(it.q)); tqResponder(it, it.pre, ds.c); }
     else if (ds.tq === "todas"){ folha.qs[folha.pos].todas = true; folha.manter = true; folhaRender(); }
     else if (ds.tq === "prox"){ folha.pos++; folhaRender(); }
     else if (ds.tq === "salvar"){ b.disabled = true; await testeSalvar(folha.qs[folha.pos]); toast("Salvo no caderno. Primeira revisão amanhã."); folha.manter = true; folhaRender(); }
@@ -472,10 +473,10 @@
       <button class="sess" type="button" data-sess="qerr" ${qErr ? "" : "disabled"}><b>✗ Questões que errei</b><span>${qErr} para refazer</span></button>`;
     const grupos = gOrd().filter(g => ativas.some(f => f.g === g));
     const nCh = {todas: ativas.length, pc: ativas.filter(f => f.pc).length, lac: ativas.filter(f => f.lac).length, lei: ativas.filter(f => f.lei).length, naolidas: ativas.filter(f => !est.lidas[f.id]).length, arq: nArq};
-    grupos.forEach(g => { nCh[g] = ativas.filter(f => f.g === g).length; });
+    grupos.forEach(g => { nCh[g] = ativas.filter(f => f.g === g && !leiFora(f)).length; });
     $("f-chips").innerHTML = [["todas","Todas"],["pc","Pontos cegos"],["lac","Lacunas"],["lei","Lei seca"],["naolidas","Não lidas"]].concat(grupos.map(g => [g, GN[g]]), nArq ? [["arq", arqNome()]] : []).filter(([k]) => k === "todas" || k === fFiltro || nCh[k]).map(([k,l]) => `<button type="button" class="chipb${k === "arq" ? " arq" : ""}" data-ff="${k}" aria-pressed="${fFiltro === k}">${esc(l)}<small class="chn">${nCh[k]}</small></button>`).join("");
     const q = normTxt(fBusca);
-    const lista = (fFiltro === "arq" ? FD.fichas.filter(f => !vivo(f)) : ativas).filter(f => (fFiltro === "todas" || fFiltro === "arq" ? true : fFiltro === "pc" ? f.pc : fFiltro === "lac" ? !!f.lac : fFiltro === "lei" ? f.lei : fFiltro === "naolidas" ? !est.lidas[f.id] : f.g === fFiltro)
+    const lista = (fFiltro === "arq" ? FD.fichas.filter(f => !vivo(f)) : ativas).filter(f => (fFiltro === "todas" || fFiltro === "arq" ? true : fFiltro === "pc" ? f.pc : fFiltro === "lac" ? !!f.lac : fFiltro === "lei" ? f.lei : fFiltro === "naolidas" ? !est.lidas[f.id] : f.g === fFiltro && !leiFora(f))
       && (!q || normTxt(f.id + " " + f.t + " " + (f.l || []).join(" ")).includes(q)));
     const lidas = ativas.filter(f => est.lidas[f.id]).length;
     $("f-count").textContent = fFiltro === "arq" ? `${lista.length} de ${nArq} fichas guardadas (${esc(listaE(arqTags()))}) · não entram nos flashcards do dia nem nas questões-espelho` : `${lista.length} de ${ativas.length} fichas · ${lidas} lidas`;
@@ -485,12 +486,12 @@
     };
     box.classList.toggle("fg-on", fFiltro === "todas" && !q && lista.length > 0);
     if (fFiltro === "todas" && !q && lista.length){
-      const go = gOrd(), ord = go.concat([...new Set(lista.map(f => f.g))].filter(g => !go.includes(g))), g0 = gVez(), vez = g0 ? [g0].concat(GVEZ_EXTRA[g0] || []) : [];
-      box.innerHTML = ord.filter(g => lista.some(f => f.g === g)).map(g => {
-        const fs = lista.filter(f => f.g === g), nl = fs.filter(f => est.lidas[f.id]).length;
+      const go = gOrd(), ord = go.concat([...new Set(lista.map(f => f.g))].filter(g => !go.includes(g)), lista.some(leiFora) ? ["_LF"] : []), g0 = gVez(), vez = g0 ? [g0].concat(GVEZ_EXTRA[g0] || []) : [];
+      box.innerHTML = ord.filter(g => g === "_LF" || lista.some(f => f.g === g && !leiFora(f))).map(g => {
+        const fs = lista.filter(f => g === "_LF" ? leiFora(f) : f.g === g && !leiFora(f)), nl = fs.filter(f => est.lidas[f.id]).length;
         const pr = fs.reduce((s2, f) => s2 + cardsDe(f.id).filter(c => cxDe(c.id) && cxDe(c.id)[1] <= t).length, 0);
         const ab = fgAbertos ? fgAbertos.has(g) : vez.includes(g);
-        return `<details class="fg" data-fg="${esc(g)}"${ab ? " open" : ""}><summary><span class="fg-t"><b>${esc(GN[g] || g)}</b>${vez.includes(g) ? `<span class="chip today">prova da vez</span>` : ""}</span><span class="fg-n">${fs.length} ${fs.length === 1 ? "ficha" : "fichas"} · ${nl} ${nl === 1 ? "lida" : "lidas"}${pr ? ` · <em>${pr} para revisar</em>` : ""}</span><span class="fg-bar" aria-hidden="true"><i style="width:${Math.round(100 * nl / fs.length)}%"></i></span></summary><div class="fgrid">${fs.map(f => cardH(f, false)).join("")}</div></details>`;
+        return `<details class="fg" data-fg="${esc(g)}"${ab ? " open" : ""}><summary><span class="fg-t"><b>${g === "_LF" ? "Leis fora do edital" : esc(GN[g] || g)}</b>${vez.includes(g) ? `<span class="chip today">prova da vez</span>` : ""}</span><span class="fg-n">${fs.length} ${fs.length === 1 ? "ficha" : "fichas"} · ${nl} ${nl === 1 ? "lida" : "lidas"}${pr ? ` · <em>${pr} para revisar</em>` : ""}</span><span class="fg-bar" aria-hidden="true"><i style="width:${Math.round(100 * nl / fs.length)}%"></i></span></summary><div class="fgrid">${fs.map(f => cardH(f, false)).join("")}</div></details>`;
       }).join("");
       return;
     }

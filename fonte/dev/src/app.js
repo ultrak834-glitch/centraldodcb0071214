@@ -145,11 +145,11 @@
     return {lidas, Q, N, ok, por, err, resp:"·".repeat(ini - 1) + r.join("")};
   }
   const qBloco = (id, b) => b.discs.reduce((s, d) => s + ((EDITAL[id] || {})[d] || 0), 0);
-  const metaQ = (n, pct) => Math.ceil(n * pct / 100 - 1e-9);
+  const metaQ = (n, pct) => Math.ceil(n * pct / 100 - 1e-9), metaTot = (m, tot) => m.corte ? m.blocos.reduce((s, b) => s + (b.meta || 0), 0) : metaQ(tot, m.pct);   // v729: com o corte publicado, a meta é a soma dos blocos (60), e não 86% para cima (61)
   function metaTxt(id){
     const m = metaDe(id); if (!m) return "";
     const tot = Object.values(EDITAL[id] || {}).reduce((s, x) => s + x, 0), mins = m.blocos.filter(b => b.min);
-    return `Meta: ${metaQ(tot, m.pct)} de ${tot} (${m.pct}%).${mins.length ? ` Elimina: menos de ${mins.map(b => `${b.min} em ${b.nome}`).join(" ou ")}.` : ""}`;
+    return `Meta: ${metaTot(m, tot)} de ${tot} (${m.pct}%).${mins.length ? ` Elimina: menos de ${mins.map(b => `${b.min} em ${b.nome}`).join(" ou ")}.` : ""}`;
   }
   // situação de um bloco: ok de n, comparado à meta e ao mínimo do bloco (proporcionais quando o simulado é menor que a prova)
   function situacao(id, b, ok, n){
@@ -581,7 +581,7 @@
   function loteMeta(){ return (typeof vespera === "function" && vespera()) ? 0 : (typeof nucVoltaHoje === "function" && nucVoltaHoje()) ? Math.min(lote || 10, 10) : lote; }   // 08/12/2026: dia de volta = lote de 10
   function batch(){
     const m = loteMeta(); if (!m) return queue();
-    const n = Math.max(0, m + loteExtra() - feitasHoje()); return n ? umaPorRegra(queue(), n).slice(0, n) : [];
+    const n = Math.max(0, m + loteExtra() - feitasHoje()); return n ? umaPorRegra(tvCorta(queue()), n).slice(0, n) : [];
   }
 
   // ---------- questão espelho ----------
@@ -872,6 +872,8 @@
       if (mq.texto_base) h += `<div class="textbase">${pvTexto(mq.texto_base, Object.assign({disc:it.disciplina}, mq), r.revealed)}</div>`;
       h += `<div class="stem">${figTx(mq.enunciado)}</div>${figDe(mq.enunciado)}` + (gdP ? gdHtml(mq, r.gr || []) : "");
       if (gdF){ box.innerHTML = h; revProxAtualiza(); return; }
+      if (!gdP && !r.revealed && mtFalta(r, it.disciplina, mq)){ box.innerHTML = h + mtHtml(r, mq.enunciado); prefetchNext(it.id); revProxAtualiza(); return; }   // v729
+      h += mtLinha(r);
       h += `<div class="alts">` + Object.keys(mq.alternativas).map(l => {
         let cls = "";
         if (r.revealed){ if (l===mq.gabarito) cls="right"; else if (l===r.picked) cls="wrong"; } else if (l === r.pre) cls = "sel";
@@ -879,8 +881,8 @@
         return `<button class="alt ${cls}" data-pick="${l}" type="button" ${r.revealed||readOnly?"disabled":""}><span class="let">${l}</span><span class="abody"><span>${dfAlt(mq.alternativas, l, r.picked, mq.gabarito, r.revealed)}</span>${com}</span></button>`;
       }).join("") + `</div>` + rvConfHtml(r);
       if (r.revealed){
-        h += `<div class="row" style="justify-content:space-between;align-items:center"><div class="verdict ${r.acertou?"ok":"no"}">${r.acertou?"Acertou":r.pratica?"Errou":"Errou de novo"}</div>${rvTempo(r, it.disciplina)}</div><div class="hint">${r.rc ? rcHint(r) : r.pratica ? `Treino da mesma regra${r.acertou ? "" : ": releia a regra abaixo antes de seguir"}. A revisão deste erro não muda: ele volta amanhã.` : r.gui ? "Acertou com os passos. Amanhã vem outra do mesmo tipo, sem os passos: é essa que conta para o domínio." : r.acertou ? (r.nextDone ? (r.manut ? "Manutenção feita: segue dominado." : "Erro dominado. Sai da fila.") : `Próxima revisão em ${br(r.nextDate)}.`) : "Volta para amanhã (D+1)."}</div>`;
-        h += rvCmsg(r);
+        h += `<div class="row" style="justify-content:space-between;align-items:center"><div class="verdict ${r.acertou?"ok":"no"}">${r.acertou?"Acertou":r.pratica?"Errou":"Errou de novo"}</div>${rvTempo(r, it.disciplina)}</div><div class="hint">${r.rc ? rcHint(r) : r.pratica ? `Treino da mesma regra${r.acertou ? "" : ": releia a regra abaixo antes de seguir"}. A revisão deste erro não muda: ele volta amanhã.` : r.gui ? "Acertou com os passos. Amanhã vem outra do mesmo tipo, sem os passos: é essa que conta para o domínio." : r.acertou ? (r.nextDone ? (r.manut ? "Manutenção feita: segue dominado." : "Erro dominado. Sai da fila.") : `Próxima revisão em ${br(r.nextDate)}.`) : r.tv ? "" : "Volta para amanhã (D+1)."}</div>`;
+        h += rvCmsg(r) + tvBox(r);
         // 01/01/2027 (v710): a correção em ordem (mod_correcao.js). Só fica solto na tela o que decide: regra, gatilho, lei, próximo passo e a conversa.
         const no = r.acertou === false, outras = !r.showAll && Object.keys(mq.alternativas).some(l => l !== mq.gabarito && l !== r.picked && (mq.comentarios || {})[l]) ? `<div><button class="btn ghost sm" type="button" data-mall>Por que as outras caem</button></div>` : "";
         const o = rvTela(it, mq), fl = artCitado(o) ? "" : fichaLink(o), du = emDuvida(mq), cf = mq.check ? `<div class="box">${checkBox(mq)}${du && mq.check.gabarito === r.picked && !r.acertou ? `<div class="row"><button class="btn sm" type="button" data-mfix>Contar como acerto</button><span class="hint">Confira na lei antes.</span></div>` : ""}</div>`
@@ -904,8 +906,9 @@
 
     if (it.enunciado) h += `<div class="stem">${figTx(it.enunciado)}</div>${figDe(it.enunciado)}`;
     { const fp = faltaParte(it); if (fp) h += `<div class="hint rv-falta">🖼 ${fp}${!readOnly && passes(it) >= 2 ? `<div class="row"><button class="btn sm" type="button" data-incompleta>Tirar da revisão: questão incompleta</button></div>` : ""}</div>`; }   // 22/12 (71ª): Q3392632 passou 10 vezes pela revisão sem a parte em imagem
+    if (hasAlts(it) && !r.revealed && mtFalta(r, it.disciplina, it)){ box.innerHTML = h + mtHtml(r, it.enunciado); prefetchNext(it.id); revProxAtualiza(); return; }   // v729
     if (hasAlts(it)){
-      h += `<div class="alts">` + LETTERS.filter(l => it.alternativas[l]).map(l => {
+      h += mtLinha(r) + `<div class="alts">` + LETTERS.filter(l => it.alternativas[l]).map(l => {
         let cls = "";
         if (r.revealed){ if (l===it.gabarito) cls="right"; else if (l===r.picked) cls="wrong"; } else if (l === r.pre) cls = "sel";
         return `<button class="alt ${cls}" data-pick="${l}" type="button" ${r.revealed||readOnly?"disabled":""}><span class="let">${l}</span><span class="abody"><span>${dfAlt(it.alternativas, l, r.picked, it.gabarito, r.revealed)}</span></span></button>`;
@@ -915,9 +918,9 @@
     }
     if (r.revealed){
       if (r.acertou !== undefined){
-        h += `<div class="row" style="justify-content:space-between;align-items:center"><div class="verdict ${r.acertou?"ok":"no"}">${r.acertou?"Acertou":"Errou de novo"}</div>${rvTempo(r, it.disciplina)}</div><div class="hint">${r.acertou ? (it.dominada||r.nextDone ? (r.manut ? "Manutenção feita: segue dominado." : "Erro dominado. Sai da fila.") : `Próxima revisão em ${br(r.nextDate)}.`) : `Volta para amanhã.`}</div>`;
+        h += `<div class="row" style="justify-content:space-between;align-items:center"><div class="verdict ${r.acertou?"ok":"no"}">${r.acertou?"Acertou":"Errou de novo"}</div>${rvTempo(r, it.disciplina)}</div><div class="hint">${r.acertou ? (it.dominada||r.nextDone ? (r.manut ? "Manutenção feita: segue dominado." : "Erro dominado. Sai da fila.") : `Próxima revisão em ${br(r.nextDate)}.`) : r.tv ? "" : `Volta para amanhã.`}</div>`;
       }
-      if (r.acertou !== undefined) h += rvCmsg(r);
+      if (r.acertou !== undefined) h += rvCmsg(r) + tvBox(r);
       // 01/01/2027 (v710): mesma ordem da correção do espelho (mod_correcao.js)
       const no = r.acertou === false, fl = artCitado(it) ? "" : fichaLink(it), resp = r.acertou !== undefined, bz = bzHtmlErro(it), teo = typeof teoriaDoErroHtml === "function" ? rvTeoria(teoriaDoErroHtml(it, no), rvTeoAbre(it, r)) : "";
       if (it.gabarito && !hasAlts(it)) h += `<div class="hint">Gabarito: <b>${esc(gabTxt(it))}</b></div>`;
@@ -987,10 +990,9 @@
   }
   // 09/12/2026 (certeza também na revisão): Certeza/Dúvida/Chute antes do gabarito. Acerto no chute não conta para o domínio
   // (volta amanhã, sem avançar); erro com certeza ganha a revisão a mais (certeza:true).
-  const RV_CONF = {okc:"Certeza e acertou: conta para o domínio.", okd:"Acertou na dúvida: conta, mas releia a regra.", okx:"<b>Acertou no chute:</b> não conta para o domínio. Volta amanhã.",
-    noc:"<b>Errou com certeza.</b> Leia a regra devagar: é o erro que mais se corrige (hipercorreção). Ganha 1 revisão a mais.", nod:"Errou na dúvida: a regra abaixo é o que faltava.", nox:"Errou no chute: releia a regra e o gatilho."};
-  const rvConfHtml = r => !r.revealed && r.pre && !readOnly ? `<div class="g-conf g-acts rv-conf" role="group" aria-label="Quanta certeza?"><span class="gc-t">Antes do gabarito: quanta certeza na <b>${esc(r.pre)}</b>?</span><div class="gc-b"><button class="btn primary" type="button" data-rconf="c">✔ Certeza</button><button class="btn" type="button" data-rconf="d">≈ Dúvida</button><button class="btn" type="button" data-rconf="x">🎲 Chute</button></div>${exCerteza()}</div>` : "";
-  const rvCmsg = r => { if (!r.conf || r.pratica || r.gui) return ""; const ok = r.acertou || r.chute, m = RV_CONF[(ok ? "ok" : "no") + r.conf]; return m ? `<div class="g-cmsg ${ok && r.conf !== "x" ? "" : "no"}${r.conf === "c" && !ok ? " hiper" : ""}">${m}</div>` : ""; };
+  // 02/01/2027 (v729): no lugar da certeza, a palavra que decide (mod_palavra.js)
+  const rvConfHtml = r => !r.revealed && r.pre && !readOnly ? plHtml("data-rconf", r.pre, r.mode === "espelho" && r.mq ? r.mq : r.it, r.it.disciplina, "rv-conf") : "";
+  const rvCmsg = r => { if (!r.conf || r.pratica || r.gui) return ""; const ok = r.acertou || r.chute, m = r.conf === "x" && ok ? "<b>Acertou no chute:</b> não conta para o domínio. Volta amanhã." : plMsg(r, ok); return m ? `<div class="g-cmsg ${r.conf === "p" ? ok || r.pal && r.pal.ok ? "" : "no" : ok && r.conf !== "x" ? "" : "no"}">${m}</div>` : ""; };
   async function grade(acertou, picked, conf){
     const r = reviewing, it = r.it, t = today(), esp = r.mode === "espelho" && r.mq, lt = esp && esp.mo ? esp.mo[picked] : picked;   // v725: lt = a letra na questão original
     const tempoSeg = r.startedAt ? Math.max(1, Math.min(900, Math.round((Date.now() - r.startedAt) / 1000))) : null;
@@ -1020,14 +1022,16 @@
       prox = addDays(t, 1);   // não avança nem recomeça
     } else {
       etapa = 0; prox = addDays(t, 1);
+      if (!manut && tvErros(it) + 1 >= TV_N){ r.tv = tvErros(it) + 1; prox = limiteProva(it, addDays(t, TV_DIAS)); r.tvCp = tvCopia(it); }   // v729: travado, sai do lote por 7 dias
     }
-    r.revealed = true; r.acertou = acertou || chute || gui; r.picked = picked; r.nextDate = prox; r.nextDone = dominada; r.manut = manut; if ((!acertou || chute) && !readOnly) rcMarca(it.id, feitasHoje() + 1, 0);
+    r.revealed = true; r.acertou = acertou || chute || gui; r.picked = picked; r.nextDate = prox; r.nextDone = dominada; r.manut = manut; if ((!acertou || chute) && !r.tv && !readOnly) rcMarca(it.id, feitasHoje() + 1, 0);
     renderReview();
     if (esp){ const res = (r.mq.resultados || []).concat([{data:t, acertou, marcada: picked || null, tempo_s: tempoSeg}]); r.mq.resultados = res; persistMirror(r.mq, {resultados: res}); }
     if (readOnly) return;
     const entry = {data:t, acertou:acertou || chute || gui, marcada: lt || null};
     if (r.gd === "passos") entry.guiado = true;
-    if (conf) entry.certeza = {c:"alta", d:"media", x:"chute"}[conf];
+    if (plReg(conf)) entry.certeza = plReg(conf);
+    if (r.pal && typeof r.pal.ok === "boolean") entry.palavra = {t:r.pal.t, ok:r.pal.ok};
     if (tempoSeg) entry.tempo_s = tempoSeg;
     if (esp && !esp.mo){ entry.tipo = "espelho"; entry.enunciado = clip(r.mq.enunciado, 160); if (r.mq.banco) entry.bq = r.mq.banco; }
     const historico = (it.historico||[]).concat([entry]);
@@ -1050,7 +1054,7 @@
     if (b.dataset.pick){ const p = b.dataset.pick, gab = r.mode === "espelho" && r.mq ? r.mq.gabarito : r.it.gabarito;
       if (confOn() && !readOnly){ r.pre = p; renderReview(); const c = document.querySelector("#review .rv-conf"); if (c && window.innerWidth <= 640){ const bb = c.getBoundingClientRect(); if (bb.bottom > innerHeight - 70) scrollBy(0, bb.bottom - innerHeight + 90); } return; }
       grade(p===gab, p); rvVerdito(); }
-    else if (b.dataset.rconf && r.pre && !r.revealed){ const p = r.pre, gab = r.mode === "espelho" && r.mq ? r.mq.gabarito : r.it.gabarito; grade(p===gab, p, b.dataset.rconf); rvVerdito(); }
+    else if (b.dataset.rconf && r.pre && !r.revealed){ const p = r.pre, gab = r.mode === "espelho" && r.mq ? r.mq.gabarito : r.it.gabarito; if (b.dataset.w) r.pal = plVe(b.dataset.w, r.mode === "espelho" && r.mq ? r.mq : r.it); grade(p===gab, p, b.dataset.rconf); rvVerdito(); }
     else if (b.hasAttribute("data-show")){ const el = $("rv-rec"), v = el ? el.value.trim() : ""; if (el && v.length < 3){ toast("Escreva primeiro o que você lembra: é a tentativa de lembrar que fixa."); el.focus(); return; } r.rec = v; r.revealed = true; renderReview(); }
     else if (b.dataset.self){ r.revealed=false; grade(b.dataset.self==="1", null); }
     else if (b.hasAttribute("data-flash-peek")){ r.peekGatilho = !r.peekGatilho; renderReview(); }
@@ -1102,6 +1106,7 @@
     try { clBotao(); } catch(_){}
     try { rpBotao(); } catch(_){}
     try { renderGat(); } catch(_){}
+    try { tvMostra(); } catch(_){}
     const el = $("q-count");
     if (reviewing){ el.textContent = n ? `${n} no lote` : ""; }
     else el.textContent = n ? (venc > n ? `${n} no lote de hoje · ${venc} vencidos` : `${n} na fila`) : "";
@@ -1149,18 +1154,18 @@
     const el = $("rx-cert"); if (!el) return;
     const g = calDados(), n = g.alta[0] + g.media[0] + g.chute[0], pc = a => Math.round(a[1] / a[0] * 100);
     const act = items.filter(i => !errArq(i) && i.certeza), byD = {}; act.forEach(i => byD[i.disciplina] = (byD[i.disciplina] || 0) + 1);
-    if (!n && !act.length){ el.innerHTML = `<p class="hint">Aparece quando você disser Certeza, Dúvida ou Chute antes do gabarito, no Treino e na revisão do Caderno.</p>`; return; }
+    if (!n && !act.length){ el.innerHTML = plRaio(); return; }
     const ca = g.alta[0] ? pc(g.alta) : null, cm = g.media[0] ? pc(g.media) : null;
     const ver = n < 10 ? ["mei", `${n} resposta${n === 1 ? "" : "s"} com a certeza marcada. A partir de 10 sai o diagnóstico.`]
       : g.alta[0] >= 10 && ca < 80 ? ["no", `Excesso de confiança: com certeza você acerta ${ca}%. Antes de marcar, procure a palavra que inverte a regra.`]
       : g.media[0] >= 10 && cm >= 80 ? ["mei", `Na dúvida você acerta ${cm}%: sabe mais do que acha. Pode marcar Certeza mais vezes.`]
       : g.alta[0] >= 10 && ca >= 90 ? ["ok", `Certeza confiável: com certeza você acerta ${ca}%.`]
       : g.alta[0] >= 10 ? ["mei", `Com certeza você acerta ${ca}%: perto do ideal de 90%.`] : ["mei", "Marque Certeza quando souber: com 10 respostas assim sai o diagnóstico da sua certeza."];
-    el.innerHTML = `<p class="rc-ver ${ver[0]}">${esc(ver[1])}</p>
+    el.innerHTML = plRaio() + `<details class="nuc-d"><summary>Sua certeza, até 01/01/2027</summary><p class="rc-ver ${ver[0]}">${esc(ver[1])}</p>
       <div class="rc-g">${["alta","media","chute"].map(k => { const a = g[k], p = a[0] ? pc(a) : 0, id = CAL_IDEAL[k];
         return `<div class="rc-r ${k}"><span class="rc-n">${CAL_N[k]}</span><span class="rc-v">${a[0] ? `<b>${p}%</b> <small>${a[1]} de ${a[0]}</small>` : "<small>sem respostas</small>"}</span><span class="rc-t"><i style="width:${p}%"></i>${id ? `<em style="left:${id}%"></em>` : ""}</span></div>`; }).join("")}</div>
       <p class="hint rc-leg">O risco branco é o ideal: Certeza com 90% ou mais; Chute perto de 20% (1 em 5).</p>
-      ${act.length ? `<h4 class="rc-h">Onde a certeza engana <small>${act.length} erro${act.length > 1 ? "s" : ""} com certeza em estudo</small></h4><div class="bars" id="by-cert"></div>` : ""}`;
+      ${act.length ? `<h4 class="rc-h">Onde a certeza engana <small>${act.length} erro${act.length > 1 ? "s" : ""} com certeza em estudo</small></h4><div class="bars" id="by-cert"></div>` : ""}</details>`;
     if (act.length) bars($("by-cert"), Object.entries(byD).sort((a, b) => b[1] - a[1]).map(([name, k]) => ({name, v:name, n:k, val:String(k)})), "cert", "disc");
   }
   { const rx = $("rx"), v0 = ["causa","cert"].includes(lsGet("rx-v")) ? lsGet("rx-v") : "disc";
@@ -1647,12 +1652,14 @@
     const eFer = h => /data-(ct|contexto|cobrir|arrume|argum|monta|associa|planilha|teclado|quem|faixa|completa|leitura|caso|defeito|provatx|anatomia|suponha|revise|fazquem|mudou|diagrama|pares-abre|bancada|mapalei|prazos|contagem|rgerro|lacuna|roteiro|caca|raio|manchete|paragrafo|ordem|ouvido|bizus|cpm|branca|palavras|ouvelei)/.test(h), fer = at.filter(eFer), nq = at.filter(h => !eFer(h)); if (nq.filter(h => !/g-cert|g-circ|g-rel/.test(h)).length % 2){ const i = nq.findIndex(h => h.includes('data-gat="ce"')); nq[i] = nq[i].replace("g-at", "g-at g-larg"); }
     // 25/12 (v455): ferramentas por matéria, sempre no mesmo lugar; o que não casar com nenhum grupo cai no primeiro
     const feG = [["Dos seus erros", null, []], ["Direito", /data-(mapalei=""|cobrir|palavras|ouvelei|caso|fazquem|mudou|prazos|contagem|ordem|lacuna|roteiro)/, []], ["Português", /data-(contexto|caca|leitura|defeito|provatx|anatomia|revise|arrume|completa|raio|manchete|paragrafo)/, []], ["Lógica e Informática", /data-(bancada|suponha|diagrama|argum|monta|associa|planilha|teclado|quem|faixa)/, []]].map(g => (g[2] = fer.filter(h => g[1] && g[1].test(h)), g)); feG[0][2] = fer.filter(h => !feG.some(g => g[1] && g[1].test(h))); feG.forEach(g => g.splice(1, 1));
-    el.innerHTML = `<div class="g-at-h"><span class="nuc-lbl">Começar rápido</span><span class="hint">1 toque abre a 1ª questão</span></div><div class="g-at-row">${nq.join("")}</div>${fer.length ? `<div class="g-at-h g-fer-h"><span class="nuc-lbl">Ferramentas</span></div>${indicaHtml()}${ferSeg(feG)}${feG.map(([n, l], i) => l.length ? `<div class="g-fbox" data-fi="${i}"${ferVe(i) ? "" : " hidden"}><h4 class="g-fer-g">${n}</h4><div class="g-at-row g-fer">${l.join("")}</div></div>` : "").join("")}` : ""}`;
+    el.innerHTML = `<div class="g-at-h"><span class="nuc-lbl">Começar rápido</span><span class="hint">1 toque abre a 1ª questão</span></div><div class="g-at-row">${nq.join("")}</div>${fer.length ? `<div class="g-at-h g-fer-h"><span class="nuc-lbl">Ferramentas</span></div>${indicaHtml()}${ferAbre(el)}${ferSeg(feG)}${feG.map(([n, l], i) => l.length ? `<div class="g-fbox" data-fi="${i}"${ferVe(i) ? "" : " hidden"}><h4 class="g-fer-g">${n}</h4><div class="g-at-row g-fer">${l.join("")}</div></div>` : "").join("")}${ferTudo() ? "" : "</details>"}` : ""}`;
     try { filaLista().forEach(([k, n]) => { const b = el.querySelector(k === "teclado" ? "[data-teclado] b" : k === "faixa" ? "[data-faixa] b" : k === "faz" ? "[data-fazquem] b" : k === "pal" ? "[data-palavras] b" : k === "ctx" ? "[data-contexto] b" : k === "cob" ? "[data-cobrir] b" : k === "mud" ? "[data-mudou] b" : k === "rev" ? "[data-revise] b" : k === "sup" ? "[data-suponha] b" : k === "ana" ? "[data-anatomia] b" : k === "evi" ? "[data-provatx] b" : k === "def" ? "[data-defeito] b" : k === "cas" ? "[data-caso] b" : k === "lcr" ? "[data-leitura] b" : k === "comp" ? "[data-completa] b" : k === "dia" ? "[data-diagrama] b" : k === "arg" ? "[data-argum] b" : k === "monta" ? "[data-monta] b" : k === "ord" ? "[data-ordem] b" : k === "par" ? "[data-paragrafo] b" : k === "arrume" ? "[data-arrume] b" : k === "caca" ? "[data-caca] b" : k === "lacuna" ? "[data-lacuna] b" : k === "branca" ? "[data-branca] b" : "x"); if (b) b.insertAdjacentHTML("beforeend", ` <i class="g-vc">${n}</i>`); }); } catch(_){}
     el.querySelectorAll(".g-fbox").forEach(d => { const n = [...d.querySelectorAll(".g-vc")].reduce((t, x) => t + (+x.textContent || 0), 0), c = el.querySelector(`[data-ferg="${d.dataset.fi}"]`); if (n && c) c.insertAdjacentHTML("beforeend", ` <i class="g-vc">${n}</i>`); });
     try { ferExtra(el); } catch(_){}   // 25/12: abertas há pouco e quanto já foi visto
   }
   // 25/12 (v482): as ferramentas aparecem uma matéria por vez, e a escolha fica guardada; "Todas" mostra a lista inteira
+  // v729: à vista só as indicadas pelos erros dele; as outras ficam atrás de um toque e na busca
+  const ferTudo = () => lsGet("v5-tudo") === "1" || !indicadas().length, ferAbre = el => ferTudo() ? "" : `<details class="nuc-d fer-all"${el.querySelector(".fer-all[open]") ? " open" : ""}><summary>Todas as ferramentas</summary>`;
   const ferQual = () => lsGet("v5-tudo") === "1" ? "t" : lsGet("g-ferg") || "0", ferVe = i => ferQual() === "t" || ferQual() === String(i);
   const ferSeg = G4 => lsGet("v5-tudo") === "1" ? "" : `<div class="g-ferseg" role="group" aria-label="Matéria das ferramentas">${[...G4.map(([n], i) => [String(i), ["Seus erros", "Direito", "Português", "Lógica e Info"][i]]), ["t", "Todas"]].map(([k, n]) => `<button type="button" data-ferg="${k}" aria-pressed="${ferQual() === k}">${n}</button>`).join("")}</div>`;
   $("g-atalhos").addEventListener("click", e => {
@@ -2182,7 +2189,9 @@
     if (q.rep) h = `<div class="rep-top"><b>Repescagem</b><span>${q.novo ? "outra questão, a mesma regra que você errou" : "você errou esta há pouco; a ordem das alternativas mudou"}</span></div>` + h;
     if (q.aviso && (!sim || rev)) h += `<div class="notice">${esc(q.aviso)}</div>`;
     if (q.texto_base) h += `<div class="textbase">${pvTexto(q.texto_base, q, rev)}</div>`;
-    h += (q.est ? ebStem(q) : `<div class="stem">${figTx(q.enunciado)}</div>${figDe(q.enunciado)}`) + `<div class="alts">`;
+    h += (q.est ? ebStem(q) : `<div class="stem">${figTx(q.enunciado)}</div>${figDe(q.enunciado)}`);
+    if (!sim && !rev && !r.nv && !q.pre && mtFalta(q, q.disc, q)){ box.innerHTML = h + mtHtml(q, q.enunciado) + (q.ps && q.ps.l && q.ps.l.length > 1 ? "" : q.est ? "" : dvDicaHtml(q)); mtRola(r); return; }   // v729
+    h += (sim ? "" : mtLinha(q)) + `<div class="alts">`;
     h += Object.keys(q.alternativas).map(l => {
       let cls = "";
       if (rev){ if (l===q.gabarito) cls = "right"; else if (l===q.picked) cls = "wrong"; }
@@ -2197,14 +2206,14 @@
     else if (!sim && !rev && !q.est) h += dvDicaHtml(q);
     // 09/12/2026 (benchmarking: hipercorreção e calibração; Butterfield & Metcalfe 2001, Butler, Karpicke & Roediger 2008):
     // no Treino, a certeza vem ANTES do gabarito. Erro com certeza ganha 1 revisão a mais; acerto no chute vai para o Caderno.
-    if (!sim && !rev && q.pre) h += `<div class="g-conf g-acts" role="group" aria-label="Quanta certeza?"><span class="gc-t">Antes do gabarito: quanta certeza na <b>${esc(q.pre)}</b>?</span><div class="gc-b"><button class="btn primary" type="button" data-gconf="c">✔ Certeza</button><button class="btn" type="button" data-gconf="d">≈ Dúvida</button><button class="btn" type="button" data-gconf="x">🎲 Chute</button></div>${exCerteza()}</div>`;
+    if (!sim && !rev && q.pre) h += plHtml("data-gconf", q.pre, q, q.disc);
     if (sim && !rev){
       h += `<div class="hint">${q.picked ? `Marcada: ${esc(q.picked)}. Toque de novo para desmarcar.` : "Sem resposta ainda."} O gabarito sai quando você encerrar.</div>`;
     }
     if (rev){
       const ok = q.picked === q.gabarito, nul = anulada(q);
       h += `<div class="verdict ${ok?"ok":"no"}">${!q.picked ? "Em branco" : ok ? q.dica ? "Acertou com ajuda" : "Acertou" : "Errou"}</div>`;
-      if (!sim && !q.rep && q.conf && q.picked){ const m = CONF_MSG[(ok ? "ok" : "no") + q.conf]; if (m) h += `<div class="g-cmsg ${ok ? "" : "no"}${q.conf === "c" && !ok ? " hiper" : ""}">${m}</div>`; }
+      if (!sim && !q.rep && q.conf && q.picked){ const m = q.conf === "x" && ok ? "Acertou no chute: a regra ainda não está firme. Ela vai para o Caderno (você pode cancelar)." : plMsg(q, ok); if (m) h += `<div class="g-cmsg ${q.conf === "p" ? ok || q.pal && q.pal.ok ? "" : "no" : ok ? "" : "no"}">${m}</div>`; }
       if (nul && !q.av) h += `<div class="notice">Questão anulada: a conferência independente não chegou ao mesmo gabarito, então ela fica fora da nota. Veja a justificativa abaixo e confira na lei.</div>`;
       if (sim && q.time) h += `<div class="hint">Tempo nesta questão: ${fmt(q.time)}</div>`;
       // 01/01/2027 (v710): a correção em ordem, como na revisão (mod_correcao.js): regra, gatilho, lei e a conversa; o resto em “Mais desta questão”
@@ -2255,15 +2264,14 @@
     h += simNav();
     box.innerHTML = h;
     // 09/12/2026 (Questão 2.0): no celular, cada questão nova (começo, Próxima, salto) abre com o painel no alto da tela
-    if (r._rolou !== r.idx && matchMedia("(max-width:900px)").matches){ r._rolou = r.idx; requestAnimationFrame(() => { const t = $("gen-play").getBoundingClientRect().top; if (t < -4 || t > 40) window.scrollTo({top: Math.max(0, scrollY + t - 6)}); }); }
+    mtRola(r);
   }
+  function mtRola(r){ if (r._rolou !== r.idx && matchMedia("(max-width:900px)").matches){ r._rolou = r.idx; requestAnimationFrame(() => { const t = $("gen-play").getBoundingClientRect().top; if (t < -4 || t > 40) window.scrollTo({top: Math.max(0, scrollY + t - 6)}); }); } }
   // 09/12/2026 (Questão 2.0): por assunto, depois de marcar, o veredito (Acertou/Errou) aparece sem precisar rolar
   function gVerdito(){ if (window.innerWidth > 640) return; const v = document.querySelector("#g-play .verdict"); if (!v) return; const t = v.getBoundingClientRect().top; if (t > 70 && t < window.innerHeight * 0.5) return; window.scrollTo({top: Math.max(0, scrollY + t - Math.round(window.innerHeight * 0.3))}); }
 
   const confOn = () => lsGet("g-conf") !== "0";
   { const c = $("g-conf-on"); if (c){ c.checked = confOn(); c.addEventListener("change", () => lsSet("g-conf", c.checked ? "1" : "0")); } }
-  const CONF_MSG = {okc:"Certeza e acertou: regra firme.", okd:"Acertou na dúvida: releia a regra abaixo antes de seguir.", okx:"Acertou no chute: a regra ainda não está firme. Ela vai para o Caderno como chute (você pode cancelar).",
-    noc:"<b>Errou com certeza.</b> É o erro que mais se corrige quando você entende o porquê (hipercorreção): leia a regra devagar. No Caderno, ele ganha 1 revisão a mais.", nod:"Errou na dúvida: a regra abaixo é o que faltava.", nox:"Errou no chute: o assunto ainda não está na cabeça. A regra abaixo vai para o Caderno."};
   // 09/12/2026 (Simulado 2.0): erro = errou ou deixou em branco (anuladas ficam fora); a correção vai de erro em erro
   const simErro = q => !!q && !anulada(q) && q.picked !== q.gabarito;
   const simErros = r => r.qs.map((q, i) => !q.rep && simErro(q) ? i : -1).filter(i => i >= 0);
@@ -2292,6 +2300,8 @@
   // 09/12/2026 (calibração): quanto você acerta quando diz que tem certeza, que está na dúvida e que chutou
   function trCalHtml(qs){
     const g = {c:[0,0], d:[0,0], x:[0,0]}; qs.forEach(q => { if (q.conf && q.picked && g[q.conf]){ g[q.conf][0]++; if (q.picked === q.gabarito) g[q.conf][1]++; } });
+    const pw = qs.filter(q => q.picked && q.pal && typeof q.pal.ok === "boolean"), ps = pw.filter(q => q.pal.ok).length;
+    if (pw.length) return `<div class="tr-cal"><span class="nuc-kl">Palavra que decide</span><p>Você achou a palavra da regra em <b>${ps} de ${pw.length}</b>.${ps < pw.length ? ` Nas outras, procurar por: ${plNegr([...new Set(pw.filter(q => !q.pal.ok).flatMap(q => q.pal.d || []))].slice(0, 6)) || "a palavra que muda a regra"}.` : ""}</p></div>`;
     const n = g.c[0] + g.d[0] + g.x[0]; if (!n) return "";
     const NOME = {c:"✔ Certeza", d:"≈ Dúvida", x:"🎲 Chute"}, pc = a => Math.round(a[1] / a[0] * 100);
     const dica = g.c[0] >= 3 && pc(g.c) < 80 ? `Com certeza você acertou só ${pc(g.c)}%: desconfie da primeira impressão e leia o comando até o fim.` : g.x[1] ? `${g.x[1]} acerto${g.x[1] > 1 ? "s" : ""} no chute: ${g.x[1] > 1 ? "vão" : "vai"} para o Caderno como chute, porque a regra ainda não está firme.` : g.c[0] && pc(g.c) >= 90 ? "Sua certeza é confiável: quando diz que sabe, sabe." : "";
@@ -2397,7 +2407,7 @@
 
   async function logTreino(q){
     if (!db || readOnly || q.rep) return;
-    const doc = {criado_em:today(), concurso:run.cfg.conc, banca:run.cfg.banca, disciplina:q.disc, assunto:q.pedido || q.assunto, marcada:q.picked, gabarito:q.gabarito, acertou:q.picked===q.gabarito, origem:run.cfg.mode === "sim" ? "simulado" : "gerador"}; if (q.conf) doc.certeza = {c:"alta", d:"media", x:"chute"}[q.conf];
+    const doc = {criado_em:today(), concurso:run.cfg.conc, banca:run.cfg.banca, disciplina:q.disc, assunto:q.pedido || q.assunto, marcada:q.picked, gabarito:q.gabarito, acertou:q.picked===q.gabarito, origem:run.cfg.mode === "sim" ? "simulado" : "gerador"}; if (plReg(q.conf)) doc.certeza = plReg(q.conf); if (q.pal && typeof q.pal.ok === "boolean") doc.palavra = {t:q.pal.t, ok:q.pal.ok};
     try { const ref = await db.collection("treinos").add(doc); q.treinoId = ref && ref.id; } catch(e){}
   }
   // 22/12/2026 (9ª rodada): no Treino, errou → já vai para o Caderno, com regra, gatilho e a certeza que ele marcou (todo erro entra
@@ -2470,7 +2480,7 @@
       }
     }
     else if (b.dataset.gconf && q && !sim && q.pre && !q.picked){
-      q.conf = dvConf(q, b.dataset.gconf); q.picked = q.pre;
+      q.conf = dvConf(q, b.dataset.gconf); q.picked = q.pre; if (b.dataset.w) q.pal = plVe(b.dataset.w, q);
       if (q.conf === "x" && q.picked === q.gabarito && !q.rep){ q.wantSave = true; q.draftCausa = "chute"; }
       q.autoSal = autoVai(q); repPoe(run, q);
       renderPlay(); logTreino(q); gVerdito(); autoCaderno(q);
@@ -2696,7 +2706,7 @@
   }
   function renderConst(T, isToday){
     const el = $("h-const"); if (!el) return;
-    if (!isToday || !planoLoaded){ el.hidden = true; return; }
+    if (!isToday || !planoLoaded || lsGet("v5-tudo") !== "1"){ el.hidden = true; return; }   // v729: contava outra coisa (0 de 6) e contradizia o Desempenho (5 de 7); o calendário ficou no lugar
     const m = diasEstudo(), estudou = d => m.has(d);
     const tem = d => { const p = pisoDe(d); return p ? p.ok >= p.tot : estudou(d); };
     let seq = 0, d0 = tem(T) ? T : addDays(T, -1);
@@ -3136,7 +3146,7 @@
         <ul class="plist">${d.items.map((x,ii) => vis(x) ? planItem({x, d:d.d, ii}, false, "a", d.d) : "").join("")}</ul></details>`;
     }).join("");
     setH($("h-days"), rows + (PLANX.length > b - a ? `<div class="row" style="padding-top:10px"><button type="button" class="btn ghost sm" data-ptodo>${planoTodo ? "Mostrar só os próximos dias" : `Mostrar o plano inteiro (${PLANX.length} dias)`}</button></div>` : ""));
-    $("h-total").textContent = `${td} de ${tn} itens feitos até hoje · modo ${MODO_TXT[pmode]}`;
+    $("h-total").textContent = lsGet("v5-tudo") === "1" ? `${td} de ${tn} itens feitos até hoje · modo ${MODO_TXT[pmode]}` : "";
   }
   const diasAbertos = new Set();
   function renderFila(){
@@ -3177,8 +3187,9 @@
     box.hidden = !m; if (!m) return;
     const P = {}; rows.forEach(r => P[r.d] = r);
     const tot = Object.values(EDITAL[a]).reduce((s, x) => s + x, 0);
+    const mp = (v5MapaDados() || {bl:[]}).bl;   // v729: o mesmo número do Hoje (um dizia 15, o outro 16)
     const linhas = m.blocos.map(b => {
-      const q = qBloco(a, b), cob = b.discs.every(d => P[d] && P[d].n >= 5), prev = b.discs.reduce((s, d) => s + (P[d] ? P[d].pts - P[d].risco : 0), 0);
+      const q = qBloco(a, b), cob = b.discs.every(d => P[d] && P[d].n >= 5), prev = (mp.find(y => y.nome === b.nome) || {}).i ?? b.discs.reduce((s, d) => s + (P[d] ? P[d].pts - P[d].risco : 0), 0);
       return `<div class="mrow"><span class="n">${esc(b.nome)} <b>${cob ? `~${Math.round(prev)}/${q}` : `—/${q}`}</b></span><span class="v">meta ${b.meta}${b.min ? ` · mín. ${b.min}` : ""}</span>${cob ? situacao(a, b, prev, q) : `<span class="chip">poucos dados</span>`}</div>`;
     }).join("");
     const t = today(), sims = blocosLancados().filter(x => x.d === "SIM" && x.c === a && x.n >= 10).sort((x, y) => x.dia.localeCompare(y.dia));
@@ -3196,7 +3207,7 @@
         <div class="s2err">${s.err.map((n, k) => `<button type="button" class="ce-dot ${feitas.has(ids[k]) ? "ok" : "no"}" data-antreg="${esc(s.dia + "|" + s.ii + "|" + n)}" title="${esc(antDisc(an, n))} · marcou ${esc((s.resp || "")[n - 1] || "?")}, gabarito ${esc(lerCartao(an.gab, antTotal(an))[n - 1] || "?")}" ${feitas.has(ids[k]) ? "disabled" : ""}>${n}</button>`).join("")}</div>
         <span class="hint">${ja < ids.length ? "Toque no número para registrar o erro: disciplina, sua marcação e o gabarito já vão preenchidos; cole o print da questão e o Claude lê o resto." : "Todos os erros dessa prova estão no Caderno."}</span>` : `<span class="hint">Nenhum erro.</span>`}</details>`;
     }).join("");
-    setH(box, `<div class="mh"><b>Meta: ${m.pct}% nos simulados</b><span class="hint">${metaQ(tot, m.pct)} de ${tot}</span></div>
+    setH(box, `<div class="mh"><b>${dgLista().length ? "Metas em degraus" : `Meta: ${m.pct}% nos simulados`}</b><span class="hint">${metaTot(m, tot)} de ${tot}</span></div>${dgHtml()}
       <div class="mrows">${linhas}</div><p class="hint" style="margin:0">~ = acertos previstos hoje pelo que você já fez.</p>
       <p class="hint mhist">${hist}</p>${ants}
       ${m.texto ? `<p class="hint" style="margin:0">${esc(m.texto)} ${esc(metaTxt(a).replace(/^Meta: [^.]+\.\s*/, ""))}</p>` : ""}`);
