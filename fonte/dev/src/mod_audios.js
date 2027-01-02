@@ -41,4 +41,4 @@
     const v = e.target.closest("[data-au-vel]"); if (v){ try { localStorage.setItem(AU_VEL, v.dataset.auVel); } catch(_){} const el = $("au-el"); if (el) el.playbackRate = +v.dataset.auVel; $("sheet-body").querySelectorAll("[data-au-vel]").forEach(x => x.classList.toggle("primary", x === v)); }
   });
   // fechar a folha para o áudio
-  new MutationObserver(() => { if ($("sheet").hidden){ const el = $("au-el"); if (el) el.pause(); extOn = false; extSolta(); } }).observe($("sheet"), {attributes:true, attributeFilter:["hidden"]});
+  new MutationObserver(() => { if ($("sheet").hidden){ const el = $("au-el"); if (el) el.pause(); extOn = 0; extSolta(); } }).observe($("sheet"), {attributes:true, attributeFilter:["hidden"]});
