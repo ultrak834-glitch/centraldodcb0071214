@@ -74,6 +74,8 @@
     // 22/12 (v376): os bizus também aparecem na busca (título, sigla e assunto pesam mais; regra, gatilho e itens, menos)
     if (!a && ps.length){ let bz = []; try { bz = top(bzTodos().map(b => ({b, s:buNota(ps, normTxt([b.t, b.s, b.a].join(" ")), normTxt([b.r, b.g, (b.it || []).map(x => x.join(" ")).join(" ")].join(" ")))})), 8); } catch(_){}
       if (bz.length) g.push(["Bizus", bz.map(({b}) => ({t:(b.s ? b.s + " · " : "") + b.t, sub:clip(b.r || "", 110), k:"lembrar", attr:`data-cmdk-act="bizu:${esc(b.id)}"`}))]); }
+    { let r = []; try { const k = a && a.n + (a.s || ""); r = a ? resTodos().filter(b => (b.la || []).some(z => z.split("|")[1] === k && (!a.lei || z.split("|")[0] === a.lei))).slice(0, 6) : ps.length ? top(resTodos().filter(b => b.la).map(b => ({b, s:buNota(ps, normTxt(b.t + " " + b.a), normTxt(b.r + " " + (b.g || "")))})), 6).map(x => x.b) : []; } catch(_){}
+      if (r.length) g.push([a ? "Resumo deste artigo" : "Resumos de artigos", r.map(b => ({t:b.t, sub:clip(b.r, 110), k:"abrir", attr:`data-bu-lei="${esc(b.la[0].split("|")[0])}" data-art="${esc(b.la[0].split("|")[1])}"`}))]); }   // v725: regra de uma linha e gatilho, na lei seca
     // 25/12/2026 (v642): procurou um artigo ("art. 1.001 CPC")? os bizus conferidos nesse artigo aparecem também
     if (a){ let bz = []; try { const k = a.n + (a.s || ""); bz = bzTodos().filter(b => (b.la || (b.l ? [b.l] : [])).some(z => z.split("|")[1] === k && (!a.lei || z.split("|")[0] === a.lei))).slice(0, 6); } catch(_){}
       if (bz.length) g.push(["Bizus deste artigo", bz.map(b => ({t:(b.s ? b.s + " · " : "") + b.t, sub:clip(b.r || "", 110), k:"lembrar", attr:`data-cmdk-act="bizu:${esc(b.id)}"`}))]); }

@@ -29,8 +29,8 @@
   let memo = lsGet("cad-memo") === "1";
   function fdLoad(){
     return fdP ||= fetch("fichas.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error("http"); return r.json(); })
-      .then(d => { FD = d; fdErr = false; if (typeof entMesclar === "function") entMesclar(d); avAplica(); setTimeout(() => { try { v5Tempo(); } catch(_){} }, 0); return d; })   // 09/12/2026: + o que ele trouxe pela Entrada (mod_entrada.js)
-      .catch(e => { fdP = null; fdErr = true; throw e; });
+      .then(d => { FD = d; fdErr = false; if (typeof entMesclar === "function") entMesclar(d); avAplica(); ctxSemBanco = false; setTimeout(() => { try { ctxRefaz(); } catch(_){} try { v5Tempo(); } catch(_){} }, 0); return d; })   // 09/12/2026: + o que ele trouxe pela Entrada (mod_entrada.js)
+      .catch(e => { fdP = null; fdErr = true; if (ctxIds.size && !ctxSemBanco){ ctxSemBanco = true; render(); } throw e; });
   }
   // 11/12/2026: sem internet, o aviso oferece tentar de novo aqui mesmo (antes mandava para o Raio-X, que também precisa de internet)
   document.addEventListener("click", e => {
@@ -286,7 +286,7 @@
     const novas = pool.filter(c => !cxDe(c.id));
     const resto = o.ficha ? pool.filter(c => cxDe(c.id) && cxDe(c.id)[0] > 0 && cxDe(c.id)[1] > t) : [];
     const lim = o.ficha ? 40 : (o.n || 20);
-    return shuffle(erradas).concat(shuffle(vencidas), o.ficha ? novas : vezPrimeiro(novas), resto).slice(0, lim);
+    return shuffle(erradas).concat(shuffle(vencidas), o.ficha ? novas : flNovas(novas), resto).slice(0, lim);
   }
   function abrirFlash(o){
     // o = item do plano {x, d, ii} ou {ficha} ou {modo, grupos}
@@ -295,6 +295,19 @@
     const sq = folhaSeq, dep = folhaDepois();
     fdLoad().then(() => { if (sq === folhaSeq && folha && folha.tipo === "flash"){ folha.deck = montarDeck(cfg); folhaRender(); } }, dep);
   }
+  // v727: o nome da ficha, e não o código dela ("MEU-RP-202" não dizia nada)
+  const flNome = c => { const f = c.fi && fById(c.fi); return f && f.t ? " · " + esc(clip(f.t.replace(/ \((?:o que cai|lei seca)\)/, ""), 60)) : ""; };
+  // v727: metade dos cartões novos sai das fichas em que ele tem erro aberto no Caderno (as que têm mais erros primeiro)
+  const FL_LEI = {"LEI-CF":["CF-2", "CF-3"], "LEI-CP":["PEN-2"], "LEI-CPP":["PP-2", "PP-3"], "LEI-850":["TJ-2"], "LEI-963":["TJ-1"], "LEI-1111":["TJ-4"], "LEI-RI":["TJ-6"], "LEI-NS2":["TJ-3"], "LEI-NS3A":["TJ-5"], "LEI-NS3B":["TJ-7"], "LEI-NS11":["TJ-8"], "LEI-8429":["ADM-3"]};   // a lei seca não tem cartão: valem os da ficha do mesmo assunto
+  function flErros(){ const n = new Map(); try { items.forEach(i => { if (i.dominada || i.exemplo || errArq(i)) return; const r = fichaFor(i), id = r && r.f && r.f[0]; (FL_LEI[id] || [id]).forEach(k => k && n.set(k, (n.get(k) || 0) + 1)); }); } catch(_){} return n; }
+  function flNovas(arr){
+    const n = flErros();
+    const todas = vezPrimeiro(arr); if (!n.size) return todas; const por = new Map(); todas.forEach(c => { if (n.has(c.fi)) (por.get(c.fi) || por.set(c.fi, []).get(c.fi)).push(c); });
+    const fs = [...por.keys()].sort((a, b) => n.get(b) - n.get(a)), er = []; for (let k = 0, mais = true; mais; k++){ mais = false; fs.forEach(f => { const c = por.get(f)[k]; if (c){ er.push(c); mais = true; } }); }
+    const out = [], ja = new Set(); let i = 0, j = 0; const poe = c => { if (c && !ja.has(c)){ ja.add(c); out.push(c); } };
+    while (out.length < todas.length){ while (i < er.length && ja.has(er[i])) i++; poe(er[i]); while (j < todas.length && ja.has(todas[j])) j++; poe(todas[j]); if (i >= er.length && j >= todas.length) break; } return out;
+  }
+  if (window.__SEED) window.__fl = {abre:o => abrirFlash(o), deck:o => montarDeck(o), comErro:() => { const n = flErros(); return [...n.keys()].filter(k => cardsDe(k).length); }};   // só no teste
   function flashRender(t, b){
     const f = folha; t.textContent = "Flashcards";
     if (!FD){ b.innerHTML = `<p class="notice">Não deu para abrir os flashcards agora (sem internet ou o arquivo não carregou).</p><div class="row"><button type="button" class="btn" data-fd-retry>↻ Tentar de novo</button></div>`; return; }
@@ -316,13 +329,13 @@
     const nbOk = rep ? 1 : Math.min(CX_DIAS.length, (cx ? cx[0] : 0) + 1), dOk = CX_DIAS[nbOk - 1], quando = d => d === 1 ? "amanhã" : `em ${d} dias`;
     b.innerHTML = `<div class="fl2"><div class="fprog"><span>${f.pos + 1} de ${f.deck.length}</span><div class="track"><div class="fill" style="width:${f.pos / f.deck.length * 100}%"></div></div><span class="fl-placar"><b class="okc">✓ ${f.ok}</b><b class="noc">✗ ${f.no}</b></span></div>
       <button class="fc${f.virado ? " virado" : ""}" type="button" data-fl="virar" aria-live="polite">
-        <span class="fc-meta">${esc(GN[c.g] || c.g)}${c.fi ? " · " + esc(c.fi) : ""} · ${cx ? (cx[0] === 0 ? "para revisar" : "caixa " + cx[0]) : "novo"}</span>
+        <span class="fc-meta">${esc(c.g === "MEU" ? "Meu material" : GN[c.g] || c.g)}${flNome(c)} · ${cx ? (cx[0] === 0 ? "para revisar" : "caixa " + cx[0]) : "novo"}</span>
         <span class="fc-face">${esc(c.f)}</span>
-        ${f.virado ? `<span class="fc-back">${esc(c.v)}</span>` : `<span class="fc-tap">Responda de cabeça antes de virar</span>`}
+        ${f.virado ? `<span class="fc-back">${esc(c.v)}</span>` : `<span class="fc-tap">${c.t === "par" && / (?:×|x) /.test(c.f) ? "Qual é a diferença? " : ""}Responda de cabeça antes de virar</span>`}
       </button>
       <div class="fl-acts">${f.virado ? `<div class="ce-btns"><button class="ce-b wrong" type="button" data-fl="no">Errei<small>${rep ? "volta amanhã" : "revê no fim e amanhã"}</small></button><button class="ce-b right" type="button" data-fl="ok">Acertei<small>volta ${quando(dOk)}</small></button></div>`
         : `<button class="btn primary big fl-ver" type="button" data-fl="mostrar">Mostrar resposta</button>`}
-        <div class="fl-sub">${c.fi ? `<button class="lnk" type="button" data-fir="${esc(c.fi)}">abrir a ficha ${esc(c.fi)}</button>` : ""}<span class="kbd-fl">${f.virado ? "1 errei · 2 acertei" : "Espaço mostra a resposta"}</span></div></div></div>`;
+        <div class="fl-sub">${c.fi ? `<button class="lnk" type="button" data-fir="${esc(c.fi)}">abrir a ficha deste assunto</button>` : ""}<span class="kbd-fl">${f.virado ? "1 errei · 2 acertei" : "Espaço mostra a resposta"}</span></div></div></div>`;
   }
   function flashNota(ok){
     const f = folha, c = f.deck[f.pos]; if (!c) return;

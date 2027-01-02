@@ -17,7 +17,7 @@
     const m = artMarcas(c), A = irPal(`${it.regra || ""} ${it.gatilho || ""} ${(it.alternativas || {})[it.gabarito] || ""}`), og = String(it.enunciado || "").slice(0, 80);
     const mesmo = q => { const n = artMarcas({k:c.k, txt:q.c}); if (m.par.length || m.un) return m.par.some(p => n.par.includes(p)) || (m.un && n.un); if (m.inc.length) return !n.par.length && m.inc.some(i => n.inc.includes(i)); return false; };
     return l.filter(q => q.e.slice(0, 80) !== og && !q.arq).map(q => { const B = irPal(`${q.e} ${q.a["ABCDE".indexOf(q.gab)] || ""} ${q.c}`); let n = 0; A.forEach(w => { if (B.has(w)) n++; }); const g = mesmo(q); return {q, n:n + (g ? 6 : 0), g}; })
-      .filter(o => o.g || o.n >= (l.length <= 4 ? 3 : 4) + (semIa() ? 0 : 2)).sort((a, b) => b.n - a.n);
+      .filter(o => o.g || o.n >= (l.length <= 4 ? 3 : 4)).sort((a, b) => b.n - a.n);
   }
   // v710: a que ainda não saiu como espelho deste erro (nem nesta visita) e que ele não respondeu há pouco; todas já feitas, volta a mais antiga
   const irSes = new Map();   // id do erro -> questões já trazidas nesta visita
@@ -34,8 +34,8 @@
   }
   function espIrma(it, so){
     if (!it || typeof FD === "undefined" || !(DISC_LEGAL.test(it.disciplina || "") || isGrupo(it))) return null; const leg = DISC_LEGAL.test(it.disciplina || ""); if (!FD){ Promise.resolve(fdLoad()).catch(() => {}); return null; }
-    const n = Math.max(2, Object.keys(it.alternativas || {}).length || 5), l = (leg ? irmaLista(it) : irmaTema(it)).filter(o => o.q.a.length >= Math.min(n, 5) || n < 3); if (!l.length) return null; if (so) return true;
-    const o = irVez(it, l); return irMonta(it, o, !leg || o.fora || o.g || o.n >= 6 ? "regra" : "artigo");   // no mesmo artigo, mas sem falar do mesmo ponto: a tela diz isso
+    const n = Math.max(2, Object.keys(it.alternativas || {}).length || 5), l = (leg ? irmaLista(it) : irmaTema(it)).filter(o => (o.q.a.length >= Math.min(n, 5) || n < 3) && mrBanco(it, o)); if (!l.length) return null; if (so) return true;
+    return irMonta(it, irVez(it, l), "regra");   // v725: só entra a da mesma regra (mrBanco, mod_irma5.js)
   }
   // no artigo aberto dentro do erro: todas as questões prontas dele, as mais parecidas primeiro
   function irmaBtn(c, regra){
@@ -45,7 +45,7 @@
   }
   // fora da lei seca não há artigo para abrir: o botão fica na própria correção
   function irmaBtnTema(it){
-    const l = irmaTema(it); if (l.length < 2) return "";
+    const l = irmaTema(it).filter(o => mrBanco(it, o)); if (l.length < 2) return "";
     return `<div class="row"><button type="button" class="btn sm" data-ir-ids="${esc(l.slice(0, 10).map(o => o.q.id).join(","))}" data-ir-n="Mesma regra">Fazer ${Math.min(10, l.length)} questões desta regra</button></div>`;
   }
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-ir-ids]"); if (b){ e.preventDefault(); abrirTeste({ids:b.dataset.irIds.split(","), nome:b.dataset.irN}); } });

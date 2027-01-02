@@ -139,7 +139,7 @@
       db.descarregar();
       items = snap.docs.map(d => Object.assign({id:d.id}, dbCopia(d.data()))).filter(i => !PROVAS_FORA.has(i.concurso));   // 28/11/2026: TRF3 fora de tudo
       if (reviewing && !reviewing.revealed && !reviewing.pratica){ const fresh = items.find(i => i.id===reviewing.id); if (!fresh || status(fresh).k!=="due") reviewing = null; else reviewing.it = fresh; }
-      render();
+      render(); try { ctxRefaz(); } catch(_){}
       if (!$("view-gerador").hidden) renderPicker();
     }, err => { note("A conexão com o caderno caiu. Recarregue a página."); });
     if (typeof entOuvir === "function") entOuvir();   // 09/12/2026: o que ele trouxe pela Entrada (coleção meu_banco)

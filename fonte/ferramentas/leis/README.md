@@ -18,3 +18,6 @@ Os scripts supõem a árvore do app em `/root/w/b` (a pasta `fonte/` mais o que 
 - `enun.py LEI-RI [larg]`: enunciado e certa das questões de uma ficha, para não repetir.
 - `faltam.py LEI-NS11 TJ-8`: artigos de uma norma do Tribunal sem questão.
 - `sub.py arquivo pares.txt`: trocas exatas num arquivo (`< velho`, `> novo`). `cit.py pares.json`: troca um trecho do comentário de uma questão (`[[id, velho, novo]]`).
+
+## Conferir se a regra cita o artigo certo
+`confere_regras.py` compara a regra de cada questão do banco (ou de uma lista de erros em JSON) com o texto do artigo, inciso ou parágrafo que ela cita e mostra o que não bate. Rodar antes de gravar regra que veio de fora.

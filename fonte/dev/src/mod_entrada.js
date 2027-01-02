@@ -11,15 +11,20 @@
   let entLotes = (() => { try { return JSON.parse(lsGet(ENT_K) || "[]"); } catch(_){ return []; } })(), entCache = null, entFonte = "qc";
   const entNorm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
   const entData = ms => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  // questão de prova não é flashcard: frente com duas ou mais alternativas, ou com "você marcou"
+  const entEhQuestao = c => (String(c.f || "").match(/^\s*\(?[A-E]\s*[).]\s/gm) || []).length > 1 || /voc[êe] marcou [A-E]\b/i.test(c.f || "");
   function entMesclar(fd){
     fd = fd || (typeof FD !== "undefined" ? FD : null); if (!fd) return;
     fd.fichas = fd.fichas.filter(f => f.g !== "MEU"); fd.cards = fd.cards.filter(c => c.g !== "MEU"); fd.questoes = fd.questoes.filter(q => q.g !== "MEU");
+    const rpUlt = entLotes.filter(L => L && L.fonte === "rp").map(L => L.id).sort().pop();   // v727: do pacote diário dos erros, só o resumo mais novo vira ficha
     for (const L of entLotes){
       if (!L || !L.id || !((L.l || []).length || (L.cards || []).length || (L.qs || []).length)) continue;
-      const fi = "MEU-" + String(L.id).slice(0, 6).toUpperCase(), nq = (L.qs || []).length, nc = (L.cards || []).length;
+      const rp = L.fonte === "rp"; if (rp && L.id !== rpUlt) continue;
+      const fi = rp ? "MEU-RP" : "MEU-" + String(L.id).slice(0, 6).toUpperCase(), nq = (L.qs || []).length, nc = (L.cards || []).length;
       fd.fichas.push({id:fi, g:"MEU", d:L.d || "Meu material", t:L.t || "Material importado", l:L.fonte === "nt" ? L.cards.filter(c => !c.off).map(c => `**${c.f}** ${c.v}`) : (L.l || []).length ? L.l : [`**${nq ? nq + " questões" : ""}${nq && nc ? " e " : ""}${nc ? nc + " flashcards" : ""}** importados de ${ENT_FONTES[L.fonte] || L.fonte || "fora"}.`],
         inc:L.fonte === "nt" ? "Escritas por você nas questões" : `Importado em ${String(L.criado_em || "").split("-").reverse().join("/")} · ${ENT_FONTES[L.fonte] || ENT_FONTES_EXTRA[L.fonte] || L.fonte || ""}`});
-      (L.cards || []).forEach((c, i) => c.off || fd.cards.push({id:`mc-${L.id}-${i}`, g:"MEU", t:"imp", f:c.f, v:c.v, fi}));   // off: anotação apagada, a vaga fica para não mudar a caixa das outras (mod_notas.js)
+      // v727 (01/01/2027, pedido dele): erro volta na revisão do Caderno, nunca em flashcard. Os cartões do pacote diário eram cópia dos erros (questão inteira, "você marcou D") e não entram mais
+      if (!rp) (L.cards || []).forEach((c, i) => c.off || entEhQuestao(c) || fd.cards.push({id:`mc-${L.id}-${i}`, g:"MEU", t:"imp", f:c.f, v:c.v, fi}));   // off: anotação apagada, a vaga fica para não mudar a caixa das outras (mod_notas.js)
       (L.qs || []).forEach((q, i) => fd.questoes.push({id:`mq-${L.id}-${i}`, g:"MEU", fi, e:q.e, a:q.a, gab:q.gab, c:q.c || ""}));
     }
   }

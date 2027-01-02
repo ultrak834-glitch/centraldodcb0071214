@@ -88,7 +88,7 @@
     if (DISC_FORA_ESTUDO.has(it.disciplina)) return true;
     // 21/11/2026 (pedido dele: "o que não for relevante pra prova deve ser arquivado"): erro marcado fora_edital sai de toda revisão,
     // de qualquer prova; continua guardado no Caderno (apagar o campo no banco traz de volta)
-    if (it.fora_edital || semContexto(it)) return true;
+    if (it.fora_edital || semContexto(it) && !ctxVolta(it)) return true;
     if (!it.concurso) return false;
     const p = provaDe(it.concurso);
     if (!p || p.status !== "arquivada") return false;
@@ -321,6 +321,15 @@
     const v = !!faltaParte(it) || /texto(-base)?[^.\]]{0,80} n[ãa]o aparece/i.test(e) || (pt && e.length < 300 && (/^\s*\[Texto: [^\]]*\]/.test(e)
       || /\b(quadrinhos?|charge|tirinha)\b|(^|[^\wÀ-ÿ])(o autor|a autora|do autor|da autora)(?![\wÀ-ÿ])|\b(no|do|ao|pelo) texto\b|(º|°|o|\b(primeiro|segundo|terceiro|quarto|quinto|último)) par[áa]grafo/i.test(e)) && !/substitu[ií]|reescrit/i.test(e));
     semCtx.set(it, v); return v;
+  }
+  // 01/01/2027 (v727, pedido dele: "isso daí tinha que estar na revisão como erro"): o erro sem o texto volta à revisão quando o banco tem outra questão,
+  // completa, da mesma regra. Na tela entra só a outra; a que veio sem o texto nunca é mostrada. A lista fica neste aparelho para valer já na abertura.
+  const CTX_K = "cad-ctx-volta"; let ctxIds = new Set((() => { try { return JSON.parse(lsGet(CTX_K) || "[]"); } catch(_){ return []; } })()), ctxSemBanco = false;
+  const ctxVolta = it => !ctxSemBanco && ctxIds.has(it.id);
+  function ctxRefaz(){
+    if (typeof FD === "undefined" || !FD || !items.length) return; const n = new Set();
+    items.forEach(i => { if (i.dominada || i.exemplo || i.fora_edital || !semContexto(i)) return; try { if (espIrma(i, true)) n.add(i.id); } catch(_){} });
+    if (n.size === ctxIds.size && [...n].every(x => ctxIds.has(x))) return; ctxIds = n; lsSet(CTX_K, JSON.stringify([...n])); render();
   }
   if (window.__SEED) window.__semctx = () => Object.fromEntries(items.map(i => [i.id, status(i).k]));   // só no teste
   function hasAlts(it){ return it.alternativas && LETTERS.some(l => it.alternativas[l]); }
@@ -609,7 +618,7 @@
     if (fr) lines.push(`Ficha de estudo do candidato (${fr.f[0]}, ${fr.f[1]}); mantenha a questão dentro do que ela cobre: ${clip(fr.f[2], 600)}`);
     const prev = (it.historico||[]).filter(h => h.tipo === "espelho" && h.enunciado);
     if (prev.length){ lines.push(`\nEle já fez estas questões espelho; a nova tem de ser diferente delas também:`); prev.slice(-4).forEach(h => lines.push(`- ${clip(h.enunciado, 220)}`)); }
-    if (bloco && bloco.includes("<<<")) lines.push(bloco + `\nSe a regra da questão original não estiver neste texto, cobre a regra do texto que for mais próxima dela.`);
+    if (bloco && bloco.includes("<<<")) lines.push(bloco + `\nA questão tem de cobrar a MESMA regra da original. Se essa regra não estiver neste texto, responda {"enunciado":""}: questão de outra regra não serve.`);
     else {
       lines.push(`\nPrecisão: use apenas legislação, súmulas e doutrina reais e vigentes; nunca invente número de artigo, súmula ou prazo. Se houver divergência doutrinária ou jurisprudencial, cobre só o ponto pacífico. O gabarito tem de ser inequívoco. Se você não conhece com segurança o conteúdo de uma norma, faça a questão sobre o que é seguro e explique a limitação no campo "aviso".`);
       if (bloco) lines.push(bloco);
@@ -645,24 +654,25 @@
   function ensureMirror(it){
     const have = mirrors[it.id];
     if (have) return have;
-    if (!espLoaded) return {q:null, err:null, gen:false};
+    if (!espLoaded || mrSemBanco(it)) return {q:null, err:null, gen:false};
     const st = pickStored(it);
     // espelho guardado antes da conferência obrigatória (21/10/2026) não volta: sai outra, conferida
     if (st && conferida(st)){ const r = mirrors[it.id] = {q:st, err:null, gen:false}; if (!st.check) checkMirror(st, it, true); return r; }
     if (it.ger){
-      if (/^(pt|lei|prz|at)\b/.test(it.ger)){ const b = espIrma(it); if (b && !b.ja && b.par === "regra") return mirrors[it.id] = {q:b, err:null, gen:false}; }   // v710: nestes, o gerador sorteia dentro do assunto; a questão pronta da mesma regra vem antes
-      const lq = espLocal(it); if (lq) return mirrors[it.id] = {q:lq, err:null, gen:false};
+      if (/^(pt|lei|prz|at)\b/.test(it.ger)){ const b = espIrma(it); if (b && !b.ja) return mirrors[it.id] = {q:b, err:null, gen:false}; }   // v710: nestes, o gerador sorteia dentro do assunto; a questão pronta da mesma regra vem antes
+      const lq = espLocal(it); if (lq && (!/^pt\b/.test(it.ger) || mrMesma(it, lq))) return mirrors[it.id] = {q:lq, err:null, gen:false};
       if (/^(lei|at|prz)$/.test(it.ger)){   // lei seca literal / atalhos: outra questão do mesmo assunto, montada na página
         const s = mirrors[it.id] = {q:null, err:null, gen:true}, r = {cfg:{alts:Math.max(2, Object.keys(it.alternativas || {}).length || 5), banca:arqv(it) ? bancaEsp(it) : it.banca || BANCA[it.concurso] || "", conc:it.concurso}}, slot = {disc:it.disciplina, assunto:it.assunto, inc:false};
-        (it.ger === "lei" ? semIaQuestao(r, slot) : it.ger === "prz" ? siPrazo(r, slot).then(q => q || semIaQuestao(r, slot)) : siAtalho(r, slot)).then(q => { if (q){ q.local = true; q.par = "assunto"; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); s.q = q; } else s.err = {code:"sem_ia"}; }, () => { s.err = {code:"sem_ia"}; })
+        (it.ger === "lei" ? semIaQuestao(r, slot) : it.ger === "prz" ? siPrazo(r, slot).then(q => q || semIaQuestao(r, slot)) : siAtalho(r, slot)).then(q => { if (q){ q.local = true; q.check = Object.assign({}, q.check, {gabarito:q.gabarito}); } if (q && mrMesma(it, q)) s.q = Object.assign(q, {par:"regra"}); else if (!(s.q = espIrma(it) || espOrig(it))) s.err = {code:"sem_ia"}; }, () => { if (!(s.q = espOrig(it))) s.err = {code:"sem_ia"}; })
           .finally(() => { s.gen = false; if (reviewing && reviewing.id === it.id) renderReview(); });
         return s; } }   // v236: espelho gerado na página (mesmo tipo, números/frases novos), sem IA e sem custo
-    { const iq = semIa() ? espPerto(it) : espIrma(it); if (iq) return mirrors[it.id] = {q:iq, err:null, gen:false}; }   // 25/12 (mod_irma.js): outra questão do mesmo artigo, sem IA; v710: da mesma regra, pela semelhança
+    { const iq = espPerto(it); if (iq) return mirrors[it.id] = {q:iq, err:null, gen:false}; }   // v725 (mod_irma5.js): só da mesma regra; sem IA e sem outra questão, a própria, com as alternativas em outra ordem
+    const so = reviewing && reviewing.id === it.id && mrNova(reviewing); if (!so && (semIa() || !sample)){ const o = espOrig(it); if (o) return mirrors[it.id] = {q:o, err:null, gen:false}; }
     const s = mirrors[it.id] = {q:null, err:null, gen:false};
     if (semIa()){ s.err = {code:"sem_ia"}; delete mirrors[it.id]; return s; }
     if (!sample){ s.err = {code: sampleChecked ? "sampling_disabled" : "loading"}; return s; }
     s.gen = true;
-    genMirror(it).then(q => { s.q = q; q._saving = saveMirrorDb(it, q); checkMirror(q, it, true); }, e => { s.err = (e && e.code) ? e : {code:"upstream_error"}; })
+    genMirror(it).then(q => { if (!mrMesma(it, q)) throw {code:"outra_regra"}; s.q = q; q._saving = saveMirrorDb(it, q); checkMirror(q, it, true); }).catch(e => { if (so || !(s.q = espOrig(it))) s.err = (e && e.code) ? e : {code:"upstream_error"}; })
       .finally(() => { s.gen = false; if (reviewing && reviewing.id === it.id) renderReview(); });
     return s;
   }
@@ -698,7 +708,7 @@
   // contraste da última escolha errada: a alternativa que ele marcou x a certa, com os comentários do espelho (ou a explicação da original)
   function preEstudoHtml(it){
     let ult = null;
-    espList(it.id).forEach(m => (m.resultados || []).forEach(x => { if (!x.acertou && x.marcada && m.alternativas && m.alternativas[x.marcada] && (!ult || x.data >= ult.x.data)) ult = {m, x}; }));
+    espList(it.id).filter(m => mrMesma(it, m)).forEach(m => (m.resultados || []).forEach(x => { if (!x.acertou && x.marcada && m.alternativas && m.alternativas[x.marcada] && (!ult || x.data >= ult.x.data)) ult = {m, x}; }));
     let ct = "";
     if (ult){
       const m = ult.m, mk = ult.x.marcada, cm = m.comentarios || {};
@@ -814,18 +824,19 @@
     if (!r.startedAt) r.startedAt = Date.now();
     if (!reviewing) reviewing = r;
     const it = r.it, st = it.etapa||0;
-    if (!r.mode) r.mode = wantsMirror(it) && !(semIa() && !espPronto(it)) ? "espelho" : "original";   // sem IA: espelho só se já houver um guardado
+    if (!r.mode) r.mode = semContexto(it) ? "espelho" : wantsMirror(it) && !(semIa() && !mrOrigPode(it) && !espPronto(it)) ? "espelho" : "original";   // v725: sem outra questão da mesma regra, a própria, em outra ordem (mrTraz)
     // 25/12: o banco de questões ainda não tinha carregado: se em seguida aparecer a questão irmã do erro de lei, ela entra no lugar (só nos primeiros segundos, antes de qualquer toque)
     if (r.mode === "original" && !r.espFd && typeof FD !== "undefined" && !FD && wantsMirror(it)){ r.espFd = 1; const t0 = Date.now(); fdLoad().then(() => { if (reviewing === r && !r.revealed && !r.pre && Date.now() - t0 < 4000 && espIrma(it, true)){ r.mode = null; renderReview(); } }, () => {}); }
     gdEntra(r);   // 31/12/2026 (v703): erro travado de RLM vem com a resolução por passos (mod_zguiado.js)
-    const esp = r.mode === "espelho", gdP = r.gd === "passos" && !!(r.mq && r.mq.gp), gdF = gdP && !r.revealed && gdFalta(r.mq, r.gr || []);
+    if (!r.revealed) mrTraz(r, it);
+    const esp = r.mode === "espelho", mo = esp && r.mq && r.mq.par === "original", gdP = r.gd === "passos" && !!(r.mq && r.mq.gp), gdF = gdP && !r.revealed && gdFalta(r.mq, r.gr || []);
     const _fh = feitasHoje(), _totLote = Math.max(1, _fh + q.length), _pctLote = Math.min(100, Math.round((_fh / _totLote) * 100));
     let h = `<div class="duo-prog-wrap" title="Progresso do lote de revisão de hoje (${_fh} concluídas de ${_totLote})">
       <div class="duo-prog-track"><div class="duo-prog-fill" style="width:${Math.max(6, _pctLote)}%"></div></div>
       <span class="duo-prog-lbl">⚡ ${_fh}/${_totLote} · +15 XP</span>
     </div>
-    <div class="meta">${it.concurso !== alvo() ? `<span class="chip">${esc(it.concurso)} · ${esc(BANCA[it.concurso]||it.banca||"")}</span>` : ""}<span>${esc(it.disciplina)}</span><span>·</span><span>${esc(it.assunto)}</span>${isReincidente(it)?'<span class="reinc-badge">🔥 REINCIDENTE</span>':""}${emTrava48h(it)?'<span class="trava-badge">⏳ Trava 48h</span>':""}${esp?`<span class="chip today">questão espelho${arqv(it) && bancaEsp(it) !== (BANCA[it.concurso]||it.banca) ? ` no padrão ${esc(bancaEsp(it))}` : ""}</span>`:""}${it.exemplo?'<span class="chip ex">exemplo</span>':""}</div>`;
-    h += r.rc ? rcTopo(r) : `<div class="hint${it.dominada ? "" : " rv-etapa"}">${it.dominada ? "Manutenção, 30 dias depois do domínio: acertou, fica dominado de vez" : `Revisão ${Math.min(st+1, nIv(it))} de ${nIv(it)}${it.certeza ? " (errou com certeza: uma revisão a mais)" : ""}`} · errou em ${brA(it.criado_em)}${it.marcada ? ` marcando ${esc(it.marcada)}` : ""}${esp && !r.pratica ? rvPassou(passes(it)) : ""}</div>`;
+    <div class="meta">${it.concurso !== alvo() ? `<span class="chip">${esc(it.concurso)} · ${esc(BANCA[it.concurso]||it.banca||"")}</span>` : ""}<span>${esc(it.disciplina)}</span><span>·</span><span>${esc(it.assunto)}</span>${isReincidente(it)?'<span class="reinc-badge">🔥 REINCIDENTE</span>':""}${emTrava48h(it)?'<span class="trava-badge">⏳ Trava 48h</span>':""}${esp && !mo?`<span class="chip today">questão espelho${arqv(it) && bancaEsp(it) !== (BANCA[it.concurso]||it.banca) ? ` no padrão ${esc(bancaEsp(it))}` : ""}</span>`:""}${it.exemplo?'<span class="chip ex">exemplo</span>':""}</div>`;
+    h += r.rc ? rcTopo(r) : `<div class="hint${it.dominada ? "" : " rv-etapa"}">${it.dominada ? "Manutenção, 30 dias depois do domínio: acertou, fica dominado de vez" : `Revisão ${Math.min(st+1, nIv(it))} de ${nIv(it)}${it.certeza ? " (errou com certeza: uma revisão a mais)" : ""}`} · errou em ${brA(it.criado_em)}${it.marcada ? ` marcando ${esc(it.marcada)}` : ""}${esp && !mo && !r.pratica ? rvPassou(passes(it)) : ""}</div>`;
     // 11/12/2026 (pedido dele: "As duas"): 3 erros seguidos na mesma regra → regra, gatilho e o contraste da última escolha errada
     // ANTES da questão; ela só aparece depois de "Li a regra". Errar de novo sem rever a regra só repetia o erro.
     if (!gdP && !r.revealed && !r.preOk && !r.pratica && errosSeguidos(it) >= 3 && (it.regra || it.gatilho)){
@@ -833,16 +844,15 @@
       h += preEstudoHtml(it);
       box.innerHTML = h; revProxAtualiza(); return;
     }
-    if (!gdP && !r.revealed && (it.gatilho || it.regra)){
+    const pista = esp && !mo ? r.mq ? r.mq.gatilho || mrGat(it, r.mq) : "" : it.gatilho || clip(it.regra, 95);   // v725: a dica é da questão que está na tela
+    if (!gdP && !r.revealed && pista){
       h += `<div class="flash-strip"><span><b>⚡ Recuperação ativa:</b> lembre o gatilho antes de marcar <span class="hint kb-h">(<kbd>Espaço</kbd> dica · <kbd>A-E</kbd> responde)</span></span><button type="button" class="btn sm ghost" data-flash-peek>${r.peekGatilho ? "Ocultar dica" : "👁️ Dica"}</button></div>`;
-      if (r.peekGatilho) h += `<div class="gat-pill"><b>⚡ Pista (&lt;10s):</b> ${esc(it.gatilho || clip(it.regra, 95))}</div>`;
+      if (r.peekGatilho) h += `<div class="gat-pill"><b>⚡ Pista (&lt;10s):</b> ${esc(pista)}</div>`;
     }
 
     if (esp && !r.mq && rvEspera(r, it)){ box.innerHTML = h + `<p class="hint rv-esp" role="status">Escolhendo a questão da mesma regra…</p>`; revProxAtualiza(); return; }   // v710
     if (esp){
-      // 22/12/2026 (12ª rodada): sem espera. Se o espelho escrito pela IA ainda não está pronto e a página sabe montar um do mesmo assunto,
-      // ele entra na hora; o da IA que já estava sendo escrito fica guardado para a próxima revisão.
-      if (!r.mq && !it.ger && espLoaded && sample && !semIa() && !(mirrors[it.id] && mirrors[it.id].q)){ const st = pickStored(it); if (!(st && conferida(st))){ const lq = espPerto(it); if (lq) r.mq = lq; } }
+      // 22/12/2026 (12ª rodada): sem espera (mrTraz, mod_irma5.js). O espelho da IA que já estava sendo escrito fica guardado para a próxima revisão.
       const m = r.mq ? {q:r.mq} : ensureMirror(it), mq = m.q;
       if (!mq){
         if (m.err){
@@ -869,20 +879,21 @@
         return `<button class="alt ${cls}" data-pick="${l}" type="button" ${r.revealed||readOnly?"disabled":""}><span class="let">${l}</span><span class="abody"><span>${dfAlt(mq.alternativas, l, r.picked, mq.gabarito, r.revealed)}</span>${com}</span></button>`;
       }).join("") + `</div>` + rvConfHtml(r);
       if (r.revealed){
-        h += `<div class="row" style="justify-content:space-between;align-items:center"><div class="verdict ${r.acertou?"ok":"no"}">${r.acertou?"Acertou":r.pratica?"Errou":"Errou de novo"}</div>${rvTempo(r, it.disciplina)}</div><div class="hint">${r.rc ? rcHint(r) : r.pratica ? `Treino da mesma regra${r.acertou ? "" : ": releia a regra abaixo antes de seguir"}. A revisão deste erro não muda: ele volta amanhã.` : r.gui ? "Acertou com os passos. Amanhã vem outra do mesmo tipo, sem os passos: é essa que conta para o domínio." : r.acertou ? (r.nextDone ? (r.manut ? "Manutenção feita: segue dominado." : "Erro dominado. Sai da fila.") : `Próxima revisão em ${br(r.nextDate)}, com outra questão espelho.`) : "Volta para amanhã (D+1), com outra questão espelho."}</div>`;
+        h += `<div class="row" style="justify-content:space-between;align-items:center"><div class="verdict ${r.acertou?"ok":"no"}">${r.acertou?"Acertou":r.pratica?"Errou":"Errou de novo"}</div>${rvTempo(r, it.disciplina)}</div><div class="hint">${r.rc ? rcHint(r) : r.pratica ? `Treino da mesma regra${r.acertou ? "" : ": releia a regra abaixo antes de seguir"}. A revisão deste erro não muda: ele volta amanhã.` : r.gui ? "Acertou com os passos. Amanhã vem outra do mesmo tipo, sem os passos: é essa que conta para o domínio." : r.acertou ? (r.nextDone ? (r.manut ? "Manutenção feita: segue dominado." : "Erro dominado. Sai da fila.") : `Próxima revisão em ${br(r.nextDate)}.`) : "Volta para amanhã (D+1)."}</div>`;
         h += rvCmsg(r);
         // 01/01/2027 (v710): a correção em ordem (mod_correcao.js). Só fica solto na tela o que decide: regra, gatilho, lei, próximo passo e a conversa.
         const no = r.acertou === false, outras = !r.showAll && Object.keys(mq.alternativas).some(l => l !== mq.gabarito && l !== r.picked && (mq.comentarios || {})[l]) ? `<div><button class="btn ghost sm" type="button" data-mall>Por que as outras caem</button></div>` : "";
-        const fl = artCitado(it) ? "" : fichaLink(it), du = emDuvida(mq), cf = mq.check ? `<div class="box">${checkBox(mq)}${du && mq.check.gabarito === r.picked && !r.acertou ? `<div class="row"><button class="btn sm" type="button" data-mfix>Contar como acerto</button><span class="hint">Confira na lei antes.</span></div>` : ""}</div>`
+        const o = rvTela(it, mq), fl = artCitado(o) ? "" : fichaLink(o), du = emDuvida(mq), cf = mq.check ? `<div class="box">${checkBox(mq)}${du && mq.check.gabarito === r.picked && !r.acertou ? `<div class="row"><button class="btn sm" type="button" data-mfix>Contar como acerto</button><span class="hint">Confira na lei antes.</span></div>` : ""}</div>`
           : mq.checking ? `<div class="gen-wait"><span class="dot" aria-hidden="true"></span><div class="hint">Resolvendo a questão de novo, do zero, para conferir o gabarito…</div></div>` : "";
-        const teo = typeof teoriaDoErroHtml === "function" ? rvTeoria(teoriaDoErroHtml(it, no), rvTeoAbre(it, r)) : "", bz = bzHtmlErro(it, false);   // teoria (mod_teoria.js) e bizu (mod_bizu.js) em uma linha; um toque abre
+        const teo = typeof teoriaDoErroHtml === "function" ? rvTeoria(teoriaDoErroHtml(o, no), rvTeoAbre(it, r)) : "", bz = bzHtmlErro(o);   // teoria (mod_teoria.js) e bizu (mod_bizu.js) em uma linha; um toque abre. v725: os da questão na tela (rvTela)
         if (no) h += outras;
-        h += rvRegras(it, mq);   // a regra da questão respondida, depois a do erro
+        h += rvRegras(it, mq);   // a regra da questão respondida; a do erro, quando é outro texto, vai para a gaveta (rvAntiga)
+        if (mo && mq.explicacao) h += `<div class="explain">${esc(mq.explicacao)}</div>`;
         if (!it.regra && it.explicar && !readOnly) h += `<div class="box rv-semexp"><b>A original ainda está sem Regra e Gatilho</b><span class="hint">Peça ao Gemini (sem gastar o Claude): a Central copia o pedido com o gabarito oficial e abre a Entrada para colar a resposta.</span><div class="row"><button class="btn sm" type="button" data-gemexp="${esc(it.id)}">Pedir a explicação ao Gemini</button></div></div>`;
         const bs = baseHtml(mq), bsV = no && !!mq.base && !mq.banco;   // o trecho da lei conferido fica à vista no erro
-        h += (gdP ? "" : vpHtml(mq.ps, no)) + artDoErro(it, no && !mq.base) + (bsV ? bs : "") + (du || mq.checking ? cf : "") + rvAcao(it, r) + dvBar(r, Object.assign(dvDaRev(r, it, mq), {k:it.enunciado})) + rgIrmaos(r) + (no ? bz + teo : "");
+        h += (gdP ? "" : vpHtml(mq.ps, no)) + artDoErro(o, no && !mq.base) + (bsV ? bs : "") + (du || mq.checking ? cf : "") + rvAcao(it, r) + dvBar(r, Object.assign(dvDaRev(r, it, mq), {k:it.enunciado})) + rgIrmaos(r) + (no ? bz + teo : "");
         h += rvMais(r, [["as outras alternativas", no ? "" : outras], ["bizu", no ? "" : bz], ["teoria", no ? "" : teo], ["treinos desta regra", rvLinks(it, Object.assign({disc:it.disciplina}, mq), r) + (no ? pmBotao(mq) : "")],
-          ["questão original", r.showOrig ? `<div class="box"><b>Questão original</b>${it.enunciado ? `<div class="stem" style="font-size:14px">${figTx(it.enunciado)}</div>${figDe(it.enunciado)}` : ""}${hasAlts(it) ? `<div class="hint">${LETTERS.filter(l => it.alternativas[l]).map(l => `${l}) ${esc(it.alternativas[l])}`).join("<br>")}</div>` : ""}<span class="hint">Gabarito original: <b>${esc(it.gabarito)}</b></span>${it.explicacao ? `<div class="explain">${esc(it.explicacao)}</div>` : ""}</div>` : `<div class="row"><button class="btn ghost" type="button" data-showorig>Ver a questão original</button></div>`],
+          ["a regra do seu erro", rvAntiga(it, mq)], ["questão original", mo ? "" : r.showOrig ? `<div class="box"><b>Questão original</b>${it.enunciado ? `<div class="stem" style="font-size:14px">${figTx(it.enunciado)}</div>${figDe(it.enunciado)}` : ""}${hasAlts(it) ? `<div class="hint">${LETTERS.filter(l => it.alternativas[l]).map(l => `${l}) ${esc(it.alternativas[l])}`).join("<br>")}</div>` : ""}<span class="hint">Gabarito original: <b>${esc(it.gabarito)}</b></span>${it.explicacao ? `<div class="explain">${esc(it.explicacao)}</div>` : ""}</div>` : `<div class="row"><button class="btn ghost" type="button" data-showorig>Ver a questão original</button></div>`],
           ["ficha e gabarito", (fl ? `<div>${fl}</div>` : "") + ebComentario(ebLe(it.est)) + (bsV ? "" : bs) + (du || mq.checking ? "" : cf) + (!r.acertou && !mq.check && !mq.checking ? `<div class="row"><button class="btn ghost" type="button" data-mcheck>Conferir gabarito</button></div>` : "")], ["levar ao Caderno", rvDis(mq.alternativas)]]);
         h += `<div class="row rv-acts"><button class="btn primary" type="button" data-next>Próxima</button></div>`;
       }
@@ -904,12 +915,11 @@
     }
     if (r.revealed){
       if (r.acertou !== undefined){
-        const vem = passes(it) + 1 >= ESPELHO_APOS && (it.enunciado || it.regra);
-        h += `<div class="row" style="justify-content:space-between;align-items:center"><div class="verdict ${r.acertou?"ok":"no"}">${r.acertou?"Acertou":"Errou de novo"}</div>${rvTempo(r, it.disciplina)}</div><div class="hint">${r.acertou ? (it.dominada||r.nextDone ? (r.manut ? "Manutenção feita: segue dominado." : "Erro dominado. Sai da fila.") : `Próxima revisão em ${br(r.nextDate)}${vem ? ", já com questão espelho" : ""}.`) : `Volta para amanhã${vem ? ", já com questão espelho" : ""}.`}</div>`;
+        h += `<div class="row" style="justify-content:space-between;align-items:center"><div class="verdict ${r.acertou?"ok":"no"}">${r.acertou?"Acertou":"Errou de novo"}</div>${rvTempo(r, it.disciplina)}</div><div class="hint">${r.acertou ? (it.dominada||r.nextDone ? (r.manut ? "Manutenção feita: segue dominado." : "Erro dominado. Sai da fila.") : `Próxima revisão em ${br(r.nextDate)}.`) : `Volta para amanhã.`}</div>`;
       }
       if (r.acertou !== undefined) h += rvCmsg(r);
       // 01/01/2027 (v710): mesma ordem da correção do espelho (mod_correcao.js)
-      const no = r.acertou === false, fl = artCitado(it) ? "" : fichaLink(it), resp = r.acertou !== undefined, bz = bzHtmlErro(it, false), teo = typeof teoriaDoErroHtml === "function" ? rvTeoria(teoriaDoErroHtml(it, no), rvTeoAbre(it, r)) : "";
+      const no = r.acertou === false, fl = artCitado(it) ? "" : fichaLink(it), resp = r.acertou !== undefined, bz = bzHtmlErro(it), teo = typeof teoriaDoErroHtml === "function" ? rvTeoria(teoriaDoErroHtml(it, no), rvTeoAbre(it, r)) : "";
       if (it.gabarito && !hasAlts(it)) h += `<div class="hint">Gabarito: <b>${esc(gabTxt(it))}</b></div>`;
       if (r.rec) h +=`<div class="box"><b>O que você escreveu</b><span>${esc(r.rec)}</span></div>`;
       if (it.regra) h += `<div class="rule">${esc(it.regra)}</div>`;
@@ -982,7 +992,7 @@
   const rvConfHtml = r => !r.revealed && r.pre && !readOnly ? `<div class="g-conf g-acts rv-conf" role="group" aria-label="Quanta certeza?"><span class="gc-t">Antes do gabarito: quanta certeza na <b>${esc(r.pre)}</b>?</span><div class="gc-b"><button class="btn primary" type="button" data-rconf="c">✔ Certeza</button><button class="btn" type="button" data-rconf="d">≈ Dúvida</button><button class="btn" type="button" data-rconf="x">🎲 Chute</button></div>${exCerteza()}</div>` : "";
   const rvCmsg = r => { if (!r.conf || r.pratica || r.gui) return ""; const ok = r.acertou || r.chute, m = RV_CONF[(ok ? "ok" : "no") + r.conf]; return m ? `<div class="g-cmsg ${ok && r.conf !== "x" ? "" : "no"}${r.conf === "c" && !ok ? " hiper" : ""}">${m}</div>` : ""; };
   async function grade(acertou, picked, conf){
-    const r = reviewing, it = r.it, t = today(), esp = r.mode === "espelho" && r.mq;
+    const r = reviewing, it = r.it, t = today(), esp = r.mode === "espelho" && r.mq, lt = esp && esp.mo ? esp.mo[picked] : picked;   // v725: lt = a letra na questão original
     const tempoSeg = r.startedAt ? Math.max(1, Math.min(900, Math.round((Date.now() - r.startedAt) / 1000))) : null;
     r.tempoSeg = tempoSeg; if (esp && esp.mapa && esp.mapa[picked] && estLoaded && !readOnly){ (est.qa ||= {})[esp.banco] = [esp.mapa[picked], t]; estSalvar(); }
     if (r.pratica){   // espelho pedida logo depois de errar: o resultado fica só na espelho; etapa, data e histórico do erro não mudam
@@ -1015,11 +1025,11 @@
     renderReview();
     if (esp){ const res = (r.mq.resultados || []).concat([{data:t, acertou, marcada: picked || null, tempo_s: tempoSeg}]); r.mq.resultados = res; persistMirror(r.mq, {resultados: res}); }
     if (readOnly) return;
-    const entry = {data:t, acertou:acertou || chute || gui, marcada: picked || null};
+    const entry = {data:t, acertou:acertou || chute || gui, marcada: lt || null};
     if (r.gd === "passos") entry.guiado = true;
     if (conf) entry.certeza = {c:"alta", d:"media", x:"chute"}[conf];
     if (tempoSeg) entry.tempo_s = tempoSeg;
-    if (esp){ entry.tipo = "espelho"; entry.enunciado = clip(r.mq.enunciado, 160); if (r.mq.banco) entry.bq = r.mq.banco; }
+    if (esp && !esp.mo){ entry.tipo = "espelho"; entry.enunciado = clip(r.mq.enunciado, 160); if (r.mq.banco) entry.bq = r.mq.banco; }
     const historico = (it.historico||[]).concat([entry]);
     const patch = {etapa, dominada, proxima_revisao: prox, historico};
     if (manut && acertou) patch.manut_ok = t;
@@ -1191,7 +1201,7 @@
           ${it.regra?`<div class="rule">${esc(it.regra)}</div>`:""}
           ${it.gatilho?`<div class="gat-pill"><b>⚡ Gatilho (&lt;10s):</b> ${esc(it.gatilho)}</div>`:""}
           ${it.explicacao?`<div class="explain">${esc(it.explicacao)}</div>`:""}
-          ${bzHtmlErro(it, false)}
+          ${bzHtmlErro(it)}
           ${it.fonte?`<div class="hint">Base: ${fonteHtml(it.fonte)}</div>`:""}
           ${hist?`<div class="hist">Revisões: ${hist}</div>`:""}
           ${espStats(it)}
@@ -1226,7 +1236,7 @@
     }).sort((a,b) => (b.criado_em||"").localeCompare(a.criado_em||""));
     const conta = v => v === fs ? rows.length : base.filter(i => stBate(i, v) && !(guarda(v) && errArq(i))).length;
     $("cad-chips").innerHTML = LST_CHIPS.map(([v, rot]) => { const n = conta(v); return `<button type="button" class="cad-chip${n ? "" : " z"}" data-fst="${v}" aria-pressed="${fs === v}">${rot} <b>${n}</b></button>`; }).join("")
-      + (["fix", "off", "bz", "nobz"].includes(fs) ? `<button type="button" class="cad-chip" data-fst="${fs}" aria-pressed="true">${{fix:"⏳ Trava de 48h", off:"Fora da prova", bz:"💡 Com bizu", nobz:"Sem bizu ainda"}[fs]} <b>${rows.length}</b></button>` : "");
+      + (["fix", "off", "bz", "nobz"].includes(fs) ? `<button type="button" class="cad-chip" data-fst="${fs}" aria-pressed="true">${{fix:"⏳ Trava de 48h", off:"Fora da prova", bz:"💡 Com bizu", nobz:"Sem bizu"}[fs]} <b>${rows.length}</b></button>` : "");
     const nf = [fc, fd, fk].filter(Boolean).length + (fs === "fix" || fs === "off" ? 1 : 0);
     $("flt-mais").textContent = nf ? `Filtros · ${nf}` : "Filtros";
     $("flt-mais").classList.toggle("on", !!nf);
@@ -1449,6 +1459,7 @@
     upstream_error:"A conexão falhou no meio da geração. Tente de novo.",
     sem_base:"Duas tentativas seguidas não passaram na conferência (fonte, conta ou revisão independente) e foram descartadas: nenhuma questão sem conferência aparece. Toque em Tentar de novo.",
     sem_texto:"A Central não tem a fonte oficial deste assunto, e sem ela não sai questão conferida.",
+    outra_regra:"A questão escrita era de outra regra e foi descartada. Toque em Tentar de novo.",
     sem_ia:"Modo sem IA: esta parte precisa do Claude para escrever texto novo. Use a original desta vez.",
     sem_ia_vazio:"Modo sem IA: acabaram as questões prontas e de lei seca literal para este assunto. Troque o assunto (Direito e Legislação saem da lei seca sem limite) ou use Misturadas."
   };
@@ -2423,7 +2434,7 @@
     if (!db){ toast("Painel sem conexão com o banco de dados"); return; }
     const t = today(), c = run.cfg;
     const doc = {
-      criado_em:t, concurso:c.conc, banca:c.banca, disciplina:q.disc, assunto:q.inc ? q.assunto : (q.pedido || q.assunto),
+      criado_em:t, concurso:c.conc, banca:c.banca, disciplina:q.disc, assunto:assFiel(q),
       enunciado:(q.texto_base ? q.texto_base + "\n\n" : "") + q.enunciado, alternativas:q.alternativas,
       marcada:q.picked || null, gabarito:q.gabarito, ...(auto ? {causa:q.conf === "x" ? "chute" : "conteudo", certeza:q.conf === "c", regra:q.regra || "", gatilho:q.gatilho || ""}
         : {causa:$("g-causa").value, certeza:!!($("g-certeza") && $("g-certeza").checked), regra:$("g-regra").value.trim() || q.regra, gatilho:($("g-gatilho") ? $("g-gatilho").value.trim() : "")}),
@@ -3694,7 +3705,7 @@
     const grupos = FICHA_GRUPOS[it.disciplina];
     let res = null;
     { const r = [it.fonte && String(it.fonte).split(/\s+—\s+“/)[0], it.assunto, it.regra].flatMap(t => refsDe(t || "")).find(r => r.lei && fichaById(r.lei)), f = r && fichaById(r.lei); if (f){ res = {f, auto:false}; fichaCache.set(key, res); return res; } }   // 22/12: a lei citada no erro vale mais que a semelhança de palavras
-    { const v = isFicha(it); if (v){ res = {f:fichaById(v), auto:true}; fichaCache.set(key, res); return res; } }   // v710: a ficha das questões da mesma regra
+    { const v = isFicha(it) || (/Constitucional/.test(it.disciplina || "") && fichaById("LEI-CF") ? "LEI-CF" : ""); if (v){ res = {f:fichaById(v), auto:true}; fichaCache.set(key, res); return res; } }   // v710: a ficha das questões da mesma regra
     if (grupos){
       const q = toks(`${it.assunto} ${it.assunto} ${it.regra || ""}`);
       let bs = 0;
@@ -3736,7 +3747,7 @@
   let espDb = {}, espLoaded = false;
   const espList = id => espDb[id] || [];
   function pickStored(it){
-    const list = espList(it.id).filter(m => m.enunciado && m.alternativas && m.gabarito && !anulada(m) && espErros(m) < 2 && (!arqv(it) || m.banca === bancaEsp(it)));
+    const list = espList(it.id).filter(m => m.enunciado && m.alternativas && m.gabarito && mrMesma(it, m) && !anulada(m) && espErros(m) < 2 && (!arqv(it) || m.banca === bancaEsp(it)));
     const unused = list.find(m => !(m.resultados || []).length);
     if (unused) return unused;
     const t = today(), last = m => (m.resultados || []).slice(-1)[0];
