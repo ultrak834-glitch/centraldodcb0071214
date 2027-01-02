@@ -7,7 +7,7 @@
   let auLista = null, auErr = false, auSel = null;
   const auLer = k => { try { return JSON.parse(lsGet(k) || "{}"); } catch(_){ return {}; } };
   const auGrava = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch(_){} };
-  const auData = d => String(d || "").split("-").reverse().join("/");
+  const auData = d => { const [x, s] = String(d || "").split("~"); return x.split("-").reverse().join("/") + (s ? " · " + s : ""); };   // 02/01/2027: "AAAA-MM-DD~música" = versão para decorar
   async function auCarregar(){
     try { const r = await fetch("audios/index.json", {cache:"no-cache"}); if (!r.ok) throw 0; const j = await r.json(); auLista = (Array.isArray(j) ? j : []).slice().sort((a, b) => String(b.d).localeCompare(String(a.d))); auErr = false; }
     catch(_){ auLista = []; auErr = true; }
