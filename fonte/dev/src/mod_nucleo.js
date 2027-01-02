@@ -257,6 +257,25 @@
     pl[T] = v; for (const d in pl) if (nucDias(d, T) > 14) delete pl[d];
     nucSujo++; nucSalvar();
   }
+  // ---------- 02/01/2027 (v729): um bloco de Direito por Sessão até a projeção sair da zona de corte ----------
+  // Degrau = mínimo do edital + 20% (TJ-SP: 15 vira 18). dirInfo: {min, alvo, i, q, discs} do bloco eliminatório de Direito da prova da vez.
+  let dirMemo = null;
+  function dirInfo(){
+    const k = [today(), alvo(), items.length, treinos.length, nucSujo].join("|"); if (dirMemo && dirMemo.k === k) return dirMemo.v;
+    let v = null; try { const m = metaDe(alvo()), b = m && m.blocos.find(b => /^Direito/i.test(b.nome) && b.min), o = b && v5MapaDados(), x = o && o.bl.find(y => y.nome === b.nome); if (x) v = {min:b.min, alvo:Math.min(x.q, Math.ceil(b.min * 1.2)), i:x.i, q:x.q, discs:b.discs}; } catch(_){}
+    dirMemo = {k, v}; return v;
+  }
+  const dirEh = d => { const o = dirInfo(); return !!o && o.discs.includes(d); }, dirAbaixo = () => { const o = dirInfo(); return !!o && o.i < o.alvo; };
+  const dirOntem = T => { const ds = Object.keys(nuc.ses || {}).filter(d => d < T && Object.keys((nuc.ses[d] || {}).done || {}).length).sort(), u = ds.length ? nuc.ses[ds[ds.length - 1]] : null; return !!u && Object.keys(u.done).some(k => dirEh(k.split("|")[0])); };
+  // matéria com mais pontos a ganhar e menos blocos nos últimos 7 dias; dentro dela, o vencido com metade ou menos de acerto vem antes
+  function dirPega(T, venc, novos){
+    const P = {}, n = {}; perf().forEach(r => { P[r.d] = r.q * Math.max(.05, .9 - r.est); });
+    Object.entries(nuc.tp || {}).forEach(([k, r]) => (r.h || []).forEach(x => { if (x[0] < T && nucDias(x[0], T) <= 7){ const d = k.split("|")[0]; n[d] = (n[d] || 0) + 1; } }));
+    const nota = (s, v) => { const a = v ? nucAcc(nucRec(s.k)) : null; return (P[s.disc] || 0) / (1 + 1.5 * (n[s.disc] || 0)) * (v ? a != null && a <= .5 ? 1.6 : 1.1 : 1) * Math.sqrt(s.v || .1); };
+    const l = venc.filter(s => dirEh(s.disc)).map(s => [s, nota(s, true), venc]).concat(novos.filter(s => dirEh(s.disc)).map(s => [s, nota(s, false), novos])).sort((a, b) => b[1] - a[1])[0];
+    if (!l) return null; l[2].splice(l[2].indexOf(l[0]), 1); return l[0];
+  }
+  const dirTexto = () => { const o = dirInfo(); return o && o.i < o.alvo ? `Direito entra em toda Sessão até a projeção chegar a ${o.alvo} (hoje: ${o.i} de ${o.q}; o mínimo é ${o.min}).` : ""; };
   function nucSessao(T){
     let sv = (nuc.ses || {})[T];
     // 19/11/2026: a sessão de 19/11 veio com o RLM "concluído" com os números de 18/11, sem registro em 19/11 no histórico.
@@ -277,6 +296,11 @@
     // 28/11/2026: bloco fixo de RLM (2 por semana), antes dos outros blocos de hoje
     if (keys.length < nb && !keys.some(nucEhRlm) && nucRlmDevido(T)){
       const x = nucRlmPega(venc, novos, discs, new Set([...keys, ...skip]), forca >= nb - keys.length);
+      if (x){ keys.push(x.k); discs.add(x.disc); if (!nucVisto(x.k)){ forca = Math.max(0, forca - 1); vez = "v"; } else vez = "n"; }
+    }
+    // 02/01/2027: Direito elimina. Enquanto a projeção do bloco não chega ao primeiro degrau, toda Sessão tem um assunto dele (dirPega)
+    if (keys.length < nb && f < 3 && !keys.some(k => dirEh(k.split("|")[0])) && dirAbaixo() && (nb > 1 || !dirOntem(T))){
+      const x = dirPega(T, venc, novos);
       if (x){ keys.push(x.k); discs.add(x.disc); if (!nucVisto(x.k)){ forca = Math.max(0, forca - 1); vez = "v"; } else vez = "n"; }
     }
     while (keys.length < nb){
@@ -586,17 +610,16 @@
   // total e acerto da semana; a constância de 14 dias continua no rodapé.
   function nucSemHtml(T){
     const m = diasEstudo(), ses = nuc.ses || {}, on = d => { const o = m.get(d); return !!(o && (o.plano || o.q || o.rev || o.err)); };
-    let n14 = 0; for (let i = 13; i >= 0; i--) if (on(addDays(T, -i))) n14++;
     const dias = []; for (let i = 6; i >= 0; i--){ const d = addDays(T, -i), x = ses[d] || {}; let q = 0, a = 0, qc = 0;
       Object.values(x.done || {}).forEach(v => { q += +v[0] || 0; a += +v[1] || 0; }); (x.av || []).forEach(v => { qc += +v[1] || 0; a += +v[2] || 0; });
       dias.push({d, on:on(d), q:q + qc, a, qc, rv:+((m.get(d) || {}).rev) || 0, hj:i === 0}); }
     const max = Math.max(10, ...dias.map(x => x.q)), tq = dias.reduce((t, x) => t + x.q, 0), ta = dias.reduce((t, x) => t + x.a, 0), tqc = dias.reduce((t, x) => t + x.qc, 0), trv = dias.reduce((t, x) => t + x.rv, 0), rvTxt = n => `${n} ${n === 1 ? "revisão" : "revisões"} no Caderno`, non = dias.filter(x => x.on).length;
     return `<div class="nuc-sem nuc-c" aria-label="Últimos 7 dias">
+      ${calHtml(T)}
       <div class="ns-h"><span class="nuc-kl">Sua semana</span><span class="ns-c"><b>${non} de 7</b> dias com estudo</span></div>
       <ol class="ns-g">${dias.map(x => `<li class="${x.on ? "on" : ""}${x.hj ? " hj" : ""}" title="${br(x.d)}: ${x.q} ${x.q === 1 ? "questão" : "questões"}${x.rv ? ", " + rvTxt(x.rv) : ""}"><span class="ns-n">${x.q || (x.on ? "✓" : "")}</span><span class="ns-b"><i style="height:${x.q ? Math.max(8, Math.round(x.q / max * 100)) : x.on ? 6 : 0}%"></i></span><span class="ns-d">${x.hj ? "HOJE" : wdOf(x.d)}<small>${+x.d.slice(8)}</small></span></li>`).join("")}</ol>
-      <p class="ns-t"><span>${tq ? `<b>${tq} questões</b> · ${nucPct(ta, tq)} de acerto${tqc ? ` · ${tqc} do QConcursos` : ""}${trv ? ` · ${rvTxt(trv)}` : ""}` : trv ? `Nenhuma questão lançada; <b>${rvTxt(trv)}</b> nos últimos 7 dias.` : "Nenhuma questão lançada nos últimos 7 dias."}</span><small>Sequência: <b>${nucSeqAtual(m, T)}</b> · constância: ${n14} de 14 dias</small></p>
+      <p class="ns-t"><span>${tq ? `<b>${tq} questões</b> · ${nucPct(ta, tq)} de acerto${tqc ? ` · ${tqc} do QConcursos` : ""}${trv ? ` · ${rvTxt(trv)}` : ""}` : trv ? `Nenhuma questão lançada; <b>${rvTxt(trv)}</b> nos últimos 7 dias.` : "Nenhuma questão lançada nos últimos 7 dias."}</span><small>Sequência: <b>${nucSeqAtual(m, T)}</b></small></p>
       ${nucHorasHtml(T)}
-      ${nucCalorHtml(m, T)}
     </div>`;
   }
   // sequência atual: dias seguidos com estudo até ontem (ou hoje, se já estudou); domingo vazio não quebra
@@ -613,20 +636,6 @@
       <div class="ns-hb" role="group" aria-label="Lançar tempo de estudo"><span class="hint">Longe da Central? Lance:</span>${[15, 30, 60].map(v => `<button type="button" class="chip" data-nuc-foco="${v}" aria-label="Lançar ${v} minutos de estudo">+${v}′</button>`).join("")}${u ? `<button type="button" class="lnk" data-nuc-foco="-">desfazer</button>` : ""}</div>
       <p class="hint ns-auto">Conta sozinho: QConcursos, NotebookLM, PDF e o tempo ativo aqui. <button type="button" class="lnk" data-hl-painel>📊 Abrir o painel</button></p></div>`;
   }
-  // mapa de calor das últimas 12 semanas (segunda a domingo): questões, revisões e erros registrados por dia
-  function nucCalorHtml(m, T){
-    const ses = nuc.ses || {}, dw = (new Date(T + "T12:00:00").getDay() + 6) % 7, ini = addDays(T, -dw - 77), cel = [];
-    let ativos = 0;
-    for (let i = 0; i < 84; i++){ const d = addDays(ini, i);
-      if (d > T){ cel.push(`<i class="fut"></i>`); continue; }
-      const o = m.get(d) || {}, x = ses[d] || {}; let sq = 0; Object.values(x.done || {}).forEach(v => { sq += +v[0] || 0; }); (x.av || []).forEach(v => { sq += +v[1] || 0; });
-      const sc = sq + (o.q || 0) + (o.rev || 0) + (o.err || 0) + Math.round((+x.foco || 0) / 5), on = !!(o.plano || o.q || o.rev || o.err);
-      const l = !on ? 0 : sc >= 60 ? 4 : sc >= 30 ? 3 : sc >= 15 ? 2 : 1; if (on) ativos++;
-      cel.push(`<i class="l${l}${d === T ? " hj" : ""}" title="${br(d)}${on ? `: ${sq + (o.q || 0)} questões, ${o.rev || 0} revisões${x.foco ? `, ${nucFmtH(x.foco)} de foco` : ""}` : ": sem estudo"}"></i>`); }
-    return `<div class="ns-mapa"><div class="nmp-h"><span>Últimas 12 semanas · <b>${ativos}</b> dias com estudo</span><span class="nmp-leg" aria-hidden="true">menos<i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>mais</span></div>
-      <div class="nmp-b"><div class="nmp-w" aria-hidden="true"><span>S</span><span></span><span>Q</span><span></span><span>S</span><span></span><span>D</span></div><div class="nmp-g" role="img" aria-label="Mapa de calor do estudo nas últimas 12 semanas: ${ativos} dias com estudo">${cel.join("")}</div></div></div>`;
-  }
-
   const NUC_PQ = [
     ["Questão antes da teoria", "Tentar responder antes de estudar (pré-teste) faz a leitura seguinte render mais, mesmo quando você erra. Por isso o bloco começa pelas questões.", "https://pubmed.ncbi.nlm.nih.gov/33793291/", "Pan e Sana, 2021"],
     ["Testar e espaçar", "Numa revisão de dez técnicas de estudo, só duas ficaram com nota máxima: fazer questões e distribuir o estudo no tempo. Reler e grifar ficaram entre as piores.", "https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html", "Dunlosky e colegas, 2013"],
@@ -910,14 +919,14 @@
       ${nucInsHtml()}
       <div class="nuc-kpi">
         <div class="nuc-k nuc-pg"><span class="nuc-kl">Edital <button type="button" class="lnk" data-edital>ver todos</button></span><span class="nuc-kv"><b>${pg.vistos} de ${pg.tot}</b> assuntos</span><span class="nuc-pgb"><i style="width:${pgPct}%"></i></span>${pgMais ? `<small>${pgMais}</small>` : `<small>já passaram por você</small>`}</div>
-        ${pts ? `<div class="nuc-k"><span class="nuc-kl">Projeção</span><span class="nuc-kv"><b>${pts.est} de ${pts.tot}</b> pts</span>${corteHtml() || `<span class="nuc-pgb"><i style="width:${pts.pct}%"></i></span><small>${pts.pct}% com o que você já lançou</small>`}</div>` : ""}
+        ${pts ? `<div class="nuc-k"><span class="nuc-kl">Projeção</span><span class="nuc-kv"><b>${pts.est} de ${pts.tot}</b> pts</span>${v5Cel() ? dgHtml() : ""}${corteHtml() || `<span class="nuc-pgb"><i style="width:${pts.pct}%"></i></span><small>${pts.pct}% com o que você já lançou</small>`}</div>` : ""}
       </div>
       ${ssCardHtml(T)}
       ${nucDatasHtml(T)}
       ${typeof teoriaPainelHtml === "function" ? teoriaPainelHtml(T) : ""}
       <details class="nuc-d nuc-mais"><summary>Ritmo, pontos em risco, mapa e reta final</summary>
         <p class="hint">${esc(pg.prev)}</p>
-        ${rf < 3 ? `<p class="hint">${esc(nucRlmTexto(T, s))}</p>` : ""}
+        ${rf < 3 ? `<p class="hint">${esc(nucRlmTexto(T, s))}</p>` : ""}${rf < 3 && dirTexto() ? `<p class="hint">${esc(dirTexto())}</p>` : ""}
         ${typeof nucRadarFechamentoHtml === "function" ? nucRadarFechamentoHtml(T) : ""}
         ${typeof nucPontosEmbutidoHtml === "function" ? nucPontosEmbutidoHtml() : ""}
         <details class="nuc-d"><summary>Mapa por disciplina</summary><p class="hint">Barra: assuntos já vistos. Percentual: acerto na última vez de cada um. A ordem é a do peso na prova (questões da Vunesp de 2025, fonte em cada bloco do calendário).</p>${nucMapaHtml()}</details>

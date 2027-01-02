@@ -146,7 +146,7 @@
     const k = [today(), alvo(), !!FD, items.filter(i => !i.dominada).length].join("|"); if (cpmMemo && cpmMemo.k === k) return cpmMemo.l;
     const vis = new Set(), l = [], poe = x => { if (!x) return; const c = pmSem(x.s.length < 60 ? x.p + x.s : x.s).replace(/[^a-z0-9]/g, "").slice(0, x.s.length < 60 ? 200 : 60); if (vis.has(c)) return; vis.add(c); l.push(x); };
     const roda = (L, f) => { const m = new Map(), out = []; L.forEach(x => (m.get(f(x)) || m.set(f(x), []).get(f(x))).push(x)); for (let i = 0, mais = true; mais; i++){ mais = false; m.forEach(v => { if (v[i]){ out.push(v[i]); mais = true; } }); } return out; };
-    const er = []; try { rgLista().forEach(o => o.er.forEach(i => { const x = cpmErro(i, /^t:/.test(o.k) ? o.nome : ""); if (x) er.push(x); })); } catch(_){}
+    const er = []; try { rgLista().forEach(o => o.er.forEach(i => { const x = cpmErro(i, /^t:/.test(o.k) ? o.nome : ""); if (x){ x.tv = tvE(i); er.push(x); } })); er.sort((a, b) => b.tv - a.tv); } catch(_){}
     roda(er, x => x.t + x.d).forEach(poe);
     try { roda(resTodos().filter(b => b.g).map(b => [b, resPeso(b)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([b]) => { const s = cpmCurta(b.r, 190), g = cpmCurta(b.g, 150); return s && g ? {id:"bz:" + b.id, t:"gatilho", d:cpmG(b.d), p:b.t, s, g} : null; }).filter(Boolean), x => x.d).forEach(poe); } catch(_){}
     // prazos: um número por linha. Primeiro os de artigo com erro aberto no Caderno, depois os de questão errada, depois a ordem de CPM_P; o grupo anda junto
