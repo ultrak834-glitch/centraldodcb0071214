@@ -202,7 +202,7 @@
         <div class="rx-seg" role="tablist" aria-label="Ver os erros por">
           <button type="button" role="tab" data-rx="disc" aria-selected="true">📍 Onde você erra</button>
           <button type="button" role="tab" data-rx="causa" aria-selected="false">🧠 Por que erra</button>
-          <button type="button" role="tab" data-rx="cert" aria-selected="false">🎯 Sua certeza</button>
+          <button type="button" role="tab" data-rx="cert" aria-selected="false">🎯 Palavra que decide</button>
         </div>
         <div class="rx-pane" data-p="disc" role="tabpanel" aria-label="Onde você erra">
           <h3 class="rx-h">Onde você erra</h3><p class="hint rx-leg">erros · questões na prova</p>
@@ -213,8 +213,8 @@
           <div class="bars" id="by-cause"></div>
           <p class="hint rx-tip" id="cause-tip"></p>
         </div>
-        <div class="rx-pane" data-p="cert" role="tabpanel" aria-label="Sua certeza">
-          <h3 class="rx-h">Sua certeza</h3>
+        <div class="rx-pane" data-p="cert" role="tabpanel" aria-label="Palavra que decide">
+          <h3 class="rx-h">Palavra que decide</h3>
           <div id="rx-cert"></div>
         </div>
         <p class="hint rx-dica">Toque numa linha para ver só esses erros na lista.</p>
@@ -306,10 +306,11 @@
           <label class="check" id="g-use-err-wrap"><input type="checkbox" id="g-use-err" checked><span id="g-use-err-label">Explorar as pegadinhas em que eu já caí nesses assuntos</span></label>
           <label class="check" id="g-auto-wrap"><input type="checkbox" id="g-auto-on" checked><span>Mandar cada erro do treino para o Caderno sozinho</span></label>
           <label class="check" id="g-rep-wrap"><input type="checkbox" id="g-rep-on" checked><span>Repescagem: a regra errada volta no fim do mesmo treino</span></label>
-          <label class="check" id="g-seg-wrap"><input type="checkbox" id="g-seg-on" checked><span>Acertou com certeza: ir para a próxima sozinho (vale também na revisão)</span></label>
+          <label class="check" id="g-seg-wrap"><input type="checkbox" id="g-seg-on" checked><span>Acertou e a palavra estava na regra: ir para a próxima sozinho (vale também na revisão)</span></label>
           <label class="check" id="g-exp-wrap"><input type="checkbox" id="g-exp-on" checked><span>Errou na revisão: explicar com as próprias palavras antes de ver a regra</span></label>
           <label class="check" id="g-rc-wrap"><input type="checkbox" id="g-rc-on" checked><span>Errou na revisão: a regra volta no mesmo lote, 8 questões depois, em outra questão</span></label>
-          <label class="check" id="g-conf-wrap"><input type="checkbox" id="g-conf-on" checked><span>Dizer a certeza antes do gabarito (recomendado: separa erro com certeza e acerto no chute)</span></label>
+          <label class="check" id="g-conf-wrap"><input type="checkbox" id="g-conf-on" checked><span>Tocar na palavra que decide antes do gabarito</span></label>
+          <label class="check" id="g-monta-wrap"><input type="checkbox" id="g-monta-on" checked><span>Lógica e Matemática: montar antes de ver as alternativas</span></label>
           </details>
           <button class="btn primary big" type="submit" id="g-go">Gerar questões</button>
           <p class="hint" id="g-summary" style="margin:0"></p>

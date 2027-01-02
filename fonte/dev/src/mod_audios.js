@@ -7,7 +7,7 @@
   let auLista = null, auErr = false, auSel = null;
   const auLer = k => { try { return JSON.parse(lsGet(k) || "{}"); } catch(_){ return {}; } };
   const auGrava = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch(_){} };
-  const auData = d => String(d || "").split("-").reverse().join("/");
+  const auData = d => { const [x, s] = String(d || "").split("~"); return x.split("-").reverse().join("/") + (s ? " · " + s : ""); };   // 02/01/2027: "AAAA-MM-DD~música" = versão para decorar
   async function auCarregar(){
     try { const r = await fetch("audios/index.json", {cache:"no-cache"}); if (!r.ok) throw 0; const j = await r.json(); auLista = (Array.isArray(j) ? j : []).slice().sort((a, b) => String(b.d).localeCompare(String(a.d))); auErr = false; }
     catch(_){ auLista = []; auErr = true; }
@@ -41,4 +41,4 @@
     const v = e.target.closest("[data-au-vel]"); if (v){ try { localStorage.setItem(AU_VEL, v.dataset.auVel); } catch(_){} const el = $("au-el"); if (el) el.playbackRate = +v.dataset.auVel; $("sheet-body").querySelectorAll("[data-au-vel]").forEach(x => x.classList.toggle("primary", x === v)); }
   });
   // fechar a folha para o áudio
-  new MutationObserver(() => { if ($("sheet").hidden){ const el = $("au-el"); if (el) el.pause(); extOn = false; extSolta(); } }).observe($("sheet"), {attributes:true, attributeFilter:["hidden"]});
+  new MutationObserver(() => { if ($("sheet").hidden){ const el = $("au-el"); if (el) el.pause(); extOn = 0; extSolta(); } }).observe($("sheet"), {attributes:true, attributeFilter:["hidden"]});

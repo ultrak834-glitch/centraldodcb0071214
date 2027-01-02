@@ -6,6 +6,14 @@
     const vr = o.c.reduce((s, x) => { const p = Math.min(.97, Math.max(.05, x.pct)); return s + x.q * p * (1 - p) + x.q * x.q * p * (1 - p) / (x.n + 10); }, 0), dp = Math.sqrt(vr);
     return {est:o.est, tot:o.tot, meta:o.meta, corte, c, min, dp, de:Math.max(0, Math.round(o.est - 1.28 * dp)), ate:Math.min(o.tot, Math.round(o.est + 1.28 * dp)), chance:(media => corteP((corte - .5 - media) / dp))};
   }
+  // ---------- 02/01/2027 (v729): uma meta de cada vez ----------
+  // 50 (corte), 75% e 60 apareciam em telas diferentes. Agora é uma escada: Direito fora da zona de corte, o corte, a nota com que 9 de 10 provas passam e a meta.
+  function dgLista(){
+    let d = null, x = null; try { d = corteDados(); x = dirInfo(); } catch(_){} if (!d || !x) return []; const sobe = d.corte + Math.ceil(1.28 * d.dp);
+    return [{n:"Direito", v:x.alvo, h:x.i, t:`mínimo é ${x.min}`}, {n:"Total", v:d.corte, h:d.est, t:`corte de ${d.c.ano}`}, sobe < d.meta ? {n:"Total", v:sobe, h:d.est, t:"passa em 9 de 10 provas"} : null, d.meta > d.corte ? {n:"Total", v:d.meta, h:d.est, t:"topo da lista"} : null].filter(Boolean);
+  }
+  const dgAgora = () => dgLista().find(x => x.h < x.v) || null;
+  const dgHtml = () => { const l = dgLista(), a = l.findIndex(x => x.h < x.v); return l.length ? `<ol class="dgr" aria-label="Metas em degraus">${l.map((x, i) => `<li class="${x.h >= x.v ? "ok" : i === a ? "ag" : ""}"><b>${x.n} ${x.v}</b>${x.h >= x.v ? "alcançado" : i === a ? `hoje ${x.h}` : x.t}</li>`).join("")}</ol>` : ""; };
   const corteP = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989423 * Math.exp(-z * z / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? p : 1 - p; };   // chance de ficar acima de z
   const corteDez = p => p < .03 ? "quase nenhuma" : p < .08 ? "menos de 1" : p > .97 ? "quase todas" : `${Math.round(p * 10)}`;
   function corteHtml(){

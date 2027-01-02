@@ -4,7 +4,7 @@
   const RP_MAX = 3, RP_LOTE = 15;
   const rpDa = it => !!(it.enunciado && it.alternativas && it.alternativas[it.gabarito] && Object.keys(it.alternativas).length > 1);
   const rpServe = it => { const h = (it.historico || []).slice(-1)[0], t = today(); return !!(h && h.data === t && falhou(h) && rpDa(it) && !(it.rp && it.rp[0] === t)); };
-  const rpLista = () => items.filter(rpServe);
+  const rpLista = () => items.filter(i => rpServe(i) && !tvAte(i));   // v729: travado em pausa não volta no repasse do dia
   const rpQ = it => repQ({ger:it.ger, enunciado:it.enunciado, alternativas:it.alternativas, gabarito:it.gabarito, disc:it.disciplina, assunto:it.assunto, banca:it.banca, regra:it.regra}, it.concurso);
   // 67ª rodada: com `ids` (lista filtrada do Caderno) é um refazer livre: não grava nada; o que passa de 15 fica para o "Mais"
   function repasseAbre(ids){

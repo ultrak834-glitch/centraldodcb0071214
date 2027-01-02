@@ -137,7 +137,7 @@
     db.collection("erros").onSnapshot(snap => {
       if (!errosChegou){ errosChegou = true; if (/demorando para responder/.test($("status-note").textContent)) note(""); }
       db.descarregar();
-      items = snap.docs.map(d => Object.assign({id:d.id}, dbCopia(d.data()))).filter(i => !PROVAS_FORA.has(i.concurso));   // 28/11/2026: TRF3 fora de tudo
+      items = snap.docs.map(d => Object.assign({id:d.id}, dbCopia(d.data()))).filter(i => !PROVAS_FORA.has(i.concurso)); tvAjusta(items);   // 28/11/2026: TRF3 fora de tudo
       if (reviewing && !reviewing.revealed && !reviewing.pratica){ const fresh = items.find(i => i.id===reviewing.id); if (!fresh || status(fresh).k!=="due") reviewing = null; else reviewing.it = fresh; }
       render(); try { ctxRefaz(); } catch(_){}
       if (!$("view-gerador").hidden) renderPicker();

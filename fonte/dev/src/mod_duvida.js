@@ -32,7 +32,7 @@
     return `<div class="dv-di">${D.slice(0, n).map(d => d[0] === "x" ? "" : `<p>${d[0] === "r" ? `<small>A regra, com o que decide coberto</small>${ulTapa(d[1])}` : esc(d[1])}</p>`).join("")}${rot ? `<button type="button" class="btn ghost sm" data-dv-dica>${rot}</button>` : ""}</div>`;
   }
   function dvDica(q){ const D = dvDicas(q), d = D[q.dvN || 0]; if (!d) return; q.dvN = (q.dvN || 0) + 1; q.dica = true; if (d[0] === "x"){ q.dvCorte = shuffle(Object.keys(q.alternativas).filter(l => l !== q.gabarito)).slice(0, 2); if (q.dvCorte.includes(q.pre)) q.pre = null; } }
-  const dvConf = (q, c) => q.dvCorte ? "x" : q.dica && c === "c" ? "d" : c;
+  const dvConf = (q, c) => q.dvCorte ? "x" : q.dica && c !== "x" ? "d" : c;
 
   // ---------- barra depois do gabarito: tirar dúvida, anotar, guardar ----------
   const dvM = new Map(); let dvSeq = 0;
